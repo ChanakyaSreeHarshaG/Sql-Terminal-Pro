@@ -1,0 +1,426 @@
+import type { SqlQuestion, DatabaseDefinition } from '@/data/sqlPracticeData';
+
+// Core SQLite / analytical SQL keywords for syntax highlighting and autocomplete
+export const SQL_KEYWORDS = new Set([
+  'SELECT', 'FROM', 'WHERE', 'JOIN', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS',
+  'ON', 'AS', 'AND', 'OR', 'NOT', 'IN', 'IS', 'NULL', 'LIKE', 'GLOB', 'BETWEEN', 'EXISTS',
+  'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'GROUP', 'BY', 'HAVING', 'ORDER', 'ASC', 'DESC',
+  'LIMIT', 'OFFSET', 'DISTINCT', 'ALL', 'UNION', 'INTERSECT', 'EXCEPT', 'WITH', 'RECURSIVE',
+  'OVER', 'PARTITION', 'ROWS', 'RANGE', 'UNBOUNDED', 'PRECEDING', 'FOLLOWING', 'CURRENT',
+  'ROW', 'CREATE', 'TABLE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'DROP',
+  'ALTER', 'PRAGMA', 'CAST', 'TRUE', 'FALSE', 'COLLATE', 'FILTER', 'WINDOW', 'USING',
+]);
+
+export const SQL_FUNCTIONS = new Set([
+  'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'COALESCE', 'IFNULL', 'NULLIF', 'ROUND', 'ABS',
+  'LENGTH', 'LOWER', 'UPPER', 'TRIM', 'SUBSTR', 'SUBSTRING', 'REPLACE', 'INSTR', 'PRINTF',
+  'ROW_NUMBER', 'RANK', 'DENSE_RANK', 'NTILE', 'LAG', 'LEAD', 'FIRST_VALUE', 'LAST_VALUE',
+  'PERCENT_RANK', 'CUME_DIST', 'STRFTIME', 'JULIANDAY', 'DATE', 'DATETIME', 'TIME',
+  'GROUP_CONCAT', 'TYPEOF', 'TOTAL', 'CONCAT',
+]);
+
+export type SqlTokenType = 'keyword' | 'function' | 'string' | 'number' | 'comment' | 'operator' | 'plain';
+
+export interface SqlToken {
+  type: SqlTokenType;
+  text: string;
+}
+
+/**
+ * Pure, safe SQL tokenizer (zero HTML string injection — rendered cleanly as React spans).
+ */
+export function tokenizeSql(code: string): SqlToken[] {
+  const tokens: SqlToken[] = [];
+  let i = 0;
+  const n = code.length;
+
+  while (i < n) {
+    const ch = code[i];
+    const next = code[i + 1];
+
+    // Single-line comment
+    if (ch === '-' && next === '-') {
+      let j = i + 2;
+      while (j < n && code[j] !== '\n') j++;
+      tokens.push({ type: 'comment', text: code.slice(i, j) });
+      i = j;
+      continue;
+    }
+
+    // Block comment
+    if (ch === '/' && next === '*') {
+      let j = i + 2;
+      while (j < n && !(code[j] === '*' && code[j + 1] === '/')) j++;
+      j = Math.min(n, j + 2);
+      tokens.push({ type: 'comment', text: code.slice(i, j) });
+      i = j;
+      continue;
+    }
+
+    // Single-quoted string
+    if (ch === "'") {
+      let j = i + 1;
+      while (j < n) {
+        if (code[j] === "'" && code[j + 1] === "'") {
+          j += 2;
+          continue;
+        }
+        if (code[j] === "'") {
+          j += 1;
+          break;
+        }
+        j += 1;
+      }
+      tokens.push({ type: 'string', text: code.slice(i, j) });
+      i = j;
+      continue;
+    }
+
+    // Numeric literal
+    if (/\d/.test(ch) && (i === 0 || !/[a-zA-Z0-9_]/.test(code[i - 1]))) {
+      let j = i;
+      while (j < n && /[\d.]/.test(code[j])) j++;
+      tokens.push({ type: 'number', text: code.slice(i, j) });
+      i = j;
+      continue;
+    }
+
+    // Identifier / keyword / function
+    if (/[a-zA-Z_]/.test(ch)) {
+      let j = i;
+      while (j < n && /[a-zA-Z0-9_]/.test(code[j])) j++;
+      const word = code.slice(i, j);
+      const upper = word.toUpperCase();
+      // Look ahead ignoring whitespace for '(' to highlight SQL functions cleanly
+      let k = j;
+      while (k < n && code[k] === ' ') k++;
+      if (SQL_FUNCTIONS.has(upper) && code[k] === '(') {
+        tokens.push({ type: 'function', text: word });
+      } else if (SQL_KEYWORDS.has(upper)) {
+        tokens.push({ type: 'keyword', text: word });
+      } else {
+        tokens.push({ type: 'plain', text: word });
+      }
+      i = j;
+      continue;
+    }
+
+    // Operators / punctuation
+    if (/[(),.;=<>!+\-*/%]/.test(ch)) {
+      tokens.push({ type: 'operator', text: ch });
+      i += 1;
+      continue;
+    }
+
+    // Whitespace / other
+    let j = i + 1;
+    while (j < n && !/[a-zA-Z0-9_'/\-(),.;=<>!+*% ]/.test(code[j]) && code[j] !== '\n') j++;
+    tokens.push({ type: 'plain', text: code.slice(i, j) });
+    i = j;
+  }
+
+  return tokens;
+}
+
+/**
+ * Lightweight, safe SQL formatter for readability (preserves string literals).
+ */
+export function formatSql(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+
+  // Protect single-quoted strings
+  const literals: string[] = [];
+  let safe = trimmed.replace(/'(?:''|[^'])*'/g, (m) => {
+    literals.push(m);
+    return `__SQL_STR_${literals.length - 1}__`;
+  });
+
+  safe = safe.replace(/\s+/g, ' ');
+
+  const breakKeywords = [
+    'WITH RECURSIVE',
+    'WITH',
+    'SELECT',
+    'FROM',
+    'LEFT OUTER JOIN',
+    'LEFT JOIN',
+    'RIGHT JOIN',
+    'INNER JOIN',
+    'CROSS JOIN',
+    'FULL OUTER JOIN',
+    'JOIN',
+    'WHERE',
+    'GROUP BY',
+    'HAVING',
+    'ORDER BY',
+    'UNION ALL',
+    'UNION',
+    'INTERSECT',
+    'EXCEPT',
+    'LIMIT',
+  ];
+
+  for (const kw of breakKeywords) {
+    const re = new RegExp(`\\b(${kw})\\b`, 'gi');
+    safe = safe.replace(re, (match, _g, offset) => {
+      if (offset === 0) return match.toUpperCase();
+      return `\n${match.toUpperCase()}`;
+    });
+  }
+
+  // Indent AND / OR lightly inside WHERE
+  safe = safe.replace(/\s+\b(AND|OR)\b\s+/gi, '\n  $1 ');
+
+  // Clean comma spacing
+  safe = safe.replace(/\s*,\s*/g, ', ');
+
+  // Normalize trailing semicolon
+  safe = safe.trim();
+  if (!safe.endsWith(';')) safe += ';';
+
+  // Restore strings
+  return safe.replace(/__SQL_STR_(\d+)__/g, (_, idx) => literals[Number(idx)] ?? '');
+}
+
+/**
+ * Build progressive 3-stage hints strictly grounded in the real question metadata.
+ */
+export function buildProgressiveHints(question: SqlQuestion): [
+  { label: string; text: string },
+  { label: string; text: string },
+  { label: string; text: string },
+] {
+  const clauses: string[] = [];
+  const sol = question.solutionSql.toUpperCase();
+  if (/\bWITH\s+RECURSIVE\b/.test(sol)) clauses.push('WITH RECURSIVE');
+  else if (/\bWITH\b/.test(sol)) clauses.push('WITH (CTE)');
+  if (/\b(ROW_NUMBER|RANK|DENSE_RANK|NTILE|LAG|LEAD)\s*\(/.test(sol)) {
+    const winMatch = sol.match(/\b(ROW_NUMBER|RANK|DENSE_RANK|NTILE|LAG|LEAD)\s*\(/);
+    if (winMatch) clauses.push(`${winMatch[1]}() OVER (...)`);
+  }
+  if (/\bLEFT\s+JOIN\b/.test(sol)) clauses.push('LEFT JOIN');
+  else if (/\bJOIN\b/.test(sol)) clauses.push('JOIN');
+  if (/\bCASE\s+WHEN\b/.test(sol)) clauses.push('CASE WHEN ... THEN ... END');
+  if (/\bGROUP\s+BY\b/.test(sol)) clauses.push('GROUP BY');
+  if (/\bHAVING\b/.test(sol)) clauses.push('HAVING');
+  if (/\bORDER\s+BY\b/.test(sol)) clauses.push('ORDER BY');
+  if (/\bLIMIT\b/.test(sol)) clauses.push('LIMIT');
+
+  const categoryShort = question.category.replace(/^Pattern \d+:\s*/, '');
+
+  const hint1 = {
+    label: 'Hint 1 · Conceptual guidance',
+    text: `Focus on the ${categoryShort} pattern. Confirm which columns define each group or row grain before filtering the final result.`,
+  };
+
+  const hint2 = {
+    label: 'Hint 2 · SQL approach',
+    text: question.hint,
+  };
+
+  const hint3 = {
+    label: 'Hint 3 · Relevant syntax',
+    text:
+      clauses.length > 0
+        ? `Useful clauses for this problem: ${clauses.join(' · ')}.`
+        : 'Use SELECT ... FROM ... with the appropriate WHERE condition.',
+  };
+
+  return [hint1, hint2, hint3];
+}
+
+export interface VerificationDiff {
+  state: 'idle' | 'correct' | 'mismatch' | 'error';
+  message?: string;
+  missingRows?: number;
+  extraRows?: number;
+  columnMismatch?: { expected: string[]; actual: string[] };
+  orderingIssue?: boolean;
+  valueMismatch?: boolean;
+}
+
+/**
+ * Deterministic result comparator preserving existing SQL Terminal Pro validation semantics
+ * while surfacing structured diff details for incorrect answers.
+ */
+export function compareQueryResults(
+  userCols: string[],
+  userRows: (string | number | null)[][],
+  expectedCols: string[],
+  expectedRows: (string | number | null)[][],
+  solutionSql: string
+): VerificationDiff {
+  const normalizeCell = (v: string | number | null | undefined) => {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'number') return Number(v.toFixed(3)).toString();
+    return String(v).trim().toLowerCase();
+  };
+
+  const stringifyRow = (row: (string | number | null)[]) =>
+    row.map(normalizeCell).join(' | ');
+
+  // 0 expected rows check
+  if (expectedRows.length === 0) {
+    if (userRows.length === 0) {
+      return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
+    }
+    return {
+      state: 'mismatch',
+      extraRows: userRows.length,
+      message: `Expected 0 rows, but returned ${userRows.length} additional row(s).`,
+    };
+  }
+
+  // Column count check
+  if (userCols.length !== expectedCols.length) {
+    return {
+      state: 'mismatch',
+      columnMismatch: { expected: expectedCols, actual: userCols },
+      message: `Column count mismatch: expected ${expectedCols.length} (${expectedCols.join(', ')}), got ${userCols.length}.`,
+    };
+  }
+
+  const uStr = userRows.map(stringifyRow);
+  const eStr = expectedRows.map(stringifyRow);
+
+  // Exact row-for-row match
+  if (JSON.stringify(uStr) === JSON.stringify(eStr)) {
+    return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
+  }
+
+  // Check column names difference (case-insensitive)
+  const colNamesMatch = userCols.every(
+    (c, i) => c.trim().toLowerCase() === (expectedCols[i] ?? '').trim().toLowerCase()
+  );
+
+  // Multiset frequency comparison for missing/extra rows
+  const countMap = (arr: string[]) => {
+    const m = new Map<string, number>();
+    for (const k of arr) m.set(k, (m.get(k) ?? 0) + 1);
+    return m;
+  };
+  const eCounts = countMap(eStr);
+  const uCounts = countMap(uStr);
+
+  let missingRows = 0;
+  let extraRows = 0;
+  for (const [k, cnt] of eCounts) {
+    const diff = cnt - (uCounts.get(k) ?? 0);
+    if (diff > 0) missingRows += diff;
+  }
+  for (const [k, cnt] of uCounts) {
+    const diff = cnt - (eCounts.get(k) ?? 0);
+    if (diff > 0) extraRows += diff;
+  }
+
+  const sortedMatch = missingRows === 0 && extraRows === 0;
+  const requiresOrder = /\bORDER\s+BY\b/i.test(solutionSql);
+
+  // Preserve original validation behavior: if sorted rows match and ORDER BY isn't violated, treat as match
+  if (sortedMatch && !requiresOrder) {
+    return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
+  }
+
+  if (sortedMatch && requiresOrder) {
+    return {
+      state: 'mismatch',
+      orderingIssue: true,
+      columnMismatch: !colNamesMatch ? { expected: expectedCols, actual: userCols } : undefined,
+      message: 'All rows match, but row ordering differs from the required ORDER BY order.',
+    };
+  }
+
+  const valueMismatch = userRows.length === expectedRows.length && missingRows > 0;
+  const parts: string[] = [];
+  if (missingRows > 0) parts.push(`${missingRows} missing row${missingRows === 1 ? '' : 's'}`);
+  if (extraRows > 0) parts.push(`${extraRows} extra row${extraRows === 1 ? '' : 's'}`);
+  if (!colNamesMatch) parts.push('column names differ');
+
+  return {
+    state: 'mismatch',
+    missingRows,
+    extraRows,
+    valueMismatch,
+    columnMismatch: !colNamesMatch ? { expected: expectedCols, actual: userCols } : undefined,
+    message:
+      valueMismatch
+        ? `Result values differ from expected output (${parts.join(', ')}).`
+        : `Output mismatch: ${parts.join(', ')}.`,
+  };
+}
+
+/**
+ * Helpful, concise contextual explanation for common SQLite errors.
+ */
+export function explainSqliteError(msg: string): string | null {
+  if (/no such column:\s*(\S+)/i.test(msg)) {
+    return 'Check the column spelling and table alias in Database schema on the left.';
+  }
+  if (/no such table:\s*(\S+)/i.test(msg)) {
+    return 'Confirm the table name exists in the active database schema.';
+  }
+  if (/ambiguous column name/i.test(msg)) {
+    return 'Prefix the column with its table name or alias (for example: e.dept_id).';
+  }
+  if (/misuse of aggregate/i.test(msg)) {
+    return 'Aggregate functions belong in SELECT, HAVING, or ORDER BY — filter row-level conditions in WHERE.';
+  }
+  if (/syntax error/i.test(msg)) {
+    return 'Check commas, parentheses, quotes, and clause order (SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY).';
+  }
+  return null;
+}
+
+/**
+ * Build schema-aware autocomplete candidates from active database + SQL keywords.
+ */
+export function buildAutocompleteItems(db: DatabaseDefinition): { label: string; kind: 'table' | 'column' | 'keyword' | 'fn' }[] {
+  const seen = new Set<string>();
+  const items: { label: string; kind: 'table' | 'column' | 'keyword' | 'fn' }[] = [];
+  const push = (label: string, kind: 'table' | 'column' | 'keyword' | 'fn') => {
+    const key = `${kind}:${label.toLowerCase()}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    items.push({ label, kind });
+  };
+
+  for (const t of db.tables) {
+    push(t.tableName, 'table');
+    for (const c of t.columns) push(c.name, 'column');
+  }
+  for (const fn of SQL_FUNCTIONS) push(fn, 'fn');
+  for (const kw of SQL_KEYWORDS) push(kw, 'keyword');
+
+  return items;
+}
+
+/**
+ * Find matching parenthesis/bracket index for the character at cursorPos or cursorPos - 1.
+ */
+export function findMatchingParen(code: string, cursorPos: number): [number, number] | null {
+  const checkAt = (idx: number) => {
+    const ch = code[idx];
+    if (ch === '(') {
+      let depth = 0;
+      for (let i = idx; i < code.length; i++) {
+        if (code[i] === '(') depth++;
+        else if (code[i] === ')') {
+          depth--;
+          if (depth === 0) return [idx, i] as [number, number];
+        }
+      }
+    } else if (ch === ')') {
+      let depth = 0;
+      for (let i = idx; i >= 0; i--) {
+        if (code[i] === ')') depth++;
+        else if (code[i] === '(') {
+          depth--;
+          if (depth === 0) return [i, idx] as [number, number];
+        }
+      }
+    }
+    return null;
+  };
+  return checkAt(cursorPos - 1) || checkAt(cursorPos);
+}

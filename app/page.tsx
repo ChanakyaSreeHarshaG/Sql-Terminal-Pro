@@ -1,944 +1,928 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Menu, PanelLeftOpen } from 'lucide-react';
 import {
   DATABASES,
-  SQL_PRACTICE_QUESTIONS,
-  SQL_PATTERNS,
   PATTERN_QUESTIONS,
-  DatabaseDefinition,
-  SqlQuestion,
-  SqlPatternDefinition,
+  SQL_PATTERNS,
+  SQL_PRACTICE_QUESTIONS,
+  type DatabaseDefinition,
+  type SqlQuestion,
 } from '@/data/sqlPracticeData';
-import SchemaExplorer from '@/components/sql-practice/SchemaExplorer';
-import QuestionCard from '@/components/sql-practice/QuestionCard';
-import SqlEditor from '@/components/sql-practice/SqlEditor';
-import ResultsTable, { QueryResult, VerificationState } from '@/components/sql-practice/ResultsTable';
-import QuestionNavigator from '@/components/sql-practice/QuestionNavigator';
-import {
-  Database,
-  Sparkles,
-  Trophy,
-  Layers,
-  Code2,
-  CheckCircle2,
-  BookOpen,
-  ChevronRight,
-  Flame,
-} from 'lucide-react';
+import { compareQueryResults, type VerificationDiff } from '@/lib/sqlUtils';
+import FocusProblemPanel from '@/components/focus/FocusProblemPanel';
+import FocusSqlEditor from '@/components/focus/FocusSqlEditor';
+import FocusResultsPanel, { type QueryResult } from '@/components/focus/FocusResultsPanel';
+import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
+import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
 
-export default function StandaloneSqlTerminalPage() {
-  // Practice Track Toggle: 'standard' (72 authentic questions) vs 'patterns' (200 repeating interview patterns)
-  const [practiceMode, setPracticeMode] = useState<'standard' | 'patterns'>('standard');
+const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
+
+export default function SqlTerminalFocusPage() {
+  // Core curriculum state — start on Interview Patterns #1 (matching approved SQL-Focus.png!)
+  const [practiceMode, setPracticeMode] = useState<'standard' | 'patterns'>('patterns');
   const [selectedPatternId, setSelectedPatternId] = useState<string>('all');
-
-  const [activeDb, setActiveDb] = useState<DatabaseDefinition>(DATABASES[0]);
   const [selectedDifficulty, setSelectedDifficulty] = useState<'All' | 'Easy' | 'Medium' | 'Hard'>('All');
+  const [questionIndex, setQuestionIndex] = useState<number>(0);
 
-  // Questions filtered based on mode, pattern filter, and difficulty
+  // UI chrome state
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [fontSize, setFontSize] = useState<number>(16);
+  const [layout, setLayout] = useState(DEFAULT_LAYOUT);
+  const [resultsExpanded, setResultsExpanded] = useState(false);
+  const [isFocusMode, setIsFocusMode] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [trackMenuOpen, setTrackMenuOpen] = useState(false);
+  const [mobileTab, setMobileTab] = useState<'problem' | 'editor' | 'results'>('problem');
+  const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
+
+  // SQLite engine state
+  const [activeDb, setActiveDb] = useState<DatabaseDefinition>(
+    DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1]
+  );
+  const [engineReady, setEngineReady] = useState(false);
+  const [engineError, setEngineError] = useState<string | null>(null);
+  const [isRunning, setIsRunning] = useState(false);
+  const [sqlCode, setSqlCode] = useState('');
+  const [queryResult, setQueryResult] = useState<QueryResult | null>(null);
+  const [expectedResult, setExpectedResult] = useState<QueryResult | null>(null);
+  const [verification, setVerification] = useState<VerificationDiff>({ state: 'idle' });
+
+  // Persistent state (backwards-compatible localStorage keys!)
+  const [solvedIds, setSolvedIds] = useState<Set<string>>(new Set());
+  const [savedUserCode, setSavedUserCode] = useState<Record<string, string>>({});
+  const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
+
+  const sqlModuleRef = useRef<{ Database: new () => { run: (sql: string) => void; exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[] } } | null>(null);
+  const dbRef = useRef<{ run: (sql: string) => void; exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[] } | null>(null);
+  const savedCodeRef = useRef<Record<string, string>>({});
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const rightPaneRef = useRef<HTMLDivElement>(null);
+  const questionsBtnRef = useRef<HTMLButtonElement>(null);
+  const trackMenuRef = useRef<HTMLDivElement>(null);
+
+  // Hydrate persisted preferences & progress safely after mount (prevents SSR hydration mismatches!)
+  useEffect(() => {
+    try {
+      const savedSolved = localStorage.getItem('sql_terminal_solved_ids');
+      if (savedSolved) setSolvedIds(new Set(JSON.parse(savedSolved)));
+
+      const savedCode = localStorage.getItem('sql_terminal_saved_code');
+      if (savedCode) {
+        const parsed = JSON.parse(savedCode);
+        setSavedUserCode(parsed);
+        savedCodeRef.current = parsed;
+      }
+
+      const savedBookmarks = localStorage.getItem('sql_terminal_bookmarks');
+      if (savedBookmarks) setBookmarkedIds(new Set(JSON.parse(savedBookmarks)));
+
+      const savedTheme = localStorage.getItem('sql_terminal_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        setTheme(savedTheme);
+      }
+
+      const savedFont = Number(localStorage.getItem('sql_terminal_font_size'));
+      if ([14, 15, 16, 17, 18].includes(savedFont)) setFontSize(savedFont);
+
+      const savedLayout = localStorage.getItem('sql_terminal_layout');
+      if (savedLayout) {
+        const l = JSON.parse(savedLayout);
+        if (typeof l.leftPct === 'number' && typeof l.editorPct === 'number') {
+          setLayout({
+            leftPct: Math.min(48, Math.max(22, l.leftPct)),
+            editorPct: Math.min(78, Math.max(30, l.editorPct)),
+          });
+        }
+      }
+    } catch {
+      // Ignore corrupt localStorage entries safely
+    }
+  }, []);
+
+  // Apply theme attribute cleanly
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('sql_terminal_theme', theme);
+    } catch {
+      // noop
+    }
+  }, [theme]);
+
+  // Persist font size & panel dimensions
+  useEffect(() => {
+    try {
+      localStorage.setItem('sql_terminal_font_size', String(fontSize));
+    } catch {
+      // noop
+    }
+  }, [fontSize]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('sql_terminal_layout', JSON.stringify(layout));
+    } catch {
+      // noop
+    }
+  }, [layout]);
+
   const filteredQuestions = useMemo(() => {
     if (practiceMode === 'patterns') {
       return PATTERN_QUESTIONS.filter((q) => {
         const matchPattern =
-          selectedPatternId === 'all'
-            ? true
-            : (() => {
-                const patternDef = SQL_PATTERNS.find((p) => p.id === selectedPatternId);
-                return patternDef ? q.category.startsWith(`Pattern ${patternDef.number}:`) : true;
-              })();
-        const matchDiff = selectedDifficulty === 'All' || q.difficulty === selectedDifficulty;
-        return matchPattern && matchDiff;
-      });
-    } else {
-      return SQL_PRACTICE_QUESTIONS.filter((q) => {
-        const matchDiff = selectedDifficulty === 'All' || q.difficulty === selectedDifficulty;
-        return matchDiff;
+          selectedPatternId === 'all' ||
+          (() => {
+            const p = SQL_PATTERNS.find((item) => item.id === selectedPatternId);
+            return p ? q.category.startsWith(`Pattern ${p.number}:`) : true;
+          })();
+        return matchPattern && (selectedDifficulty === 'All' || q.difficulty === selectedDifficulty);
       });
     }
+    return SQL_PRACTICE_QUESTIONS.filter(
+      (q) => selectedDifficulty === 'All' || q.difficulty === selectedDifficulty
+    );
   }, [practiceMode, selectedPatternId, selectedDifficulty]);
 
-  const [questionIndex, setQuestionIndex] = useState<number>(0);
-  const currentQuestion: SqlQuestion | undefined = filteredQuestions[questionIndex] || filteredQuestions[0];
+  const currentQuestion: SqlQuestion | undefined =
+    filteredQuestions[questionIndex] ?? filteredQuestions[0];
 
-  // Currently active pattern definition
-  const currentPattern = useMemo(() => {
-    if (selectedPatternId !== 'all') {
-      return SQL_PATTERNS.find((p) => p.id === selectedPatternId) || SQL_PATTERNS[0];
+  // Init SQLite DB instance helper
+  const initDb = useCallback((dbDef: DatabaseDefinition, sqlMod?: typeof sqlModuleRef.current) => {
+    const mod = sqlMod ?? sqlModuleRef.current;
+    if (!mod) return;
+    try {
+      const db = new mod.Database();
+      db.run(dbDef.initSql);
+      dbRef.current = db;
+    } catch (err) {
+      console.error('Failed to init SQLite schema:', err);
     }
-    if (currentQuestion) {
-      const match = currentQuestion.category.match(/Pattern (\d+):/);
-      if (match) {
-        const num = parseInt(match[1], 10);
-        return SQL_PATTERNS.find((p) => p.number === num) || SQL_PATTERNS[0];
-      }
-    }
-    return SQL_PATTERNS[0];
-  }, [selectedPatternId, currentQuestion]);
+  }, []);
 
-  const [sqlCode, setSqlCode] = useState<string>('');
-  const [queryResult, setQueryResult] = useState<QueryResult | null>(null);
-  const [expectedResult, setExpectedResult] = useState<QueryResult | null>(null);
-  const [isRunning, setIsRunning] = useState<boolean>(false);
-  const [engineReady, setEngineReady] = useState<boolean>(false);
-  const [engineError, setEngineError] = useState<string | null>(null);
-
-  const [verification, setVerification] = useState<{
-    state: VerificationState;
-    message?: string;
-  }>({ state: 'idle' });
-
-  const [solvedIds, setSolvedIds] = useState<Set<string>>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('sql_terminal_solved_ids');
-        if (saved) return new Set(JSON.parse(saved));
-      } catch (e) {
-        console.error('Failed to load solved IDs from localStorage', e);
-      }
-    }
-    return new Set();
-  });
-
-  // Save solved IDs to localStorage whenever updated
+  // Load SQLite WebAssembly once (zero backend, preserves original sql.js engine!)
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    let mounted = true;
+    const load = async () => {
       try {
-        localStorage.setItem('sql_terminal_solved_ids', JSON.stringify(Array.from(solvedIds)));
-      } catch (e) {
-        console.error('Failed to save solved IDs to localStorage', e);
-      }
-    }
-  }, [solvedIds]);
-
-  // Persist user's written / submitted code per question in localStorage
-  const [savedUserCode, setSavedUserCode] = useState<Record<string, string>>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('sql_terminal_saved_code');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {
-        console.error('Failed to load saved SQL code from localStorage', e);
-      }
-    }
-    return {};
-  });
-
-  const savedUserCodeRef = useRef<Record<string, string>>(savedUserCode);
-  useEffect(() => {
-    savedUserCodeRef.current = savedUserCode;
-  }, [savedUserCode]);
-
-  const handleSqlChange = (newCode: string) => {
-    setSqlCode(newCode);
-    if (currentQuestion) {
-      setSavedUserCode((prev) => {
-        const next = { ...prev };
-        if (newCode.trim()) {
-          next[currentQuestion.id] = newCode;
-        } else {
-          delete next[currentQuestion.id];
-        }
-        savedUserCodeRef.current = next;
-        try {
-          localStorage.setItem('sql_terminal_saved_code', JSON.stringify(next));
-        } catch (e) {
-          console.error('Failed to persist code to localStorage', e);
-        }
-        return next;
-      });
-    }
-  };
-
-  // SQLite references
-  const sqlModuleRef = useRef<any>(null);
-  const dbInstanceRef = useRef<any>(null);
-
-  // Initialize SQLite in WebAssembly
-  useEffect(() => {
-    let isMounted = true;
-
-    const loadSqlEngine = async () => {
-      try {
-        if (typeof window === 'undefined') return;
-
-        // Check if script already attached
-        if (!(window as any).initSqlJs) {
+        const win = window as unknown as {
+          initSqlJs?: (opts: { locateFile: (f: string) => string }) => Promise<typeof sqlModuleRef.current>;
+        };
+        if (!win.initSqlJs) {
           const script = document.createElement('script');
           script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js';
           script.async = true;
           document.body.appendChild(script);
-
-          await new Promise((resolve, reject) => {
-            script.onload = resolve;
-            script.onerror = () => reject(new Error('Failed to load sql-wasm.js from CDN'));
+          await new Promise<void>((resolve, reject) => {
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error('Failed to load SQLite WebAssembly runtime.'));
           });
         }
-
-        const SQL = await (window as any).initSqlJs({
+        const SQL = await win.initSqlJs!({
           locateFile: (file: string) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/${file}`,
         });
-
-        if (!isMounted) return;
+        if (!mounted || !SQL) return;
         sqlModuleRef.current = SQL;
-
-        // Init database with active question schema
-        const targetDb = currentQuestion
-          ? (DATABASES.find((d) => d.id === currentQuestion.database) || activeDb)
-          : activeDb;
-        setActiveDb(targetDb);
-        initDb(targetDb, SQL);
+        const target = DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1];
+        initDb(target, SQL);
+        setActiveDb(target);
         setEngineReady(true);
-      } catch (err: any) {
-        if (!isMounted) return;
-        console.error('SQL Engine init error:', err);
-        setEngineError(err.message || 'Could not initialize WebAssembly SQLite');
+      } catch (err) {
+        if (!mounted) return;
+        setEngineError(err instanceof Error ? err.message : 'Unable to load SQLite engine.');
       }
     };
-
-    loadSqlEngine();
-
+    load();
     return () => {
-      isMounted = false;
+      mounted = false;
     };
-  }, []);
+  }, [initDb]);
 
-  // Re-initialize database whenever active database changes
-  const initDb = (dbDef: DatabaseDefinition, SQLModule?: any) => {
-    const SQL = SQLModule || sqlModuleRef.current;
-    if (!SQL) return;
-    try {
-      const db = new SQL.Database();
-      db.run(dbDef.initSql);
-      dbInstanceRef.current = db;
-    } catch (err) {
-      console.error('Failed to init DDL seed:', err);
+  // Sync active database whenever question changes database
+  useEffect(() => {
+    if (!currentQuestion || !engineReady) return;
+    const targetDb = DATABASES.find((d) => d.id === currentQuestion.database) ?? DATABASES[0];
+    if (activeDb.id !== targetDb.id) {
+      setActiveDb(targetDb);
+      initDb(targetDb);
     }
-  };
+  }, [currentQuestion, activeDb.id, engineReady, initDb]);
 
-  const handleSelectDb = (newDb: DatabaseDefinition) => {
-    setActiveDb(newDb);
-    initDb(newDb);
-    setQueryResult(null);
-    setVerification({ state: 'idle' });
-  };
+  // Restore saved draft for active question
+  useEffect(() => {
+    if (!currentQuestion) return;
+    const saved = savedCodeRef.current[currentQuestion.id];
+    const isOldHospitalStarter =
+      currentQuestion.database === 'hospital' &&
+      Boolean(currentQuestion.starterSql) &&
+      saved === currentQuestion.starterSql;
 
-  // Switch Track Mode handler
-  const handleSwitchMode = (mode: 'standard' | 'patterns') => {
-    setPracticeMode(mode);
-    setQuestionIndex(0);
-    setQueryResult(null);
-    setVerification({ state: 'idle' });
-
-    if (mode === 'patterns') {
-      // Switch active db to Enterprise / Patterns Master Sandbox
-      const patternsDb = DATABASES.find((d) => d.id === 'enterprise') || DATABASES[1];
-      setActiveDb(patternsDb);
-      initDb(patternsDb);
+    if (saved && saved.trim() !== '' && !isOldHospitalStarter) {
+      setSqlCode(saved);
     } else {
-      // Switch back to Hospital
-      const hospitalDb = DATABASES[0];
-      setActiveDb(hospitalDb);
-      initDb(hospitalDb);
+      setSqlCode('');
     }
-  };
+    setQueryResult(null);
+    setVerification({ state: 'idle' });
+  }, [currentQuestion?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Auto-sync SQLite database and active schema whenever current question changes
+  // Compute expected output for active question
   useEffect(() => {
-    if (currentQuestion) {
-      const targetDb = DATABASES.find((d) => d.id === currentQuestion.database) || DATABASES[0];
-      if (activeDb.id !== targetDb.id) {
-        setActiveDb(targetDb);
-        initDb(targetDb);
-      }
-    }
-  }, [currentQuestion?.id, currentQuestion?.database, activeDb.id]);
-
-  // Restore user's typed query when question changes (keeps editor clean if unattempted)
-  useEffect(() => {
-    if (currentQuestion) {
-      const saved = savedUserCodeRef.current[currentQuestion.id];
-      // Only filter out the old broken hospital starter template string
-      const isHospitalStarter = Boolean(
-        currentQuestion.database === 'hospital' &&
-        currentQuestion.starterSql &&
-        saved === currentQuestion.starterSql
-      );
-
-      if (saved !== undefined && saved.trim() !== '' && !isHospitalStarter) {
-        setSqlCode(saved);
-      } else {
-        // Keep editor clean and empty so user can write from scratch
-        setSqlCode('');
-      }
-      setVerification({ state: 'idle' });
-      setQueryResult(null);
-    }
-  }, [currentQuestion?.id]);
-
-  // Compute expected output table for active challenge
-  useEffect(() => {
-    if (!currentQuestion || !engineReady || !dbInstanceRef.current) {
+    if (!currentQuestion || !engineReady || !dbRef.current) {
       setExpectedResult(null);
       return;
     }
     try {
-      const res = dbInstanceRef.current.exec(currentQuestion.solutionSql);
+      const res = dbRef.current.exec(currentQuestion.solutionSql);
       if (res && res.length > 0) {
-        setExpectedResult({
-          columns: res[0].columns,
-          values: res[0].values,
-        });
+        setExpectedResult({ columns: res[0].columns, values: res[0].values });
       } else {
         setExpectedResult({ columns: [], values: [] });
       }
-    } catch (e) {
-      console.error('Failed to compute expected output:', e);
+    } catch {
       setExpectedResult(null);
     }
-  }, [currentQuestion?.id, currentQuestion?.solutionSql, engineReady, activeDb.id]);
+  }, [currentQuestion, engineReady, activeDb.id]);
 
-  // Unified Run Query & Solution Verification Handler
-  const handleExecuteQuery = (customSql?: string) => {
-    const sqlToRun = customSql !== undefined ? customSql : sqlCode;
-    if (!sqlToRun.trim()) {
-      setVerification({
-        state: 'error',
-        message: 'Please write an SQL query in the editor first.',
+  // Close track dropdown on outside click
+  useEffect(() => {
+    if (!trackMenuOpen) return undefined;
+    const onClick = (e: MouseEvent) => {
+      if (!trackMenuRef.current?.contains(e.target as Node)) setTrackMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setTrackMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [trackMenuOpen]);
+
+  // Global keyboard shortcuts (Ctrl+K drawer, Escape exits Focus mode when no drawer open)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setDrawerOpen((o) => !o);
+        return;
+      }
+      if (e.key === 'Escape' && isFocusMode && !drawerOpen && !trackMenuOpen) {
+        setIsFocusMode(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isFocusMode, drawerOpen, trackMenuOpen]);
+
+  const handleSqlChange = useCallback(
+    (code: string) => {
+      setSqlCode(code);
+      if (!currentQuestion) return;
+      setSavedUserCode((prev) => {
+        const next = { ...prev };
+        if (code.trim()) next[currentQuestion.id] = code;
+        else delete next[currentQuestion.id];
+        savedCodeRef.current = next;
+        try {
+          localStorage.setItem('sql_terminal_saved_code', JSON.stringify(next));
+        } catch {
+          // noop
+        }
+        return next;
       });
-      return;
-    }
+    },
+    [currentQuestion]
+  );
 
-    // Persist current code
-    handleSqlChange(sqlToRun);
-
-    const db = dbInstanceRef.current;
-    if (!db) {
-      setVerification({
-        state: 'error',
-        message: 'SQLite WebAssembly engine is initializing. Please wait a moment...',
-      });
-      return;
-    }
-
-    setIsRunning(true);
-
-    setTimeout(() => {
-      const startTime = performance.now();
+  const markSolved = useCallback((id: string) => {
+    setSolvedIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
       try {
-        const userRes = db.exec(sqlToRun);
-        const elapsed = Math.round(performance.now() - startTime);
+        localStorage.setItem('sql_terminal_solved_ids', JSON.stringify(Array.from(next)));
+      } catch {
+        // noop
+      }
+      return next;
+    });
+  }, []);
 
-        if (!userRes || userRes.length === 0) {
-          // If query produced 0 rows, check whether solution expects 0 rows
-          const expectedRes = currentQuestion ? db.exec(currentQuestion.solutionSql) : null;
-          const expectedRows = expectedRes && expectedRes.length > 0 ? expectedRes[0].values.length : 0;
+  const handleToggleBookmark = useCallback((id: string) => {
+    setBookmarkedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      try {
+        localStorage.setItem('sql_terminal_bookmarks', JSON.stringify(Array.from(next)));
+      } catch {
+        // noop
+      }
+      return next;
+    });
+  }, []);
 
-          if (expectedRows === 0 && expectedRes) {
-            setVerification({
-              state: 'correct',
-              message: '🎉 Correct! Your query satisfies all problem constraints and matches the expected answer.',
-            });
-            if (currentQuestion) {
-              setSolvedIds((prev) => new Set([...prev, currentQuestion.id]));
-              handleSqlChange(sqlToRun);
-            }
-          } else {
-            setVerification({
-              state: 'mismatch',
-              message: `Your query returned 0 rows, but the solution expects ${expectedRows} record(s).`,
-            });
-          }
-
-          setQueryResult({
-            columns: expectedRes && expectedRes.length > 0 ? expectedRes[0].columns : [],
-            values: [],
-            executionTimeMs: elapsed,
-          });
-          return;
-        }
-
-        const u = userRes[0];
-        setQueryResult({
-          columns: u.columns,
-          values: u.values,
-          executionTimeMs: elapsed,
-        });
-
-        if (!currentQuestion) {
-          setVerification({ state: 'idle' });
-          return;
-        }
-
-        // Compare against expected solution query
-        const expectedRes = db.exec(currentQuestion.solutionSql);
-        if (!expectedRes || expectedRes.length === 0) {
-          setVerification({
-            state: 'mismatch',
-            message: 'Row count mismatch: Solution produces 0 rows.',
-          });
-          return;
-        }
-
-        const e = expectedRes[0];
-
-        // 1. Check Row count
-        if (u.values.length !== e.values.length) {
-          setVerification({
-            state: 'mismatch',
-            message: `Row count mismatch: Returned ${u.values.length} row(s), but expected solution produces ${e.values.length} row(s).`,
-          });
-          return;
-        }
-
-        // 2. Check Column count
-        if (u.columns.length !== e.columns.length) {
-          setVerification({
-            state: 'mismatch',
-            message: `Column count mismatch: Expected ${e.columns.length} columns (${e.columns.join(', ')}), but your query returned ${u.columns.length}.`,
-          });
-          return;
-        }
-
-        // 3. Robust Normalized Content Comparison
-        const normalizeCell = (v: any) => {
-          if (v === null || v === undefined) return '';
-          if (typeof v === 'number') {
-            return Number(v.toFixed(3)).toString();
-          }
-          return String(v).trim().toLowerCase();
-        };
-
-        const stringifyRow = (row: any[]) =>
-          row.map(normalizeCell).join(' | ');
-
-        const userRowStrings = u.values.map(stringifyRow);
-        const expectedRowStrings = e.values.map(stringifyRow);
-
-        let matches = false;
-        // Strict row-for-row match
-        if (JSON.stringify(userRowStrings) === JSON.stringify(expectedRowStrings)) {
-          matches = true;
-        } else {
-          // If query does not require ORDER BY, compare sorted rows
-          const sortedUser = [...userRowStrings].sort();
-          const sortedExpected = [...expectedRowStrings].sort();
-          if (JSON.stringify(sortedUser) === JSON.stringify(sortedExpected)) {
-            matches = true;
-          }
-        }
-
-        if (matches) {
-          setVerification({
-            state: 'correct',
-            message: '🎉 Correct! Your query satisfies all problem constraints and matches the expected answer.',
-          });
-          if (currentQuestion) {
-            setSolvedIds((prev) => new Set([...prev, currentQuestion.id]));
-            handleSqlChange(sqlToRun);
-          }
-        } else {
-          setVerification({
-            state: 'mismatch',
-            message: `Result mismatch: The values returned by your query differ from the official expected answer. Review the hint or click 'Show Solution' to cross-verify.`,
-          });
-        }
-      } catch (err: any) {
-        setVerification({
-          state: 'error',
-          message: `SQL Execution Error: ${err.message}`,
-        });
+  // Execute query & optionally check against expected output
+  const executeQuery = useCallback(
+    (shouldVerify: boolean) => {
+      const db = dbRef.current;
+      if (!db) return;
+      if (!sqlCode.trim()) {
         setQueryResult({
           columns: [],
           values: [],
-          error: err.message,
+          error: 'Enter an SQL query before running.',
         });
-      } finally {
-        setIsRunning(false);
+        setVerification({ state: 'error' });
+        if (window.innerWidth < 768) setMobileTab('results');
+        return;
       }
-    }, 15);
-  };
 
-  // Preview top rows of any table from Schema Explorer without failing question check
-  const handlePreviewTable = (tableName: string) => {
-    const previewSql = `SELECT * FROM ${tableName} LIMIT 5;`;
-    setSqlCode(previewSql);
-    const db = dbInstanceRef.current;
-    if (!db) return;
-    try {
-      const res = db.exec(previewSql);
-      if (res && res.length > 0) {
-        setQueryResult({
-          columns: res[0].columns,
-          values: res[0].values,
-          executionTimeMs: 5,
-        });
-        setVerification({ state: 'idle' });
-      }
-    } catch (e: any) {
-      setQueryResult({ columns: [], values: [], error: e.message });
-    }
-  };
+      handleSqlChange(sqlCode);
+      setIsRunning(true);
 
-  // Solved questions isolated per track
-  const solvedStandardCount = useMemo(() => {
-    return SQL_PRACTICE_QUESTIONS.filter((q) => solvedIds.has(q.id)).length;
-  }, [solvedIds]);
+      // Keep UI responsive before synchronous WASM execution
+      requestAnimationFrame(() => {
+        const t0 = performance.now();
+        try {
+          const userRes = db.exec(sqlCode);
+          const elapsed = Math.round(performance.now() - t0);
 
-  const solvedPatternsCount = useMemo(() => {
-    return PATTERN_QUESTIONS.filter((q) => solvedIds.has(q.id)).length;
-  }, [solvedIds]);
+          const uCols = userRes?.[0]?.columns ?? [];
+          const uRows = userRes?.[0]?.values ?? [];
 
-  const currentTrackSolvedCount =
-    practiceMode === 'patterns' ? solvedPatternsCount : solvedStandardCount;
+          setQueryResult({
+            columns: uCols,
+            values: uRows,
+            executionTimeMs: elapsed,
+          });
 
-  const totalBankQuestions =
-    practiceMode === 'patterns' ? PATTERN_QUESTIONS.length : SQL_PRACTICE_QUESTIONS.length;
+          if (shouldVerify && currentQuestion) {
+            const expRes = db.exec(currentQuestion.solutionSql);
+            const eCols = expRes?.[0]?.columns ?? [];
+            const eRows = expRes?.[0]?.values ?? [];
+            const diff = compareQueryResults(
+              uCols,
+              uRows,
+              eCols,
+              eRows,
+              currentQuestion.solutionSql
+            );
+            setVerification(diff);
+            if (diff.state === 'correct') {
+              markSolved(currentQuestion.id);
+            }
+          } else {
+            setVerification({ state: 'idle' });
+          }
 
-  // Next Section Routing & Action Resolver
-  const nextSectionInfo = useMemo(() => {
-    if (!currentQuestion) {
-      return {
-        isLastOfSection: false,
-        nextButtonLabel: 'Next Question →',
-        onNextSection: () => setQuestionIndex((prev) => Math.min(filteredQuestions.length - 1, prev + 1)),
-      };
-    }
-
-    if (practiceMode === 'standard') {
-      const isLast = questionIndex >= filteredQuestions.length - 1;
-      if (isLast) {
-        return {
-          isLastOfSection: true,
-          nextButtonLabel: 'Continue to 20 Master Interview Patterns (200 Qs) →',
-          onNextSection: () => handleSwitchMode('patterns'),
-        };
-      }
-      return {
-        isLastOfSection: false,
-        nextButtonLabel: 'Next Question →',
-        onNextSection: () => setQuestionIndex((prev) => Math.min(filteredQuestions.length - 1, prev + 1)),
-      };
-    }
-
-    // practiceMode === 'patterns'
-    if (selectedPatternId !== 'all') {
-      const isLastOfCurrentPattern = questionIndex >= filteredQuestions.length - 1;
-      if (isLastOfCurrentPattern) {
-        const nextPatternNum = currentPattern.number + 1;
-        const nextPatDef = SQL_PATTERNS.find((p) => p.number === nextPatternNum);
-        if (nextPatDef) {
-          return {
-            isLastOfSection: true,
-            nextButtonLabel: `Next Section: Pattern ${nextPatternNum} (${nextPatDef.name}) →`,
-            onNextSection: () => {
-              setSelectedPatternId(nextPatDef.id);
-              setQuestionIndex(0);
-            },
-          };
-        } else {
-          // Completed all 20 patterns!
-          return {
-            isLastOfSection: true,
-            nextButtonLabel: '🏆 All 20 Patterns Completed! Back to Standard Track →',
-            onNextSection: () => handleSwitchMode('standard'),
-          };
+          if (window.innerWidth < 768) setMobileTab('results');
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : 'SQL execution failed.';
+          setQueryResult({ columns: [], values: [], error: msg });
+          setVerification({ state: 'error', message: msg });
+          if (window.innerWidth < 768) setMobileTab('results');
+        } finally {
+          setIsRunning(false);
         }
-      }
-      return {
-        isLastOfSection: false,
-        nextButtonLabel: 'Next Question →',
-        onNextSection: () => setQuestionIndex((prev) => Math.min(filteredQuestions.length - 1, prev + 1)),
-      };
-    } else {
-      // selectedPatternId === 'all' (all 200 questions view)
-      const nextQ = filteredQuestions[questionIndex + 1];
-      const isLastOfAll = questionIndex >= filteredQuestions.length - 1;
+      });
+    },
+    [sqlCode, currentQuestion, handleSqlChange, markSolved]
+  );
 
-      if (isLastOfAll) {
-        return {
-          isLastOfSection: true,
-          nextButtonLabel: '🏆 All 200 Questions Completed! Standard Track →',
-          onNextSection: () => handleSwitchMode('standard'),
-        };
-      }
-
-      if (nextQ && nextQ.category !== currentQuestion.category) {
-        // Next question moves into the next pattern section!
-        const nextPatternTitle = nextQ.category.replace(/Pattern \d+:\s*/, '');
-        return {
-          isLastOfSection: true,
-          nextButtonLabel: `Next Section: ${nextPatternTitle} →`,
-          onNextSection: () => setQuestionIndex((prev) => prev + 1),
-        };
-      }
-
-      return {
-        isLastOfSection: false,
-        nextButtonLabel: 'Next Question →',
-        onNextSection: () => setQuestionIndex((prev) => Math.min(filteredQuestions.length - 1, prev + 1)),
-      };
+  // Preview top rows of any table without overwriting user draft or failing question check
+  const handlePreviewTable = useCallback((tableName: string) => {
+    const db = dbRef.current;
+    if (!db) return;
+    const t0 = performance.now();
+    try {
+      const res = db.exec(`SELECT * FROM ${tableName} LIMIT 8;`);
+      const elapsed = Math.round(performance.now() - t0);
+      setQueryResult({
+        columns: res?.[0]?.columns ?? [],
+        values: res?.[0]?.values ?? [],
+        executionTimeMs: elapsed,
+      });
+      setVerification({ state: 'idle' });
+      if (window.innerWidth < 768) setMobileTab('results');
+    } catch (err) {
+      setQueryResult({
+        columns: [],
+        values: [],
+        error: err instanceof Error ? err.message : 'Could not preview table.',
+      });
     }
-  }, [
-    currentQuestion,
-    practiceMode,
-    selectedPatternId,
-    questionIndex,
-    filteredQuestions,
-    currentPattern,
-  ]);
+  }, []);
+
+  const handleSwitchMode = (mode: 'standard' | 'patterns') => {
+    setPracticeMode(mode);
+    setSelectedPatternId('all');
+    setQuestionIndex(0);
+    setQueryResult(null);
+    setVerification({ state: 'idle' });
+    setTrackMenuOpen(false);
+    const targetDb =
+      mode === 'patterns'
+        ? DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1]
+        : DATABASES[0];
+    setActiveDb(targetDb);
+    initDb(targetDb);
+  };
+
+  const handleSelectQuestionById = (id: string) => {
+    const inFiltered = filteredQuestions.findIndex((q) => q.id === id);
+    if (inFiltered !== -1) {
+      setQuestionIndex(inFiltered);
+      return;
+    }
+    // Fallback if filters hid it: clear filters on current track
+    setSelectedPatternId('all');
+    setSelectedDifficulty('All');
+    const pool = practiceMode === 'patterns' ? PATTERN_QUESTIONS : SQL_PRACTICE_QUESTIONS;
+    const idx = pool.findIndex((q) => q.id === id);
+    if (idx !== -1) setQuestionIndex(idx);
+  };
+
+  // Draggable vertical divider (left/right)
+  const startVerticalResize = (e: React.PointerEvent) => {
+    e.preventDefault();
+    const wrap = workspaceRef.current;
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    const onMove = (ev: PointerEvent) => {
+      const pct = ((ev.clientX - rect.left) / rect.width) * 100;
+      setLayout((prev) => ({
+        ...prev,
+        leftPct: Math.min(48, Math.max(22, Math.round(pct * 10) / 10)),
+      }));
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+
+  // Draggable horizontal divider (editor/results)
+  const startHorizontalResize = (e: React.PointerEvent) => {
+    e.preventDefault();
+    const right = rightPaneRef.current;
+    if (!right) return;
+    const rect = right.getBoundingClientRect();
+    const onMove = (ev: PointerEvent) => {
+      const pct = ((ev.clientY - rect.top) / rect.height) * 100;
+      setResultsExpanded(false);
+      setLayout((prev) => ({
+        ...prev,
+        editorPct: Math.min(78, Math.max(28, Math.round(pct * 10) / 10)),
+      }));
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  };
+
+  // Track progress stats (single compact counter in header!)
+  const trackTotal =
+    practiceMode === 'patterns' ? PATTERN_QUESTIONS.length : SQL_PRACTICE_QUESTIONS.length;
+  const trackSolved = useMemo(() => {
+    const pool = practiceMode === 'patterns' ? PATTERN_QUESTIONS : SQL_PRACTICE_QUESTIONS;
+    return pool.filter((q) => solvedIds.has(q.id)).length;
+  }, [practiceMode, solvedIds]);
+  const progressPct = trackTotal > 0 ? Math.min(100, (trackSolved / trackTotal) * 100) : 0;
+
+  const isLastOfList = questionIndex >= filteredQuestions.length - 1;
+  const handleNextQuestion = () => {
+    if (!isLastOfList) setQuestionIndex((i) => i + 1);
+    else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
+  };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 relative selection:bg-teal-500 selection:text-white">
-      {/* Standalone Brand Navigation Header */}
-      <nav className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-sm">
+    <div
+      className="flex h-[100dvh] w-full flex-col overflow-hidden"
+      style={{
+        backgroundColor: 'var(--bg-app)',
+        color: 'var(--text-primary)',
+      }}
+    >
+      {/* Compact 54px Application Header */}
+      <header
+        className="flex h-[54px] shrink-0 items-center justify-between gap-3 border-b px-3 sm:px-4"
+        style={{
+          backgroundColor: 'var(--bg-header)',
+          borderColor: 'var(--border)',
+        }}
+      >
+        {/* Left: Logo + Divider + Track Dropdown + Questions */}
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="font-mono text-[14px] font-semibold tracking-tight"
+              style={{ color: 'var(--accent)' }}
+            >
               &gt;_
-            </div>
-            <span className="font-extrabold text-base tracking-tight text-white">
-              SQL Terminal <span className="text-teal-400">Pro</span>
+            </span>
+            <span className="truncate text-[15px] font-semibold tracking-[-0.02em] sm:text-[16px]">
+              SQL Terminal Pro
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-mono">
-            <span className="text-slate-400 hidden sm:inline">Engine:</span>
-            <span className="flex items-center gap-1.5 text-emerald-400">
-              <span className={`w-2 h-2 rounded-full ${engineReady ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'}`} />
-              {engineReady ? 'SQLite WebAssembly' : 'Loading...'}
-            </span>
-          </div>
-        </div>
-      </nav>
+          <span
+            aria-hidden="true"
+            className="hidden h-5 w-px sm:inline-block"
+            style={{ backgroundColor: 'var(--border)' }}
+          />
 
-      <main className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {/* Top Header Bar */}
-        <header className="mb-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                SQL Practice Terminal
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                Master 272 hands-on SQL challenges across authentic Healthcare and Enterprise schemas with real-time local SQLite execution.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono shrink-0">
-              <Trophy className="w-4 h-4 text-amber-500" />
-              <span>
-                Total Solved: <strong className="text-teal-400">{solvedIds.size}</strong> / 272
-              </span>
-            </div>
-          </div>
-
-          {/* Prominent Dual Curriculum Track Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-            {/* Track 1: Standard Healthcare */}
+          {/* Track Dropdown */}
+          <div ref={trackMenuRef} className="relative hidden sm:block">
             <button
-              onClick={() => handleSwitchMode('standard')}
-              className={`p-4 rounded-2xl border text-left transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
-                practiceMode === 'standard'
-                  ? 'bg-slate-900/90 border-teal-500 shadow-lg shadow-teal-500/10 ring-1 ring-teal-500'
-                  : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 hover:bg-slate-900/60'
-              }`}
+              type="button"
+              onClick={() => setTrackMenuOpen((o) => !o)}
+              aria-expanded={trackMenuOpen}
+              className="inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium transition-colors cursor-pointer"
+              style={{ color: 'var(--text-secondary)' }}
             >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-3">
-                  <div className={`p-2.5 rounded-xl ${practiceMode === 'standard' ? 'bg-teal-500/20 text-teal-300' : 'bg-slate-800 text-slate-400'}`}>
-                    <BookOpen className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-white text-base">Standard Practice Track</span>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                        72 Questions
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Hospital Patient Database · 72 authentic queries from Easy to Hard
-                    </p>
-                  </div>
-                </div>
-                {practiceMode === 'standard' && (
-                  <span className="text-[11px] font-bold font-mono px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 shrink-0">
-                    ● Active Track
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-2.5 border-t border-slate-800/60 mt-1">
-                <span>Healthcare Schema Progress</span>
-                <span className="font-bold text-teal-400">{solvedStandardCount} / 72 Solved</span>
-              </div>
+              <span>{practiceMode === 'patterns' ? 'Interview patterns' : 'Standard practice'}</span>
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
-            {/* Track 2: 20 Master Interview Patterns (200 Questions) */}
-            <button
-              onClick={() => handleSwitchMode('patterns')}
-              className={`p-4 rounded-2xl border text-left transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
-                practiceMode === 'patterns'
-                  ? 'bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/30 border-teal-400 shadow-xl shadow-teal-500/15 ring-2 ring-teal-400'
-                  : 'bg-slate-900/40 border-slate-800 hover:border-teal-500/50 hover:bg-slate-900/60'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-3">
-                  <div className={`p-2.5 rounded-xl ${practiceMode === 'patterns' ? 'bg-amber-500/20 text-amber-400' : 'bg-slate-800 text-slate-400'}`}>
-                    <Flame className="w-5 h-5 text-amber-400" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-white text-base">20 Master Interview Patterns</span>
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-teal-500/20 text-amber-300 border border-amber-500/40 font-bold">
-                        🔥 200 Questions
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      20 Core Interview Patterns · 10 progressive questions each · Enterprise Schema
-                    </p>
-                  </div>
-                </div>
-                {practiceMode === 'patterns' ? (
-                  <span className="text-[11px] font-bold font-mono px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30 shrink-0">
-                    ● Active Track
-                  </span>
-                ) : (
-                  <span className="text-[11px] font-bold font-mono px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 shrink-0">
-                    Switch to 200 Qs ↗
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-2.5 border-t border-slate-800/60 mt-1">
-                <span>Enterprise Interview Progress</span>
-                <span className="font-bold text-amber-400">{solvedPatternsCount} / 200 Solved</span>
-              </div>
-            </button>
-          </div>
-
-          {/* Sub-Bar / Mode & Filter Toolbar */}
-          <div className="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-            {/* Left: Quick Switcher & Pattern Controls */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold shadow-inner">
-                <button
-                  onClick={() => handleSwitchMode('standard')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                    practiceMode === 'standard'
-                      ? 'bg-slate-800 text-teal-300 shadow-sm font-bold'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Standard (72 Qs)</span>
-                </button>
-                <button
-                  onClick={() => handleSwitchMode('patterns')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                    practiceMode === 'patterns'
-                      ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-extrabold shadow-sm'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Flame className="w-3.5 h-3.5 text-amber-300" />
-                  <span>20 Interview Patterns (200 Qs)</span>
-                </button>
-              </div>
-
-              {/* In Patterns Mode: Pattern Dropdown with 'All 200' Option */}
-              {practiceMode === 'patterns' ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-mono font-bold text-teal-400 uppercase tracking-wider flex items-center gap-1">
-                      <Layers className="w-3.5 h-3.5" /> Pattern:
-                    </span>
-                    <select
-                      value={selectedPatternId}
-                      onChange={(e) => {
-                        setSelectedPatternId(e.target.value);
-                        setQuestionIndex(0);
-                      }}
-                      className="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-slate-950 border border-teal-500/40 text-teal-300 focus:outline-none focus:ring-1 focus:ring-teal-400 cursor-pointer shadow-sm max-w-[280px] sm:max-w-none"
-                    >
-                      <option value="all">🌟 All 20 Patterns (All 200 Questions)</option>
-                      {SQL_PATTERNS.map((pat) => {
-                        const patSolved = PATTERN_QUESTIONS.filter(
-                          (q) => q.category.startsWith(`Pattern ${pat.number}:`) && solvedIds.has(q.id)
-                        ).length;
-                        return (
-                          <option key={pat.id} value={pat.id}>
-                            #{pat.number}. {pat.name} {patSolved > 0 ? `(${patSolved}/10 Solved)` : '(10 Qs)'}
-                          </option>
-                        );
-                      })}
-                    </select>
-                  </div>
-
-                  {selectedPatternId !== 'all' ? (
-                    <button
-                      onClick={() => {
-                        setSelectedPatternId('all');
-                        setQuestionIndex(0);
-                      }}
-                      className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 border border-teal-500/30 transition-all cursor-pointer"
-                    >
-                      Show All 200 Qs
-                    </button>
-                  ) : (
-                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-500/20 hidden sm:inline-block">
-                      Showing All 200 Questions (#1 - #200)
-                    </span>
-                  )}
-                </div>
-              ) : (
-                <div className="text-xs text-slate-400 font-mono hidden md:flex items-center gap-2 ml-2">
-                  <span>Healthcare Hospital Patient Schema</span>
-                </div>
-              )}
-            </div>
-
-            {/* Right: Solved Count & Difficulty Filter */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono">
-                <Trophy className="w-3.5 h-3.5 text-amber-500" />
-                <span>
-                  Solved: <strong className="text-teal-400">{currentTrackSolvedCount}</strong> / {totalBankQuestions}
-                </span>
-              </div>
-
-              {/* Difficulty Pills */}
-              <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
-                {(['All', 'Easy', 'Medium', 'Hard'] as const).map((diff) => (
+            {trackMenuOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 top-[38px] z-50 w-[210px] rounded-[6px] border py-1 text-[13px]"
+                style={{
+                  backgroundColor: 'var(--bg-header)',
+                  borderColor: 'var(--border)',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.32)',
+                }}
+              >
+                {[
+                  { id: 'patterns' as const, label: 'Interview patterns', meta: '200 Qs' },
+                  { id: 'standard' as const, label: 'Standard practice', meta: '72 Qs' },
+                ].map((opt) => (
                   <button
-                    key={diff}
-                    onClick={() => {
-                      setSelectedDifficulty(diff);
-                      setQuestionIndex(0);
+                    key={opt.id}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => handleSwitchMode(opt.id)}
+                    className="flex w-full items-center justify-between px-3 py-2 text-left cursor-pointer"
+                    style={{
+                      color: practiceMode === opt.id ? 'var(--accent)' : 'var(--text-primary)',
                     }}
-                    className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                      selectedDifficulty === diff
-                        ? 'bg-slate-800 text-teal-300 shadow-xs font-bold'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
                   >
-                    {diff}
+                    <span>{opt.label}</span>
+                    <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      {opt.meta}
+                    </span>
                   </button>
                 ))}
               </div>
+            )}
+          </div>
+
+          {/* Questions Drawer Button */}
+          <button
+            ref={questionsBtnRef}
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium transition-colors cursor-pointer"
+            style={{ color: 'var(--text-secondary)' }}
+            title="Open question navigator (Ctrl+K)"
+          >
+            <Menu className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Questions</span>
+          </button>
+
+          {isFocusMode && (
+            <button
+              type="button"
+              onClick={() => setIsFocusMode(false)}
+              className="hidden md:inline-flex h-[30px] items-center gap-1.5 rounded-[5px] border px-2 text-[12px] font-medium cursor-pointer"
+              style={{
+                borderColor: 'var(--border)',
+                color: 'var(--text-primary)',
+                backgroundColor: 'var(--bg-elevated)',
+              }}
+            >
+              <PanelLeftOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Problem</span>
+            </button>
+          )}
+        </div>
+
+        {/* Right: Single progress counter + thin bar + settings */}
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden items-center gap-2.5 md:flex">
+            <span
+              className="font-mono text-[12px] tabular-nums"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {trackSolved} / {trackTotal} solved
+            </span>
+            <div
+              className="h-[3px] w-[72px] overflow-hidden rounded-full"
+              style={{ backgroundColor: 'var(--bg-elevated)' }}
+              aria-hidden="true"
+            >
+              <div
+                className="h-full transition-all duration-200"
+                style={{
+                  width: `${progressPct}%`,
+                  backgroundColor: 'var(--accent)',
+                }}
+              />
             </div>
           </div>
-        </header>
 
-        {/* Engine Error Alert */}
-        {engineError && (
-          <div className="mb-6 p-4 rounded-xl bg-rose-950/50 border border-rose-800 text-rose-300 text-xs font-mono">
-            <strong>Engine Error:</strong> {engineError}
-          </div>
-        )}
+          <FocusSettingsMenu
+            theme={theme}
+            fontSize={fontSize}
+            isFocusMode={isFocusMode}
+            solvedIds={solvedIds}
+            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            onFontSizeChange={setFontSize}
+            onToggleFocus={() => setIsFocusMode((f) => !f)}
+            onResetLayout={() => {
+              setLayout(DEFAULT_LAYOUT);
+              setResultsExpanded(false);
+              setIsFocusMode(false);
+            }}
+          />
+        </div>
+      </header>
 
-        {/* Main 3-Column Layout: Schema (Left), Editor & Results (Center), Question Navigator (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Schema Explorer (3 cols) */}
-          <div className="order-2 lg:order-1 lg:col-span-3 h-[700px] lg:sticky lg:top-20">
-            <SchemaExplorer
-              databases={DATABASES}
-              activeDb={activeDb}
-              currentQuestion={currentQuestion}
-              onSelectDb={handleSelectDb}
-              onPreviewTable={handlePreviewTable}
-            />
-          </div>
+      {/* Mobile Tab Switcher (Problem | Editor | Results) */}
+      <nav
+        aria-label="Workspace tabs"
+        className="grid h-[42px] shrink-0 grid-cols-3 border-b md:hidden"
+        style={{
+          backgroundColor: 'var(--bg-sidebar)',
+          borderColor: 'var(--border)',
+        }}
+      >
+        {(['problem', 'editor', 'results'] as const).map((t) => {
+          const active = mobileTab === t;
+          return (
+            <button
+              key={t}
+              type="button"
+              aria-current={active ? 'page' : undefined}
+              onClick={() => setMobileTab(t)}
+              className="relative flex items-center justify-center text-[13px] font-medium capitalize cursor-pointer"
+              style={{
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+              }}
+            >
+              {t}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-4 bottom-0 h-[2px]"
+                  style={{ backgroundColor: 'var(--accent)' }}
+                />
+              )}
+            </button>
+          );
+        })}
+      </nav>
 
-          {/* Center Column: Question Card + Editor + Results (6 cols) */}
-          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col gap-5">
-            {/* Question Card */}
-            {currentQuestion ? (
-              <QuestionCard
-                question={currentQuestion}
-                currentIndex={questionIndex}
-                totalQuestions={filteredQuestions.length}
-                isSolved={solvedIds.has(currentQuestion.id)}
-                onPrev={() => setQuestionIndex((prev) => Math.max(0, prev - 1))}
-                onNext={nextSectionInfo.onNextSection}
-                onLoadSolution={(sol) => handleSqlChange(sol)}
-                isLastOfSection={nextSectionInfo.isLastOfSection}
-                nextSectionLabel={nextSectionInfo.nextButtonLabel}
-                onNextSection={nextSectionInfo.onNextSection}
-              />
-            ) : (
-              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center text-xs text-slate-500">
-                No questions match the current filter. Try selecting 'All' difficulty.
+      {/* Main Workspace */}
+      <main ref={workspaceRef} className="relative flex min-h-0 flex-1 overflow-hidden">
+        {/* DESKTOP & TABLET SPLIT VIEW (md+) */}
+        <div className="hidden h-full w-full min-h-0 md:flex">
+          {/* Left Panel: Problem & Schema */}
+          {!isFocusMode && (
+            <>
+              <div
+                style={{ width: `${layout.leftPct}%` }}
+                className="h-full min-h-0 shrink-0 transition-[width] duration-75"
+              >
+                {currentQuestion && (
+                  <FocusProblemPanel
+                    question={currentQuestion}
+                    questionNumber={questionIndex + 1}
+                    totalQuestions={filteredQuestions.length}
+                    isSolved={solvedIds.has(currentQuestion.id)}
+                    activeDb={activeDb}
+                    hasUserDraft={Boolean(savedUserCode[currentQuestion.id]?.trim())}
+                    onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
+                    onNext={() =>
+                      setQuestionIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
+                    }
+                    onPreviewTable={handlePreviewTable}
+                    onLoadSolution={(sol) => handleSqlChange(sol)}
+                  />
+                )}
               </div>
-            )}
 
-            {/* SQL Code Editor */}
-            <div className="h-[270px]">
-              <SqlEditor
+              {/* Draggable Vertical Divider */}
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize problem panel"
+                onPointerDown={startVerticalResize}
+                className="group relative z-10 w-[5px] shrink-0 -ml-[2px] cursor-col-resize select-none"
+              >
+                <div
+                  className="mx-auto h-full w-px transition-colors group-hover:w-[2px]"
+                  style={{ backgroundColor: 'transparent' }}
+                />
+              </div>
+            </>
+          )}
+
+          {/* Right Panel: Editor (top) + Results (bottom) */}
+          <div ref={rightPaneRef} className="flex min-w-0 flex-1 flex-col min-h-0">
+            <div
+              style={{
+                height: resultsExpanded ? '24%' : `${layout.editorPct}%`,
+              }}
+              className="min-h-[140px] shrink-0"
+            >
+              <FocusSqlEditor
                 sql={sqlCode}
+                activeDb={activeDb}
+                fontSize={fontSize}
+                isRunning={isRunning}
+                isFocusMode={isFocusMode}
+                engineReady={engineReady}
                 onChange={handleSqlChange}
-                onRun={() => handleExecuteQuery()}
-                onCheck={() => handleExecuteQuery()}
+                onRun={() => executeQuery(false)}
+                onCheck={() => executeQuery(true)}
                 onReset={() => {
                   handleSqlChange('');
-                  setVerification({ state: 'idle' });
                   setQueryResult(null);
+                  setVerification({ state: 'idle' });
                 }}
-                isRunning={isRunning}
+                onToggleFocus={() => setIsFocusMode((f) => !f)}
+                onCursorChange={setCursorPos}
               />
             </div>
 
-            {/* Results Grid Table */}
-            <div className="min-h-[280px]">
-              <ResultsTable
+            {/* Draggable Horizontal Divider */}
+            <div
+              role="separator"
+              aria-orientation="horizontal"
+              aria-label="Resize results panel"
+              onPointerDown={startHorizontalResize}
+              className="group relative z-10 flex h-[8px] shrink-0 cursor-row-resize items-center justify-center select-none"
+              style={{ backgroundColor: 'var(--bg-header)' }}
+            >
+              <span
+                className="h-[3px] w-10 rounded-full transition-colors"
+                style={{ backgroundColor: 'var(--border)' }}
+              />
+            </div>
+
+            <div className="min-h-[120px] flex-1 overflow-hidden">
+              <FocusResultsPanel
                 result={queryResult}
                 expectedResult={expectedResult}
                 verification={verification}
                 isLoading={isRunning}
-                onNextQuestion={nextSectionInfo.onNextSection}
-                nextButtonLabel={nextSectionInfo.nextButtonLabel}
-                isSectionComplete={nextSectionInfo.isLastOfSection}
+                isExpanded={resultsExpanded}
+                onToggleExpand={() => setResultsExpanded((x) => !x)}
+                onNextQuestion={handleNextQuestion}
+                nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
               />
             </div>
           </div>
-
-          {/* Right Column: Question Navigator with Question Numbers (3 cols) */}
-          <div className="order-3 lg:order-3 lg:col-span-3 h-[700px] lg:sticky lg:top-20">
-            <QuestionNavigator
-              questions={filteredQuestions}
-              currentIndex={questionIndex}
-              solvedIds={solvedIds}
-              onSelectQuestion={(idx) => {
-                setQuestionIndex(idx);
-                if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-              isLastOfSection={nextSectionInfo.isLastOfSection}
-              nextSectionLabel={nextSectionInfo.nextButtonLabel}
-              onNextSection={nextSectionInfo.onNextSection}
-            />
-          </div>
         </div>
 
-        {/* Bottom Quick Reference Bar */}
-        <footer className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p className="text-center sm:text-left">
-            Client-Side SQLite in WebAssembly · All 272 queries execute locally in your browser with zero latency.
-          </p>
-          <div className="flex items-center gap-1.5 text-slate-400 shrink-0">
-            <span>Built by</span>
-            <a
-              href="https://chanakyasreeharsha.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-teal-500/80 text-teal-400 hover:text-teal-300 font-medium transition-all shadow-xs group"
-            >
-              <span>💼</span>
-              <span className="group-hover:underline underline-offset-2">Chanakya Sree Harsha</span>
-              <span className="text-[10px] text-slate-500 group-hover:text-teal-400 transition-colors">↗</span>
-            </a>
-          </div>
-        </footer>
+        {/* MOBILE SINGLE-PANE WORKSPACE (< md) */}
+        <div className="flex h-full w-full min-h-0 flex-col md:hidden">
+          {mobileTab === 'problem' && currentQuestion && (
+            <div className="h-full min-h-0 w-full">
+              <FocusProblemPanel
+                question={currentQuestion}
+                questionNumber={questionIndex + 1}
+                totalQuestions={filteredQuestions.length}
+                isSolved={solvedIds.has(currentQuestion.id)}
+                activeDb={activeDb}
+                hasUserDraft={Boolean(savedUserCode[currentQuestion.id]?.trim())}
+                onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
+                onNext={() =>
+                  setQuestionIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
+                }
+                onPreviewTable={handlePreviewTable}
+                onLoadSolution={(sol) => {
+                  handleSqlChange(sol);
+                  setMobileTab('editor');
+                }}
+              />
+            </div>
+          )}
+
+          {mobileTab === 'editor' && (
+            <div className="h-full min-h-0 w-full">
+              <FocusSqlEditor
+                sql={sqlCode}
+                activeDb={activeDb}
+                fontSize={Math.max(14, fontSize - 1)}
+                isRunning={isRunning}
+                isFocusMode={false}
+                engineReady={engineReady}
+                onChange={handleSqlChange}
+                onRun={() => executeQuery(false)}
+                onCheck={() => executeQuery(true)}
+                onReset={() => {
+                  handleSqlChange('');
+                  setQueryResult(null);
+                  setVerification({ state: 'idle' });
+                }}
+                onToggleFocus={() => {}}
+                onCursorChange={setCursorPos}
+              />
+            </div>
+          )}
+
+          {mobileTab === 'results' && (
+            <div className="h-full min-h-0 w-full">
+              <FocusResultsPanel
+                result={queryResult}
+                expectedResult={expectedResult}
+                verification={verification}
+                isLoading={isRunning}
+                isExpanded={false}
+                onToggleExpand={() => {}}
+                onNextQuestion={() => {
+                  handleNextQuestion();
+                  setMobileTab('problem');
+                }}
+                nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
+              />
+            </div>
+          )}
+        </div>
       </main>
+
+      {/* Compact 32px Status Bar */}
+      <footer
+        className="flex h-[32px] shrink-0 items-center justify-between gap-3 border-t px-3 font-mono text-[12px] sm:px-4"
+        style={{
+          backgroundColor: 'var(--bg-header)',
+          borderColor: 'var(--border)',
+          color: 'var(--text-secondary)',
+        }}
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="h-[6px] w-[6px] shrink-0 rounded-full"
+            style={{
+              backgroundColor: engineError
+                ? 'var(--error)'
+                : engineReady
+                  ? 'var(--accent)'
+                  : 'var(--warn)',
+            }}
+          />
+          <span className="truncate">
+            {engineError
+              ? `SQLite error · ${engineError}`
+              : engineReady
+                ? 'SQLite · Runs locally'
+                : 'Loading SQLite…'}
+          </span>
+        </div>
+
+        <span className="shrink-0 tabular-nums">
+          Ln {cursorPos.line}, Col {cursorPos.col}
+        </span>
+      </footer>
+
+      {/* Slide-In Question Navigator Drawer */}
+      <FocusQuestionDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        practiceMode={practiceMode}
+        selectedPatternId={selectedPatternId}
+        selectedDifficulty={selectedDifficulty}
+        activeQuestionId={currentQuestion?.id}
+        solvedIds={solvedIds}
+        bookmarkedIds={bookmarkedIds}
+        onSwitchMode={handleSwitchMode}
+        onSelectPattern={(pid) => {
+          setSelectedPatternId(pid);
+          setQuestionIndex(0);
+        }}
+        onSelectDifficulty={(d) => {
+          setSelectedDifficulty(d);
+          setQuestionIndex(0);
+        }}
+        onToggleBookmark={handleToggleBookmark}
+        onSelectQuestion={handleSelectQuestionById}
+        triggerRef={questionsBtnRef}
+      />
     </div>
   );
 }
