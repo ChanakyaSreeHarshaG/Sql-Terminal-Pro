@@ -45,21 +45,29 @@ def _reset_vfs(vfs_map):
     os.chdir(_VFS_ROOT)
 
 def _strict_eq(a, b):
+    # Strictly forbid bool/number confusion (True != 1, False != 0)
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    # Accept lossless JSON int<->float parity (e.g. 2.0 serializes as 2 in JS JSON)
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if isinstance(a, float) and (math.isnan(a) or math.isinf(a)):
+            return False
+        if isinstance(b, float) and (math.isnan(b) or math.isinf(b)):
+            return False
+        return math.isclose(float(a), float(b), rel_tol=1e-9, abs_tol=1e-9)
     if type(a) is not type(b):
         return False
-    if a is None or isinstance(a, (bool, str, int)):
-        return a == b
-    if isinstance(a, float):
-        if math.isnan(a) or math.isinf(a) or math.isnan(b) or math.isinf(b):
-            return False
+    if a is None or isinstance(a, str):
         return a == b
     if isinstance(a, list):
         return len(a) == len(b) and all(_strict_eq(x, y) for x, y in zip(a, b))
     if isinstance(a, dict):
         if len(a) != len(b):
             return False
+        b_by_str = {str(bk): bv for bk, bv in b.items()}
         for k, v in a.items():
-            if not any(type(k) is type(bk) and k == bk and _strict_eq(v, bv) for bk, bv in b.items()):
+            sk = str(k)
+            if sk not in b_by_str or not _strict_eq(v, b_by_str[sk]):
                 return False
         return True
     return False

@@ -307,7 +307,7 @@ export default function PythonCodeEditor({
               backgroundImage: `repeating-linear-gradient(to right, transparent 0, transparent calc(${indentGuideWidthCh}ch - 1px), var(--indent-guide) calc(${indentGuideWidthCh}ch - 1px), var(--indent-guide) ${indentGuideWidthCh}ch)`,
               backgroundPosition: '12px 0',
               backgroundSize: `${indentGuideWidthCh}ch 100%`,
-              opacity: 0.7,
+              opacity: 0.35,
             }}
           />
         )}

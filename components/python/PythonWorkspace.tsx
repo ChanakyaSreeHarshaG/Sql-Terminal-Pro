@@ -423,7 +423,14 @@ export default function PythonWorkspace({
                         className="relative flex h-full items-center text-[12.5px] font-medium capitalize cursor-pointer"
                         style={{ color: active ? 'var(--text-primary)' : 'var(--text-secondary)' }}
                       >
-                        {t}
+                        {t === 'problem' ? (
+                          <>
+                            <span className="md:hidden">Task</span>
+                            <span className="hidden md:inline">Problem</span>
+                          </>
+                        ) : (
+                          t
+                        )}
                         {active && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px]" style={{ backgroundColor: 'var(--accent)' }} />}
                       </button>
                     );
