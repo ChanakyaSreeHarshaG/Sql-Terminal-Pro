@@ -621,6 +621,7 @@ export default function FocusResultsPanel({
 
       {/* Main Content Area */}
       <div
+        role="region"
         tabIndex={0}
         aria-label="Results table output"
         className="min-h-0 flex-1 overflow-auto focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] focus-visible:ring-inset"

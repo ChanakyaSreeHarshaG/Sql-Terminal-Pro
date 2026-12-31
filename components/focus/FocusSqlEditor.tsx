@@ -28,6 +28,10 @@ interface FocusSqlEditorProps {
   /** Optional subtle highlight on a confirmed/likely diagnostic line (cleared on edit) */
   diagnosticLine?: number | null;
   focusLineRequest?: { line: number; nonce: number } | null;
+  /** Hides Check/Visualize/Focus buttons and disables grading shortcut during mock interviews */
+  assessmentMode?: boolean;
+  /** Optional cancellation trigger displayed while a worker-backed SQL query is running */
+  onCancel?: () => void;
   onChange: (sql: string) => void;
   onToggleWordWrap: () => void;
   onRun: () => void;
@@ -49,6 +53,8 @@ export default function FocusSqlEditor({
   engineReady,
   diagnosticLine,
   focusLineRequest,
+  assessmentMode = false,
+  onCancel,
   onChange,
   onToggleWordWrap,
   onRun,
@@ -244,10 +250,10 @@ export default function FocusSqlEditor({
       }
     }
 
-    // Ctrl/Cmd + Shift + Enter -> Check answer
+    // Ctrl/Cmd + Shift + Enter -> Check answer (disabled during active mock interviews)
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'Enter') {
       e.preventDefault();
-      onCheck();
+      if (!assessmentMode) onCheck();
       return;
     }
 
@@ -418,7 +424,7 @@ export default function FocusSqlEditor({
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
-          {onVisualize && (
+          {!assessmentMode && onVisualize && (
             <button
               ref={visualizeBtnRef}
               type="button"
@@ -437,22 +443,40 @@ export default function FocusSqlEditor({
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={onCheck}
-            disabled={isRunning || !engineReady}
-            aria-label="Check"
-            title="Check answer (Ctrl+Shift+Enter)"
-            className="inline-flex h-[34px] md:h-[30px] items-center gap-1.5 rounded-[5px] border px-2.5 text-[13px] font-medium transition-colors duration-100 disabled:opacity-45 cursor-pointer"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              borderColor: 'var(--border)',
-              color: 'var(--text-primary)',
-            }}
-          >
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Check</span>
-          </button>
+          {!assessmentMode && (
+            <button
+              type="button"
+              onClick={onCheck}
+              disabled={isRunning || !engineReady}
+              aria-label="Check"
+              title="Check answer (Ctrl+Shift+Enter)"
+              className="inline-flex h-[34px] md:h-[30px] items-center gap-1.5 rounded-[5px] border px-2.5 text-[13px] font-medium transition-colors duration-100 disabled:opacity-45 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Check</span>
+            </button>
+          )}
+
+          {isRunning && onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              aria-label="Cancel query"
+              className="inline-flex h-[34px] md:h-[30px] items-center gap-1.5 rounded-[5px] border px-2.5 text-[13px] font-medium cursor-pointer"
+              style={{
+                backgroundColor: 'var(--error-soft)',
+                borderColor: 'var(--error-border)',
+                color: 'var(--error)',
+              }}
+            >
+              <span>Cancel</span>
+            </button>
+          )}
 
           {/* The ONLY permanently prominent colored action */}
           <button
@@ -470,24 +494,26 @@ export default function FocusSqlEditor({
             <span>{isRunning ? 'Running' : 'Run'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleFocus}
-            aria-label={isFocusMode ? 'Exit focus mode' : 'Enter focus mode'}
-            aria-pressed={isFocusMode}
-            title={isFocusMode ? 'Exit focus mode (Esc)' : 'Focus mode'}
-            className="ide-icon-btn hidden md:grid h-[30px] w-[30px] place-items-center rounded-[5px] cursor-pointer"
-            style={{
-              color: isFocusMode ? 'var(--accent)' : 'var(--text-secondary)',
-              backgroundColor: isFocusMode ? 'var(--accent-soft)' : 'transparent',
-            }}
-          >
-            {isFocusMode ? (
-              <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
+          {!assessmentMode && (
+            <button
+              type="button"
+              onClick={onToggleFocus}
+              aria-label={isFocusMode ? 'Exit focus mode' : 'Enter focus mode'}
+              aria-pressed={isFocusMode}
+              title={isFocusMode ? 'Exit focus mode (Esc)' : 'Focus mode'}
+              className="ide-icon-btn hidden md:grid h-[30px] w-[30px] place-items-center rounded-[5px] cursor-pointer"
+              style={{
+                color: isFocusMode ? 'var(--accent)' : 'var(--text-secondary)',
+                backgroundColor: isFocusMode ? 'var(--accent-soft)' : 'transparent',
+              }}
+            >
+              {isFocusMode ? (
+                <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+          )}
 
           {/* Secondary actions overflow menu */}
           <div ref={menuRef} className="relative">

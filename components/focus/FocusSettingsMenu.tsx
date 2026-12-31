@@ -23,6 +23,8 @@ interface FocusSettingsMenuProps {
   onFontSizeChange: (size: number) => void;
   onToggleFocus: () => void;
   onResetLayout: () => void;
+  onOpenPractice?: () => void;
+  onOpenInterview?: () => void;
   onOpenProgress?: () => void;
 }
 
@@ -37,6 +39,8 @@ export default function FocusSettingsMenu({
   onFontSizeChange,
   onToggleFocus,
   onResetLayout,
+  onOpenPractice,
+  onOpenInterview,
   onOpenProgress,
 }: FocusSettingsMenuProps) {
   const [open, setOpen] = useState(false);
@@ -189,6 +193,38 @@ export default function FocusSettingsMenu({
             <Keyboard className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
             <span>Keyboard shortcuts</span>
           </button>
+
+          {onOpenPractice && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                onOpenPractice();
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left cursor-pointer"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
+              <span>Practice workspace</span>
+            </button>
+          )}
+
+          {onOpenInterview && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                onOpenInterview();
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left cursor-pointer"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <Keyboard className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
+              <span>Mock interviews</span>
+            </button>
+          )}
 
           {onOpenProgress && (
             <button
