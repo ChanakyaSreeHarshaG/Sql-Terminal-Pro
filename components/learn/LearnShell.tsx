@@ -465,6 +465,7 @@ export default function LearnShell({
         }
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
+        setSqlOut(null);
         setCoach(diagnoseBeginnerSqlError(msg, sqlEx?.tablesUsed));
         setEvalMsg({ ok: false, title: 'SQL error' });
       }
@@ -819,7 +820,7 @@ export default function LearnShell({
                   type="button"
                   onClick={() => { setLeftTab('task'); setMobileTab('editor'); }}
                   className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[5px] text-[12.5px] font-semibold cursor-pointer"
-                  style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                  style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                 >
                   <span>Go to Exercise</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -1024,7 +1025,7 @@ export default function LearnShell({
                   disabled={isRunning}
                   onClick={() => handleRunOrCheck('run')}
                   className="inline-flex h-7 items-center gap-1 rounded-[4px] px-2.5 text-[12px] font-semibold cursor-pointer disabled:opacity-50"
-                  style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                  style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                 >
                   <Play className="h-3.5 w-3.5" />
                   Run
@@ -1233,7 +1234,7 @@ export default function LearnShell({
                           type="button"
                           onClick={() => setActiveExIdx((i) => i + 1)}
                           className="rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
-                          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                          style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                         >
                           Next exercise →
                         </button>
@@ -1242,7 +1243,7 @@ export default function LearnShell({
                           type="button"
                           onClick={() => handleOpenLesson(activeLesson.nextLessonId!)}
                           className="rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
-                          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                          style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                         >
                           Next lesson →
                         </button>
@@ -1251,7 +1252,7 @@ export default function LearnShell({
                           type="button"
                           onClick={() => onOpenPractice(tech)}
                           className="rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
-                          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                          style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                         >
                           Go to Practice →
                         </button>

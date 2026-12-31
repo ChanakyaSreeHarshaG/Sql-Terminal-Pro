@@ -434,347 +434,7 @@ def _trace_code(payload_json):
         "truncated": truncated,
         "totalCaptured": len(steps),
     })
-`;
 
-const PANDAS_HARNESS_PY = `
-import numpy as np
-import pandas as pd
-import io, json, math, sys, traceback
-
-_MAX_PREVIEW_ROWS = 200
-_MAX_PREVIEW_COLS = 40
-
-def _pd_versions():
-    return json.dumps({
-        "python": sys.version.split()[0],
-        "pandas": pd.__version__,
-        "numpy": np.__version__,
-    })
-
-def _cell_payload(val):
-    if val is pd.NA:
-        return {"k": "pdNA", "v": "<NA>"}
-    if val is pd.NaT:
-        return {"k": "NaT", "v": "NaT"}
-    if val is None:
-        return {"k": "none", "v": "None"}
-    if isinstance(val, (bool, np.bool_)):
-        return {"k": "bool", "v": "True" if bool(val) else "False"}
-    if isinstance(val, (float, np.floating)):
-        f = float(val)
-        if math.isnan(f): return {"k": "nan", "v": "NaN"}
-        if math.isinf(f): return {"k": "inf", "v": "inf" if f > 0 else "-inf"}
-        return {"k": "num", "v": str(round(f, 6)).rstrip("0").rstrip(".") if f != int(f) else str(int(f))}
-    if isinstance(val, (int, np.integer)):
-        return {"k": "num", "v": str(int(val))}
-    if isinstance(val, (pd.Timestamp,)):
-        if pd.isna(val): return {"k": "NaT", "v": "NaT"}
-        return {"k": "date", "v": val.strftime("%Y-%m-%d") if val.hour == 0 and val.minute == 0 and val.second == 0 else val.strftime("%Y-%m-%d %H:%M:%S")}
-    if isinstance(val, str):
-        if val == "": return {"k": "empty", "v": '""'}
-        return {"k": "str", "v": val}
-    try:
-        if pd.isna(val): return {"k": "nan", "v": "NaN"}
-    except Exception:
-        pass
-    return {"k": "str", "v": str(val)[:120]}
-
-def _df_to_preview(obj, label="Result"):
-    if isinstance(obj, pd.Series):
-        df = obj.to_frame(name=str(obj.name) if obj.name is not None else "value")
-        kind = "series"
-    elif isinstance(obj, pd.DataFrame):
-        df = obj
-        kind = "dataframe"
-    else:
-        return {
-            "kind": "scalar",
-            "label": label,
-            "value": _cell_payload(obj),
-            "repr": repr(obj)[:500],
-            "pyType": type(obj).__name__,
-        }
-
-    total_rows, total_cols = df.shape
-    sub = df.iloc[:_MAX_PREVIEW_ROWS, :_MAX_PREVIEW_COLS]
-    cols = []
-    for c in sub.columns:
-        s = sub[c]
-        null_cnt = int(s.isna().sum())
-        non_null = int(len(s) - null_cnt)
-        is_num = pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
-        try:
-            uniq_cnt = int(s.nunique(dropna=True))
-        except TypeError:
-            uniq_cnt = int(s.dropna().astype(str).nunique())
-        stats = {
-            "name": str(c),
-            "dtype": str(s.dtype),
-            "nonNull": non_null,
-            "nullCount": null_cnt,
-            "unique": uniq_cnt,
-        }
-        if is_num and non_null > 0:
-            stats["min"] = float(s.min())
-            stats["max"] = float(s.max())
-            stats["mean"] = round(float(s.mean()), 4)
-            stats["median"] = round(float(s.median()), 4)
-        else:
-            vc = s.dropna().astype(str).value_counts().head(3)
-            if len(vc) > 0:
-                stats["top"] = [{"value": str(k), "count": int(v)} for k, v in vc.items()]
-        cols.append(stats)
-
-    index_vals = [str(x) for x in sub.index.tolist()]
-    rows = []
-    for ridx in range(len(sub)):
-        rows.append([_cell_payload(sub.iat[ridx, cidx]) for cidx in range(len(sub.columns))])
-
-    return {
-        "kind": kind,
-        "label": label,
-        "shape": [int(total_rows), int(total_cols)],
-        "columns": cols,
-        "indexName": str(sub.index.name) if sub.index.name is not None else "",
-        "index": index_vals,
-        "rows": rows,
-        "truncatedRows": total_rows > _MAX_PREVIEW_ROWS,
-        "truncatedCols": total_cols > _MAX_PREVIEW_COLS,
-    }
-
-def _build_df_from_spec(spec):
-    if isinstance(spec, dict) and spec.get("__df__"):
-        df = pd.DataFrame(spec["rows"], columns=spec["columns"])
-        for col, dt in (spec.get("dtypes") or {}).items():
-            if dt == "datetime":
-                df[col] = pd.to_datetime(df[col], errors="coerce")
-            elif dt == "Int64":
-                df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
-            elif dt == "float64":
-                df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
-            elif dt == "bool":
-                df[col] = df[col].astype("bool")
-            elif dt == "string":
-                df[col] = df[col].astype("string")
-        return df
-    return spec
-
-def _diff_frames(actual, expected, check_order=True, check_index=False):
-    if not isinstance(actual, pd.DataFrame) or not isinstance(expected, pd.DataFrame):
-        return {
-            "compatible": False,
-            "summary": f"Type mismatch: got {type(actual).__name__}, expected {type(expected).__name__}.",
-            "missingCols": [],
-            "extraCols": [],
-            "colOrderMismatch": False,
-            "missingRows": 0,
-            "extraRows": 0,
-        }
-    act_cols = [str(c) for c in actual.columns]
-    exp_cols = [str(c) for c in expected.columns]
-    missing = [c for c in exp_cols if c not in act_cols]
-    extra = [c for c in act_cols if c not in exp_cols]
-    order_mismatch = (not missing and not extra and act_cols != exp_cols)
-    if missing or extra:
-        return {
-            "compatible": False,
-            "summary": "Column schemas do not match.",
-            "missingCols": missing,
-            "extraCols": extra,
-            "colOrderMismatch": False,
-            "missingRows": 0,
-            "extraRows": 0,
-        }
-    row_diff = len(actual) - len(expected)
-    issues = []
-    if order_mismatch:
-        issues.append("Column order differs from expected.")
-    if row_diff < 0:
-        issues.append(f"Missing {abs(row_diff)} row(s).")
-    elif row_diff > 0:
-        issues.append(f"{row_diff} extra row(s) returned.")
-    if check_index and not actual.index.equals(expected.index):
-        issues.append("Row index labels differ from expected.")
-    return {
-        "compatible": True,
-        "summary": " ".join(issues) if issues else "Cell values differ from expected output.",
-        "missingCols": [],
-        "extraCols": [],
-        "colOrderMismatch": order_mismatch,
-        "missingRows": max(0, -row_diff),
-        "extraRows": max(0, row_diff),
-    }
-
-def _compare_pd(actual, expected, opts):
-    check_order = bool(opts.get("checkOrder", True))
-    check_index = bool(opts.get("checkIndex", False))
-    check_dtype = bool(opts.get("checkDtype", False))
-    check_col_order = bool(opts.get("checkColOrder", True))
-    tol = float(opts.get("atol", 1e-4))
-
-    if isinstance(expected, pd.DataFrame):
-        if not isinstance(actual, pd.DataFrame):
-            return False, f"Expected DataFrame, got {type(actual).__name__}."
-        a = actual.copy()
-        e = expected.copy()
-        if [str(c) for c in a.columns] != [str(c) for c in e.columns]:
-            if not check_col_order and sorted([str(c) for c in a.columns]) == sorted([str(c) for c in e.columns]):
-                a = a[e.columns]
-            else:
-                return False, "Column names or order do not match."
-        if not check_index:
-            a = a.reset_index(drop=True)
-            e = e.reset_index(drop=True)
-        if not check_order and len(a) == len(e) and len(a.columns) > 0:
-            sort_cols = list(e.columns)
-            a = a.assign(__sk=a[sort_cols].astype(str).agg("|".join, axis=1)).sort_values("__sk", kind="mergesort").drop(columns="__sk").reset_index(drop=True)
-            e = e.assign(__sk=e[sort_cols].astype(str).agg("|".join, axis=1)).sort_values("__sk", kind="mergesort").drop(columns="__sk").reset_index(drop=True)
-        try:
-            pd.testing.assert_frame_equal(
-                a, e,
-                check_dtype=check_dtype,
-                check_index_type=False,
-                check_column_type=False,
-                check_like=(not check_col_order),
-                atol=tol,
-                rtol=1e-4,
-            )
-            return True, None
-        except AssertionError as ae:
-            return False, str(ae).splitlines()[0][:240]
-
-    if isinstance(expected, pd.Series):
-        if not isinstance(actual, pd.Series):
-            return False, f"Expected Series, got {type(actual).__name__}."
-        a = actual.copy()
-        e = expected.copy()
-        if not check_index:
-            a = a.reset_index(drop=True)
-            e = e.reset_index(drop=True)
-        try:
-            pd.testing.assert_series_equal(a, e, check_dtype=check_dtype, check_names=False, atol=tol, rtol=1e-4)
-            return True, None
-        except AssertionError as ae:
-            return False, str(ae).splitlines()[0][:240]
-
-    # Scalar / dict / list / bool
-    if isinstance(expected, bool):
-        return (isinstance(actual, (bool, np.bool_)) and bool(actual) == expected), None
-    if isinstance(expected, (int, float)):
-        if isinstance(actual, (bool, np.bool_)) or not isinstance(actual, (int, float, np.number)):
-            return False, f"Expected number, got {type(actual).__name__}."
-        return math.isclose(float(actual), float(expected), rel_tol=1e-4, abs_tol=tol), None
-    if isinstance(actual, (np.integer, np.floating)):
-        actual = actual.item()
-    return _compare(actual, expected, "numeric"), None
-
-def _run_pandas_suite(payload_json):
-    payload = json.loads(payload_json)
-    user_code = payload["code"]
-    ref_code = payload.get("refCode") or ""
-    fn_name = payload["functionName"]
-    inputs_spec = payload["inputs"]
-    alt_inputs_spec = payload.get("altInputs") or []
-    opts = payload.get("compareOptions") or {}
-    mode = payload.get("mode", "run")
-
-    stdout_buf = _CappedStream(_MAX_STDOUT)
-    old_stdout = sys.stdout
-    sys.stdout = stdout_buf
-
-    try:
-        try:
-            user_compiled = compile(user_code, "main.py", "exec")
-        except SyntaxError as se:
-            return json.dumps({"ok": False, "error": f"SyntaxError on line {se.lineno}: {se.msg}", "stdout": stdout_buf.getvalue()})
-
-        def _invoke(compiled_src, spec_dict):
-            ns = {"pd": pd, "np": np}
-            exec(compiled_src, ns)
-            fn = ns.get(fn_name)
-            if not callable(fn):
-                raise RuntimeError(f"Function '{fn_name}' is not defined or not callable.")
-            kwargs = {k: _build_df_from_spec(v) for k, v in spec_dict.items()}
-            return fn(**kwargs)
-
-        ref_compiled = compile(ref_code, "ref.py", "exec") if ref_code else None
-        actual_out = _invoke(user_compiled, inputs_spec)
-        expected_out = _invoke(ref_compiled, inputs_spec) if ref_compiled else None
-
-        matched_primary = False
-        err_primary = None
-        diff_info = None
-        if expected_out is not None:
-            matched_primary, err_primary = _compare_pd(actual_out, expected_out, opts)
-            if not matched_primary:
-                diff_info = _diff_frames(actual_out, expected_out, bool(opts.get("checkOrder", True)), bool(opts.get("checkIndex", False)))
-
-        alt_passed = 0
-        alt_total = len(alt_inputs_spec) if mode == "check" else 0
-        alt_error = None
-        if mode == "check" and ref_compiled:
-            for alt_spec in alt_inputs_spec:
-                try:
-                    a_out = _invoke(user_compiled, alt_spec)
-                    e_out = _invoke(ref_compiled, alt_spec)
-                    ok_alt, msg_alt = _compare_pd(a_out, e_out, opts)
-                    if ok_alt:
-                        alt_passed += 1
-                    elif alt_error is None:
-                        alt_error = msg_alt or "Alternate dataset output mismatch."
-                except Exception as ex:
-                    if alt_error is None:
-                        alt_error = "".join(traceback.format_exception_only(type(ex), ex)).strip()
-
-        passed_all = matched_primary and (mode != "check" or alt_passed == alt_total)
-        return json.dumps({
-            "ok": True,
-            "mode": mode,
-            "passedAll": passed_all,
-            "primaryMatched": matched_primary,
-            "primaryError": err_primary,
-            "altPassed": alt_passed,
-            "altTotal": alt_total,
-            "altError": alt_error,
-            "actualPreview": _df_to_preview(actual_out, "Output"),
-            "expectedPreview": _df_to_preview(expected_out, "Expected") if expected_out is not None else None,
-            "diff": diff_info,
-            "stdout": stdout_buf.getvalue(),
-            "stdoutTruncated": stdout_buf.truncated,
-        })
-    except Exception as ex:
-        return json.dumps({
-            "ok": False,
-            "error": "".join(traceback.format_exception_only(type(ex), ex)).strip(),
-            "stdout": stdout_buf.getvalue(),
-        })
-    finally:
-        sys.stdout = old_stdout
-
-def _viz_pandas_steps(payload_json):
-    payload = json.loads(payload_json)
-    stages = payload.get("stages") or []
-    inputs_spec = payload.get("inputs") or {}
-    out_steps = []
-    for st in stages:
-        try:
-            ns = {"pd": pd, "np": np}
-            for k, v in inputs_spec.items():
-                ns[k] = _build_df_from_spec(v)
-            val = eval(st["expr"], ns) if st.get("kind") == "expr" else None
-            if st.get("kind") == "exec":
-                exec(st["code"], ns)
-                val = ns.get(st.get("target", "result"))
-            out_steps.append({
-                "title": st["title"],
-                "explanation": st["explanation"],
-                "code": st.get("code") or st.get("expr") or "",
-                "highlightCols": st.get("highlightCols") or [],
-                "preview": _df_to_preview(val, st["title"]),
-            })
-        except Exception as ex:
-            return json.dumps({"ok": False, "error": str(ex)})
-    return json.dumps({"ok": True, "steps": out_steps})
 
 class _ProgramStdin(io.StringIO):
     def __init__(self, text):
@@ -1157,6 +817,346 @@ def _trace_program(payload_json):
         sys.settrace(None)
         sys.stdin = old_in
         sys.stdout = old_out
+`;
+const PANDAS_HARNESS_PY = `
+import numpy as np
+import pandas as pd
+import io, json, math, sys, traceback
+
+_MAX_PREVIEW_ROWS = 200
+_MAX_PREVIEW_COLS = 40
+
+def _pd_versions():
+    return json.dumps({
+        "python": sys.version.split()[0],
+        "pandas": pd.__version__,
+        "numpy": np.__version__,
+    })
+
+def _cell_payload(val):
+    if val is pd.NA:
+        return {"k": "pdNA", "v": "<NA>"}
+    if val is pd.NaT:
+        return {"k": "NaT", "v": "NaT"}
+    if val is None:
+        return {"k": "none", "v": "None"}
+    if isinstance(val, (bool, np.bool_)):
+        return {"k": "bool", "v": "True" if bool(val) else "False"}
+    if isinstance(val, (float, np.floating)):
+        f = float(val)
+        if math.isnan(f): return {"k": "nan", "v": "NaN"}
+        if math.isinf(f): return {"k": "inf", "v": "inf" if f > 0 else "-inf"}
+        return {"k": "num", "v": str(round(f, 6)).rstrip("0").rstrip(".") if f != int(f) else str(int(f))}
+    if isinstance(val, (int, np.integer)):
+        return {"k": "num", "v": str(int(val))}
+    if isinstance(val, (pd.Timestamp,)):
+        if pd.isna(val): return {"k": "NaT", "v": "NaT"}
+        return {"k": "date", "v": val.strftime("%Y-%m-%d") if val.hour == 0 and val.minute == 0 and val.second == 0 else val.strftime("%Y-%m-%d %H:%M:%S")}
+    if isinstance(val, str):
+        if val == "": return {"k": "empty", "v": '""'}
+        return {"k": "str", "v": val}
+    try:
+        if pd.isna(val): return {"k": "nan", "v": "NaN"}
+    except Exception:
+        pass
+    return {"k": "str", "v": str(val)[:120]}
+
+def _df_to_preview(obj, label="Result"):
+    if isinstance(obj, pd.Series):
+        df = obj.to_frame(name=str(obj.name) if obj.name is not None else "value")
+        kind = "series"
+    elif isinstance(obj, pd.DataFrame):
+        df = obj
+        kind = "dataframe"
+    else:
+        return {
+            "kind": "scalar",
+            "label": label,
+            "value": _cell_payload(obj),
+            "repr": repr(obj)[:500],
+            "pyType": type(obj).__name__,
+        }
+
+    total_rows, total_cols = df.shape
+    sub = df.iloc[:_MAX_PREVIEW_ROWS, :_MAX_PREVIEW_COLS]
+    cols = []
+    for c in sub.columns:
+        s = sub[c]
+        null_cnt = int(s.isna().sum())
+        non_null = int(len(s) - null_cnt)
+        is_num = pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
+        try:
+            uniq_cnt = int(s.nunique(dropna=True))
+        except TypeError:
+            uniq_cnt = int(s.dropna().astype(str).nunique())
+        stats = {
+            "name": str(c),
+            "dtype": str(s.dtype),
+            "nonNull": non_null,
+            "nullCount": null_cnt,
+            "unique": uniq_cnt,
+        }
+        if is_num and non_null > 0:
+            stats["min"] = float(s.min())
+            stats["max"] = float(s.max())
+            stats["mean"] = round(float(s.mean()), 4)
+            stats["median"] = round(float(s.median()), 4)
+        else:
+            vc = s.dropna().astype(str).value_counts().head(3)
+            if len(vc) > 0:
+                stats["top"] = [{"value": str(k), "count": int(v)} for k, v in vc.items()]
+        cols.append(stats)
+
+    index_vals = [str(x) for x in sub.index.tolist()]
+    rows = []
+    for ridx in range(len(sub)):
+        rows.append([_cell_payload(sub.iat[ridx, cidx]) for cidx in range(len(sub.columns))])
+
+    return {
+        "kind": kind,
+        "label": label,
+        "shape": [int(total_rows), int(total_cols)],
+        "columns": cols,
+        "indexName": str(sub.index.name) if sub.index.name is not None else "",
+        "index": index_vals,
+        "rows": rows,
+        "truncatedRows": total_rows > _MAX_PREVIEW_ROWS,
+        "truncatedCols": total_cols > _MAX_PREVIEW_COLS,
+    }
+
+def _build_df_from_spec(spec):
+    if isinstance(spec, dict) and spec.get("__df__"):
+        df = pd.DataFrame(spec["rows"], columns=spec["columns"])
+        for col, dt in (spec.get("dtypes") or {}).items():
+            if dt == "datetime":
+                df[col] = pd.to_datetime(df[col], errors="coerce")
+            elif dt == "Int64":
+                df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
+            elif dt == "float64":
+                df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
+            elif dt == "bool":
+                df[col] = df[col].astype("bool")
+            elif dt == "string":
+                df[col] = df[col].astype("string")
+        return df
+    return spec
+
+def _diff_frames(actual, expected, check_order=True, check_index=False):
+    if not isinstance(actual, pd.DataFrame) or not isinstance(expected, pd.DataFrame):
+        return {
+            "compatible": False,
+            "summary": f"Type mismatch: got {type(actual).__name__}, expected {type(expected).__name__}.",
+            "missingCols": [],
+            "extraCols": [],
+            "colOrderMismatch": False,
+            "missingRows": 0,
+            "extraRows": 0,
+        }
+    act_cols = [str(c) for c in actual.columns]
+    exp_cols = [str(c) for c in expected.columns]
+    missing = [c for c in exp_cols if c not in act_cols]
+    extra = [c for c in act_cols if c not in exp_cols]
+    order_mismatch = (not missing and not extra and act_cols != exp_cols)
+    if missing or extra:
+        return {
+            "compatible": False,
+            "summary": "Column schemas do not match.",
+            "missingCols": missing,
+            "extraCols": extra,
+            "colOrderMismatch": False,
+            "missingRows": 0,
+            "extraRows": 0,
+        }
+    row_diff = len(actual) - len(expected)
+    issues = []
+    if order_mismatch:
+        issues.append("Column order differs from expected.")
+    if row_diff < 0:
+        issues.append(f"Missing {abs(row_diff)} row(s).")
+    elif row_diff > 0:
+        issues.append(f"{row_diff} extra row(s) returned.")
+    if check_index and not actual.index.equals(expected.index):
+        issues.append("Row index labels differ from expected.")
+    return {
+        "compatible": True,
+        "summary": " ".join(issues) if issues else "Cell values differ from expected output.",
+        "missingCols": [],
+        "extraCols": [],
+        "colOrderMismatch": order_mismatch,
+        "missingRows": max(0, -row_diff),
+        "extraRows": max(0, row_diff),
+    }
+
+def _compare_pd(actual, expected, opts):
+    check_order = bool(opts.get("checkOrder", True))
+    check_index = bool(opts.get("checkIndex", False))
+    check_dtype = bool(opts.get("checkDtype", False))
+    check_col_order = bool(opts.get("checkColOrder", True))
+    tol = float(opts.get("atol", 1e-4))
+
+    if isinstance(expected, pd.DataFrame):
+        if not isinstance(actual, pd.DataFrame):
+            return False, f"Expected DataFrame, got {type(actual).__name__}."
+        a = actual.copy()
+        e = expected.copy()
+        if [str(c) for c in a.columns] != [str(c) for c in e.columns]:
+            if not check_col_order and sorted([str(c) for c in a.columns]) == sorted([str(c) for c in e.columns]):
+                a = a[e.columns]
+            else:
+                return False, "Column names or order do not match."
+        if not check_index:
+            a = a.reset_index(drop=True)
+            e = e.reset_index(drop=True)
+        if not check_order and len(a) == len(e) and len(a.columns) > 0:
+            sort_cols = list(e.columns)
+            a = a.assign(__sk=a[sort_cols].astype(str).agg("|".join, axis=1)).sort_values("__sk", kind="mergesort").drop(columns="__sk").reset_index(drop=True)
+            e = e.assign(__sk=e[sort_cols].astype(str).agg("|".join, axis=1)).sort_values("__sk", kind="mergesort").drop(columns="__sk").reset_index(drop=True)
+        try:
+            pd.testing.assert_frame_equal(
+                a, e,
+                check_dtype=check_dtype,
+                check_index_type=False,
+                check_column_type=False,
+                check_like=(not check_col_order),
+                atol=tol,
+                rtol=1e-4,
+            )
+            return True, None
+        except AssertionError as ae:
+            return False, str(ae).splitlines()[0][:240]
+
+    if isinstance(expected, pd.Series):
+        if not isinstance(actual, pd.Series):
+            return False, f"Expected Series, got {type(actual).__name__}."
+        a = actual.copy()
+        e = expected.copy()
+        if not check_index:
+            a = a.reset_index(drop=True)
+            e = e.reset_index(drop=True)
+        try:
+            pd.testing.assert_series_equal(a, e, check_dtype=check_dtype, check_names=False, atol=tol, rtol=1e-4)
+            return True, None
+        except AssertionError as ae:
+            return False, str(ae).splitlines()[0][:240]
+
+    # Scalar / dict / list / bool
+    if isinstance(expected, bool):
+        return (isinstance(actual, (bool, np.bool_)) and bool(actual) == expected), None
+    if isinstance(expected, (int, float)):
+        if isinstance(actual, (bool, np.bool_)) or not isinstance(actual, (int, float, np.number)):
+            return False, f"Expected number, got {type(actual).__name__}."
+        return math.isclose(float(actual), float(expected), rel_tol=1e-4, abs_tol=tol), None
+    if isinstance(actual, (np.integer, np.floating)):
+        actual = actual.item()
+    return _compare(actual, expected, "numeric"), None
+
+def _run_pandas_suite(payload_json):
+    payload = json.loads(payload_json)
+    user_code = payload["code"]
+    ref_code = payload.get("refCode") or ""
+    fn_name = payload["functionName"]
+    inputs_spec = payload["inputs"]
+    alt_inputs_spec = payload.get("altInputs") or []
+    opts = payload.get("compareOptions") or {}
+    mode = payload.get("mode", "run")
+
+    stdout_buf = _CappedStream(_MAX_STDOUT)
+    old_stdout = sys.stdout
+    sys.stdout = stdout_buf
+
+    try:
+        try:
+            user_compiled = compile(user_code, "main.py", "exec")
+        except SyntaxError as se:
+            return json.dumps({"ok": False, "error": f"SyntaxError on line {se.lineno}: {se.msg}", "stdout": stdout_buf.getvalue()})
+
+        def _invoke(compiled_src, spec_dict):
+            ns = {"pd": pd, "np": np}
+            exec(compiled_src, ns)
+            fn = ns.get(fn_name)
+            if not callable(fn):
+                raise RuntimeError(f"Function '{fn_name}' is not defined or not callable.")
+            kwargs = {k: _build_df_from_spec(v) for k, v in spec_dict.items()}
+            return fn(**kwargs)
+
+        ref_compiled = compile(ref_code, "ref.py", "exec") if ref_code else None
+        actual_out = _invoke(user_compiled, inputs_spec)
+        expected_out = _invoke(ref_compiled, inputs_spec) if ref_compiled else None
+
+        matched_primary = False
+        err_primary = None
+        diff_info = None
+        if expected_out is not None:
+            matched_primary, err_primary = _compare_pd(actual_out, expected_out, opts)
+            if not matched_primary:
+                diff_info = _diff_frames(actual_out, expected_out, bool(opts.get("checkOrder", True)), bool(opts.get("checkIndex", False)))
+
+        alt_passed = 0
+        alt_total = len(alt_inputs_spec) if mode == "check" else 0
+        alt_error = None
+        if mode == "check" and ref_compiled:
+            for alt_spec in alt_inputs_spec:
+                try:
+                    a_out = _invoke(user_compiled, alt_spec)
+                    e_out = _invoke(ref_compiled, alt_spec)
+                    ok_alt, msg_alt = _compare_pd(a_out, e_out, opts)
+                    if ok_alt:
+                        alt_passed += 1
+                    elif alt_error is None:
+                        alt_error = msg_alt or "Alternate dataset output mismatch."
+                except Exception as ex:
+                    if alt_error is None:
+                        alt_error = "".join(traceback.format_exception_only(type(ex), ex)).strip()
+
+        passed_all = matched_primary and (mode != "check" or alt_passed == alt_total)
+        return json.dumps({
+            "ok": True,
+            "mode": mode,
+            "passedAll": passed_all,
+            "primaryMatched": matched_primary,
+            "primaryError": err_primary,
+            "altPassed": alt_passed,
+            "altTotal": alt_total,
+            "altError": alt_error,
+            "actualPreview": _df_to_preview(actual_out, "Output"),
+            "expectedPreview": _df_to_preview(expected_out, "Expected") if expected_out is not None else None,
+            "diff": diff_info,
+            "stdout": stdout_buf.getvalue(),
+            "stdoutTruncated": stdout_buf.truncated,
+        })
+    except Exception as ex:
+        return json.dumps({
+            "ok": False,
+            "error": "".join(traceback.format_exception_only(type(ex), ex)).strip(),
+            "stdout": stdout_buf.getvalue(),
+        })
+    finally:
+        sys.stdout = old_stdout
+
+def _viz_pandas_steps(payload_json):
+    payload = json.loads(payload_json)
+    stages = payload.get("stages") or []
+    inputs_spec = payload.get("inputs") or {}
+    out_steps = []
+    for st in stages:
+        try:
+            ns = {"pd": pd, "np": np}
+            for k, v in inputs_spec.items():
+                ns[k] = _build_df_from_spec(v)
+            val = eval(st["expr"], ns) if st.get("kind") == "expr" else None
+            if st.get("kind") == "exec":
+                exec(st["code"], ns)
+                val = ns.get(st.get("target", "result"))
+            out_steps.append({
+                "title": st["title"],
+                "explanation": st["explanation"],
+                "code": st.get("code") or st.get("expr") or "",
+                "highlightCols": st.get("highlightCols") or [],
+                "preview": _df_to_preview(val, st["title"]),
+            })
+        except Exception as ex:
+            return json.dumps({"ok": False, "error": str(ex)})
+    return json.dumps({"ok": True, "steps": out_steps})
 `;
 
 self.onmessage = async function (event) {

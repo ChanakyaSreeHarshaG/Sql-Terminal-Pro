@@ -90,6 +90,10 @@
     worker.onmessage = function (ev) {
       var data = ev.data;
       if (!data || typeof data.id !== 'number') return;
+      if (data.type === 'lock') {
+        reply(data);
+        return;
+      }
       if (activeTimer) {
         clearTimeout(activeTimer);
         activeTimer = null;

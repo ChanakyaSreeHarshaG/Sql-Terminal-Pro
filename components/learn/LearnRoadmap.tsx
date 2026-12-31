@@ -107,7 +107,7 @@ export default function LearnRoadmap({
               type="button"
               onClick={() => onSelectLesson(recommended.id)}
               className="inline-flex h-9 items-center gap-2 rounded-[5px] px-4 text-[13px] font-semibold cursor-pointer"
-              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+              style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               <span>{totalDone === 0 ? 'Start Lesson 1' : `Continue: ${recommended.title}`}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export default function LearnRoadmap({
                         style={{
                           borderColor: allDone || isCurrent ? 'var(--accent)' : 'var(--border)',
                           backgroundColor: allDone ? 'var(--accent)' : 'var(--bg-app)',
-                          color: allDone ? 'var(--accent-ink)' : 'var(--text-muted)',
+                          color: allDone ? 'var(--on-accent)' : 'var(--text-muted)',
                         }}
                       >
                         {allDone ? <Check className="h-2.5 w-2.5" strokeWidth={3} /> : <Circle className="h-2 w-2" />}

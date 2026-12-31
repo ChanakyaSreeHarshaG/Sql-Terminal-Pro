@@ -207,7 +207,7 @@ export default function SqlBeginnerVizModal({ open, result, onClose }: SqlBeginn
                     setPlaying((p) => !p);
                   }}
                   className="inline-flex h-8 items-center gap-1.5 rounded-[5px] px-3 text-[12px] font-semibold cursor-pointer"
-                  style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                  style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                 >
                   {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   <span>{playing ? 'Pause' : 'Play'}</span>
