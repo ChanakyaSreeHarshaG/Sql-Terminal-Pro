@@ -1,0 +1,502 @@
+{
+  "orders": {
+    "__df__": true,
+    "columns": [
+      "order_id",
+      "customer_id",
+      "city",
+      "category",
+      "amount",
+      "status",
+      "order_date"
+    ],
+    "rows": [
+      [
+        "O101",
+        "C1",
+        "Hyderabad",
+        "Electronics",
+        12000,
+        "completed",
+        "2026-01-05"
+      ],
+      [
+        "O102",
+        "C2",
+        "Bengaluru",
+        "Fashion",
+        2500,
+        "completed",
+        "2026-01-12"
+      ],
+      [
+        "O103",
+        "C1",
+        "Hyderabad",
+        "Electronics",
+        8000,
+        "cancelled",
+        "2026-01-18"
+      ],
+      [
+        "O104",
+        "C3",
+        "Mumbai",
+        "Home",
+        4500,
+        "completed",
+        "2026-02-02"
+      ],
+      [
+        "O105",
+        "C4",
+        "Pune",
+        "Fashion",
+        3200,
+        "completed",
+        "2026-02-14"
+      ],
+      [
+        "O106",
+        "C2",
+        "Bengaluru",
+        "Electronics",
+        15000,
+        "completed",
+        "2026-02-20"
+      ],
+      [
+        "O107",
+        "C5",
+        "Chennai",
+        "Home",
+        6000,
+        "completed",
+        "2026-03-04"
+      ],
+      [
+        "O108",
+        "C3",
+        "Mumbai",
+        "Fashion",
+        1800,
+        "returned",
+        "2026-03-11"
+      ]
+    ]
+  },
+  "customers": {
+    "__df__": true,
+    "columns": [
+      "customer_id",
+      "name",
+      "city",
+      "segment"
+    ],
+    "rows": [
+      [
+        "C1",
+        "Asha Rao",
+        "Hyderabad",
+        "Pro"
+      ],
+      [
+        "C2",
+        "Rohan Iyer",
+        "Bengaluru",
+        "Standard"
+      ],
+      [
+        "C3",
+        "Meera Nair",
+        "Mumbai",
+        "Pro"
+      ],
+      [
+        "C4",
+        "Kabir Das",
+        "Pune",
+        "Standard"
+      ],
+      [
+        "C5",
+        "Diya Sen",
+        "Chennai",
+        "Standard"
+      ],
+      [
+        "C6",
+        "Arjun Verma",
+        "Delhi",
+        "Pro"
+      ]
+    ]
+  },
+  "employees": {
+    "__df__": true,
+    "columns": [
+      "emp_id",
+      "name",
+      "dept_id",
+      "salary",
+      "city"
+    ],
+    "rows": [
+      [
+        101,
+        "Asha",
+        10,
+        95000,
+        "Hyderabad"
+      ],
+      [
+        102,
+        "Rohan",
+        20,
+        78000,
+        "Pune"
+      ],
+      [
+        103,
+        "Meera",
+        10,
+        112000,
+        "Bengaluru"
+      ],
+      [
+        104,
+        "Kabir",
+        30,
+        64000,
+        "Mumbai"
+      ],
+      [
+        105,
+        "Diya",
+        20,
+        82000,
+        "Pune"
+      ],
+      [
+        106,
+        "Arjun",
+        10,
+        112000,
+        "Hyderabad"
+      ],
+      [
+        107,
+        "Neha",
+        30,
+        71000,
+        "Chennai"
+      ]
+    ]
+  },
+  "departments": {
+    "__df__": true,
+    "columns": [
+      "dept_id",
+      "dept_name"
+    ],
+    "rows": [
+      [
+        10,
+        "Engineering"
+      ],
+      [
+        20,
+        "Finance"
+      ],
+      [
+        30,
+        "Sales"
+      ],
+      [
+        40,
+        "Operations"
+      ]
+    ]
+  },
+  "dirty_feed": {
+    "__df__": true,
+    "columns": [
+      "id",
+      "name",
+      "city",
+      "amount",
+      "email"
+    ],
+    "rows": [
+      [
+        "T1",
+        "  asha rao ",
+        "hyd",
+        "1,200",
+        "asha@sozo.in"
+      ],
+      [
+        "T2",
+        "ROHAN  IYER",
+        "BLR",
+        "450.5",
+        "rohan@work.in"
+      ],
+      [
+        "T1",
+        "  asha rao ",
+        "hyd",
+        "1,200",
+        "asha@sozo.in"
+      ],
+      [
+        "T3",
+        "meera nair",
+        "Mumbai ",
+        "bad",
+        "bad-email"
+      ],
+      [
+        "T4",
+        "kabir das",
+        "pune",
+        null,
+        "kabir@sozo.in"
+      ],
+      [
+        "T5",
+        "diya sen",
+        "Chennai",
+        "3000",
+        "diya@mail.in"
+      ]
+    ]
+  },
+  "weather_sales": {
+    "__df__": true,
+    "columns": [
+      "day",
+      "city",
+      "temp_c",
+      "sales"
+    ],
+    "rows": [
+      [
+        1,
+        "Hyderabad",
+        28.0,
+        100.0
+      ],
+      [
+        2,
+        "Hyderabad",
+        null,
+        150.0
+      ],
+      [
+        3,
+        "Hyderabad",
+        30.0,
+        null
+      ],
+      [
+        4,
+        "Delhi",
+        null,
+        200.0
+      ],
+      [
+        5,
+        "Delhi",
+        18.0,
+        null
+      ],
+      [
+        6,
+        "Delhi",
+        20.0,
+        250.0
+      ]
+    ]
+  },
+  "inventory": {
+    "__df__": true,
+    "columns": [
+      "sku",
+      "warehouse",
+      "stock",
+      "reorder_level",
+      "unit_price"
+    ],
+    "rows": [
+      [
+        "SKU1",
+        "HYD",
+        12,
+        20,
+        500
+      ],
+      [
+        "SKU2",
+        "BLR",
+        45,
+        30,
+        800
+      ],
+      [
+        "SKU3",
+        "MUM",
+        5,
+        15,
+        1200
+      ],
+      [
+        "SKU4",
+        "HYD",
+        60,
+        25,
+        300
+      ],
+      [
+        "SKU5",
+        "CHN",
+        0,
+        10,
+        950
+      ]
+    ]
+  },
+  "shipments": {
+    "__df__": true,
+    "columns": [
+      "shipment_id",
+      "city",
+      "promised_date",
+      "delivered_date",
+      "carrier"
+    ],
+    "rows": [
+      [
+        "S1",
+        "Hyderabad",
+        "2026-01-10",
+        "2026-01-10",
+        "FastX"
+      ],
+      [
+        "S2",
+        "Bengaluru",
+        "2026-01-12",
+        "2026-01-15",
+        "BlueDartX"
+      ],
+      [
+        "S3",
+        "Mumbai",
+        "2026-01-14",
+        "2026-01-13",
+        "FastX"
+      ],
+      [
+        "S4",
+        "Delhi",
+        "2026-01-20",
+        "2026-01-24",
+        "SpeedPostX"
+      ],
+      [
+        "S5",
+        "Chennai",
+        "2026-02-01",
+        "2026-02-01",
+        "BlueDartX"
+      ]
+    ]
+  },
+  "marketing": {
+    "__df__": true,
+    "columns": [
+      "channel",
+      "month",
+      "spend",
+      "leads",
+      "conversions",
+      "revenue"
+    ],
+    "rows": [
+      [
+        "Search",
+        "2026-01",
+        10000,
+        200,
+        20,
+        40000
+      ],
+      [
+        "Social",
+        "2026-01",
+        8000,
+        320,
+        16,
+        24000
+      ],
+      [
+        "Email",
+        "2026-01",
+        2000,
+        100,
+        15,
+        22500
+      ],
+      [
+        "Search",
+        "2026-02",
+        12000,
+        240,
+        30,
+        60000
+      ],
+      [
+        "Social",
+        "2026-02",
+        9000,
+        360,
+        18,
+        27000
+      ]
+    ]
+  },
+  "product_tags": {
+    "__df__": true,
+    "columns": [
+      "product_id",
+      "name",
+      "tags"
+    ],
+    "rows": [
+      [
+        "P1",
+        "Earbuds",
+        [
+          "audio",
+          "wireless"
+        ]
+      ],
+      [
+        "P2",
+        "Mouse",
+        [
+          "tech",
+          "office"
+        ]
+      ],
+      [
+        "P3",
+        "Speaker",
+        [
+          "audio"
+        ]
+      ]
+    ]
+  }
+}

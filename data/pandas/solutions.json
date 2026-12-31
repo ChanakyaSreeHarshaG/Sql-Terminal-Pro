@@ -1,0 +1,902 @@
+{
+  "pd-001": {
+    "reference": "def solve(df):\n    return int(len(df))\n",
+    "alternative": "def solve(df):\n    return int(df.shape[0])\n",
+    "explanation": "df.shape[0] and len(df) both return the row count in O(1).",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Returning df.shape tuple instead of the row count integer."
+    ]
+  },
+  "pd-002": {
+    "reference": "def solve(df):\n    return sorted(df.columns.tolist())\n",
+    "alternative": "def solve(df):\n    return sorted(list(df.columns))\n",
+    "explanation": "Converting Index to list and sorting yields deterministic schema order.",
+    "complexity": "Time O(c log c) · Space O(c)",
+    "commonMistakes": [
+      "Returning a Pandas Index instead of a Python list."
+    ]
+  },
+  "pd-003": {
+    "reference": "def solve(df):\n    return df.head(3).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.iloc[:3].reset_index(drop=True)\n",
+    "explanation": "head(3) slices safely even when a DataFrame has fewer than 3 rows.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Forgetting drop=True when resetting index."
+    ]
+  },
+  "pd-004": {
+    "reference": "def solve(df):\n    return df.tail(2).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.iloc[-2:].reset_index(drop=True)\n",
+    "explanation": "tail(2) returns the final two rows cleanly.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Using df.iloc[-1:] which only returns 1 row."
+    ]
+  },
+  "pd-005": {
+    "reference": "def solve(df):\n    return df.rename(columns={\"amount\": \"revenue\"})\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out.columns = [\"revenue\" if c == \"amount\" else c for c in out.columns]\n    return out\n",
+    "explanation": "rename(columns=...) avoids mutating the input DataFrame by default.",
+    "complexity": "Time O(c) · Space O(n)",
+    "commonMistakes": [
+      "Mutating df with inplace=True without returning df."
+    ]
+  },
+  "pd-006": {
+    "reference": "def solve(df):\n    return df.drop(columns=[\"status\"])\n",
+    "alternative": "def solve(df):\n    return df[[c for c in df.columns if c != \"status\"]]\n",
+    "explanation": "drop(columns=[...]) removes columns explicitly without touching axis numbers.",
+    "complexity": "Time O(n * c) · Space O(n * c)",
+    "commonMistakes": [
+      "Forgetting columns= or axis=1."
+    ]
+  },
+  "pd-007": {
+    "reference": "def solve(df):\n    return int(df[\"city\"].nunique())\n",
+    "alternative": "def solve(df):\n    return int(len(df[\"city\"].dropna().unique()))\n",
+    "explanation": "nunique() ignores NaN by default and gives exact distinct counts.",
+    "complexity": "Time O(n) · Space O(k)",
+    "commonMistakes": [
+      "Using count() which counts duplicates."
+    ]
+  },
+  "pd-008": {
+    "reference": "def solve(df):\n    return {\"rows\": int(df.shape[0]), \"cols\": int(df.shape[1])}\n",
+    "alternative": "def solve(df):\n    r, c = df.shape\n    return {\"rows\": int(r), \"cols\": int(c)}\n",
+    "explanation": "df.shape returns a (rows, columns) tuple.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Swapping rows and cols keys."
+    ]
+  },
+  "pd-009": {
+    "reference": "def solve(df):\n    return df.assign(amount=df[\"amount\"].astype(\"float64\"))\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out[\"amount\"] = out[\"amount\"].astype(float)\n    return out\n",
+    "explanation": "assign() creates a copy with the converted column without mutating input.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Mutating input df directly."
+    ]
+  },
+  "pd-010": {
+    "reference": "def solve(df):\n    return df.assign(amount_with_gst=(df[\"amount\"] * 1.18).round(2))\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out[\"amount_with_gst\"] = (out[\"amount\"] * 1.18).round(2)\n    return out\n",
+    "explanation": "Vectorized arithmetic computes derived columns cleanly across all rows.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using a Python loop instead of vectorized multiplication."
+    ]
+  },
+  "pd-011": {
+    "reference": "def solve(df):\n    return df[[\"order_id\", \"city\", \"amount\"]].copy()\n",
+    "alternative": "def solve(df):\n    return df.loc[:, [\"order_id\", \"city\", \"amount\"]].copy()\n",
+    "explanation": "Double brackets select a DataFrame subset preserving column order.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using single brackets or wrong column order."
+    ]
+  },
+  "pd-012": {
+    "reference": "def solve(df):\n    return df[df[\"status\"] == \"completed\"].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.query(\"status == 'completed'\").reset_index(drop=True)\n",
+    "explanation": "Boolean indexing keeps rows matching the mask.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to compare with == and using =."
+    ]
+  },
+  "pd-013": {
+    "reference": "def solve(df):\n    return df[df[\"amount\"] >= 5000].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.loc[df[\"amount\"] >= 5000].reset_index(drop=True)\n",
+    "explanation": "Use >= to include exact boundary orders of 5000.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using strict > and dropping 5000."
+    ]
+  },
+  "pd-014": {
+    "reference": "def solve(df):\n    mask = (df[\"status\"] == \"completed\") & (df[\"category\"] == \"Electronics\")\n    return df[mask].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.query(\"status == 'completed' and category == 'Electronics'\").reset_index(drop=True)\n",
+    "explanation": "Element-wise & requires parentheses around each comparison in Pandas.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using Python `and` instead of `&` or omitting parentheses."
+    ]
+  },
+  "pd-015": {
+    "reference": "def solve(df):\n    return df[df[\"city\"].isin([\"Hyderabad\", \"Bengaluru\", \"Chennai\"])].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    cities = {\"Hyderabad\", \"Bengaluru\", \"Chennai\"}\n    return df[df[\"city\"].isin(cities)].reset_index(drop=True)\n",
+    "explanation": "isin() replaces chained OR comparisons cleanly.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using Python `in` instead of `.isin(...)`."
+    ]
+  },
+  "pd-016": {
+    "reference": "def solve(df):\n    return df[df[\"amount\"].between(2000, 10000)].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[(df[\"amount\"] >= 2000) & (df[\"amount\"] <= 10000)].reset_index(drop=True)\n",
+    "explanation": "between(2000, 10000) is inclusive on both endpoints by default.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using strict < / > instead of inclusive bounds."
+    ]
+  },
+  "pd-017": {
+    "reference": "def solve(df):\n    return df[df[\"status\"] != \"cancelled\"].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[~(df[\"status\"] == \"cancelled\")].reset_index(drop=True)\n",
+    "explanation": "~ negates a Boolean Series cleanly.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting parentheses when using `~`."
+    ]
+  },
+  "pd-018": {
+    "reference": "def solve(df):\n    return df.iloc[1:4][[\"order_id\", \"amount\"]].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[[\"order_id\", \"amount\"]].iloc[1:4].reset_index(drop=True)\n",
+    "explanation": "iloc uses exclusive end index, so positions 1..3 require slice 1:4.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Using 1:3 and missing position 3."
+    ]
+  },
+  "pd-019": {
+    "reference": "def solve(df):\n    return df.assign(tier=df[\"amount\"].apply(lambda x: \"High\" if x >= 8000 else \"Standard\"))\n",
+    "alternative": "def solve(df):\n    import numpy as np\n    return df.assign(tier=np.where(df[\"amount\"] >= 8000, \"High\", \"Standard\"))\n",
+    "explanation": "np.where executes vectorized conditional assignment much faster than Python apply.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using strict > instead of >= 8000."
+    ]
+  },
+  "pd-020": {
+    "reference": "def solve(df):\n    m = (df[\"segment\"] == \"Pro\") & (df[\"city\"].isin([\"Hyderabad\", \"Mumbai\"]))\n    return df[m].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    m = (df[\"segment\"] == \"Pro\") & ((df[\"city\"] == \"Hyderabad\") | (df[\"city\"] == \"Mumbai\"))\n    return df[m].reset_index(drop=True)\n",
+    "explanation": "Grouping conditions cleanly avoids operator-precedence bugs.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Mixing & and | without parentheses."
+    ]
+  },
+  "pd-021": {
+    "reference": "def solve(df):\n    return df.assign(name=df[\"name\"].str.replace(r\"\\s+\", \" \", regex=True).str.strip().str.title())\n",
+    "alternative": "def solve(df):\n    return df.assign(name=df[\"name\"].apply(lambda s: \" \".join(str(s).split()).title()))\n",
+    "explanation": "Vectorized .str.replace/strip/title normalizes noisy text columns cleanly.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using strip() alone and leaving double spaces."
+    ]
+  },
+  "pd-022": {
+    "reference": "def solve(df):\n    m = {\"hyd\": \"Hyderabad\", \"blr\": \"Bengaluru\", \"bangalore\": \"Bengaluru\", \"mumbai\": \"Mumbai\", \"pune\": \"Pune\", \"chennai\": \"Chennai\", \"delhi\": \"Delhi\"}\n    k = df[\"city\"].str.strip().str.lower()\n    return df.assign(city=k.map(m).fillna(k.str.title()))\n",
+    "alternative": "def solve(df):\n    m = {\"hyd\": \"Hyderabad\", \"blr\": \"Bengaluru\", \"bangalore\": \"Bengaluru\"}\n    k = df[\"city\"].str.strip().str.lower()\n    return df.assign(city=k.replace(m).str.title())\n",
+    "explanation": "map() with fillna() preserves unmapped cities cleanly after lowercasing.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to strip trailing spaces like \"Mumbai \"."
+    ]
+  },
+  "pd-023": {
+    "reference": "def solve(df):\n    s = df[\"amount\"].astype(\"string\").str.replace(\",\", \"\", regex=False)\n    return df.assign(amount=pd.to_numeric(s, errors=\"coerce\"))\n",
+    "alternative": "def solve(df):\n    cleaned = df[\"amount\"].replace({\",\": \"\"}, regex=True)\n    return df.assign(amount=pd.to_numeric(cleaned, errors=\"coerce\"))\n",
+    "explanation": "errors=\"coerce\" converts unparseable strings like \"bad\" or \"N/A\" safely into NaN.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Crashing on \"bad\" without errors=\"coerce\"."
+    ]
+  },
+  "pd-024": {
+    "reference": "def solve(df):\n    return df.drop_duplicates(subset=[\"id\"], keep=\"first\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[~df[\"id\"].duplicated(keep=\"first\")].reset_index(drop=True)\n",
+    "explanation": "drop_duplicates(subset=[\"id\"]) deduplicates by business key cleanly.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Keeping last instead of first occurrence."
+    ]
+  },
+  "pd-025": {
+    "reference": "def solve(df):\n    return df.assign(domain=df[\"email\"].str.extract(r\"@([^@\\s]+)$\", expand=False))\n",
+    "alternative": "def solve(df):\n    return df.assign(domain=df[\"email\"].apply(lambda x: x.split(\"@\")[1] if isinstance(x, str) and \"@\" in x else None))\n",
+    "explanation": "str.extract returns NaN automatically for rows without a match.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Splitting blindly on @ and crashing on \"bad-email\"."
+    ]
+  },
+  "pd-026": {
+    "reference": "def solve(df):\n    return df.rename(columns=lambda c: c.strip().lower().replace(\" \", \"_\"))\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out.columns = [c.strip().lower().replace(\" \", \"_\") for c in out.columns]\n    return out\n",
+    "explanation": "Callable rename works dynamically across any schema.",
+    "complexity": "Time O(c) · Space O(n)",
+    "commonMistakes": [
+      "Mutating input df.columns directly."
+    ]
+  },
+  "pd-027": {
+    "reference": "def solve(df):\n    m = df[\"email\"].astype(\"string\").str.contains(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\", na=False)\n    return df[m].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    def ok(e):\n        if not isinstance(e, str) or \"@\" not in e: return False\n        return \".\" in e.split(\"@\", 1)[1]\n    return df[df[\"email\"].apply(ok)].reset_index(drop=True)\n",
+    "explanation": "Setting na=False prevents NaN values from breaking Boolean indexing.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting na=False inside str.contains()."
+    ]
+  },
+  "pd-028": {
+    "reference": "def solve(df):\n    return df.assign(is_dup=df.duplicated(subset=[\"id\"], keep=\"first\"))\n",
+    "alternative": "def solve(df):\n    return df.assign(is_dup=df[\"id\"].duplicated(keep=\"first\"))\n",
+    "explanation": "duplicated(keep=\"first\") marks only repeat occurrences, keeping the first clean.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using keep=False which flags the first occurrence too."
+    ]
+  },
+  "pd-029": {
+    "reference": "def solve(df):\n    return df.assign(status=df[\"status\"].replace({\"completed\": \"Done\", \"cancelled\": \"Void\", \"returned\": \"Refund\"}))\n",
+    "alternative": "def solve(df):\n    m = {\"completed\": \"Done\", \"cancelled\": \"Void\", \"returned\": \"Refund\"}\n    return df.assign(status=df[\"status\"].map(m).fillna(df[\"status\"]))\n",
+    "explanation": "replace() keeps any unexpected statuses intact instead of turning them into NaN.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using map() without fillna() on unseen values."
+    ]
+  },
+  "pd-030": {
+    "reference": "def solve(df):\n    return int(len(df.drop_duplicates(subset=[\"id\"])))\n",
+    "alternative": "def solve(df):\n    return int(df[\"id\"].nunique())\n",
+    "explanation": "nunique() and len(drop_duplicates()) agree when IDs are non-null.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Counting raw rows before deduplication."
+    ]
+  },
+  "pd-031": {
+    "reference": "def solve(df):\n    return int(df.isna().sum().sum())\n",
+    "alternative": "def solve(df):\n    return int(df.isnull().to_numpy().sum())\n",
+    "explanation": "isna().sum().sum() totals missingness per column and then across all columns.",
+    "complexity": "Time O(n * c) · Space O(n * c)",
+    "commonMistakes": [
+      "Calling sum() only once and returning a Series."
+    ]
+  },
+  "pd-032": {
+    "reference": "def solve(df):\n    s = df.isna().sum().reset_index()\n    s.columns = [\"column\", \"missing_count\"]\n    return s.sort_values(\"column\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    rows = [{\"column\": c, \"missing_count\": int(df[c].isna().sum())} for c in sorted(df.columns)]\n    return pd.DataFrame(rows)\n",
+    "explanation": "Profiling missingness per column helps prioritize imputation strategies.",
+    "complexity": "Time O(n * c) · Space O(c)",
+    "commonMistakes": [
+      "Returning a Series instead of a 2-column DataFrame."
+    ]
+  },
+  "pd-033": {
+    "reference": "def solve(df):\n    return df.dropna(subset=[\"temp_c\"]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[df[\"temp_c\"].notna()].reset_index(drop=True)\n",
+    "explanation": "subset=[\"temp_c\"] ensures missing values in other columns do not drop valid rows.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Calling df.dropna() without subset and dropping sales-null rows too."
+    ]
+  },
+  "pd-034": {
+    "reference": "def solve(df):\n    return df.assign(sales=df[\"sales\"].fillna(0.0))\n",
+    "alternative": "def solve(df):\n    return df.fillna({\"sales\": 0.0})\n",
+    "explanation": "Column-targeted fillna avoids overwriting missing temperatures with 0!",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Calling df.fillna(0) and turning missing temperatures into 0°C."
+    ]
+  },
+  "pd-035": {
+    "reference": "def solve(df):\n    mean_t = round(float(df[\"temp_c\"].mean()), 2)\n    return df.assign(temp_c=df[\"temp_c\"].fillna(mean_t))\n",
+    "alternative": "def solve(df):\n    return df.fillna({\"temp_c\": round(df[\"temp_c\"].mean(), 2)})\n",
+    "explanation": "Mean skips NaN automatically inside Pandas Series.mean().",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Replacing NaNs with 0 before computing mean."
+    ]
+  },
+  "pd-036": {
+    "reference": "def solve(df):\n    return df.assign(temp_c=df[\"temp_c\"].ffill())\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out[\"temp_c\"] = out[\"temp_c\"].ffill()\n    return out\n",
+    "explanation": "Use .ffill() directly (fillna(method=\"ffill\") is deprecated in Pandas 2.x).",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using deprecated fillna(method=\"ffill\") in Pandas 2.2."
+    ]
+  },
+  "pd-037": {
+    "reference": "def solve(df):\n    return df.assign(sales=df[\"sales\"].bfill())\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out[\"sales\"] = out[\"sales\"].bfill()\n    return out\n",
+    "explanation": ".bfill() fills gaps using the next valid observation.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using ffill() instead of bfill()."
+    ]
+  },
+  "pd-038": {
+    "reference": "def solve(df):\n    med = df.groupby(\"city\")[\"sales\"].transform(\"median\")\n    return df.assign(sales=df[\"sales\"].fillna(med))\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out[\"sales\"] = out.groupby(\"city\")[\"sales\"].transform(lambda s: s.fillna(s.median()))\n    return out\n",
+    "explanation": "groupby().transform(\"median\") aligns group statistics back to every original row.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using groupby().median() directly instead of transform()."
+    ]
+  },
+  "pd-039": {
+    "reference": "def solve(df):\n    return df[df.isna().any(axis=1)].reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[df.notna().all(axis=1) == False].reset_index(drop=True)\n",
+    "explanation": "axis=1 reduces horizontally across columns for each row.",
+    "complexity": "Time O(n * c) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting axis=1 (defaults to axis=0!)."
+    ]
+  },
+  "pd-040": {
+    "reference": "def solve(df):\n    return df.dropna(subset=[\"temp_c\", \"sales\"], how=\"all\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[df[\"temp_c\"].notna() | df[\"sales\"].notna()].reset_index(drop=True)\n",
+    "explanation": "how=\"all\" drops a row only when every listed column is missing.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using default how=\"any\" and dropping partially valid rows."
+    ]
+  },
+  "pd-041": {
+    "reference": "def solve(df):\n    return df.groupby(\"city\", as_index=False)[\"amount\"].sum().sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.groupby(\"city\")[\"amount\"].sum().reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "as_index=False keeps the grouping column as a regular DataFrame column.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Returning a Series instead of a DataFrame."
+    ]
+  },
+  "pd-042": {
+    "reference": "def solve(df):\n    done = df[df[\"status\"] == \"completed\"]\n    return done.groupby(\"category\", as_index=False)[\"order_id\"].count().rename(columns={\"order_id\": \"order_count\"}).sort_values(\"category\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    done = df[df[\"status\"] == \"completed\"]\n    return done.groupby(\"category\").agg(order_count=(\"order_id\", \"count\")).reset_index().sort_values(\"category\").reset_index(drop=True)\n",
+    "explanation": "Named aggregation produces clean output column names in one step.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Forgetting to filter completed rows before grouping."
+    ]
+  },
+  "pd-043": {
+    "reference": "def solve(df):\n    out = df.groupby(\"dept_id\", as_index=False)[\"salary\"].mean().rename(columns={\"salary\": \"avg_salary\"})\n    out[\"avg_salary\"] = out[\"avg_salary\"].round(2)\n    return out.sort_values(\"dept_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.groupby(\"dept_id\").agg(avg_salary=(\"salary\", lambda s: round(s.mean(), 2))).reset_index().sort_values(\"dept_id\").reset_index(drop=True)\n",
+    "explanation": "Named agg computes exact per-department averages cleanly.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Not rounding avg_salary to 2 decimals."
+    ]
+  },
+  "pd-044": {
+    "reference": "def solve(df):\n    g = df.groupby(\"city\", as_index=False).agg(orders=(\"order_id\", \"count\"), total_amount=(\"amount\", \"sum\"), avg_amount=(\"amount\", \"mean\"))\n    g[\"avg_amount\"] = g[\"avg_amount\"].round(2)\n    return g.sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    g = df.groupby(\"city\").agg(orders=(\"order_id\", \"nunique\"), total_amount=(\"amount\", \"sum\"), avg_amount=(\"amount\", \"mean\")).reset_index()\n    g[\"avg_amount\"] = g[\"avg_amount\"].round(2)\n    return g.sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "Pandas named aggregation cleanly computes count, sum, and mean in one pass.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Creating MultiIndex columns with list agg instead of named agg."
+    ]
+  },
+  "pd-045": {
+    "reference": "def solve(df):\n    return df.groupby(\"category\", as_index=False).agg(unique_customers=(\"customer_id\", \"nunique\")).sort_values(\"category\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.groupby(\"category\")[\"customer_id\"].nunique().reset_index(name=\"unique_customers\").sort_values(\"category\").reset_index(drop=True)\n",
+    "explanation": "nunique inside agg counts distinct customers per category accurately.",
+    "complexity": "Time O(n + k log k) · Space O(n)",
+    "commonMistakes": [
+      "Using count instead of nunique."
+    ]
+  },
+  "pd-046": {
+    "reference": "def solve(df):\n    g = df.groupby(\"city\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"revenue\"})\n    g[\"pct_share\"] = (g[\"revenue\"] / g[\"revenue\"].sum() * 100).round(2)\n    return g.sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    g = df.groupby(\"city\").agg(revenue=(\"amount\", \"sum\")).reset_index()\n    tot = g[\"revenue\"].sum()\n    g[\"pct_share\"] = (g[\"revenue\"] * 100.0 / tot).round(2)\n    return g.sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "Dividing the grouped sum by its grand total produces exact share percentages.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Forgetting to multiply ratio by 100."
+    ]
+  },
+  "pd-047": {
+    "reference": "def solve(df):\n    avg = df.groupby(\"dept_id\")[\"salary\"].transform(\"mean\")\n    return df.assign(dept_diff=(df[\"salary\"] - avg).round(2))\n",
+    "alternative": "def solve(df):\n    avg = df.groupby(\"dept_id\")[\"salary\"].transform(\"mean\")\n    out = df.copy()\n    out[\"dept_diff\"] = (out[\"salary\"] - avg).round(2)\n    return out\n",
+    "explanation": "transform(\"mean\") broadcasts group averages back to every row like a SQL window function.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Trying to subtract aggregated groupby().mean() directly (index mismatch)."
+    ]
+  },
+  "pd-048": {
+    "reference": "def solve(df):\n    g = df.groupby(\"category\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"revenue\"})\n    return g[g[\"revenue\"] >= 10000].sort_values(\"category\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    f = df.groupby(\"category\").filter(lambda x: x[\"amount\"].sum() >= 10000)\n    return f.groupby(\"category\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"revenue\"}).sort_values(\"category\").reset_index(drop=True)\n",
+    "explanation": "Filtering after aggregation is the Pandas equivalent of SQL HAVING.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Filtering individual rows >= 10000 instead of group sums (WHERE vs HAVING)."
+    ]
+  },
+  "pd-049": {
+    "reference": "def solve(df):\n    out = df.sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)\n    out[\"running_total\"] = out[\"amount\"].cumsum()\n    return out\n",
+    "alternative": "def solve(df):\n    out = df.sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)\n    return out.assign(running_total=out[\"amount\"].expanding().sum())\n",
+    "explanation": "Sorting deterministically before cumsum() ensures exact window ordering.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Calling cumsum() without sorting first."
+    ]
+  },
+  "pd-050": {
+    "reference": "def solve(df):\n    tmp = df.assign(completed_rev=df[\"amount\"].where(df[\"status\"] == \"completed\", 0), other_rev=df[\"amount\"].where(df[\"status\"] != \"completed\", 0))\n    return tmp.groupby(\"city\", as_index=False)[[\"completed_rev\", \"other_rev\"]].sum().sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    c = df[df[\"status\"] == \"completed\"].groupby(\"city\")[\"amount\"].sum()\n    o = df[df[\"status\"] != \"completed\"].groupby(\"city\")[\"amount\"].sum()\n    out = pd.DataFrame({\"completed_rev\": c, \"other_rev\": o}).fillna(0).reset_index().rename(columns={\"index\": \"city\"})\n    return out.sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "where() creates conditional sums directly matching SQL SUM(CASE WHEN ...).",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Leaving NaNs when a city has zero cancelled/returned orders."
+    ]
+  },
+  "pd-051": {
+    "reference": "def solve(customers, orders):\n    m = orders.merge(customers, on=\"customer_id\", how=\"inner\")\n    return m[[\"order_id\", \"name\", \"amount\"]].sort_values(\"order_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    m = pd.merge(customers, orders, on=\"customer_id\", how=\"inner\")\n    return m[[\"order_id\", \"name\", \"amount\"]].sort_values(\"order_id\").reset_index(drop=True)\n",
+    "explanation": "Inner merge retains only customers with matching orders.",
+    "complexity": "Time O(c + o) · Space O(o)",
+    "commonMistakes": [
+      "Forgetting explicit on=\"customer_id\" (collides on city!)."
+    ]
+  },
+  "pd-052": {
+    "reference": "def solve(customers, orders):\n    cnt = orders.groupby(\"customer_id\", as_index=False)[\"order_id\"].count().rename(columns={\"order_id\": \"order_count\"})\n    out = customers[[\"customer_id\", \"name\"]].merge(cnt, on=\"customer_id\", how=\"left\")\n    out[\"order_count\"] = out[\"order_count\"].fillna(0).astype(int)\n    return out.sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    counts = orders[\"customer_id\"].value_counts()\n    out = customers[[\"customer_id\", \"name\"]].copy()\n    out[\"order_count\"] = out[\"customer_id\"].map(counts).fillna(0).astype(int)\n    return out.sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "explanation": "Aggregating before left-joining prevents duplicate customer rows.",
+    "complexity": "Time O(c + o) · Space O(c)",
+    "commonMistakes": [
+      "Inner joining and losing customers with zero orders."
+    ]
+  },
+  "pd-053": {
+    "reference": "def solve(customers, orders):\n    return customers[~customers[\"customer_id\"].isin(orders[\"customer_id\"])].sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    m = customers.merge(orders[[\"customer_id\"]].drop_duplicates(), on=\"customer_id\", how=\"left\", indicator=True)\n    return m[m[\"_merge\"] == \"left_only\"].drop(columns=[\"_merge\"]).sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "explanation": "isin negation and merge(indicator=True) are the two idiomatic Pandas anti-join patterns.",
+    "complexity": "Time O(c + o) · Space O(c)",
+    "commonMistakes": [
+      "Forgetting drop_duplicates() when using indicator=True."
+    ]
+  },
+  "pd-054": {
+    "reference": "def solve(employees, departments):\n    m = employees.merge(departments, on=\"dept_id\", how=\"inner\")\n    return m[[\"emp_id\", \"name\", \"dept_name\", \"salary\"]].sort_values(\"emp_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(employees, departments):\n    m = pd.merge(departments, employees, on=\"dept_id\")\n    return m[[\"emp_id\", \"name\", \"dept_name\", \"salary\"]].sort_values(\"emp_id\").reset_index(drop=True)\n",
+    "explanation": "Joining dimension labels enriches employee fact rows cleanly.",
+    "complexity": "Time O(e + d) · Space O(e)",
+    "commonMistakes": [
+      "Selecting columns in the wrong order."
+    ]
+  },
+  "pd-055": {
+    "reference": "def solve(employees, departments):\n    return departments[~departments[\"dept_id\"].isin(employees[\"dept_id\"])].sort_values(\"dept_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(employees, departments):\n    m = departments.merge(employees[[\"dept_id\"]].drop_duplicates(), on=\"dept_id\", how=\"left\", indicator=True)\n    return m[m[\"_merge\"] == \"left_only\"].drop(columns=[\"_merge\"]).sort_values(\"dept_id\").reset_index(drop=True)\n",
+    "explanation": "Anti-join identifies empty dimension records cleanly.",
+    "complexity": "Time O(e + d) · Space O(d)",
+    "commonMistakes": [
+      "Using an inner join instead of anti-join."
+    ]
+  },
+  "pd-056": {
+    "reference": "def solve(customers, orders):\n    s = orders.groupby(\"customer_id\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"total_spend\"})\n    out = customers[[\"customer_id\", \"name\"]].merge(s, on=\"customer_id\", how=\"left\")\n    out[\"total_spend\"] = out[\"total_spend\"].fillna(0.0)\n    return out.sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    s = orders.groupby(\"customer_id\")[\"amount\"].sum()\n    out = customers[[\"customer_id\", \"name\"]].copy()\n    out[\"total_spend\"] = out[\"customer_id\"].map(s).fillna(0.0)\n    return out.sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "explanation": "Filling unmatched sums with 0.0 ensures total metrics stay numeric.",
+    "complexity": "Time O(c + o) · Space O(c)",
+    "commonMistakes": [
+      "Leaving NaN instead of 0.0 for inactive customers."
+    ]
+  },
+  "pd-057": {
+    "reference": "def solve(employees, departments):\n    hc = employees.groupby(\"dept_id\", as_index=False)[\"emp_id\"].count().rename(columns={\"emp_id\": \"headcount\"})\n    out = departments.merge(hc, on=\"dept_id\", how=\"left\")\n    out[\"headcount\"] = out[\"headcount\"].fillna(0).astype(int)\n    return out[[\"dept_name\", \"headcount\"]].sort_values(\"dept_name\").reset_index(drop=True)\n",
+    "alternative": "def solve(employees, departments):\n    m = departments.merge(employees, on=\"dept_id\", how=\"left\")\n    return m.groupby(\"dept_name\", as_index=False)[\"emp_id\"].count().rename(columns={\"emp_id\": \"headcount\"}).sort_values(\"dept_name\").reset_index(drop=True)\n",
+    "explanation": "count() on emp_id ignores NaN so unmatched departments accurately yield 0.",
+    "complexity": "Time O(e + d) · Space O(d)",
+    "commonMistakes": [
+      "Using size() after left join, which wrongly counts empty departments as 1!"
+    ]
+  },
+  "pd-058": {
+    "reference": "def solve(customers, orders):\n    m = orders.merge(customers[[\"customer_id\", \"city\"]], on=\"customer_id\", suffixes=(\"_order\", \"_customer\"))\n    bad = m[m[\"city_customer\"] != m[\"city_order\"]].rename(columns={\"city_customer\": \"customer_city\", \"city_order\": \"order_city\"})\n    return bad[[\"order_id\", \"customer_city\", \"order_city\"]].sort_values(\"order_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    m = pd.merge(orders, customers[[\"customer_id\", \"city\"]], on=\"customer_id\", suffixes=(\"_o\", \"_c\"))\n    bad = m[m[\"city_c\"] != m[\"city_o\"]]\n    return bad[[\"order_id\", \"city_c\", \"city_o\"]].rename(columns={\"city_c\": \"customer_city\", \"city_o\": \"order_city\"}).sort_values(\"order_id\").reset_index(drop=True)\n",
+    "explanation": "Explicit suffixes= resolves overlapping column names clearly during merges.",
+    "complexity": "Time O(c + o) · Space O(o)",
+    "commonMistakes": [
+      "Ignoring default _x/_y suffixes."
+    ]
+  },
+  "pd-059": {
+    "reference": "def solve(employees, departments):\n    e_ids = employees[[\"dept_id\"]].drop_duplicates()\n    d_ids = departments[[\"dept_id\"]].drop_duplicates()\n    m = e_ids.merge(d_ids, on=\"dept_id\", how=\"outer\", indicator=True)\n    out = pd.DataFrame({\"dept_id\": m[\"dept_id\"], \"in_employees\": m[\"_merge\"].isin([\"both\", \"left_only\"]), \"in_departments\": m[\"_merge\"].isin([\"both\", \"right_only\"])})\n    return out.sort_values(\"dept_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(employees, departments):\n    es, ds = set(employees[\"dept_id\"]), set(departments[\"dept_id\"])\n    rows = [{\"dept_id\": k, \"in_employees\": k in es, \"in_departments\": k in ds} for k in sorted(es | ds)]\n    return pd.DataFrame(rows)\n",
+    "explanation": "indicator=True reveals full outer join provenance cleanly.",
+    "complexity": "Time O(e + d) · Space O(d)",
+    "commonMistakes": [
+      "Forgetting drop_duplicates() before outer join."
+    ]
+  },
+  "pd-060": {
+    "reference": "def solve(employees, departments):\n    m = employees.merge(departments, on=\"dept_id\", how=\"inner\")\n    g = m.groupby(\"dept_name\", as_index=False)[\"salary\"].mean().rename(columns={\"salary\": \"avg_salary\"})\n    g[\"avg_salary\"] = g[\"avg_salary\"].round(2)\n    return g.sort_values(\"dept_name\").reset_index(drop=True)\n",
+    "alternative": "def solve(employees, departments):\n    g = employees.groupby(\"dept_id\", as_index=False)[\"salary\"].mean()\n    out = g.merge(departments, on=\"dept_id\").rename(columns={\"salary\": \"avg_salary\"})\n    out[\"avg_salary\"] = out[\"avg_salary\"].round(2)\n    return out[[\"dept_name\", \"avg_salary\"]].sort_values(\"dept_name\").reset_index(drop=True)\n",
+    "explanation": "Aggregating before joining reduces merge input size for large fact tables.",
+    "complexity": "Time O(e + d) · Space O(d)",
+    "commonMistakes": [
+      "Leaving dept_id in the output when only dept_name is requested."
+    ]
+  },
+  "pd-061": {
+    "reference": "def solve(df):\n    return df.sort_values([\"amount\", \"order_id\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.sort_values(\"order_id\").sort_values(\"amount\", ascending=False, kind=\"mergesort\").reset_index(drop=True)\n",
+    "explanation": "Passing a list to ascending= enables mixed sort directions with deterministic tie-breaking.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting tie-breaker order_id ascending."
+    ]
+  },
+  "pd-062": {
+    "reference": "def solve(df):\n    return df.sort_values([\"amount\", \"order_id\"], ascending=[False, True]).head(3).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.sort_values([\"amount\", \"order_id\"], ascending=[False, True]).iloc[:3].reset_index(drop=True)\n",
+    "explanation": "Sorting with explicit tie-breaker before head(3) is deterministic across Pandas versions.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Using nlargest(3) without deterministic tie-breaking."
+    ]
+  },
+  "pd-063": {
+    "reference": "def solve(df):\n    return df.sort_values([\"salary\", \"emp_id\"], ascending=[True, True]).head(2).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.sort_values([\"salary\", \"emp_id\"]).iloc[:2].reset_index(drop=True)\n",
+    "explanation": "Deterministic tie-breaking prevents flaky comparisons on tied salaries.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Not resetting index."
+    ]
+  },
+  "pd-064": {
+    "reference": "def solve(df):\n    out = df[[\"emp_id\", \"name\", \"salary\"]].copy()\n    out[\"sal_rank\"] = out[\"salary\"].rank(method=\"dense\", ascending=False).astype(int)\n    return out.sort_values([\"sal_rank\", \"emp_id\"]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    vals = sorted(df[\"salary\"].unique(), reverse=True)\n    rmap = {v: i + 1 for i, v in enumerate(vals)}\n    out = df[[\"emp_id\", \"name\", \"salary\"]].assign(sal_rank=df[\"salary\"].map(rmap))\n    return out.sort_values([\"sal_rank\", \"emp_id\"]).reset_index(drop=True)\n",
+    "explanation": "method=\"dense\" avoids gaps after ties (1, 1, 2 instead of 1, 1, 3).",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Using default method=\"average\" instead of \"dense\"."
+    ]
+  },
+  "pd-065": {
+    "reference": "def solve(df):\n    vals = sorted(df[\"salary\"].dropna().unique(), reverse=True)\n    return int(vals[1]) if len(vals) >= 2 else None\n",
+    "alternative": "def solve(df):\n    s = df[\"salary\"].drop_duplicates().sort_values(ascending=False).reset_index(drop=True)\n    return int(s.iloc[1]) if len(s) >= 2 else None\n",
+    "explanation": "Deduplicating before picking index 1 prevents ties at #1 from returning the top salary twice.",
+    "complexity": "Time O(n log n) · Space O(k)",
+    "commonMistakes": [
+      "Forgetting drop_duplicates() when two employees share the top salary!"
+    ]
+  },
+  "pd-066": {
+    "reference": "def solve(df):\n    mx = df.groupby(\"dept_id\")[\"salary\"].transform(\"max\")\n    return df[df[\"salary\"] == mx][[\"dept_id\", \"name\", \"salary\"]].sort_values([\"dept_id\", \"name\"]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    r = df.groupby(\"dept_id\")[\"salary\"].rank(method=\"dense\", ascending=False)\n    return df[r == 1][[\"dept_id\", \"name\", \"salary\"]].sort_values([\"dept_id\", \"name\"]).reset_index(drop=True)\n",
+    "explanation": "transform(\"max\") preserves all ties at the maximum cleanly.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Using idxmax() which drops tied top earners!"
+    ]
+  },
+  "pd-067": {
+    "reference": "def solve(df):\n    out = df.copy()\n    out[\"city_rank\"] = out.groupby(\"city\")[\"amount\"].rank(method=\"dense\", ascending=False).astype(int)\n    return out.sort_values([\"city\", \"city_rank\", \"order_id\"]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    out = df.assign(city_rank=df.groupby(\"city\")[\"amount\"].rank(method=\"dense\", ascending=False).astype(int))\n    return out.sort_values([\"city\", \"city_rank\", \"order_id\"]).reset_index(drop=True)\n",
+    "explanation": "groupby().rank() mirrors SQL DENSE_RANK() OVER (PARTITION BY city ORDER BY amount DESC).",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Ranking globally instead of within each city."
+    ]
+  },
+  "pd-068": {
+    "reference": "def solve(df):\n    out = df[[\"sku\", \"warehouse\"]].assign(shortage=(df[\"reorder_level\"] - df[\"stock\"]).clip(lower=0))\n    return out.sort_values([\"shortage\", \"sku\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    s = df[\"reorder_level\"] - df[\"stock\"]\n    out = df[[\"sku\", \"warehouse\"]].assign(shortage=s.where(s > 0, 0))\n    return out.sort_values([\"shortage\", \"sku\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "explanation": "clip(lower=0) clamps overstocked items cleanly to 0 shortage.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Leaving negative shortages instead of clamping at 0."
+    ]
+  },
+  "pd-069": {
+    "reference": "def solve(df):\n    out = df.sort_values([\"dept_id\", \"emp_id\"]).reset_index(drop=True)\n    out[\"dept_cum_salary\"] = out.groupby(\"dept_id\")[\"salary\"].cumsum()\n    return out\n",
+    "alternative": "def solve(df):\n    out = df.sort_values([\"dept_id\", \"emp_id\"]).reset_index(drop=True)\n    return out.assign(dept_cum_salary=out.groupby(\"dept_id\")[\"salary\"].cumsum())\n",
+    "explanation": "groupby().cumsum() calculates partitioned running totals cleanly.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Calling cumsum() globally instead of per dept_id."
+    ]
+  },
+  "pd-070": {
+    "reference": "def solve(df):\n    return df.assign(stock_value=df[\"stock\"] * df[\"unit_price\"]).sort_values([\"stock_value\", \"sku\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    out = df.copy()\n    out[\"stock_value\"] = out[\"stock\"] * out[\"unit_price\"]\n    return out.sort_values([\"stock_value\", \"sku\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "explanation": "Vectorized multiplication followed by multi-key sorting ranks inventory capital cleanly.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting tie-breaker sku ASC."
+    ]
+  },
+  "pd-071": {
+    "reference": "def solve(df):\n    dt = pd.to_datetime(df[\"order_date\"])\n    return df.assign(order_month=dt.dt.strftime(\"%Y-%m\"))\n",
+    "alternative": "def solve(df):\n    return df.assign(order_month=df[\"order_date\"].astype(str).str[:7])\n",
+    "explanation": "pd.to_datetime(...).dt.strftime(\"%Y-%m\") parses calendar dates cleanly.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting .dt accessor before strftime."
+    ]
+  },
+  "pd-072": {
+    "reference": "def solve(df):\n    diff = (pd.to_datetime(df[\"delivered_date\"]) - pd.to_datetime(df[\"promised_date\"])).dt.days\n    return df.assign(delay_days=diff.clip(lower=0).astype(int))\n",
+    "alternative": "def solve(df):\n    d = (pd.to_datetime(df[\"delivered_date\"]) - pd.to_datetime(df[\"promised_date\"])).dt.days\n    return df.assign(delay_days=d.where(d > 0, 0).astype(int))\n",
+    "explanation": "Subtracting datetime Series yields Timedelta; .dt.days extracts integer days.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to clip negative early deliveries to 0."
+    ]
+  },
+  "pd-073": {
+    "reference": "def solve(df):\n    tmp = df.assign(month=pd.to_datetime(df[\"order_date\"]).dt.strftime(\"%Y-%m\"))\n    return tmp.groupby(\"month\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"revenue\"}).sort_values(\"month\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    m = pd.to_datetime(df[\"order_date\"]).dt.to_period(\"M\").astype(str)\n    return df.assign(month=m).groupby(\"month\", as_index=False).agg(revenue=(\"amount\", \"sum\")).sort_values(\"month\").reset_index(drop=True)\n",
+    "explanation": "Period(\"M\") or strftime(\"%Y-%m\") produce chronological monthly buckets.",
+    "complexity": "Time O(n + m log m) · Space O(m)",
+    "commonMistakes": [
+      "Grouping by raw day instead of month."
+    ]
+  },
+  "pd-074": {
+    "reference": "def solve(df):\n    late = pd.to_datetime(df[\"delivered_date\"]) > pd.to_datetime(df[\"promised_date\"])\n    return df[late].sort_values(\"shipment_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[df[\"delivered_date\"] > df[\"promised_date\"]].sort_values(\"shipment_id\").reset_index(drop=True)\n",
+    "explanation": "Comparing parsed Timestamps stays accurate even across non-ISO date formats.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Using >= and flagging on-time shipments as late."
+    ]
+  },
+  "pd-075": {
+    "reference": "def solve(df):\n    ok = (pd.to_datetime(df[\"delivered_date\"]) <= pd.to_datetime(df[\"promised_date\"])).astype(float) * 100\n    return df.assign(on_time_pct=ok).groupby(\"carrier\", as_index=False)[\"on_time_pct\"].mean().round(2).sort_values(\"carrier\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    tmp = df.assign(ok=pd.to_datetime(df[\"delivered_date\"]) <= pd.to_datetime(df[\"promised_date\"]))\n    g = tmp.groupby(\"carrier\", as_index=False)[\"ok\"].mean().rename(columns={\"ok\": \"on_time_pct\"})\n    g[\"on_time_pct\"] = (g[\"on_time_pct\"] * 100).round(2)\n    return g.sort_values(\"carrier\").reset_index(drop=True)\n",
+    "explanation": "The mean of a boolean Series equals the exact fraction of True rows.",
+    "complexity": "Time O(n + c log c) · Space O(c)",
+    "commonMistakes": [
+      "Using strict < instead of <= for on-time delivery."
+    ]
+  },
+  "pd-076": {
+    "reference": "def solve(df):\n    return df.assign(weekday=pd.to_datetime(df[\"order_date\"]).dt.day_name())\n",
+    "alternative": "def solve(df):\n    return df.assign(weekday=pd.to_datetime(df[\"order_date\"]).dt.strftime(\"%A\"))\n",
+    "explanation": ".dt.day_name() extracts weekday names vectorially.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using .dt.weekday which returns integer 0–6 instead of name."
+    ]
+  },
+  "pd-077": {
+    "reference": "def solve(df):\n    tmp = df.assign(month=pd.to_datetime(df[\"order_date\"]).dt.strftime(\"%Y-%m\"))\n    g = tmp.groupby(\"month\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"revenue\"}).sort_values(\"month\").reset_index(drop=True)\n    g[\"mom_diff\"] = g[\"revenue\"].diff()\n    return g\n",
+    "alternative": "def solve(df):\n    tmp = df.assign(month=pd.to_datetime(df[\"order_date\"]).dt.strftime(\"%Y-%m\"))\n    g = tmp.groupby(\"month\", as_index=False).agg(revenue=(\"amount\", \"sum\")).sort_values(\"month\").reset_index(drop=True)\n    g[\"mom_diff\"] = g[\"revenue\"] - g[\"revenue\"].shift(1)\n    return g\n",
+    "explanation": "shift(1) / diff() align each month with the preceding period cleanly.",
+    "complexity": "Time O(n + m log m) · Space O(m)",
+    "commonMistakes": [
+      "Calling diff() before sorting chronologically."
+    ]
+  },
+  "pd-078": {
+    "reference": "def solve(df):\n    out = df.sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)\n    out[\"rolling_2_avg\"] = out[\"amount\"].rolling(2, min_periods=1).mean().round(2)\n    return out\n",
+    "alternative": "def solve(df):\n    out = df.sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)\n    return out.assign(rolling_2_avg=out[\"amount\"].rolling(window=2, min_periods=1).mean().round(2))\n",
+    "explanation": "min_periods=1 computes a valid average for the very first row instead of NaN.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Omitting min_periods=1 and leaving row 0 as NaN."
+    ]
+  },
+  "pd-079": {
+    "reference": "def solve(df):\n    out = df.sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)\n    out[\"days_since_prev\"] = pd.to_datetime(out[\"order_date\"]).diff().dt.days\n    return out\n",
+    "alternative": "def solve(df):\n    out = df.sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)\n    dt = pd.to_datetime(out[\"order_date\"])\n    out[\"days_since_prev\"] = (dt - dt.shift(1)).dt.days\n    return out\n",
+    "explanation": "diff().dt.days mirrors SQL LAG(order_date) cleanly.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting .dt.days and returning Timedelta objects."
+    ]
+  },
+  "pd-080": {
+    "reference": "def solve(df):\n    m = pd.to_datetime(df[\"order_date\"]).dt.month.isin([2, 4])\n    return df[m].sort_values(\"order_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    dt = pd.to_datetime(df[\"order_date\"])\n    return df[(dt.dt.month == 2) | (dt.dt.month == 4)].sort_values(\"order_id\").reset_index(drop=True)\n",
+    "explanation": "dt.month extracts the integer month (1–12) cleanly across years.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Comparing month as string \"02\" against integer 2."
+    ]
+  },
+  "pd-081": {
+    "reference": "def solve(df):\n    pt = df.pivot_table(index=\"city\", columns=\"category\", values=\"amount\", aggfunc=\"sum\", fill_value=0)\n    pt.columns.name = None\n    return pt.reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    pt = df.groupby([\"city\", \"category\"])[\"amount\"].sum().unstack(fill_value=0)\n    pt.columns.name = None\n    return pt.reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "pivot_table with fill_value=0 reshapes long transactions into a reporting matrix.",
+    "complexity": "Time O(n) · Space O(r * c)",
+    "commonMistakes": [
+      "Forgetting fill_value=0 and leaving NaN cells."
+    ]
+  },
+  "pd-082": {
+    "reference": "def solve(df):\n    ct = pd.crosstab(df[\"city\"], df[\"status\"])\n    ct.columns.name = None\n    return ct.reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    pt = df.pivot_table(index=\"city\", columns=\"status\", values=\"order_id\", aggfunc=\"count\", fill_value=0)\n    pt.columns.name = None\n    return pt.reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "pd.crosstab computes frequency contingency tables in one line.",
+    "complexity": "Time O(n) · Space O(r * c)",
+    "commonMistakes": [
+      "Returning a Series instead of DataFrame."
+    ]
+  },
+  "pd-083": {
+    "reference": "def solve(df):\n    return df.explode(\"tags\").rename(columns={\"tags\": \"tag\"}).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    rows = [{\"product_id\": r[\"product_id\"], \"name\": r[\"name\"], \"tag\": t} for _, r in df.iterrows() for t in r[\"tags\"]]\n    return pd.DataFrame(rows)\n",
+    "explanation": "explode() un-nests list columns cleanly while repeating parent attributes.",
+    "complexity": "Time O(total tags) · Space O(total tags)",
+    "commonMistakes": [
+      "Forgetting to rename \"tags\" to \"tag\"."
+    ]
+  },
+  "pd-084": {
+    "reference": "def solve(df):\n    m = df.melt(id_vars=[\"channel\", \"month\"], value_vars=[\"spend\", \"revenue\"], var_name=\"metric\", value_name=\"value\")\n    return m.sort_values([\"channel\", \"month\", \"metric\"]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    m = pd.melt(df, id_vars=[\"channel\", \"month\"], value_vars=[\"spend\", \"revenue\"], var_name=\"metric\", value_name=\"value\")\n    return m.sort_values([\"channel\", \"month\", \"metric\"]).reset_index(drop=True)\n",
+    "explanation": "melt() converts wide reporting sheets into tidy long-format tables.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Including leads/conversions inside value_vars accidentally."
+    ]
+  },
+  "pd-085": {
+    "reference": "def solve(df):\n    pt = df.pivot_table(index=\"channel\", columns=\"month\", values=\"revenue\", aggfunc=\"sum\", fill_value=0)\n    pt.columns.name = None\n    return pt.reset_index().sort_values(\"channel\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    pt = df.pivot(index=\"channel\", columns=\"month\", values=\"revenue\").fillna(0)\n    pt.columns.name = None\n    return pt.reset_index().sort_values(\"channel\").reset_index(drop=True)\n",
+    "explanation": "pivot_table handles missing channel-month pairs safely via fill_value=0.",
+    "complexity": "Time O(n) · Space O(r * c)",
+    "commonMistakes": [
+      "Leaving NaNs for channels absent in a month."
+    ]
+  },
+  "pd-086": {
+    "reference": "def solve(df):\n    s = df.explode(\"tags\")[\"tags\"].value_counts().reset_index()\n    s.columns = [\"tag\", \"count\"]\n    return s.sort_values([\"count\", \"tag\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    e = df.explode(\"tags\")\n    return e.groupby(\"tags\", as_index=False)[\"product_id\"].count().rename(columns={\"tags\": \"tag\", \"product_id\": \"count\"}).sort_values([\"count\", \"tag\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "explanation": "Chaining explode() with groupby/value_counts summarizes array attributes cleanly.",
+    "complexity": "Time O(n log n) · Space O(k)",
+    "commonMistakes": [
+      "Forgetting tie-breaker tag ASC."
+    ]
+  },
+  "pd-087": {
+    "reference": "def solve(df):\n    u = df.groupby([\"city\", \"status\"])[\"amount\"].sum().unstack(fill_value=0)\n    u.columns.name = None\n    return u.reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    p = df.pivot_table(index=\"city\", columns=\"status\", values=\"amount\", aggfunc=\"sum\", fill_value=0)\n    p.columns.name = None\n    return p.reset_index().sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "groupby().unstack() produces the same tidy matrix as pivot_table().",
+    "complexity": "Time O(n) · Space O(r * c)",
+    "commonMistakes": [
+      "Leaving NaNs in cells with no matching status."
+    ]
+  },
+  "pd-088": {
+    "reference": "def solve(df):\n    return df.groupby(\"warehouse\", as_index=False).agg(sku_count=(\"sku\", \"count\"), total_units=(\"stock\", \"sum\")).sort_values(\"warehouse\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df.groupby(\"warehouse\").agg(sku_count=(\"sku\", \"nunique\"), total_units=(\"stock\", \"sum\")).reset_index().sort_values(\"warehouse\").reset_index(drop=True)\n",
+    "explanation": "Compact warehouse-grain summary prepares inventory dashboards directly.",
+    "complexity": "Time O(n + w log w) · Space O(w)",
+    "commonMistakes": [
+      "Swapping sku_count and total_units column names."
+    ]
+  },
+  "pd-089": {
+    "reference": "def solve(df):\n    pt = df.pivot_table(index=\"channel\", columns=\"month\", values=\"spend\", aggfunc=\"sum\", fill_value=0)\n    s = pt.stack().reset_index(name=\"spend\")\n    return s.sort_values([\"channel\", \"month\"]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    pt = df.pivot_table(index=\"channel\", columns=\"month\", values=\"spend\", aggfunc=\"sum\", fill_value=0).reset_index()\n    m = pt.melt(id_vars=\"channel\", var_name=\"month\", value_name=\"spend\")\n    return m.sort_values([\"channel\", \"month\"]).reset_index(drop=True)\n",
+    "explanation": "stack() reverses unstack/pivot cleanly into long tidy form (including explicit 0 cells).",
+    "complexity": "Time O(r * c) · Space O(r * c)",
+    "commonMistakes": [
+      "Omitting zero-filled combinations from missing channel-months."
+    ]
+  },
+  "pd-090": {
+    "reference": "def solve(df):\n    return df[[\"product_id\", \"name\"]].assign(tag_count=df[\"tags\"].str.len()).sort_values(\"product_id\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[[\"product_id\", \"name\"]].assign(tag_count=df[\"tags\"].apply(len)).sort_values(\"product_id\").reset_index(drop=True)\n",
+    "explanation": ".str.len() works on Python list columns in Pandas as well as strings.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Calling len(df[\"tags\"]) which returns row count instead of per-list length."
+    ]
+  },
+  "pd-091": {
+    "reference": "def solve(df):\n    done = df[df[\"status\"] == \"completed\"]\n    g = done.groupby(\"city\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"net_revenue\"})\n    return g.sort_values([\"net_revenue\", \"city\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    return df[df[\"status\"] == \"completed\"].groupby(\"city\").agg(net_revenue=(\"amount\", \"sum\")).reset_index().sort_values([\"net_revenue\", \"city\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "explanation": "Excluding cancelled and returned orders reports true realized revenue.",
+    "complexity": "Time O(n log n) · Space O(c)",
+    "commonMistakes": [
+      "Including cancelled or returned orders in net revenue."
+    ]
+  },
+  "pd-092": {
+    "reference": "def solve(customers, orders):\n    done = orders[orders[\"status\"] == \"completed\"]\n    cnt = done.groupby(\"customer_id\", as_index=False)[\"order_id\"].count().rename(columns={\"order_id\": \"completed_orders\"})\n    cnt = cnt[cnt[\"completed_orders\"] >= 2]\n    return cnt.merge(customers[[\"customer_id\", \"name\"]], on=\"customer_id\").sort_values(\"customer_id\")[[\"customer_id\", \"name\", \"completed_orders\"]].reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    done = orders[orders[\"status\"] == \"completed\"]\n    m = customers[[\"customer_id\", \"name\"]].merge(done, on=\"customer_id\", how=\"inner\")\n    g = m.groupby([\"customer_id\", \"name\"], as_index=False)[\"order_id\"].count().rename(columns={\"order_id\": \"completed_orders\"})\n    return g[g[\"completed_orders\"] >= 2].sort_values(\"customer_id\").reset_index(drop=True)\n",
+    "explanation": "Repeat-buyer identification powers retention and loyalty cohorts.",
+    "complexity": "Time O(c + o) · Space O(c)",
+    "commonMistakes": [
+      "Counting cancelled orders toward repeat buyer status."
+    ]
+  },
+  "pd-093": {
+    "reference": "def solve(df):\n    low = df[df[\"stock\"] < df[\"reorder_level\"]].copy()\n    low[\"restock_cost\"] = (low[\"reorder_level\"] - low[\"stock\"]) * low[\"unit_price\"]\n    return low[[\"sku\", \"warehouse\", \"stock\", \"reorder_level\", \"restock_cost\"]].sort_values(\"restock_cost\", ascending=False).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    low = df[df[\"stock\"] < df[\"reorder_level\"]]\n    out = low[[\"sku\", \"warehouse\", \"stock\", \"reorder_level\"]].assign(restock_cost=(low[\"reorder_level\"] - low[\"stock\"]) * low[\"unit_price\"])\n    return out.sort_values(\"restock_cost\", ascending=False).reset_index(drop=True)\n",
+    "explanation": "Filtering strictly stock < reorder_level avoids triggering alerts on exact par levels.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Using <= instead of < for reorder trigger."
+    ]
+  },
+  "pd-094": {
+    "reference": "def solve(df):\n    g = df.groupby(\"channel\", as_index=False)[[\"spend\", \"revenue\"]].sum()\n    g[\"roas\"] = (g[\"revenue\"] / g[\"spend\"]).round(2)\n    return g.sort_values(\"roas\", ascending=False).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    g = df.groupby(\"channel\").agg(spend=(\"spend\", \"sum\"), revenue=(\"revenue\", \"sum\")).reset_index()\n    return g.assign(roas=(g[\"revenue\"] / g[\"spend\"]).round(2)).sort_values(\"roas\", ascending=False).reset_index(drop=True)\n",
+    "explanation": "Always compute ratios of sums (total revenue / total spend), not average of row ratios.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Averaging monthly ROAS instead of dividing summed revenue by summed spend."
+    ]
+  },
+  "pd-095": {
+    "reference": "def solve(df):\n    g = df.groupby(\"channel\", as_index=False)[[\"leads\", \"conversions\"]].sum()\n    g[\"conv_pct\"] = (g[\"conversions\"] / g[\"leads\"] * 100).round(2)\n    return g.sort_values(\"conv_pct\", ascending=False).reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    g = df.groupby(\"channel\").agg(leads=(\"leads\", \"sum\"), conversions=(\"conversions\", \"sum\")).reset_index()\n    return g.assign(conv_pct=(g[\"conversions\"] * 100.0 / g[\"leads\"]).round(2)).sort_values(\"conv_pct\", ascending=False).reset_index(drop=True)\n",
+    "explanation": "Weighted conversion rate prevents Simpson’s paradox across unequal campaign volumes.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Averaging row conversion rates directly."
+    ]
+  },
+  "pd-096": {
+    "reference": "def solve(df):\n    d = (pd.to_datetime(df[\"delivered_date\"]) - pd.to_datetime(df[\"promised_date\"])).dt.days\n    tmp = df.assign(is_late=(d > 0).astype(int), delay=d.clip(lower=0))\n    g = tmp.groupby(\"carrier\", as_index=False).agg(shipments=(\"shipment_id\", \"count\"), late_count=(\"is_late\", \"sum\"), avg_delay_days=(\"delay\", \"mean\"))\n    g[\"avg_delay_days\"] = g[\"avg_delay_days\"].round(2)\n    return g.sort_values(\"carrier\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    d = (pd.to_datetime(df[\"delivered_date\"]) - pd.to_datetime(df[\"promised_date\"])).dt.days\n    tmp = df.assign(is_late=d > 0, delay=d.clip(lower=0))\n    g = tmp.groupby(\"carrier\").agg(shipments=(\"shipment_id\", \"count\"), late_count=(\"is_late\", \"sum\"), avg_delay_days=(\"delay\", \"mean\")).reset_index()\n    g[\"avg_delay_days\"] = g[\"avg_delay_days\"].round(2)\n    return g.sort_values(\"carrier\").reset_index(drop=True)\n",
+    "explanation": "Combining shipment volume, late count, and clipped mean delay powers carrier SLA reviews.",
+    "complexity": "Time O(n + c log c) · Space O(c)",
+    "commonMistakes": [
+      "Not clipping early deliveries before averaging delay."
+    ]
+  },
+  "pd-097": {
+    "reference": "def solve(customers, orders):\n    done = orders[orders[\"status\"] == \"completed\"].merge(customers[[\"customer_id\", \"segment\"]], on=\"customer_id\")\n    g = done.groupby(\"segment\", as_index=False)[\"amount\"].sum().rename(columns={\"amount\": \"revenue\"})\n    g[\"share_pct\"] = (g[\"revenue\"] / g[\"revenue\"].sum() * 100).round(2)\n    return g.sort_values(\"segment\").reset_index(drop=True)\n",
+    "alternative": "def solve(customers, orders):\n    done = orders[orders[\"status\"] == \"completed\"]\n    m = pd.merge(done, customers[[\"customer_id\", \"segment\"]], on=\"customer_id\")\n    g = m.groupby(\"segment\").agg(revenue=(\"amount\", \"sum\")).reset_index()\n    g[\"share_pct\"] = (g[\"revenue\"] * 100.0 / g[\"revenue\"].sum()).round(2)\n    return g.sort_values(\"segment\").reset_index(drop=True)\n",
+    "explanation": "Joining segment dimensions onto completed orders enables executive revenue mix reporting.",
+    "complexity": "Time O(c + o) · Space O(s)",
+    "commonMistakes": [
+      "Forgetting to exclude cancelled/returned orders."
+    ]
+  },
+  "pd-098": {
+    "reference": "def solve(df):\n    amt = pd.to_numeric(df[\"amount\"].astype(\"string\").str.replace(\",\", \"\", regex=False), errors=\"coerce\")\n    raw = int(len(df))\n    uniq = int(df[\"id\"].nunique())\n    return {\"raw_rows\": raw, \"unique_ids\": uniq, \"null_amounts\": int(amt.isna().sum()), \"duplicate_rows\": int(df.duplicated(subset=[\"id\"]).sum())}\n",
+    "alternative": "def solve(df):\n    amt = pd.to_numeric(df[\"amount\"].replace({\",\": \"\"}, regex=True), errors=\"coerce\")\n    return {\"raw_rows\": int(df.shape[0]), \"unique_ids\": int(df[\"id\"].drop_duplicates().shape[0]), \"null_amounts\": int(amt.isnull().sum()), \"duplicate_rows\": int(len(df) - len(df.drop_duplicates(subset=[\"id\"])))}\n",
+    "explanation": "Auditing raw volume, uniqueness, and parse failures gates pipeline publishing.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Counting only Python None without coercing \"bad\"/\"N/A\"."
+    ]
+  },
+  "pd-099": {
+    "reference": "def solve(df):\n    g = df.groupby(\"city\", as_index=False)[\"temp_c\"].mean().rename(columns={\"temp_c\": \"avg_temp\"})\n    g[\"avg_temp\"] = g[\"avg_temp\"].round(2)\n    return g.sort_values(\"city\").reset_index(drop=True)\n",
+    "alternative": "def solve(df):\n    clean = df.dropna(subset=[\"temp_c\"])\n    g = clean.groupby(\"city\").agg(avg_temp=(\"temp_c\", \"mean\")).reset_index()\n    g[\"avg_temp\"] = g[\"avg_temp\"].round(2)\n    return g.sort_values(\"city\").reset_index(drop=True)\n",
+    "explanation": "Series.mean() ignores NaN by default, matching SQL AVG().",
+    "complexity": "Time O(n + c log c) · Space O(c)",
+    "commonMistakes": [
+      "Filling NaNs with 0 before averaging."
+    ]
+  },
+  "pd-100": {
+    "reference": "def solve(employees, departments):\n    m = employees.merge(departments, on=\"dept_id\", how=\"inner\")\n    g = m.groupby(\"dept_name\", as_index=False)[\"salary\"].sum().rename(columns={\"salary\": \"total_payroll\"})\n    g[\"payroll_pct\"] = (g[\"total_payroll\"] / g[\"total_payroll\"].sum() * 100).round(2)\n    return g.sort_values([\"total_payroll\", \"dept_name\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "alternative": "def solve(employees, departments):\n    g = employees.groupby(\"dept_id\", as_index=False)[\"salary\"].sum()\n    m = g.merge(departments, on=\"dept_id\").rename(columns={\"salary\": \"total_payroll\"})\n    m[\"payroll_pct\"] = (m[\"total_payroll\"] * 100.0 / m[\"total_payroll\"].sum()).round(2)\n    return m[[\"dept_name\", \"total_payroll\", \"payroll_pct\"]].sort_values([\"total_payroll\", \"dept_name\"], ascending=[False, True]).reset_index(drop=True)\n",
+    "explanation": "Combining merge, aggregation, share normalization, and ranked sorting captures core analytics engineering workflows.",
+    "complexity": "Time O(e + d) · Space O(d)",
+    "commonMistakes": [
+      "Forgetting tie-breaker dept_name ASC."
+    ]
+  }
+}

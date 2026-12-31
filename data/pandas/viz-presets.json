@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "bool-filter",
+    "label": "Boolean filter",
+    "concept": "Filter matching rows",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Original DataFrame",
+        "explanation": "Start with all 8 order records.",
+        "kind": "expr",
+        "expr": "df",
+        "highlightCols": [
+          "status"
+        ]
+      },
+      {
+        "title": "Evaluate condition",
+        "explanation": "Check which rows have status == \"completed\".",
+        "kind": "expr",
+        "expr": "df.assign(_match=df[\"status\"] == \"completed\")",
+        "highlightCols": [
+          "status",
+          "_match"
+        ]
+      },
+      {
+        "title": "Filtered DataFrame",
+        "explanation": "Keep only matching rows and reset index.",
+        "kind": "expr",
+        "expr": "df[df[\"status\"] == \"completed\"].reset_index(drop=True)",
+        "highlightCols": [
+          "status"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "col-select",
+    "label": "Column selection",
+    "concept": "Project subset of columns",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Original DataFrame",
+        "explanation": "All 7 columns present in input.",
+        "kind": "expr",
+        "expr": "df",
+        "highlightCols": []
+      },
+      {
+        "title": "Selected columns",
+        "explanation": "Keep only order_id, city, and amount.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]]",
+        "highlightCols": [
+          "order_id",
+          "city",
+          "amount"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sort",
+    "label": "Sorting",
+    "concept": "Order rows deterministically",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Unsorted orders",
+        "explanation": "Rows appear in arrival order.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]]",
+        "highlightCols": [
+          "amount"
+        ]
+      },
+      {
+        "title": "Sort amount DESC",
+        "explanation": "Order highest amount first, ties by order_id.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]].sort_values([\"amount\", \"order_id\"], ascending=[False, True]).reset_index(drop=True)",
+        "highlightCols": [
+          "amount"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fillna",
+    "label": "Fill missing",
+    "concept": "Impute NaN values cleanly",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "day",
+          "city",
+          "temp_c",
+          "sales"
+        ],
+        "rows": [
+          [
+            1,
+            "Hyderabad",
+            28.0,
+            100.0
+          ],
+          [
+            2,
+            "Hyderabad",
+            null,
+            150.0
+          ],
+          [
+            3,
+            "Hyderabad",
+            30.0,
+            null
+          ],
+          [
+            4,
+            "Delhi",
+            null,
+            200.0
+          ],
+          [
+            5,
+            "Delhi",
+            18.0,
+            null
+          ],
+          [
+            6,
+            "Delhi",
+            20.0,
+            250.0
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Missing values present",
+        "explanation": "Notice NaN entries inside sales and temp_c.",
+        "kind": "expr",
+        "expr": "df",
+        "highlightCols": [
+          "sales"
+        ]
+      },
+      {
+        "title": "Fill sales with 0",
+        "explanation": "Replace NaN strictly in sales without altering temp_c.",
+        "kind": "expr",
+        "expr": "df.assign(sales=df[\"sales\"].fillna(0.0))",
+        "highlightCols": [
+          "sales"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dedupe",
+    "label": "Deduplicate",
+    "concept": "Remove duplicate keys",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "id",
+          "name",
+          "city",
+          "amount",
+          "email"
+        ],
+        "rows": [
+          [
+            "T1",
+            "  asha rao ",
+            "hyd",
+            "1,200",
+            "asha@sozo.in"
+          ],
+          [
+            "T2",
+            "ROHAN  IYER",
+            "BLR",
+            "450.5",
+            "rohan@work.in"
+          ],
+          [
+            "T1",
+            "  asha rao ",
+            "hyd",
+            "1,200",
+            "asha@sozo.in"
+          ],
+          [
+            "T3",
+            "meera nair",
+            "Mumbai ",
+            "bad",
+            "bad-email"
+          ],
+          [
+            "T4",
+            "kabir das",
+            "pune",
+            null,
+            "kabir@sozo.in"
+          ],
+          [
+            "T5",
+            "diya sen",
+            "Chennai",
+            "3000",
+            "diya@mail.in"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Raw feed with duplicates",
+        "explanation": "Transaction T1 appears twice.",
+        "kind": "expr",
+        "expr": "df[[\"id\", \"name\", \"city\"]]",
+        "highlightCols": [
+          "id"
+        ]
+      },
+      {
+        "title": "Mark duplicates",
+        "explanation": "Flag repeat rows using duplicated(subset=[\"id\"]).",
+        "kind": "expr",
+        "expr": "df[[\"id\", \"name\", \"city\"]].assign(is_dup=df.duplicated(subset=[\"id\"], keep=\"first\"))",
+        "highlightCols": [
+          "id",
+          "is_dup"
+        ]
+      },
+      {
+        "title": "After drop_duplicates",
+        "explanation": "Retain only the first occurrence of each id.",
+        "kind": "expr",
+        "expr": "df[[\"id\", \"name\", \"city\"]].drop_duplicates(subset=[\"id\"], keep=\"first\").reset_index(drop=True)",
+        "highlightCols": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "groupby",
+    "label": "GroupBy sum",
+    "concept": "Aggregate by grouping key",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Original orders",
+        "explanation": "Individual transaction rows per city.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]]",
+        "highlightCols": [
+          "city",
+          "amount"
+        ]
+      },
+      {
+        "title": "Sort by group key",
+        "explanation": "Visually align records belonging to the same city.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]].sort_values(\"city\").reset_index(drop=True)",
+        "highlightCols": [
+          "city"
+        ]
+      },
+      {
+        "title": "Aggregate sum",
+        "explanation": "Collapse each city group into its total revenue.",
+        "kind": "expr",
+        "expr": "df.groupby(\"city\")[\"amount\"].sum().reset_index().sort_values(\"city\").reset_index(drop=True)",
+        "highlightCols": [
+          "city",
+          "amount"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merge",
+    "label": "Merge (join)",
+    "concept": "Combine two tables on key",
+    "inputs": {
+      "employees": {
+        "__df__": true,
+        "columns": [
+          "emp_id",
+          "name",
+          "dept_id",
+          "salary",
+          "city"
+        ],
+        "rows": [
+          [
+            101,
+            "Asha",
+            10,
+            95000,
+            "Hyderabad"
+          ],
+          [
+            102,
+            "Rohan",
+            20,
+            78000,
+            "Pune"
+          ],
+          [
+            103,
+            "Meera",
+            10,
+            112000,
+            "Bengaluru"
+          ],
+          [
+            104,
+            "Kabir",
+            30,
+            64000,
+            "Mumbai"
+          ],
+          [
+            105,
+            "Diya",
+            20,
+            82000,
+            "Pune"
+          ],
+          [
+            106,
+            "Arjun",
+            10,
+            112000,
+            "Hyderabad"
+          ],
+          [
+            107,
+            "Neha",
+            30,
+            71000,
+            "Chennai"
+          ]
+        ]
+      },
+      "departments": {
+        "__df__": true,
+        "columns": [
+          "dept_id",
+          "dept_name"
+        ],
+        "rows": [
+          [
+            10,
+            "Engineering"
+          ],
+          [
+            20,
+            "Finance"
+          ],
+          [
+            30,
+            "Sales"
+          ],
+          [
+            40,
+            "Operations"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Employees table",
+        "explanation": "Fact rows containing dept_id foreign key.",
+        "kind": "expr",
+        "expr": "employees",
+        "highlightCols": [
+          "dept_id"
+        ]
+      },
+      {
+        "title": "Departments table",
+        "explanation": "Dimension rows mapping dept_id to dept_name.",
+        "kind": "expr",
+        "expr": "departments",
+        "highlightCols": [
+          "dept_id",
+          "dept_name"
+        ]
+      },
+      {
+        "title": "Inner merge result",
+        "explanation": "Joined rows enriched with dept_name.",
+        "kind": "expr",
+        "expr": "employees.merge(departments, on=\"dept_id\", how=\"inner\")[[\"emp_id\", \"name\", \"dept_name\", \"salary\"]]",
+        "highlightCols": [
+          "dept_name"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rank",
+    "label": "Ranking",
+    "concept": "Dense rank within group",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "emp_id",
+          "name",
+          "dept_id",
+          "salary",
+          "city"
+        ],
+        "rows": [
+          [
+            101,
+            "Asha",
+            10,
+            95000,
+            "Hyderabad"
+          ],
+          [
+            102,
+            "Rohan",
+            20,
+            78000,
+            "Pune"
+          ],
+          [
+            103,
+            "Meera",
+            10,
+            112000,
+            "Bengaluru"
+          ],
+          [
+            104,
+            "Kabir",
+            30,
+            64000,
+            "Mumbai"
+          ],
+          [
+            105,
+            "Diya",
+            20,
+            82000,
+            "Pune"
+          ],
+          [
+            106,
+            "Arjun",
+            10,
+            112000,
+            "Hyderabad"
+          ],
+          [
+            107,
+            "Neha",
+            30,
+            71000,
+            "Chennai"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Raw salaries",
+        "explanation": "Notice tied top salary (112000) in dept 10.",
+        "kind": "expr",
+        "expr": "df[[\"emp_id\", \"dept_id\", \"name\", \"salary\"]]",
+        "highlightCols": [
+          "salary"
+        ]
+      },
+      {
+        "title": "Dense rank DESC",
+        "explanation": "Assign rank=1 to ties without skipping rank=2.",
+        "kind": "expr",
+        "expr": "df[[\"emp_id\", \"dept_id\", \"name\", \"salary\"]].assign(rank=df.groupby(\"dept_id\")[\"salary\"].rank(method=\"dense\", ascending=False).astype(int)).sort_values([\"dept_id\", \"rank\"]).reset_index(drop=True)",
+        "highlightCols": [
+          "rank"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "running-total",
+    "label": "Running total",
+    "concept": "Cumulative sum over order",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Chronological orders",
+        "explanation": "Sort by order_date and order_id first.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"order_date\", \"amount\"]].sort_values([\"order_date\", \"order_id\"]).reset_index(drop=True)",
+        "highlightCols": [
+          "order_date",
+          "amount"
+        ]
+      },
+      {
+        "title": "After cumsum()",
+        "explanation": "Each row accumulates all prior order amounts.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"order_date\", \"amount\"]].sort_values([\"order_date\", \"order_id\"]).assign(running_total=lambda x: x[\"amount\"].cumsum()).reset_index(drop=True)",
+        "highlightCols": [
+          "running_total"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pivot",
+    "label": "Pivot table",
+    "concept": "Reshape long to matrix",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Long transaction rows",
+        "explanation": "Each row holds one city-category order.",
+        "kind": "expr",
+        "expr": "df[[\"city\", \"category\", \"amount\"]]",
+        "highlightCols": [
+          "city",
+          "category"
+        ]
+      },
+      {
+        "title": "Pivoted matrix",
+        "explanation": "Categories become columns with summed amounts (fill 0).",
+        "kind": "expr",
+        "expr": "df.pivot_table(index=\"city\", columns=\"category\", values=\"amount\", aggfunc=\"sum\", fill_value=0).rename_axis(columns=None).reset_index()",
+        "highlightCols": [
+          "city"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "explode",
+    "label": "Explode list",
+    "concept": "Flatten list cells to rows",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "product_id",
+          "name",
+          "tags"
+        ],
+        "rows": [
+          [
+            "P1",
+            "Earbuds",
+            [
+              "audio",
+              "wireless"
+            ]
+          ],
+          [
+            "P2",
+            "Mouse",
+            [
+              "tech",
+              "office"
+            ]
+          ],
+          [
+            "P3",
+            "Speaker",
+            [
+              "audio"
+            ]
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Nested tag lists",
+        "explanation": "Each product stores a list of tags in one cell.",
+        "kind": "expr",
+        "expr": "df",
+        "highlightCols": [
+          "tags"
+        ]
+      },
+      {
+        "title": "Exploded rows",
+        "explanation": "Each tag expands into its own row.",
+        "kind": "expr",
+        "expr": "df.explode(\"tags\").rename(columns={\"tags\": \"tag\"}).reset_index(drop=True)",
+        "highlightCols": [
+          "tag"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calc-col",
+    "label": "Calculated column",
+    "concept": "Vectorized derived metric",
+    "inputs": {
+      "df": {
+        "__df__": true,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "city",
+          "category",
+          "amount",
+          "status",
+          "order_date"
+        ],
+        "rows": [
+          [
+            "O101",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            12000,
+            "completed",
+            "2026-01-05"
+          ],
+          [
+            "O102",
+            "C2",
+            "Bengaluru",
+            "Fashion",
+            2500,
+            "completed",
+            "2026-01-12"
+          ],
+          [
+            "O103",
+            "C1",
+            "Hyderabad",
+            "Electronics",
+            8000,
+            "cancelled",
+            "2026-01-18"
+          ],
+          [
+            "O104",
+            "C3",
+            "Mumbai",
+            "Home",
+            4500,
+            "completed",
+            "2026-02-02"
+          ],
+          [
+            "O105",
+            "C4",
+            "Pune",
+            "Fashion",
+            3200,
+            "completed",
+            "2026-02-14"
+          ],
+          [
+            "O106",
+            "C2",
+            "Bengaluru",
+            "Electronics",
+            15000,
+            "completed",
+            "2026-02-20"
+          ],
+          [
+            "O107",
+            "C5",
+            "Chennai",
+            "Home",
+            6000,
+            "completed",
+            "2026-03-04"
+          ],
+          [
+            "O108",
+            "C3",
+            "Mumbai",
+            "Fashion",
+            1800,
+            "returned",
+            "2026-03-11"
+          ]
+        ]
+      }
+    },
+    "stages": [
+      {
+        "title": "Input orders",
+        "explanation": "Base order amount column.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]]",
+        "highlightCols": [
+          "amount"
+        ]
+      },
+      {
+        "title": "Add 18% GST column",
+        "explanation": "Multiply amount * 1.18 vectorized across all rows.",
+        "kind": "expr",
+        "expr": "df[[\"order_id\", \"city\", \"amount\"]].assign(amount_with_gst=(df[\"amount\"] * 1.18).round(2))",
+        "highlightCols": [
+          "amount_with_gst"
+        ]
+      }
+    ]
+  }
+]
