@@ -1326,6 +1326,241 @@ def _viz_pandas_steps(payload_json):
         except Exception as ex:
             return json.dumps({"ok": False, "error": str(ex)})
     return json.dumps({"ok": True, "steps": out_steps})
+
+import ast as _pd_ast
+
+def _classify_pd_op(src):
+    low = src.lower()
+    ops = []
+    if ".merge(" in low or "pd.merge(" in low: ops.append("merge")
+    if ".groupby(" in low: ops.append("groupby")
+    if ".explode(" in low: ops.append("explode")
+    if ".fillna(" in low or ".dropna(" in low or ".isna(" in low: ops.append("missing")
+    if ".sort_values(" in low or ".sort_index(" in low: ops.append("sort")
+    if "[" in src and ("==" in src or ">" in src or "<" in src or ".isin(" in src or ".query(" in src or ".loc[" in src):
+        ops.append("filter")
+    if "=" in src and not src.strip().startswith("return"):
+        ops.append("assign")
+    if src.count(".") >= 2:
+        ops.append("chain")
+    if src.strip().startswith("return"):
+        ops.append("return")
+    return ops or ["transform"]
+
+def _df_meta_summary(val):
+    if isinstance(val, pd.DataFrame):
+        return {
+            "shape": [int(val.shape[0]), int(val.shape[1])],
+            "cols": [str(c) for c in val.columns.tolist()],
+            "nulls": int(val.isna().sum().sum()),
+            "dups": int(val.duplicated().sum()) if len(val) > 0 else 0,
+        }
+    if isinstance(val, pd.Series):
+        return {
+            "shape": [int(val.shape[0]), 1],
+            "cols": [str(val.name if val.name is not None else "value")],
+            "nulls": int(val.isna().sum()),
+            "dups": int(val.duplicated().sum()) if len(val) > 0 else 0,
+        }
+    return None
+
+def _viz_pandas_user_code(payload_json):
+    payload = json.loads(payload_json)
+    user_code = str(payload.get("code") or "")
+    fn_name = str(payload.get("functionName") or "").strip()
+    inputs_spec = payload.get("inputs") or {}
+    MAX_STEPS = 25
+
+    if not user_code.strip():
+        return json.dumps({"ok": False, "error": "Write Pandas code first before visualizing.", "unsupportedConstructs": []})
+
+    try:
+        tree = _pd_ast.parse(user_code, filename="user_pandas.py")
+    except SyntaxError as se:
+        return json.dumps({"ok": False, "error": f"SyntaxError on line {se.lineno}: {se.msg}", "unsupportedConstructs": []})
+
+    target_fn = None
+    for node in tree.body:
+        if isinstance(node, _pd_ast.FunctionDef) and node.name == fn_name:
+            target_fn = node
+            break
+    if target_fn is None:
+        return json.dumps({
+            "ok": False,
+            "error": f"Could not find function '{fn_name}' in your editor.",
+            "unsupportedConstructs": ["missing-target-function"],
+        })
+
+    # Inspect unsupported constructs inside the function body honestly (never silently fake!)
+    unsupported = []
+    for node in _pd_ast.walk(target_fn):
+        if isinstance(node, (_pd_ast.AsyncFunctionDef, _pd_ast.ClassDef)):
+            unsupported.append(type(node).__name__)
+        elif isinstance(node, _pd_ast.While):
+            unsupported.append("while-loop")
+        elif isinstance(node, _pd_ast.Try):
+            unsupported.append("try/except")
+        elif isinstance(node, _pd_ast.FunctionDef) and node is not target_fn:
+            unsupported.append("nested-function")
+        elif isinstance(node, _pd_ast.Call) and isinstance(node.func, _pd_ast.Name) and node.func.id in ("eval", "exec", "open"):
+            unsupported.append(node.func.id)
+    if unsupported:
+        uniq = sorted(set(unsupported))
+        return json.dumps({
+            "ok": False,
+            "error": f"Learner-code visualization does not instrument: {', '.join(uniq)}. Try Run/Check for actual results or switch to Guided examples.",
+            "unsupportedConstructs": uniq,
+        })
+
+    src_lines = user_code.splitlines()
+    out_steps = []
+    truncated = [False]
+    last_meta = [None]
+
+    def _record_step(title, explanation, code_snippet, val, op_tags, lineno):
+        if len(out_steps) >= MAX_STEPS:
+            truncated[0] = True
+            return val
+        if not isinstance(val, (pd.DataFrame, pd.Series)):
+            return val
+        meta = _df_meta_summary(val)
+        prev_m = last_meta[0]
+        deltas = None
+        highlight_cols = []
+        if meta and prev_m:
+            cols_added = [c for c in meta["cols"] if c not in prev_m["cols"]]
+            cols_removed = [c for c in prev_m["cols"] if c not in meta["cols"]]
+            deltas = {
+                "rowsDelta": meta["shape"][0] - prev_m["shape"][0],
+                "colsAdded": cols_added,
+                "colsRemoved": cols_removed,
+                "nullsDelta": meta["nulls"] - prev_m["nulls"],
+                "dupCount": meta["dups"],
+            }
+            highlight_cols = cols_added[:6]
+        last_meta[0] = meta
+        out_steps.append({
+            "title": title,
+            "explanation": explanation,
+            "code": code_snippet,
+            "line": lineno,
+            "ops": op_tags,
+            "highlightCols": highlight_cols,
+            "deltas": deltas,
+            "preview": _df_to_preview(val.copy(), title),
+        })
+        return val
+
+    # Build fresh deep-copied inputs & record initial Input step(s)
+    args_kwargs = {}
+    for k, v in inputs_spec.items():
+        df_copy = _build_df_from_spec(v).copy(deep=True)
+        args_kwargs[k] = df_copy
+        _record_step(
+            f"Input: {k}",
+            f"Fresh copy of input dataset '{k}' ({df_copy.shape[0]} rows × {df_copy.shape[1]} cols).",
+            f"{k}  # input DataFrame",
+            df_copy,
+            ["input"],
+            target_fn.lineno,
+        )
+
+    # AST-instrument top-level statements inside target_fn (single execution — NO double eval!)
+    new_body = []
+    for stmt in target_fn.body:
+        ln = getattr(stmt, "lineno", target_fn.lineno)
+        end_ln = getattr(stmt, "end_lineno", ln)
+        snippet = "\n".join(src_lines[ln - 1:end_ln]).strip()
+        ops = _classify_pd_op(snippet)
+        new_body.append(stmt)
+        if isinstance(stmt, _pd_ast.Assign) and len(stmt.targets) == 1:
+            tgt = stmt.targets[0]
+            if isinstance(tgt, _pd_ast.Name):
+                tname = tgt.id
+                rec_stmt = _pd_ast.Expr(
+                    value=_pd_ast.Call(
+                        func=_pd_ast.Name(id="_sozo_pd_rec", ctx=_pd_ast.Load()),
+                        args=[
+                            _pd_ast.Constant(value=f"Assign {tname}"),
+                            _pd_ast.Constant(value=f"Updated '{tname}' via {', '.join(ops)}."),
+                            _pd_ast.Constant(value=snippet[:240]),
+                            _pd_ast.Name(id=tname, ctx=_pd_ast.Load()),
+                            _pd_ast.List(elts=[_pd_ast.Constant(value=o) for o in ops], ctx=_pd_ast.Load()),
+                            _pd_ast.Constant(value=ln),
+                        ],
+                        keywords=[],
+                    )
+                )
+                new_body.append(rec_stmt)
+            elif isinstance(tgt, _pd_ast.Subscript) and isinstance(tgt.value, _pd_ast.Name):
+                tname = tgt.value.id
+                rec_stmt = _pd_ast.Expr(
+                    value=_pd_ast.Call(
+                        func=_pd_ast.Name(id="_sozo_pd_rec", ctx=_pd_ast.Load()),
+                        args=[
+                            _pd_ast.Constant(value=f"Update column on {tname}"),
+                            _pd_ast.Constant(value=f"Column mutation on '{tname}' (line {ln})."),
+                            _pd_ast.Constant(value=snippet[:240]),
+                            _pd_ast.Name(id=tname, ctx=_pd_ast.Load()),
+                            _pd_ast.List(elts=[_pd_ast.Constant(value="assign")], ctx=_pd_ast.Load()),
+                            _pd_ast.Constant(value=ln),
+                        ],
+                        keywords=[],
+                    )
+                )
+                new_body.append(rec_stmt)
+        elif isinstance(stmt, _pd_ast.Return) and stmt.value is not None:
+            # Wrap return value ONCE in _sozo_pd_rec(ret) so expression is evaluated strictly once!
+            new_body.pop()
+            wrapped = _pd_ast.Return(
+                value=_pd_ast.Call(
+                    func=_pd_ast.Name(id="_sozo_pd_rec", ctx=_pd_ast.Load()),
+                    args=[
+                        _pd_ast.Constant(value="Return result"),
+                        _pd_ast.Constant(value=f"Final returned object (line {ln})."),
+                        _pd_ast.Constant(value=snippet[:240]),
+                        stmt.value,
+                        _pd_ast.List(elts=[_pd_ast.Constant(value=o) for o in ops], ctx=_pd_ast.Load()),
+                        _pd_ast.Constant(value=ln),
+                    ],
+                    keywords=[],
+                )
+            )
+            new_body.append(wrapped)
+
+    target_fn.body = new_body
+    _pd_ast.fix_missing_locations(tree)
+
+    ns = {"pd": pd, "np": np, "_sozo_pd_rec": _record_step}
+    stdout_buf = _CappedStream(_MAX_STDOUT)
+    old_stdout = sys.stdout
+    sys.stdout = stdout_buf
+    try:
+        compiled = compile(tree, "user_pandas.py", "exec")
+        exec(compiled, ns)
+        fn = ns.get(fn_name)
+        if not callable(fn):
+            return json.dumps({"ok": False, "error": f"'{fn_name}' is not callable.", "unsupportedConstructs": []})
+        final_val = fn(**args_kwargs)
+        # If no explicit Return captured final frame, record it
+        if isinstance(final_val, (pd.DataFrame, pd.Series)) and (not out_steps or out_steps[-1]["title"] != "Return result"):
+            _record_step("Return result", "Final output returned by your function.", "return", final_val, ["return"], target_fn.lineno)
+        return json.dumps({
+            "ok": True,
+            "mode": "user_ast",
+            "steps": out_steps,
+            "truncated": truncated[0],
+            "supportedOps": sorted({o for s in out_steps for o in s.get("ops", [])}),
+            "stdout": stdout_buf.getvalue(),
+        })
+    except Exception as ex:
+        return json.dumps({
+            "ok": False,
+            "error": "".join(traceback.format_exception_only(type(ex), ex)).strip(),
+            "unsupportedConstructs": [],
+        })
+    finally:
+        sys.stdout = old_stdout
 `;
 
 self.onmessage = async function (event) {
@@ -1437,12 +1672,12 @@ self.onmessage = async function (event) {
     return;
   }
 
-  if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz' || msg.type === 'program_eval' || msg.type === 'program_trace') {
+  if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz' || msg.type === 'pandas_viz_user' || msg.type === 'program_eval' || msg.type === 'program_trace') {
     if (!pyodide) {
       self.postMessage({ id: msg.id, type: msg.type, ok: false, error: 'Pyodide runtime not initialized.' });
       return;
     }
-    if ((msg.type === 'pandas_eval' || msg.type === 'pandas_viz') && !pandasReady) {
+    if ((msg.type === 'pandas_eval' || msg.type === 'pandas_viz' || msg.type === 'pandas_viz_user') && !pandasReady) {
       self.postMessage({ id: msg.id, type: msg.type, ok: false, error: 'Pandas runtime is not loaded yet.' });
       return;
     }
@@ -1454,6 +1689,7 @@ self.onmessage = async function (event) {
         trace: '_trace_code(_sozo_payload_json)',
         pandas_eval: '_run_pandas_suite(_sozo_payload_json)',
         pandas_viz: '_viz_pandas_steps(_sozo_payload_json)',
+        pandas_viz_user: '_viz_pandas_user_code(_sozo_payload_json)',
         program_eval: '_run_program_suite(_sozo_payload_json)',
         program_trace: '_trace_program(_sozo_payload_json)',
       };

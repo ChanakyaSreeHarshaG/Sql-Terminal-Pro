@@ -272,6 +272,33 @@ export class PythonSandboxClient {
     });
   }
 
+  async visualizePandasUserCode(params: {
+    code: string;
+    functionName: string;
+    inputs: Record<string, unknown>;
+    timeoutMs?: number;
+  }): Promise<Record<string, unknown>> {
+    if (!this.iframe?.contentWindow) return { ok: false, error: 'Pandas sandbox is unavailable.' };
+    const id = this.seq++;
+    return new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage(
+        {
+          protocol: PROTOCOL,
+          type: 'pandas_viz_user',
+          id,
+          timeoutMs: params.timeoutMs ?? 10000,
+          payload: {
+            code: params.code,
+            functionName: params.functionName,
+            inputs: params.inputs,
+          },
+        },
+        '*'
+      );
+    });
+  }
+
   async evaluate(params: {
     code: string;
     functionName: string;

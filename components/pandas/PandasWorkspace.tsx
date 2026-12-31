@@ -677,6 +677,9 @@ export default function PandasWorkspace({
         open={vizOpen}
         clientRef={clientRef}
         initialPresetId={question.vizPresetId}
+        userCode={code}
+        userFunctionName={question.function}
+        userInputs={question.primaryInputs}
         onClose={() => setVizOpen(false)}
       />
 
