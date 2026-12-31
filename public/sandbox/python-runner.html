@@ -183,7 +183,7 @@
       return;
     }
 
-    if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz' || msg.type === 'program_eval' || msg.type === 'program_trace') {
+    if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz' || msg.type === 'pandas_viz_user' || msg.type === 'program_eval' || msg.type === 'program_trace') {
       if (!msg.payload || typeof msg.payload.code !== 'string' && msg.type !== 'pandas_viz') {
         reply({ id: msg.id, type: msg.type, ok: false, error: 'Invalid submission payload.' });
         return;
