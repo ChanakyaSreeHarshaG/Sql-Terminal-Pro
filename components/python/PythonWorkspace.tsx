@@ -770,7 +770,7 @@ export default function PythonWorkspace({
                   type="button"
                   disabled={isRunning || runtimeState !== 'ready'}
                   onClick={() => void runEval('run')}
-                  aria-label="Run Python"
+                  aria-label={isRunning ? 'Running Python' : runtimeState === 'loading' ? 'Loading Python…' : 'Run Python'}
                   title="Run visible examples only (Ctrl+Enter)"
                   className="inline-flex h-[32px] md:h-[30px] items-center gap-1.5 rounded-[5px] px-3 text-[13px] font-semibold disabled:opacity-50 cursor-pointer"
                   style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}

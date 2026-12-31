@@ -520,7 +520,7 @@ export default function PandasWorkspace({
                   <Check className="h-3.5 w-3.5" />
                   <span>Check</span>
                 </button>
-                <button type="button" disabled={isRunning || runtimeState !== 'ready'} onClick={() => void runEval('run')} aria-label="Run Pandas" className="inline-flex h-[30px] items-center gap-1 rounded-[5px] px-3 text-[12.5px] font-semibold disabled:opacity-45 cursor-pointer" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
+                <button type="button" disabled={isRunning || runtimeState !== 'ready'} onClick={() => void runEval('run')} aria-label={isRunning ? 'Running Pandas' : runtimeState === 'loading' ? 'Loading Pandas…' : 'Run Pandas'} className="inline-flex h-[30px] items-center gap-1 rounded-[5px] px-3 text-[12.5px] font-semibold disabled:opacity-45 cursor-pointer" style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}>
                   <Play className="h-3 w-3 fill-current" />
                   <span>{isRunning ? 'Running' : runtimeState === 'loading' ? 'Loading…' : 'Run'}</span>
                 </button>
