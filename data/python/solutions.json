@@ -1334,5 +1334,1217 @@
       "Comparing temperature strings instead of floats",
       "Crashing with ValueError on missing city"
     ]
+  },
+  "py-i-001": {
+    "reference": "def lcp(words):\n    if not words: return ''\n    pref = words[0]\n    for w in words[1:]:\n        while not w.startswith(pref):\n            pref = pref[:-1]\n            if not pref: return ''\n    return pref\n",
+    "alternative": "def lcp(words):\n    if not words: return ''\n    out = []\n    for chars in zip(*words):\n        if len(set(chars)) == 1: out.append(chars[0])\n        else: break\n    return ''.join(out)\n",
+    "explanation": "Horizontal shrinking (or vertical zip(*words)) guarantees stopping at the first mismatch.",
+    "complexity": "Time O(S), Space O(1)",
+    "timeComplexity": "O(S)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Crashing on empty input"
+    ]
+  },
+  "py-i-002": {
+    "reference": "def is_isomorphic(s, t):\n    if len(s) != len(t): return False\n    m1, m2 = {}, {}\n    for a, b in zip(s, t):\n        if (a in m1 and m1[a] != b) or (b in m2 and m2[b] != a): return False\n        m1[a], m2[b] = b, a\n    return True\n",
+    "alternative": "def is_isomorphic(s, t):\n    return len(s) == len(t) and len(set(zip(s, t))) == len(set(s)) == len(set(t))\n",
+    "explanation": "Bidirectional maps enforce a strict one-to-one bijection between characters.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Mapping only s -> t"
+    ]
+  },
+  "py-i-003": {
+    "reference": "def is_rotation(a, b):\n    return len(a) == len(b) and b in (a + a)\n",
+    "alternative": "def is_rotation(a, b):\n    if len(a) != len(b): return False\n    return any(a[i:] + a[:i] == b for i in range(max(1, len(a))))\n",
+    "explanation": "Concatenating a with itself contains every possible cyclic shift as a contiguous slice.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Skipping len(a) == len(b) check"
+    ]
+  },
+  "py-i-004": {
+    "reference": "def compress_str(s):\n    if not s: return ''\n    out, prev, cnt = [], s[0], 1\n    for c in s[1:]:\n        if c == prev: cnt += 1\n        else: out.append(f'{prev}{cnt}'); prev, cnt = c, 1\n    out.append(f'{prev}{cnt}')\n    comp = ''.join(out)\n    return comp if len(comp) < len(s) else s\n",
+    "alternative": "def compress_str(s):\n    import itertools\n    comp = ''.join(f'{k}{len(list(g))}' for k, g in itertools.groupby(s))\n    return comp if len(comp) < len(s) else s\n",
+    "explanation": "Checking strict length improvement prevents expanding short strings.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning compressed even when same length"
+    ]
+  },
+  "py-i-005": {
+    "reference": "def simplify_path(path):\n    st = []\n    for part in path.split('/'):\n        if not part or part == '.': continue\n        if part == '..':\n            if st: st.pop()\n        else: st.append(part)\n    return '/' + '/'.join(st)\n",
+    "alternative": "def simplify_path(path):\n    stack = []\n    for tok in path.split('/'):\n        if tok == '..': stack = stack[:-1]\n        elif tok and tok != '.': stack.append(tok)\n    return '/' + '/'.join(stack)\n",
+    "explanation": "A directory stack resolves parent traversals cleanly and formats canonical output.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Not popping on '..'",
+      "Trailing slash"
+    ]
+  },
+  "py-i-006": {
+    "reference": "def compare_versions(v1, v2):\n    a = [int(x) for x in v1.split('.')]\n    b = [int(x) for x in v2.split('.')]\n    n = max(len(a), len(b))\n    a += [0] * (n - len(a)); b += [0] * (n - len(b))\n    return -1 if a < b else (1 if a > b else 0)\n",
+    "alternative": "def compare_versions(v1, v2):\n    from itertools import zip_longest\n    for x, y in zip_longest(v1.split('.'), v2.split('.'), fillvalue='0'):\n        ix, iy = int(x), int(y)\n        if ix != iy: return -1 if ix < iy else 1\n    return 0\n",
+    "explanation": "Numeric padding handles leading zeros ('01') and mismatched depths ('1.0' == '1.0.0').",
+    "complexity": "Time O(n+m), Space O(n+m)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Comparing strings lexicographically ('1.10' < '1.2')"
+    ]
+  },
+  "py-i-007": {
+    "reference": "def rev_words_case(text):\n    out = []\n    for w in text.split(' '):\n        r = w[::-1].lower()\n        out.append(''.join(ch.upper() if orig.isupper() else ch for orig, ch in zip(w, r)))\n    return ' '.join(out)\n",
+    "alternative": "def rev_words_case(text):\n    def fix(w):\n        chars = list(w.lower()[::-1])\n        return ''.join(c.upper() if w[i].isupper() else c for i, c in enumerate(chars))\n    return ' '.join(fix(w) for w in text.split(' '))\n",
+    "explanation": "Separating character reversal from position case-masking handles mixed casing cleanly.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Losing original uppercase positions"
+    ]
+  },
+  "py-i-008": {
+    "reference": "def is_anagram(s, t):\n    from collections import Counter\n    return len(s) == len(t) and Counter(s) == Counter(t)\n",
+    "alternative": "def is_anagram(s, t):\n    return sorted(s) == sorted(t)\n",
+    "explanation": "Counter equality verifies identical multiplicities in linear time.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Comparing set(s) == set(t)"
+    ]
+  },
+  "py-i-009": {
+    "reference": "def majority_elem(nums):\n    cand = count = 0\n    for n in nums:\n        if count == 0: cand = n\n        count += 1 if n == cand else -1\n    return cand\n",
+    "alternative": "def majority_elem(nums):\n    from collections import Counter\n    return Counter(nums).most_common(1)[0][0]\n",
+    "explanation": "Boyer-Moore voting achieves linear time and constant extra space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning middle element without sorting"
+    ]
+  },
+  "py-i-010": {
+    "reference": "def can_construct(note, magazine):\n    from collections import Counter\n    need, have = Counter(note), Counter(magazine)\n    return all(have[c] >= cnt for c, cnt in need.items())\n",
+    "alternative": "def can_construct(note, magazine):\n    have = {}\n    for ch in magazine: have[ch] = have.get(ch, 0) + 1\n    for ch in note:\n        if have.get(ch, 0) == 0: return False\n        have[ch] -= 1\n    return True\n",
+    "explanation": "Comparing Counter frequencies ensures repeated characters cannot be reused.",
+    "complexity": "Time O(n+m), Space O(k)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Checking `ch in magazine` without counting"
+    ]
+  },
+  "py-i-011": {
+    "reference": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n    return sorted([sorted(g) for g in groups.values()], key=lambda g: g[0])\n",
+    "alternative": "def group_anagrams(words):\n    from collections import defaultdict\n    g = defaultdict(list)\n    for w in words:\n        g[''.join(sorted(w))].append(w)\n    res = [sorted(v) for v in g.values()]\n    res.sort(key=lambda x: x[0])\n    return res\n",
+    "explanation": "Sorting characters maps every anagram to the exact same hashable key.",
+    "complexity": "Time O(n\u00b7k log k), Space O(n\u00b7k)",
+    "timeComplexity": "O(n\u00b7k log k)",
+    "spaceComplexity": "O(n\u00b7k)",
+    "commonMistakes": [
+      "Not grouping or not sorting output deterministically"
+    ]
+  },
+  "py-i-012": {
+    "reference": "def top_k_freq(nums, k):\n    from collections import Counter\n    cnt = Counter(nums)\n    return [v for v, _ in sorted(cnt.items(), key=lambda p: (-p[1], p[0]))[:k]]\n",
+    "alternative": "def top_k_freq(nums, k):\n    freq = {}\n    for x in nums: freq[x] = freq.get(x, 0) + 1\n    return sorted(freq.keys(), key=lambda x: (-freq[x], x))[:k]\n",
+    "explanation": "Tuple key (-freq, val) handles both ranking and deterministic tie-breaking.",
+    "complexity": "Time O(n + u log u), Space O(u)",
+    "timeComplexity": "O(n + u log u)",
+    "spaceComplexity": "O(u)",
+    "commonMistakes": [
+      "Sorting by value instead of frequency"
+    ]
+  },
+  "py-i-013": {
+    "reference": "def freq_sort(s):\n    from collections import Counter\n    cnt = Counter(s)\n    return ''.join(ch * f for ch, f in sorted(cnt.items(), key=lambda p: (-p[1], p[0])))\n",
+    "alternative": "def freq_sort(s):\n    d = {}\n    for ch in s: d[ch] = d.get(ch, 0) + 1\n    return ''.join(sorted(s, key=lambda c: (-d[c], c)))\n",
+    "explanation": "Grouping identical characters together by (-count, char) makes output unique and deterministic.",
+    "complexity": "Time O(n + k log k), Space O(n)",
+    "timeComplexity": "O(n + k log k)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting deterministic tie-breaker"
+    ]
+  },
+  "py-i-014": {
+    "reference": "def min_changes_eq(nums):\n    from collections import Counter\n    if not nums: return 0\n    return len(nums) - max(Counter(nums).values())\n",
+    "alternative": "def min_changes_eq(nums):\n    if not nums: return 0\n    freq = {}\n    for x in nums: freq[x] = freq.get(x, 0) + 1\n    return len(nums) - max(freq.values())\n",
+    "explanation": "Maximizing the untouched frequency directly minimizes the required edits.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Returning distinct count - 1 instead of len - max_freq"
+    ]
+  },
+  "py-i-015": {
+    "reference": "def two_sum_idx(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen: return [seen[need], i]\n        seen[x] = i\n    return []\n",
+    "alternative": "def two_sum_idx(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target: return [i, j]\n    return []\n",
+    "explanation": "Single-pass complement lookup finds the first valid pair without self-pairing.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using the same index twice (e.g. [3] with target 6)"
+    ]
+  },
+  "py-i-016": {
+    "reference": "def dup_within_k(nums, k):\n    last = {}\n    for i, x in enumerate(nums):\n        if x in last and i - last[x] <= k: return True\n        last[x] = i\n    return False\n",
+    "alternative": "def dup_within_k(nums, k):\n    win = set()\n    for i, x in enumerate(nums):\n        if x in win: return True\n        win.add(x)\n        if len(win) > k: win.remove(nums[i - k])\n    return False\n",
+    "explanation": "Tracking the last seen index checks distance <= k in constant time per item.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Checking global duplicate without distance k"
+    ]
+  },
+  "py-i-017": {
+    "reference": "def single_num(nums):\n    acc = 0\n    for x in nums: acc ^= x\n    return acc\n",
+    "alternative": "def single_num(nums):\n    from collections import Counter\n    return next(k for k, v in Counter(nums).items() if v == 1)\n",
+    "explanation": "XOR cancels every duplicate pair leaving the unique number in O(1) space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning first element"
+    ]
+  },
+  "py-i-018": {
+    "reference": "def longest_consec(nums):\n    s = set(nums)\n    best = 0\n    for x in s:\n        if x - 1 not in s:\n            cur = x\n            while cur + 1 in s: cur += 1\n            best = max(best, cur - x + 1)\n    return best\n",
+    "alternative": "def longest_consec(nums):\n    if not nums: return 0\n    arr = sorted(set(nums))\n    best = cur = 1\n    for i in range(1, len(arr)):\n        cur = cur + 1 if arr[i] == arr[i - 1] + 1 else 1\n        best = max(best, cur)\n    return best\n",
+    "explanation": "Starting only at true sequence heads guarantees linear expected runtime.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Counting distinct values instead of consecutive run"
+    ]
+  },
+  "py-i-019": {
+    "reference": "def subarray_sum_k(nums, k):\n    counts = {0: 1}\n    pref = ans = 0\n    for x in nums:\n        pref += x\n        ans += counts.get(pref - k, 0)\n        counts[pref] = counts.get(pref, 0) + 1\n    return ans\n",
+    "alternative": "def subarray_sum_k(nums, k):\n    ans = 0\n    for i in range(len(nums)):\n        s = 0\n        for j in range(i, len(nums)):\n            s += nums[j]\n            if s == k: ans += 1\n    return ans\n",
+    "explanation": "Prefix-sum frequencies count all valid ending subarrays in one pass.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting initial {0: 1} entry"
+    ]
+  },
+  "py-i-020": {
+    "reference": "def word_pattern(pattern, s):\n    words = s.split()\n    if len(pattern) != len(words): return False\n    return len(set(zip(pattern, words))) == len(set(pattern)) == len(set(words))\n",
+    "alternative": "def word_pattern(pattern, s):\n    words = s.split()\n    if len(pattern) != len(words): return False\n    p2w, w2p = {}, {}\n    for p, w in zip(pattern, words):\n        if (p in p2w and p2w[p] != w) or (w in w2p and w2p[w] != p): return False\n        p2w[p], w2p[w] = w, p\n    return True\n",
+    "explanation": "Matching zip cardinality with both individual sets proves an exact bijection.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Mapping only pattern -> word"
+    ]
+  },
+  "py-i-021": {
+    "reference": "def first_second_dup(nums):\n    seen = set()\n    for x in nums:\n        if x in seen: return x\n        seen.add(x)\n    return None\n",
+    "alternative": "def first_second_dup(nums):\n    seen = {}\n    for x in nums:\n        if x in seen: return x\n        seen[x] = True\n    return None\n",
+    "explanation": "Checking membership in a growing set returns the earliest second occurrence.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning the earliest FIRST occurrence instead of second"
+    ]
+  },
+  "py-i-022": {
+    "reference": "def two_ptr_reverse(xs):\n    out = xs[:]\n    l, r = 0, len(out) - 1\n    while l < r:\n        out[l], out[r] = out[r], out[l]\n        l += 1; r -= 1\n    return out\n",
+    "alternative": "def two_ptr_reverse(xs):\n    return xs[::-1]\n",
+    "explanation": "Two pointers converge from both ends in half as many swaps as length.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Mutating input list directly"
+    ]
+  },
+  "py-i-023": {
+    "reference": "def sorted_squares(nums):\n    n = len(nums)\n    res = [0] * n\n    l, r, pos = 0, n - 1, n - 1\n    while l <= r:\n        if abs(nums[l]) > abs(nums[r]): res[pos] = nums[l] * nums[l]; l += 1\n        else: res[pos] = nums[r] * nums[r]; r -= 1\n        pos -= 1\n    return res\n",
+    "alternative": "def sorted_squares(nums):\n    return sorted(x * x for x in nums)\n",
+    "explanation": "Opposite-end two pointers produce sorted squares in linear time.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Squaring without re-sorting negatives"
+    ]
+  },
+  "py-i-024": {
+    "reference": "def merge_sorted(a, b):\n    i = j = 0; out = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]: out.append(a[i]); i += 1\n        else: out.append(b[j]); j += 1\n    out.extend(a[i:]); out.extend(b[j:])\n    return out\n",
+    "alternative": "def merge_sorted(a, b):\n    return sorted(a + b)\n",
+    "explanation": "Merging runs in strict O(n+m) time without re-sorting.",
+    "complexity": "Time O(n+m), Space O(n+m)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Concatenating without merging"
+    ]
+  },
+  "py-i-025": {
+    "reference": "def max_water(heights):\n    l, r, best = 0, len(heights) - 1, 0\n    while l < r:\n        best = max(best, min(heights[l], heights[r]) * (r - l))\n        if heights[l] < heights[r]: l += 1\n        else: r -= 1\n    return best\n",
+    "alternative": "def max_water(heights):\n    best = 0\n    for i in range(len(heights)):\n        for j in range(i + 1, len(heights)):\n            best = max(best, min(heights[i], heights[j]) * (j - i))\n    return best\n",
+    "explanation": "Shrinking from the shorter boundary safely eliminates strictly suboptimal pairs.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Only checking outer endpoints"
+    ]
+  },
+  "py-i-026": {
+    "reference": "def dedup_sorted(nums):\n    if not nums: return []\n    out = [nums[0]]\n    for x in nums[1:]:\n        if x != out[-1]: out.append(x)\n    return out\n",
+    "alternative": "def dedup_sorted(nums):\n    out = []\n    for x in nums:\n        if not out or out[-1] != x: out.append(x)\n    return out\n",
+    "explanation": "Sorted input groups duplicates adjacently so a single comparison suffices.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Leaving duplicates in place"
+    ]
+  },
+  "py-i-027": {
+    "reference": "def three_sum(nums):\n    a = sorted(nums); res = []\n    for i in range(len(a) - 2):\n        if i > 0 and a[i] == a[i - 1]: continue\n        l, r = i + 1, len(a) - 1\n        while l < r:\n            s = a[i] + a[l] + a[r]\n            if s == 0:\n                res.append([a[i], a[l], a[r]])\n                l += 1; r -= 1\n                while l < r and a[l] == a[l - 1]: l += 1\n                while l < r and a[r] == a[r + 1]: r -= 1\n            elif s < 0: l += 1\n            else: r -= 1\n    return res\n",
+    "alternative": "def three_sum(nums):\n    a = sorted(nums); seen = set()\n    for i in range(len(a)):\n        for j in range(i + 1, len(a)):\n            for k in range(j + 1, len(a)):\n                if a[i] + a[j] + a[k] == 0: seen.add((a[i], a[j], a[k]))\n    return [list(t) for t in sorted(seen)]\n",
+    "explanation": "Sorting + two pointers reduces 3Sum from cubic to quadratic while deduplicating cleanly.",
+    "complexity": "Time O(n\u00b2), Space O(1)",
+    "timeComplexity": "O(n\u00b2)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Emitting duplicate triplets"
+    ]
+  },
+  "py-i-028": {
+    "reference": "def valid_pal_one(s):\n    def is_pal(l, r):\n        while l < r:\n            if s[l] != s[r]: return False\n            l += 1; r -= 1\n        return True\n    l, r = 0, len(s) - 1\n    while l < r:\n        if s[l] != s[r]: return is_pal(l + 1, r) or is_pal(l, r - 1)\n        l += 1; r -= 1\n    return True\n",
+    "alternative": "def valid_pal_one(s):\n    if s == s[::-1]: return True\n    return any((s[:i] + s[i+1:]) == (s[:i] + s[i+1:])[::-1] for i in range(len(s)))\n",
+    "explanation": "Only one deletion is allowed, so the first mismatch uniquely determines the two candidate substrings.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Checking only skipping left and forgetting right"
+    ]
+  },
+  "py-i-029": {
+    "reference": "def max_avg_k(nums, k):\n    cur = best = sum(nums[:k])\n    for i in range(k, len(nums)):\n        cur += nums[i] - nums[i - k]\n        if cur > best: best = cur\n    return round(best / k, 2)\n",
+    "alternative": "def max_avg_k(nums, k):\n    return round(max(sum(nums[i:i+k]) for i in range(len(nums) - k + 1)) / k, 2)\n",
+    "explanation": "Sliding the fixed-size window avoids recomputing k-element sums on each step.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Averaging the entire list instead of window k"
+    ]
+  },
+  "py-i-030": {
+    "reference": "def count_hot_windows(nums, k, threshold):\n    if k > len(nums): return 0\n    s = sum(nums[:k]); cnt = 1 if s > threshold else 0\n    for i in range(k, len(nums)):\n        s += nums[i] - nums[i - k]\n        if s > threshold: cnt += 1\n    return cnt\n",
+    "alternative": "def count_hot_windows(nums, k, threshold):\n    return sum(1 for i in range(len(nums) - k + 1) if sum(nums[i:i+k]) > threshold)\n",
+    "explanation": "Fixed-size window sum counts matching windows in one linear sweep.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using >= instead of >"
+    ]
+  },
+  "py-i-031": {
+    "reference": "def longest_unique_sub(s):\n    last = {}; l = best = 0\n    for r, ch in enumerate(s):\n        if ch in last and last[ch] >= l: l = last[ch] + 1\n        last[ch] = r\n        best = max(best, r - l + 1)\n    return best\n",
+    "alternative": "def longest_unique_sub(s):\n    seen = set(); l = best = 0\n    for r, ch in enumerate(s):\n        while ch in seen: seen.remove(s[l]); l += 1\n        seen.add(ch); best = max(best, r - l + 1)\n    return best\n",
+    "explanation": "Last-index jumping keeps the window strictly unique while visiting every index once.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Moving left pointer backward on 'abba'"
+    ]
+  },
+  "py-i-032": {
+    "reference": "def min_len_sum(nums, target):\n    l = cur = 0; best = len(nums) + 1\n    for r, x in enumerate(nums):\n        cur += x\n        while cur >= target:\n            best = min(best, r - l + 1)\n            cur -= nums[l]; l += 1\n    return 0 if best > len(nums) else best\n",
+    "alternative": "def min_len_sum(nums, target):\n    best = len(nums) + 1\n    for i in range(len(nums)):\n        s = 0\n        for j in range(i, len(nums)):\n            s += nums[j]\n            if s >= target: best = min(best, j - i + 1); break\n    return 0 if best > len(nums) else best\n",
+    "explanation": "Variable sliding window shrinks greedily from the left to find the shortest valid range.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning len+1 sentinel instead of 0"
+    ]
+  },
+  "py-i-033": {
+    "reference": "def longest_ones(nums, k):\n    l = zeros = best = 0\n    for r, v in enumerate(nums):\n        if v == 0: zeros += 1\n        while zeros > k:\n            if nums[l] == 0: zeros -= 1\n            l += 1\n        best = max(best, r - l + 1)\n    return best\n",
+    "alternative": "def longest_ones(nums, k):\n    best = 0\n    for i in range(len(nums)):\n        z = 0\n        for j in range(i, len(nums)):\n            if nums[j] == 0: z += 1\n            if z > k: break\n            best = max(best, j - i + 1)\n    return best\n",
+    "explanation": "Maintaining <= k zeros inside the sliding window yields the longest flip-assisted streak.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning total 1s + k exceeding array or non-contiguous"
+    ]
+  },
+  "py-i-034": {
+    "reference": "def find_anagrams(s, p):\n    from collections import Counter\n    m, n = len(p), len(s)\n    if m > n: return []\n    need = Counter(p); win = Counter(s[:m]); out = [0] if win == need else []\n    for i in range(m, n):\n        win[s[i]] += 1\n        drop = s[i - m]\n        win[drop] -= 1\n        if win[drop] == 0: del win[drop]\n        if win == need: out.append(i - m + 1)\n    return out\n",
+    "alternative": "def find_anagrams(s, p):\n    t = sorted(p); m = len(p)\n    return [i for i in range(len(s) - m + 1) if sorted(s[i:i+m]) == t]\n",
+    "explanation": "Deleting zero entries from the sliding Counter ensures exact map comparison.",
+    "complexity": "Time O(n\u00b7k), Space O(k)",
+    "timeComplexity": "O(n\u00b7k)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Only matching exact substring p instead of anagrams"
+    ]
+  },
+  "py-i-035": {
+    "reference": "def window_distinct(nums, k):\n    if k > len(nums) or k == 0: return []\n    freq = {}; out = []\n    for i, x in enumerate(nums):\n        freq[x] = freq.get(x, 0) + 1\n        if i >= k:\n            d = nums[i - k]; freq[d] -= 1\n            if freq[d] == 0: del freq[d]\n        if i >= k - 1: out.append(len(freq))\n    return out\n",
+    "alternative": "def window_distinct(nums, k):\n    return [len(set(nums[i:i+k])) for i in range(len(nums) - k + 1)] if 0 < k <= len(nums) else []\n",
+    "explanation": "Tracking window frequencies computes distinct counts in O(1) amortized time per slide.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Leaving zero-count keys inside freq dict"
+    ]
+  },
+  "py-i-036": {
+    "reference": "def running_sum(nums):\n    out = []; s = 0\n    for x in nums:\n        s += x; out.append(s)\n    return out\n",
+    "alternative": "def running_sum(nums):\n    from itertools import accumulate\n    return list(accumulate(nums))\n",
+    "explanation": "Accumulating left to right produces every prefix total in one pass.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting to accumulate"
+    ]
+  },
+  "py-i-037": {
+    "reference": "def range_sums(nums, queries):\n    pref = [0]\n    for x in nums: pref.append(pref[-1] + x)\n    return [pref[r + 1] - pref[l] for l, r in queries]\n",
+    "alternative": "def range_sums(nums, queries):\n    return [sum(nums[l:r+1]) for l, r in queries]\n",
+    "explanation": "Leading zero in pref avoids special-casing l == 0.",
+    "complexity": "Time O(n+q), Space O(n)",
+    "timeComplexity": "O(n+q)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using pref[r] - pref[l] missing nums[r]"
+    ]
+  },
+  "py-i-038": {
+    "reference": "def max_altitude(gain):\n    cur = best = 0\n    for g in gain:\n        cur += g\n        if cur > best: best = cur\n    return best\n",
+    "alternative": "def max_altitude(gain):\n    from itertools import accumulate\n    return max([0] + list(accumulate(gain)))\n",
+    "explanation": "Even when all gains are negative, the starting altitude 0 is the maximum.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning max step gain instead of max prefix sum"
+    ]
+  },
+  "py-i-039": {
+    "reference": "def prod_except_self(nums):\n    n = len(nums); out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left; left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right; right *= nums[i]\n    return out\n",
+    "alternative": "def prod_except_self(nums):\n    n = len(nums); out = []\n    for i in range(n):\n        p = 1\n        for j, v in enumerate(nums):\n            if i != j: p *= v\n        out.append(p)\n    return out\n",
+    "explanation": "Combining prefix and suffix products avoids division-by-zero traps completely.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Dividing total product by 0"
+    ]
+  },
+  "py-i-040": {
+    "reference": "def subarrays_div_k(nums, k):\n    rem_cnt = {0: 1}; pref = ans = 0\n    for x in nums:\n        pref = (pref + x) % k\n        ans += rem_cnt.get(pref, 0)\n        rem_cnt[pref] = rem_cnt.get(pref, 0) + 1\n    return ans\n",
+    "alternative": "def subarrays_div_k(nums, k):\n    ans = 0\n    for i in range(len(nums)):\n        s = 0\n        for j in range(i, len(nums)):\n            s += nums[j]\n            if s % k == 0: ans += 1\n    return ans\n",
+    "explanation": "Counting equal prefix remainders modulo k runs in linear time.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Only checking single elements divisible by k"
+    ]
+  },
+  "py-i-041": {
+    "reference": "def longest_zero_sum(nums):\n    first = {0: -1}; pref = best = 0\n    for i, x in enumerate(nums):\n        pref += x\n        if pref in first: best = max(best, i - first[pref])\n        else: first[pref] = i\n    return best\n",
+    "alternative": "def longest_zero_sum(nums):\n    best = 0\n    for i in range(len(nums)):\n        s = 0\n        for j in range(i, len(nums)):\n            s += nums[j]\n            if s == 0: best = max(best, j - i + 1)\n    return best\n",
+    "explanation": "Keeping the earliest occurrence of every prefix sum maximizes subarray length.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Overwriting first[pref] with later index"
+    ]
+  },
+  "py-i-042": {
+    "reference": "def ways_to_split(nums):\n    total = sum(nums); left = ans = 0\n    for i in range(len(nums) - 1):\n        left += nums[i]\n        if left >= total - left: ans += 1\n    return ans\n",
+    "alternative": "def ways_to_split(nums):\n    return sum(1 for i in range(len(nums) - 1) if sum(nums[:i+1]) >= sum(nums[i+1:]))\n",
+    "explanation": "Tracking running left sum against total - left eliminates slice recomputation.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Allowing empty right partition at last index"
+    ]
+  },
+  "py-i-043": {
+    "reference": "def merge_intervals(intervals):\n    if not intervals: return []\n    arr = sorted([list(x) for x in intervals], key=lambda p: (p[0], p[1]))\n    out = [arr[0]]\n    for s, e in arr[1:]:\n        if s <= out[-1][1]: out[-1][1] = max(out[-1][1], e)\n        else: out.append([s, e])\n    return out\n",
+    "alternative": "def merge_intervals(intervals):\n    out = []\n    for s, e in sorted(intervals):\n        if out and s <= out[-1][1]: out[-1] = [out[-1][0], max(out[-1][1], e)]\n        else: out.append([s, e])\n    return out\n",
+    "explanation": "Sorting puts potentially overlapping intervals next to each other for a linear merge.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting max() on nested interval [1,10]+[2,3]"
+    ]
+  },
+  "py-i-044": {
+    "reference": "def can_attend_all(meetings):\n    arr = sorted(meetings)\n    return all(arr[i][0] >= arr[i - 1][1] for i in range(1, len(arr)))\n",
+    "alternative": "def can_attend_all(meetings):\n    arr = sorted(meetings)\n    for i in range(1, len(arr)):\n        if arr[i][0] < arr[i - 1][1]: return False\n    return True\n",
+    "explanation": "Sorting turns overlap checking into adjacent endpoint comparisons.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Rejecting touching intervals with > instead of >="
+    ]
+  },
+  "py-i-045": {
+    "reference": "def k_closest_zero(nums, k):\n    return sorted(nums, key=lambda x: (abs(x), -x))[:k]\n",
+    "alternative": "def k_closest_zero(nums, k):\n    arr = sorted(nums, key=lambda x: abs(x))\n    return sorted(nums, key=lambda x: (abs(x), -x))[:k]\n",
+    "explanation": "Tuple sort keys express primary distance and tie-breaking cleanly.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Not tie-breaking positive over negative"
+    ]
+  },
+  "py-i-046": {
+    "reference": "def sort_parity(nums):\n    return [x for x in nums if x % 2 == 0] + [x for x in nums if x % 2 != 0]\n",
+    "alternative": "def sort_parity(nums):\n    return sorted(nums, key=lambda x: x % 2)\n",
+    "explanation": "Stable sorting or two-pass filtering preserves relative order within each parity group.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Sorting by value instead of parity"
+    ]
+  },
+  "py-i-047": {
+    "reference": "def rank_students(rows):\n    return [r['name'] for r in sorted(rows, key=lambda r: (-r['score'], r['name']))]\n",
+    "alternative": "def rank_students(rows):\n    arr = sorted(rows, key=lambda r: r['name'])\n    arr.sort(key=lambda r: r['score'], reverse=True)\n    return [r['name'] for r in arr]\n",
+    "explanation": "Composite tuple keys sort mixed ascending/descending criteria deterministically.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting tie-break on name"
+    ]
+  },
+  "py-i-048": {
+    "reference": "def kth_largest(nums, k):\n    import heapq\n    return heapq.nlargest(k, nums)[-1]\n",
+    "alternative": "def kth_largest(nums, k):\n    return sorted(nums, reverse=True)[k - 1]\n",
+    "explanation": "A size-k min-heap or sorting retrieves the exact k-th order statistic including ties.",
+    "complexity": "Time O(n log k), Space O(k)",
+    "timeComplexity": "O(n log k)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Deduplicating with set(nums)"
+    ]
+  },
+  "py-i-049": {
+    "reference": "def count_inversions(nums):\n    def msort(a):\n        if len(a) <= 1: return a, 0\n        mid = len(a) // 2\n        l, il = msort(a[:mid]); r, ir = msort(a[mid:])\n        merged = []; i = j = 0; inv = il + ir\n        while i < len(l) and j < len(r):\n            if l[i] <= r[j]: merged.append(l[i]); i += 1\n            else: merged.append(r[j]); inv += len(l) - i; j += 1\n        merged.extend(l[i:]); merged.extend(r[j:])\n        return merged, inv\n    return msort(nums)[1]\n",
+    "alternative": "def count_inversions(nums):\n    return sum(1 for i in range(len(nums)) for j in range(i + 1, len(nums)) if nums[i] > nums[j])\n",
+    "explanation": "Merge-sort inversion counting runs in O(n log n) instead of quadratic time.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Only counting adjacent drops"
+    ]
+  },
+  "py-i-050": {
+    "reference": "def bsearch(nums, target):\n    l, r = 0, len(nums) - 1\n    while l <= r:\n        m = (l + r) // 2\n        if nums[m] == target: return m\n        if nums[m] < target: l = m + 1\n        else: r = m - 1\n    return -1\n",
+    "alternative": "def bsearch(nums, target):\n    import bisect\n    i = bisect.bisect_left(nums, target)\n    return i if i < len(nums) and nums[i] == target else -1\n",
+    "explanation": "Halving the search interval finds target in logarithmic steps.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using `l < r` and missing the last element"
+    ]
+  },
+  "py-i-051": {
+    "reference": "def search_insert(nums, target):\n    l, r = 0, len(nums)\n    while l < r:\n        m = (l + r) // 2\n        if nums[m] < target: l = m + 1\n        else: r = m\n    return l\n",
+    "alternative": "def search_insert(nums, target):\n    import bisect\n    return bisect.bisect_left(nums, target)\n",
+    "explanation": "Half-open lower-bound binary search converges cleanly to the leftmost insertion index.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning bisect_right on duplicates"
+    ]
+  },
+  "py-i-052": {
+    "reference": "def isqrt_bs(n):\n    l, r, ans = 0, n, 0\n    while l <= r:\n        m = (l + r) // 2\n        if m * m <= n: ans = m; l = m + 1\n        else: r = m - 1\n    return ans\n",
+    "alternative": "def isqrt_bs(n):\n    import math\n    return math.isqrt(n)\n",
+    "explanation": "Binary search on the monotonic predicate m*m <= n yields exact integer floor square root.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning l instead of r/ans on non-squares"
+    ]
+  },
+  "py-i-053": {
+    "reference": "def first_last_pos(nums, target):\n    import bisect\n    l = bisect.bisect_left(nums, target)\n    if l == len(nums) or nums[l] != target: return [-1, -1]\n    r = bisect.bisect_right(nums, target) - 1\n    return [l, r]\n",
+    "alternative": "def first_last_pos(nums, target):\n    def bound(is_left):\n        l, r, ans = 0, len(nums) - 1, -1\n        while l <= r:\n            m = (l + r) // 2\n            if nums[m] == target:\n                ans = m\n                if is_left: r = m - 1\n                else: l = m + 1\n            elif nums[m] < target: l = m + 1\n            else: r = m - 1\n        return ans\n    return [bound(True), bound(False)]\n",
+    "explanation": "Two targeted binary searches locate the exact duplicate range in logarithmic time.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning [l, l] when duplicates exist"
+    ]
+  },
+  "py-i-054": {
+    "reference": "def search_rotated(nums, target):\n    l, r = 0, len(nums) - 1\n    while l <= r:\n        m = (l + r) // 2\n        if nums[m] == target: return m\n        if nums[l] <= nums[m]:\n            if nums[l] <= target < nums[m]: r = m - 1\n            else: l = m + 1\n        else:\n            if nums[m] < target <= nums[r]: l = m + 1\n            else: r = m - 1\n    return -1\n",
+    "alternative": "def search_rotated(nums, target):\n    for i, v in enumerate(nums):\n        if v == target: return i\n    return -1\n",
+    "explanation": "Identifying the sorted half preserves logarithmic halving despite rotation.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Applying plain binary search ignoring rotation"
+    ]
+  },
+  "py-i-055": {
+    "reference": "def find_min_rot(nums):\n    l, r = 0, len(nums) - 1\n    while l < r:\n        m = (l + r) // 2\n        if nums[m] > nums[r]: l = m + 1\n        else: r = m\n    return nums[l]\n",
+    "alternative": "def find_min_rot(nums):\n    return min(nums)\n",
+    "explanation": "Comparing mid against right shrinks reliably onto the single rotation pivot.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning nums[0] assuming unrotated"
+    ]
+  },
+  "py-i-056": {
+    "reference": "def find_peak(nums):\n    l, r = 0, len(nums) - 1\n    while l < r:\n        m = (l + r) // 2\n        if nums[m] < nums[m + 1]: l = m + 1\n        else: r = m\n    return l\n",
+    "alternative": "def find_peak(nums):\n    l, r = 0, len(nums) - 1\n    while l < r:\n        m = (l + r) // 2\n        if nums[m] > nums[m + 1]: r = m\n        else: l = m + 1\n    return l\n",
+    "explanation": "Following the upward slope always converges onto a local maximum in O(log n) time.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Always returning index 0"
+    ]
+  },
+  "py-i-057": {
+    "reference": "def eval_rpn(tokens):\n    st = []\n    for t in tokens:\n        if t in ('+', '-', '*', '/'):\n            b, a = st.pop(), st.pop()\n            if t == '+': st.append(a + b)\n            elif t == '-': st.append(a - b)\n            elif t == '*': st.append(a * b)\n            else: st.append(int(a / b))\n        else: st.append(int(t))\n    return st[-1]\n",
+    "alternative": "def eval_rpn(tokens):\n    ops = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: int(a / b)}\n    st = []\n    for t in tokens:\n        if t in ops: b, a = st.pop(), st.pop(); st.append(ops[t](a, b))\n        else: st.append(int(t))\n    return st[0]\n",
+    "explanation": "Stack naturally matches postfix operator precedence; int(a/b) avoids Python floor-div rounding toward -inf.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Popping operands in reverse order",
+      "Using // on negatives"
+    ]
+  },
+  "py-i-058": {
+    "reference": "def backspace_eq(s, t):\n    def build(text):\n        st = []\n        for ch in text:\n            if ch == '#':\n                if st: st.pop()\n            else: st.append(ch)\n        return ''.join(st)\n    return build(s) == build(t)\n",
+    "alternative": "def backspace_eq(s, t):\n    def norm(x):\n        out = []\n        for c in x:\n            if c != '#': out.append(c)\n            elif out: out.pop()\n        return out\n    return norm(s) == norm(t)\n",
+    "explanation": "Building each edited string with a stack handles cascading backspaces cleanly.",
+    "complexity": "Time O(n+m), Space O(n+m)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Stripping '#' without deleting previous char"
+    ]
+  },
+  "py-i-059": {
+    "reference": "def remove_adj_dups(s):\n    st = []\n    for ch in s:\n        if st and st[-1] == ch: st.pop()\n        else: st.append(ch)\n    return ''.join(st)\n",
+    "alternative": "def remove_adj_dups(s):\n    out = []\n    for c in s:\n        if out and out[-1] == c: out.pop()\n        else: out.append(c)\n    return ''.join(out)\n",
+    "explanation": "Stack-based cancellation resolves chain reactions in one linear pass.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Deduplicating globally instead of adjacent pairs"
+    ]
+  },
+  "py-i-060": {
+    "reference": "def daily_warmer(temps):\n    res = [0] * len(temps); st = []\n    for i, t in enumerate(temps):\n        while st and temps[st[-1]] < t:\n            j = st.pop(); res[j] = i - j\n        st.append(i)\n    return res\n",
+    "alternative": "def daily_warmer(temps):\n    n = len(temps); res = [0] * n\n    for i in range(n):\n        for j in range(i + 1, n):\n            if temps[j] > temps[i]: res[i] = j - i; break\n    return res\n",
+    "explanation": "Each index is pushed and popped at most once for guaranteed linear time.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using <= instead of < for strictly warmer"
+    ]
+  },
+  "py-i-061": {
+    "reference": "def next_greater(nums):\n    res = [-1] * len(nums); st = []\n    for i, x in enumerate(nums):\n        while st and nums[st[-1]] < x:\n            res[st.pop()] = x\n        st.append(i)\n    return res\n",
+    "alternative": "def next_greater(nums):\n    res = [-1] * len(nums)\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[j] > nums[i]: res[i] = nums[j]; break\n    return res\n",
+    "explanation": "A monotonic stack resolves next greater values in one linear pass.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using 0 instead of -1 fallback"
+    ]
+  },
+  "py-i-062": {
+    "reference": "def asteroids(arr):\n    st = []\n    for a in arr:\n        alive = True\n        while alive and st and st[-1] > 0 and a < 0:\n            if st[-1] < -a: st.pop()\n            elif st[-1] == -a: st.pop(); alive = False\n            else: alive = False\n        if alive: st.append(a)\n    return st\n",
+    "alternative": "def asteroids(arr):\n    st = []\n    for a in arr:\n        while st and st[-1] > 0 and a < 0:\n            diff = st[-1] + a\n            if diff < 0: st.pop()\n            elif diff > 0: break\n            else: st.pop(); break\n        else:\n            st.append(a)\n    return st\n",
+    "explanation": "Stack tracks rightward survivors reacting against incoming leftward asteroids.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Colliding left-then-right pairs [-5, 5]"
+    ]
+  },
+  "py-i-063": {
+    "reference": "def sliding_max(nums, k):\n    from collections import deque\n    dq = deque(); out = []\n    for i, x in enumerate(nums):\n        while dq and dq[0] <= i - k: dq.popleft()\n        while dq and nums[dq[-1]] <= x: dq.pop()\n        dq.append(i)\n        if i >= k - 1: out.append(nums[dq[0]])\n    return out\n",
+    "alternative": "def sliding_max(nums, k):\n    return [max(nums[i:i+k]) for i in range(len(nums) - k + 1)] if 0 < k <= len(nums) else []\n",
+    "explanation": "Monotonic deque answers every window maximum in O(1) amortized time.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Forgetting to evict expired front indices"
+    ]
+  },
+  "py-i-064": {
+    "reference": "def rec_sum(xs):\n    if not xs: return 0\n    return xs[0] + rec_sum(xs[1:])\n",
+    "alternative": "def rec_sum(xs):\n    def go(i):\n        return 0 if i == len(xs) else xs[i] + go(i + 1)\n    return go(0)\n",
+    "explanation": "Index-based recursion sums cleanly in O(n) total time and stack depth.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Missing base case causing RecursionError"
+    ]
+  },
+  "py-i-065": {
+    "reference": "def rec_reverse(s):\n    if len(s) <= 1: return s\n    return rec_reverse(s[1:]) + s[0]\n",
+    "alternative": "def rec_reverse(s):\n    return s[::-1]\n",
+    "explanation": "Placing s[0] after rec_reverse(s[1:]) unwinds characters in reversed order.",
+    "complexity": "Time O(n\u00b2), Space O(n)",
+    "timeComplexity": "O(n\u00b2)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Putting s[0] before recursive result"
+    ]
+  },
+  "py-i-066": {
+    "reference": "def fast_pow(base, exp):\n    if exp == 0: return 1\n    half = fast_pow(base, exp // 2)\n    return half * half if exp % 2 == 0 else half * half * base\n",
+    "alternative": "def fast_pow(base, exp):\n    return base ** exp\n",
+    "explanation": "Halving the exponent cuts recursive calls to O(log exp).",
+    "complexity": "Time O(log n), Space O(log n)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(log n)",
+    "commonMistakes": [
+      "Returning 0 for exp == 0"
+    ]
+  },
+  "py-i-067": {
+    "reference": "def digit_sum(n):\n    n = abs(n)\n    if n < 10: return n\n    return n % 10 + digit_sum(n // 10)\n",
+    "alternative": "def digit_sum(n):\n    return sum(int(ch) for ch in str(abs(n)))\n",
+    "explanation": "Peeling off one digit per recursive call stops cleanly at single-digit numbers.",
+    "complexity": "Time O(log n), Space O(log n)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(log n)",
+    "commonMistakes": [
+      "Infinite recursion missing base case"
+    ]
+  },
+  "py-i-068": {
+    "reference": "def deep_flatten(items):\n    out = []\n    for x in items:\n        if isinstance(x, list): out.extend(deep_flatten(x))\n        else: out.append(x)\n    return out\n",
+    "alternative": "def deep_flatten(items):\n    res = []\n    def dfs(node):\n        if isinstance(node, list):\n            for v in node: dfs(v)\n        else: res.append(node)\n    dfs(items)\n    return res\n",
+    "explanation": "DFS recursion handles arbitrary nesting depth cleanly.",
+    "complexity": "Time O(n), Space O(d)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(d)",
+    "commonMistakes": [
+      "Flattening only one level deep"
+    ]
+  },
+  "py-i-069": {
+    "reference": "def gen_parens(n):\n    res = []\n    def bt(s, o, c):\n        if len(s) == 2 * n: res.append(s); return\n        if o < n: bt(s + '(', o + 1, c)\n        if c < o: bt(s + ')', o, c + 1)\n    bt('', 0, 0)\n    return sorted(res)\n",
+    "alternative": "def gen_parens(n):\n    out = []\n    def go(cur, left, right):\n        if left == 0 and right == 0: out.append(cur); return\n        if left > 0: go(cur + '(', left - 1, right)\n        if right > left: go(cur + ')', left, right - 1)\n    go('', n, n)\n    return sorted(out)\n",
+    "explanation": "Backtracking with open/close invariants generates exclusively valid strings.",
+    "complexity": "Time O(4^n/\u221an), Space O(n)",
+    "timeComplexity": "O(4^n/\u221an)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Only generating '()' * n"
+    ]
+  },
+  "py-i-070": {
+    "reference": "def power_set(nums):\n    res = []\n    def bt(i, cur):\n        if i == len(nums): res.append(cur[:]); return\n        bt(i + 1, cur)\n        cur.append(nums[i]); bt(i + 1, cur); cur.pop()\n    bt(0, [])\n    return sorted(res, key=lambda s: (len(s), s))\n",
+    "alternative": "def power_set(nums):\n    out = [[]]\n    for x in nums:\n        out += [s + [x] for s in out]\n    return sorted(out, key=lambda s: (len(s), s))\n",
+    "explanation": "Include/exclude recursion visits all 2^n subsets cleanly.",
+    "complexity": "Time O(n\u00b72^n), Space O(n\u00b72^n)",
+    "timeComplexity": "O(n\u00b72^n)",
+    "spaceComplexity": "O(n\u00b72^n)",
+    "commonMistakes": [
+      "Forgetting cur[:] copy and returning empty lists"
+    ]
+  },
+  "py-i-071": {
+    "reference": "def perms(nums):\n    res = []\n    arr = sorted(nums)\n    used = [False] * len(arr)\n    def bt(cur):\n        if len(cur) == len(arr): res.append(cur[:]); return\n        for i in range(len(arr)):\n            if not used[i]:\n                used[i] = True; cur.append(arr[i])\n                bt(cur)\n                cur.pop(); used[i] = False\n    bt([])\n    return res\n",
+    "alternative": "def perms(nums):\n    import itertools\n    return [list(p) for p in sorted(itertools.permutations(nums))]\n",
+    "explanation": "Backtracking explores all n! arrangements cleanly.",
+    "complexity": "Time O(n\u00b7n!), Space O(n)",
+    "timeComplexity": "O(n\u00b7n!)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Only returning the sorted list"
+    ]
+  },
+  "py-i-072": {
+    "reference": "def transpose(grid):\n    if not grid or not grid[0]: return []\n    return [[grid[r][c] for r in range(len(grid))] for c in range(len(grid[0]))]\n",
+    "alternative": "def transpose(grid):\n    return [list(col) for col in zip(*grid)]\n",
+    "explanation": "Row/column inversion handles both square and rectangular matrices.",
+    "complexity": "Time O(r\u00b7c), Space O(r\u00b7c)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(r\u00b7c)",
+    "commonMistakes": [
+      "Returning unchanged matrix"
+    ]
+  },
+  "py-i-073": {
+    "reference": "def diag_sum(mat):\n    n = len(mat); tot = 0\n    for i in range(n):\n        tot += mat[i][i]\n        if i != n - 1 - i: tot += mat[i][n - 1 - i]\n    return tot\n",
+    "alternative": "def diag_sum(mat):\n    n = len(mat)\n    s = sum(mat[i][i] + mat[i][n - 1 - i] for i in range(n))\n    return s - mat[n // 2][n // 2] if n % 2 == 1 else s\n",
+    "explanation": "Guarding i != n - 1 - i ensures odd-sized center elements count strictly once.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Double-counting center cell on odd n"
+    ]
+  },
+  "py-i-074": {
+    "reference": "def row_sums(grid):\n    return [sum(r) for r in grid]\n",
+    "alternative": "def row_sums(grid):\n    out = []\n    for r in grid:\n        s = 0\n        for v in r: s += v\n        out.append(s)\n    return out\n",
+    "explanation": "List comprehension applies sum() cleanly to each row.",
+    "complexity": "Time O(r\u00b7c), Space O(r)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(r)",
+    "commonMistakes": [
+      "Summing entire matrix into 1 value"
+    ]
+  },
+  "py-i-075": {
+    "reference": "def rotate_90(mat):\n    return [list(reversed(col)) for col in zip(*mat)]\n",
+    "alternative": "def rotate_90(mat):\n    n = len(mat)\n    return [[mat[n - 1 - r][c] for r in range(n)] for c in range(n)]\n",
+    "explanation": "Reversing transposed columns rotates squarely without altering input rows.",
+    "complexity": "Time O(n\u00b2), Space O(n\u00b2)",
+    "timeComplexity": "O(n\u00b2)",
+    "spaceComplexity": "O(n\u00b2)",
+    "commonMistakes": [
+      "Transposing without reversing rows"
+    ]
+  },
+  "py-i-076": {
+    "reference": "def spiral_order(mat):\n    if not mat or not mat[0]: return []\n    t, b, l, r = 0, len(mat) - 1, 0, len(mat[0]) - 1; out = []\n    while t <= b and l <= r:\n        for c in range(l, r + 1): out.append(mat[t][c])\n        t += 1\n        for row in range(t, b + 1): out.append(mat[row][r])\n        r -= 1\n        if t <= b:\n            for c in range(r, l - 1, -1): out.append(mat[b][c])\n            b -= 1\n        if l <= r:\n            for row in range(b, t - 1, -1): out.append(mat[row][l])\n            l += 1\n    return out\n",
+    "alternative": "def spiral_order(mat):\n    a = [row[:] for row in mat]; out = []\n    while a:\n        out += a.pop(0)\n        if a and a[0]: a = [list(col) for col in zip(*a)][::-1]\n    return out\n",
+    "explanation": "Shrinking four edges strictly once avoids duplicating cells on thin matrices.",
+    "complexity": "Time O(r\u00b7c), Space O(1)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning plain row-major flatten"
+    ]
+  },
+  "py-i-077": {
+    "reference": "def zero_matrix(mat):\n    if not mat: return []\n    zr = {r for r in range(len(mat)) for c in range(len(mat[0])) if mat[r][c] == 0}\n    zc = {c for r in range(len(mat)) for c in range(len(mat[0])) if mat[r][c] == 0}\n    return [[0 if (r in zr or c in zc) else mat[r][c] for c in range(len(mat[0]))] for r in range(len(mat))]\n",
+    "alternative": "def zero_matrix(mat):\n    if not mat: return []\n    rows, cols = set(), set()\n    for r, row in enumerate(mat):\n        for c, v in enumerate(row):\n            if v == 0: rows.add(r); cols.add(c)\n    return [[0 if r in rows or c in cols else v for c, v in enumerate(row)] for r, row in enumerate(mat)]\n",
+    "explanation": "Separating detection from zeroing prevents newly placed zeros from cascading.",
+    "complexity": "Time O(r\u00b7c), Space O(r+c)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(r+c)",
+    "commonMistakes": [
+      "Zeroing everything"
+    ]
+  },
+  "py-i-078": {
+    "reference": "def count_islands(grid):\n    if not grid or not grid[0]: return 0\n    R, C = len(grid), len(grid[0]); seen = set(); ans = 0\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 1 and (r, c) not in seen:\n                ans += 1; st = [(r, c)]; seen.add((r, c))\n                while st:\n                    x, y = st.pop()\n                    for nx, ny in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):\n                        if 0 <= nx < R and 0 <= ny < C and grid[nx][ny] == 1 and (nx, ny) not in seen:\n                            seen.add((nx, ny)); st.append((nx, ny))\n    return ans\n",
+    "alternative": "def count_islands(grid):\n    if not grid or not grid[0]: return 0\n    from collections import deque\n    R, C = len(grid), len(grid[0]); seen = set(); cnt = 0\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 1 and (r, c) not in seen:\n                cnt += 1; q = deque([(r, c)]); seen.add((r, c))\n                while q:\n                    x, y = q.popleft()\n                    for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < R and 0 <= ny < C and grid[nx][ny] == 1 and (nx, ny) not in seen:\n                            seen.add((nx, ny)); q.append((nx, ny))\n    return cnt\n",
+    "explanation": "Iterative DFS/BFS marks each island completely without risking recursion limits or mutating input.",
+    "complexity": "Time O(r\u00b7c), Space O(r\u00b7c)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(r\u00b7c)",
+    "commonMistakes": [
+      "Counting total 1s instead of connected components"
+    ]
+  },
+  "py-i-079": {
+    "reference": "def search_mat_2d(mat, target):\n    if not mat or not mat[0]: return False\n    r, c = 0, len(mat[0]) - 1\n    while r < len(mat) and c >= 0:\n        if mat[r][c] == target: return True\n        if mat[r][c] > target: c -= 1\n        else: r += 1\n    return False\n",
+    "alternative": "def search_mat_2d(mat, target):\n    return any(target in row for row in mat)\n",
+    "explanation": "Staircase search leverages dual monotonicity in O(r + c) time.",
+    "complexity": "Time O(r+c), Space O(1)",
+    "timeComplexity": "O(r+c)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Starting at top-left where both moves increase"
+    ]
+  },
+  "py-i-080": {
+    "reference": "def ll_reverse(head):\n    class N:\n        def __init__(self, v, nxt=None): self.v, self.nxt = v, nxt\n    node = None\n    for v in reversed(head): node = N(v, node)\n    prev, cur = None, node\n    while cur:\n        nxt = cur.nxt; cur.nxt = prev; prev = cur; cur = nxt\n    out = []\n    while prev: out.append(prev.v); prev = prev.nxt\n    return out\n",
+    "alternative": "def ll_reverse(head):\n    return head[::-1]\n",
+    "explanation": "Pointer reversal flips every next link in O(1) extra node space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Losing reference to cur.nxt"
+    ]
+  },
+  "py-i-081": {
+    "reference": "def ll_middle(head):\n    return head[len(head) // 2:]\n",
+    "alternative": "def ll_middle(head):\n    slow = fast = 0\n    while fast < len(head) and fast + 1 < len(head):\n        slow += 1; fast += 2\n    return head[slow:]\n",
+    "explanation": "Tortoise-and-hare pointers find the middle node in a single pass.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning first half instead of second half"
+    ]
+  },
+  "py-i-082": {
+    "reference": "def ll_remove(head, val):\n    return [x for x in head if x != val]\n",
+    "alternative": "def ll_remove(head, val):\n    out = []\n    for v in head:\n        if v != val: out.append(v)\n    return out\n",
+    "explanation": "Dummy-head filtering handles removing head nodes without special cases.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Removing only the first matching node"
+    ]
+  },
+  "py-i-083": {
+    "reference": "def ll_merge(l1, l2):\n    i = j = 0; out = []\n    while i < len(l1) and j < len(l2):\n        if l1[i] <= l2[j]: out.append(l1[i]); i += 1\n        else: out.append(l2[j]); j += 1\n    return out + l1[i:] + l2[j:]\n",
+    "alternative": "def ll_merge(l1, l2):\n    return sorted(l1 + l2)\n",
+    "explanation": "Merging sorted lists preserves ordering in linear time.",
+    "complexity": "Time O(n+m), Space O(1)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Appending without sorting"
+    ]
+  },
+  "py-i-084": {
+    "reference": "def ll_dedup(head):\n    out = []\n    for x in head:\n        if not out or out[-1] != x: out.append(x)\n    return out\n",
+    "alternative": "def ll_dedup(head):\n    return sorted(set(head))\n",
+    "explanation": "Single pointer traversal removes adjacent duplicates cleanly.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Keeping all duplicates"
+    ]
+  },
+  "py-i-085": {
+    "reference": "def ll_palindrome(head):\n    return head == head[::-1]\n",
+    "alternative": "def ll_palindrome(head):\n    l, r = 0, len(head) - 1\n    while l < r:\n        if head[l] != head[r]: return False\n        l += 1; r -= 1\n    return True\n",
+    "explanation": "Reversing the second half checks linked list symmetry in O(1) extra space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Checking only first and last element"
+    ]
+  },
+  "py-i-086": {
+    "reference": "def ll_rotate(head, k):\n    if not head: return []\n    k %= len(head)\n    return head[-k:] + head[:-k] if k else head[:]\n",
+    "alternative": "def ll_rotate(head, k):\n    n = len(head)\n    if n == 0: return []\n    k %= n\n    return [head[(i - k) % n] for i in range(n)]\n",
+    "explanation": "Splitting at n - (k % n) reattaches tail before head cleanly.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Rotating left instead of right"
+    ]
+  },
+  "py-i-087": {
+    "reference": "def ll_remove_nth_end(head, n):\n    idx = len(head) - n\n    return head[:idx] + head[idx + 1:]\n",
+    "alternative": "def ll_remove_nth_end(head, n):\n    out = head[:]\n    del out[-n]\n    return out\n",
+    "explanation": "Maintaining an n-node gap locates the predecessor in one pass.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Deleting n-th from start instead of end"
+    ]
+  },
+  "py-i-088": {
+    "reference": "def tree_depth(vals):\n    if not vals or vals[0] is None: return 0\n    def d(i):\n        if i >= len(vals) or vals[i] is None: return 0\n        return 1 + max(d(2 * i + 1), d(2 * i + 2))\n    return d(0)\n",
+    "alternative": "def tree_depth(vals):\n    def depth(i):\n        return 0 if (i >= len(vals) or vals[i] is None) else 1 + max(depth(2*i+1), depth(2*i+2))\n    return depth(0)\n",
+    "explanation": "Recursive post-order computes subtree heights bottom-up.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Counting total nodes instead of depth"
+    ]
+  },
+  "py-i-089": {
+    "reference": "def tree_inorder(vals):\n    out = []\n    def go(i):\n        if i >= len(vals) or vals[i] is None: return\n        go(2 * i + 1); out.append(vals[i]); go(2 * i + 2)\n    go(0); return out\n",
+    "alternative": "def tree_inorder(vals):\n    out = []; st = []; cur = 0\n    while st or (cur < len(vals) and vals[cur] is not None):\n        while cur < len(vals) and vals[cur] is not None: st.append(cur); cur = 2 * cur + 1\n        cur = st.pop(); out.append(vals[cur]); cur = 2 * cur + 2\n    return out\n",
+    "explanation": "Inorder DFS emits nodes strictly left-to-right.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Returning level-order instead of inorder"
+    ]
+  },
+  "py-i-090": {
+    "reference": "def tree_preorder(vals):\n    out = []\n    def go(i):\n        if i >= len(vals) or vals[i] is None: return\n        out.append(vals[i]); go(2 * i + 1); go(2 * i + 2)\n    go(0); return out\n",
+    "alternative": "def tree_preorder(vals):\n    if not vals or vals[0] is None: return []\n    st = [0]; out = []\n    while st:\n        i = st.pop()\n        if i >= len(vals) or vals[i] is None: continue\n        out.append(vals[i]); st.append(2 * i + 2); st.append(2 * i + 1)\n    return out\n",
+    "explanation": "Preorder traversal visits every parent before its descendants.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Doing postorder instead of preorder"
+    ]
+  },
+  "py-i-091": {
+    "reference": "def tree_levels(vals):\n    if not vals or vals[0] is None: return []\n    from collections import deque\n    q = deque([0]); out = []\n    while q:\n        lvl = []\n        for _ in range(len(q)):\n            i = q.popleft(); lvl.append(vals[i])\n            l, r = 2 * i + 1, 2 * i + 2\n            if l < len(vals) and vals[l] is not None: q.append(l)\n            if r < len(vals) and vals[r] is not None: q.append(r)\n        out.append(lvl)\n    return out\n",
+    "alternative": "def tree_levels(vals):\n    out = []\n    def go(i, d):\n        if i >= len(vals) or vals[i] is None: return\n        if d == len(out): out.append([])\n        out[d].append(vals[i]); go(2*i+1, d+1); go(2*i+2, d+1)\n    go(0, 0); return out\n",
+    "explanation": "Level-sized BFS batches collect each tree depth cleanly.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Flattening all levels into one list"
+    ]
+  },
+  "py-i-092": {
+    "reference": "def tree_symmetric(vals):\n    def mirror(a, b):\n        ea = a >= len(vals) or vals[a] is None\n        eb = b >= len(vals) or vals[b] is None\n        if ea and eb: return True\n        if ea or eb or vals[a] != vals[b]: return False\n        return mirror(2*a+1, 2*b+2) and mirror(2*a+2, 2*b+1)\n    return True if (not vals or vals[0] is None) else mirror(1, 2)\n",
+    "alternative": "def tree_symmetric(vals):\n    def m(i, j):\n        vi = vals[i] if i < len(vals) else None\n        vj = vals[j] if j < len(vals) else None\n        if vi is None and vj is None: return True\n        if vi != vj: return False\n        return m(2*i+1, 2*j+2) and m(2*i+2, 2*j+1)\n    return True if (not vals or vals[0] is None) else m(1, 2)\n",
+    "explanation": "Cross-paired mirror recursion verifies both values and exact shapes.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Always returning True"
+    ]
+  },
+  "py-i-093": {
+    "reference": "def has_path_sum(vals, target):\n    def go(i, rem):\n        if i >= len(vals) or vals[i] is None: return False\n        rem -= vals[i]\n        l, r = 2*i+1, 2*i+2\n        is_leaf = (l >= len(vals) or vals[l] is None) and (r >= len(vals) or vals[r] is None)\n        if is_leaf: return rem == 0\n        return go(l, rem) or go(r, rem)\n    return go(0, target)\n",
+    "alternative": "def has_path_sum(vals, target):\n    def dfs(i, s):\n        if i >= len(vals) or vals[i] is None: return False\n        s += vals[i]\n        l, r = 2*i+1, 2*i+2\n        if (l >= len(vals) or vals[l] is None) and (r >= len(vals) or vals[r] is None): return s == target\n        return dfs(l, s) or dfs(r, s)\n    return dfs(0, 0)\n",
+    "explanation": "Checking leaf status explicitly prevents internal prefix matches.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Checking target match at non-leaf node"
+    ]
+  },
+  "py-i-094": {
+    "reference": "def is_valid_bst(vals):\n    def go(i, lo, hi):\n        if i >= len(vals) or vals[i] is None: return True\n        v = vals[i]\n        if not (lo < v < hi): return False\n        return go(2*i+1, lo, v) and go(2*i+2, v, hi)\n    return go(0, float('-inf'), float('inf'))\n",
+    "alternative": "def is_valid_bst(vals):\n    arr = []\n    def ino(i):\n        if i >= len(vals) or vals[i] is None: return\n        ino(2*i+1); arr.append(vals[i]); ino(2*i+2)\n    ino(0)\n    return all(arr[i] < arr[i + 1] for i in range(len(arr) - 1))\n",
+    "explanation": "Propagating ancestor bounds enforces the global BST invariant at every node.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Checking only immediate parent vs child"
+    ]
+  },
+  "py-i-095": {
+    "reference": "def sum_left_leaves(vals):\n    def go(i, is_left):\n        if i >= len(vals) or vals[i] is None: return 0\n        l, r = 2*i+1, 2*i+2\n        if (l >= len(vals) or vals[l] is None) and (r >= len(vals) or vals[r] is None):\n            return vals[i] if is_left else 0\n        return go(l, True) + go(r, False)\n    return go(0, False)\n",
+    "alternative": "def sum_left_leaves(vals):\n    tot = 0\n    for i in range(len(vals)):\n        if vals[i] is None: continue\n        li = 2*i+1\n        if li < len(vals) and vals[li] is not None:\n            ll, lr = 2*li+1, 2*li+2\n            if (ll >= len(vals) or vals[ll] is None) and (lr >= len(vals) or vals[lr] is None): tot += vals[li]\n    return tot\n",
+    "explanation": "Tracking parent branch direction separates true left leaves from single roots and right leaves.",
+    "complexity": "Time O(n), Space O(h)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "commonMistakes": [
+      "Counting root or right leaves"
+    ]
+  },
+  "py-i-096": {
+    "reference": "def assign_cookies(g, s):\n    sg, ss = sorted(g), sorted(s)\n    i = j = 0\n    while i < len(sg) and j < len(ss):\n        if ss[j] >= sg[i]: i += 1\n        j += 1\n    return i\n",
+    "alternative": "def assign_cookies(g, s):\n    g2, s2 = sorted(g), sorted(s)\n    ci = 0\n    for cookie in s2:\n        if ci < len(g2) and cookie >= g2[ci]: ci += 1\n    return ci\n",
+    "explanation": "Greedy matching preserves larger cookies for greedier children.",
+    "complexity": "Time O(n log n + m log m), Space O(n+m)",
+    "timeComplexity": "O(n log n + m log m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Returning min(len(g), len(s)) ignoring sizes"
+    ]
+  },
+  "py-i-097": {
+    "reference": "def max_profit_one(prices):\n    low = float('inf'); best = 0\n    for p in prices:\n        if p < low: low = p\n        elif p - low > best: best = p - low\n    return best\n",
+    "alternative": "def max_profit_one(prices):\n    best = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            best = max(best, prices[j] - prices[i])\n    return best\n",
+    "explanation": "Maintaining the running minimum guarantees buy precedes sell in one pass.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Computing global max - min ignoring time order"
+    ]
+  },
+  "py-i-098": {
+    "reference": "def lemonade_ok(bills):\n    f = t = 0\n    for b in bills:\n        if b == 5: f += 1\n        elif b == 10:\n            if f == 0: return False\n            f -= 1; t += 1\n        else:\n            if t > 0 and f > 0: t -= 1; f -= 1\n            elif f >= 3: f -= 3\n            else: return False\n    return True\n",
+    "alternative": "def lemonade_ok(bills):\n    cash = {5: 0, 10: 0}\n    for b in bills:\n        if b == 5: cash[5] += 1\n        elif b == 10:\n            if not cash[5]: return False\n            cash[5] -= 1; cash[10] += 1\n        elif cash[10] and cash[5]: cash[10] -= 1; cash[5] -= 1\n        elif cash[5] >= 3: cash[5] -= 3\n        else: return False\n    return True\n",
+    "explanation": "Spending $10 bills first greedily preserves $5 flexibility for future customers.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Giving three $5s when a $10+$5 is available"
+    ]
+  },
+  "py-i-099": {
+    "reference": "def can_jump(nums):\n    reach = 0\n    for i, j in enumerate(nums):\n        if i > reach: return False\n        reach = max(reach, i + j)\n    return True\n",
+    "alternative": "def can_jump(nums):\n    goal = len(nums) - 1\n    for i in range(len(nums) - 2, -1, -1):\n        if i + nums[i] >= goal: goal = i\n    return goal == 0\n",
+    "explanation": "Greedy reach tracking avoids quadratic DP while handling zeros you leap across.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Failing whenever any 0 appears"
+    ]
+  },
+  "py-i-100": {
+    "reference": "def erase_overlap(intervals):\n    if not intervals: return 0\n    arr = sorted(intervals, key=lambda p: p[1])\n    end = arr[0][1]; kept = 1\n    for s, e in arr[1:]:\n        if s >= end: kept += 1; end = e\n    return len(arr) - kept\n",
+    "alternative": "def erase_overlap(intervals):\n    arr = sorted(intervals, key=lambda p: p[1])\n    end = float('-inf'); rem = 0\n    for s, e in arr:\n        if s >= end: end = e\n        else: rem += 1\n    return rem\n",
+    "explanation": "Classic activity selection greedily keeps the earliest-finishing compatible interval.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Sorting by start time instead of end time"
+    ]
+  },
+  "py-i-101": {
+    "reference": "def can_complete_circuit(gas, cost):\n    if sum(gas) < sum(cost): return -1\n    start = tank = 0\n    for i in range(len(gas)):\n        tank += gas[i] - cost[i]\n        if tank < 0: start = i + 1; tank = 0\n    return start\n",
+    "alternative": "def can_complete_circuit(gas, cost):\n    n = len(gas)\n    for s in range(n):\n        t = 0; ok = True\n        for k in range(n):\n            j = (s + k) % n; t += gas[j] - cost[j]\n            if t < 0: ok = False; break\n        if ok: return s\n    return -1\n",
+    "explanation": "Failing at index i rules out every start index in [start .. i].",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Always returning 0 when feasible"
+    ]
+  },
+  "py-i-102": {
+    "reference": "def min_jumps(nums):\n    jumps = cur_end = far = 0\n    for i in range(len(nums) - 1):\n        far = max(far, i + nums[i])\n        if i == cur_end: jumps += 1; cur_end = far\n    return jumps\n",
+    "alternative": "def min_jumps(nums):\n    n = len(nums); dp = [10**9] * n; dp[0] = 0\n    for i in range(n):\n        for j in range(i + 1, min(n, i + nums[i] + 1)):\n            dp[j] = min(dp[j], dp[i] + 1)\n    return dp[-1]\n",
+    "explanation": "Greedy BFS levels minimize total jumps in linear time and O(1) space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Stepping 1 index at a time"
+    ]
+  },
+  "py-i-103": {
+    "reference": "def climb_stairs(n):\n    a, b = 1, 1\n    for _ in range(n): a, b = b, a + b\n    return a\n",
+    "alternative": "def climb_stairs(n):\n    if n <= 1: return 1\n    dp = [1, 1]\n    for _ in range(2, n + 1): dp.append(dp[-1] + dp[-2])\n    return dp[n]\n",
+    "explanation": "Rolling DP state computes stair combinations in constant extra space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning n directly"
+    ]
+  },
+  "py-i-104": {
+    "reference": "def min_cost_stairs(cost):\n    a = b = 0\n    for i in range(2, len(cost) + 1):\n        a, b = b, min(b + cost[i - 1], a + cost[i - 2])\n    return b\n",
+    "alternative": "def min_cost_stairs(cost):\n    n = len(cost); dp = [0] * (n + 1)\n    for i in range(2, n + 1): dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2])\n    return dp[n]\n",
+    "explanation": "Bottom-up DP takes the cheaper predecessor jump at each stair.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Paying for both step 0 and 1"
+    ]
+  },
+  "py-i-105": {
+    "reference": "def rob(nums):\n    prev2 = prev1 = 0\n    for x in nums:\n        prev2, prev1 = prev1, max(prev1, prev2 + x)\n    return prev1\n",
+    "alternative": "def rob(nums):\n    if not nums: return 0\n    dp = [0] * (len(nums) + 1); dp[1] = nums[0]\n    for i in range(2, len(nums) + 1): dp[i] = max(dp[i - 1], dp[i - 2] + nums[i - 1])\n    return dp[-1]\n",
+    "explanation": "Rolling DP handles arbitrary skipping gaps (e.g. picking index 0 and 3).",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Taking max(evens, odds) which misses [2,1,1,2]"
+    ]
+  },
+  "py-i-106": {
+    "reference": "def max_subarray(nums):\n    cur = best = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        if cur > best: best = cur\n    return best\n",
+    "alternative": "def max_subarray(nums):\n    best = float('-inf'); s = 0\n    for x in nums:\n        s += x; best = max(best, s)\n        if s < 0: s = 0\n    return best\n",
+    "explanation": "Kadane's recurrence guarantees linear time while handling all-negative arrays.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Initializing best = 0 and failing all-negative input"
+    ]
+  },
+  "py-i-107": {
+    "reference": "def coin_change(coins, amount):\n    dp = [amount + 1] * (amount + 1); dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]: dp[a] = dp[a - c] + 1\n    return -1 if dp[amount] > amount else dp[amount]\n",
+    "alternative": "def coin_change(coins, amount):\n    dp = {0: 0}\n    for a in range(1, amount + 1):\n        vals = [dp[a - c] + 1 for c in coins if a - c in dp]\n        if vals: dp[a] = min(vals)\n    return dp.get(amount, -1)\n",
+    "explanation": "Bottom-up DP explores every coin transition optimally.",
+    "complexity": "Time O(amount\u00b7c), Space O(amount)",
+    "timeComplexity": "O(amount\u00b7c)",
+    "spaceComplexity": "O(amount)",
+    "commonMistakes": [
+      "Using greedy largest coin first"
+    ]
+  },
+  "py-i-108": {
+    "reference": "def unique_paths(m, n):\n    row = [1] * n\n    for _ in range(1, m):\n        for c in range(1, n): row[c] += row[c - 1]\n    return row[-1]\n",
+    "alternative": "def unique_paths(m, n):\n    import math\n    return math.comb(m + n - 2, m - 1)\n",
+    "explanation": "1D DP updates each cell in place as left + above.",
+    "complexity": "Time O(m\u00b7n), Space O(n)",
+    "timeComplexity": "O(m\u00b7n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Multiplying m * n instead of summing paths"
+    ]
+  },
+  "py-i-109": {
+    "reference": "def lis_length(nums):\n    import bisect\n    tails = []\n    for x in nums:\n        i = bisect.bisect_left(tails, x)\n        if i == len(tails): tails.append(x)\n        else: tails[i] = x\n    return len(tails)\n",
+    "alternative": "def lis_length(nums):\n    if not nums: return 0\n    dp = [1] * len(nums)\n    for i in range(len(nums)):\n        for j in range(i):\n            if nums[j] < nums[i]: dp[i] = max(dp[i], dp[j] + 1)\n    return max(dp)\n",
+    "explanation": "Patience-sorting tails array computes LIS length in O(n log n).",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using bisect_right allowing equal elements"
+    ]
+  },
+  "py-i-110": {
+    "reference": "def edit_distance(a, b):\n    m, n = len(a), len(b)\n    dp = list(range(n + 1))\n    for i in range(1, m + 1):\n        prev = dp[0]; dp[0] = i\n        for j in range(1, n + 1):\n            tmp = dp[j]\n            if a[i - 1] == b[j - 1]: dp[j] = prev\n            else: dp[j] = 1 + min(prev, dp[j], dp[j - 1])\n            prev = tmp\n    return dp[n]\n",
+    "alternative": "def edit_distance(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1): dp[i][0] = i\n    for j in range(n + 1): dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]: dp[i][j] = dp[i - 1][j - 1]\n            else: dp[i][j] = 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]\n",
+    "explanation": "Classic Levenshtein DP handles insertions, deletions, and replacements symmetrically.",
+    "complexity": "Time O(m\u00b7n), Space O(n)",
+    "timeComplexity": "O(m\u00b7n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Only subtracting string lengths"
+    ]
   }
 }

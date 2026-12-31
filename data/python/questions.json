@@ -6325,5 +6325,6561 @@
       "Return None if city has zero readings.",
       "Compute numeric max."
     ]
+  },
+  {
+    "id": "py-i-001",
+    "title": "Longest common prefix",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Return the longest common prefix shared by all strings in list words. Empty list returns ''.",
+    "function": "lcp",
+    "starter": "def lcp(words):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            "flower",
+            "flow",
+            "flight"
+          ]
+        ],
+        "expected": "fl"
+      },
+      {
+        "args": [
+          [
+            "dog",
+            "car"
+          ]
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": ""
+      }
+    ],
+    "hints": [
+      "Compare characters at each index across all words.",
+      "Shrink the candidate prefix until all words start with it.",
+      "Stop immediately when prefix becomes empty."
+    ]
+  },
+  {
+    "id": "py-i-002",
+    "title": "Isomorphic strings",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Return True if characters of s can be replaced one-to-one (bijectively) to produce t.",
+    "function": "is_isomorphic",
+    "starter": "def is_isomorphic(s, t):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          "egg",
+          "add"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "foo",
+          "bar"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "ab",
+          "aa"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Check mapping in BOTH directions (s->t and t->s).",
+      "Two different chars cannot map to the same char.",
+      "Unequal lengths return False."
+    ]
+  },
+  {
+    "id": "py-i-003",
+    "title": "Check string rotation",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Return True if b is a cyclic rotation of a.",
+    "function": "is_rotation",
+    "starter": "def is_rotation(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          "water",
+          "terwa"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "abc",
+          "acb"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "",
+          ""
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Equal lengths are mandatory before checking substrings.",
+      "Every rotation of a appears inside a + a.",
+      "Empty strings rotate to ''."
+    ]
+  },
+  {
+    "id": "py-i-004",
+    "title": "Compress repeated chars",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Run-length compress string s as char+count, returning s unchanged if compression is not strictly shorter.",
+    "function": "compress_str",
+    "starter": "def compress_str(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          "aabcccccaaa"
+        ],
+        "expected": "a2b1c5a3"
+      },
+      {
+        "args": [
+          "abc"
+        ],
+        "expected": "abc"
+      },
+      {
+        "args": [
+          "aabb"
+        ],
+        "expected": "aabb"
+      }
+    ],
+    "hints": [
+      "Build the run-length encoded string first.",
+      "Compare len(comp) < len(s) strictly.",
+      "Return original s on ties like 'aabb' -> 'a2b2'."
+    ]
+  },
+  {
+    "id": "py-i-005",
+    "title": "Normalize Unix path",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Simplify a Unix file path handling '.', '..', and repeated slashes '/'. Always start with '/'.",
+    "function": "simplify_path",
+    "starter": "def simplify_path(path):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          "/home//foo/"
+        ],
+        "expected": "/home/foo"
+      },
+      {
+        "args": [
+          "/a/./b/../../c/"
+        ],
+        "expected": "/c"
+      },
+      {
+        "args": [
+          "/../"
+        ],
+        "expected": "/"
+      }
+    ],
+    "hints": [
+      "Split on '/'.",
+      "Ignore '' and '.'.",
+      "Pop from stack on '..' when nonempty."
+    ]
+  },
+  {
+    "id": "py-i-006",
+    "title": "Compare version strings",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Compare dot-separated version strings v1 and v2 numerically. Return -1 if v1<v2, 1 if v1>v2, 0 if equal.",
+    "function": "compare_versions",
+    "starter": "def compare_versions(v1, v2):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          "1.01",
+          "1.001"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "1.2",
+          "1.10"
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          "1.0",
+          "1.0.0"
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Convert each segment to int so '10' > '2'.",
+      "Treat missing trailing segments as 0.",
+      "Compare segment by segment."
+    ]
+  },
+  {
+    "id": "py-i-007",
+    "title": "Reverse each word preserving case",
+    "track": "Interview patterns",
+    "topic": "01. String manipulation",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 01. string manipulation interview problems cleanly.",
+    "task": "Given text of words separated by single spaces, reverse every word's letters while preserving capitalization at each position.",
+    "function": "rev_words_case",
+    "starter": "def rev_words_case(text):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "01. String manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          "Hello World"
+        ],
+        "expected": "Olleh Dlrow"
+      },
+      {
+        "args": [
+          "AbC"
+        ],
+        "expected": "CbA"
+      },
+      {
+        "args": [
+          "Data"
+        ],
+        "expected": "Atad"
+      }
+    ],
+    "hints": [
+      "Record which indices in each original word were uppercase.",
+      "Reverse lowercase characters.",
+      "Reapply uppercase mask per position."
+    ]
+  },
+  {
+    "id": "py-i-008",
+    "title": "Valid anagram",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Return True if s and t contain identical character frequencies (case-sensitive).",
+    "function": "is_anagram",
+    "starter": "def is_anagram(s, t):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          "anagram",
+          "nagaram"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "rat",
+          "car"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "aab",
+          "abb"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Check equal lengths first.",
+      "Count every character with Counter or a dict.",
+      "Compare exact counts, not just sets."
+    ]
+  },
+  {
+    "id": "py-i-009",
+    "title": "Majority element",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Return the element appearing strictly more than len(nums) // 2 times (guaranteed to exist).",
+    "function": "majority_elem",
+    "starter": "def majority_elem(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": 7
+      }
+    ],
+    "hints": [
+      "Use a frequency map OR Boyer-Moore voting.",
+      "In voting, cancel different pairs out.",
+      "Survivor must be the majority element."
+    ]
+  },
+  {
+    "id": "py-i-010",
+    "title": "Ransom note feasibility",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Return True if note can be built using characters from magazine (each char used at most once).",
+    "function": "can_construct",
+    "starter": "def can_construct(note, magazine):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          "aa",
+          "aab"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "aa",
+          "ab"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "",
+          "abc"
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Count available characters in magazine.",
+      "Ensure magazine has >= required count for EVERY char in note.",
+      "Membership alone ignores multiplicities."
+    ]
+  },
+  {
+    "id": "py-i-011",
+    "title": "Group anagrams together",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Group words that are anagrams. Sort words inside each group, and sort groups by their first word.",
+    "function": "group_anagrams",
+    "starter": "def group_anagrams(words):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            "eat",
+            "tea",
+            "tan",
+            "ate",
+            "nat",
+            "bat"
+          ]
+        ],
+        "expected": [
+          [
+            "ate",
+            "eat",
+            "tea"
+          ],
+          [
+            "bat"
+          ],
+          [
+            "nat",
+            "tan"
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            ""
+          ]
+        ],
+        "expected": [
+          [
+            ""
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            "a"
+          ]
+        ],
+        "expected": [
+          [
+            "a"
+          ]
+        ]
+      }
+    ],
+    "hints": [
+      "Use sorted(w) joined as the canonical group key.",
+      "Append original words under their key.",
+      "Sort inner lists and outer list by first word."
+    ]
+  },
+  {
+    "id": "py-i-012",
+    "title": "Top K frequent integers",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Return the k most frequent integers sorted by descending frequency, tie-breaking by smaller integer.",
+    "function": "top_k_freq",
+    "starter": "def top_k_freq(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4,
+            3,
+            3,
+            2
+          ],
+          2
+        ],
+        "expected": [
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            9
+          ],
+          1
+        ],
+        "expected": [
+          9
+        ]
+      }
+    ],
+    "hints": [
+      "Count frequencies first.",
+      "Sort unique values by (-frequency, value).",
+      "Slice the first k items."
+    ]
+  },
+  {
+    "id": "py-i-013",
+    "title": "Sort characters by frequency",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Return string with chars ordered by descending frequency (tie-break: alphabetical ascending).",
+    "function": "freq_sort",
+    "starter": "def freq_sort(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          "tree"
+        ],
+        "expected": "eert"
+      },
+      {
+        "args": [
+          "cccaaa"
+        ],
+        "expected": "aaaccc"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      }
+    ],
+    "hints": [
+      "Count characters first.",
+      "Sort items by (-count, char).",
+      "Repeat each char by its frequency."
+    ]
+  },
+  {
+    "id": "py-i-014",
+    "title": "Minimum flips to equalize",
+    "track": "Interview patterns",
+    "topic": "02. Frequency counting",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 02. frequency counting interview problems cleanly.",
+    "task": "Given list nums, return the minimum number of elements to change so all elements become equal.",
+    "function": "min_changes_eq",
+    "starter": "def min_changes_eq(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "02. Frequency counting"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            1,
+            3
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            5,
+            5,
+            5
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Keep the most frequent value unchanged.",
+      "Change every other element.",
+      "Answer is len(nums) - max_freq."
+    ]
+  },
+  {
+    "id": "py-i-015",
+    "title": "Two sum indices",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Return the sorted pair [i, j] of distinct indices with nums[i] + nums[j] == target, or [] if none.",
+    "function": "two_sum_idx",
+    "starter": "def two_sum_idx(nums, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            7,
+            11,
+            15
+          ],
+          9
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            3
+          ],
+          6
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          10
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Store each visited value's index in a dict.",
+      "Look up target - x BEFORE inserting x.",
+      "Avoid pairing an element with itself."
+    ]
+  },
+  {
+    "id": "py-i-016",
+    "title": "Contains duplicate within k",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Return True if any value appears twice at indices i, j with abs(i - j) <= k.",
+    "function": "dup_within_k",
+    "starter": "def dup_within_k(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            1
+          ],
+          3
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            1
+          ],
+          2
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ],
+          0
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Track each value's most recent index.",
+      "Check i - last[x] <= k before updating.",
+      "Watch out for k == 0 (never True)."
+    ]
+  },
+  {
+    "id": "py-i-017",
+    "title": "Single unique number",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Every element appears twice except one. Return the single element.",
+    "function": "single_num",
+    "starter": "def single_num(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            4,
+            1,
+            2,
+            1,
+            2
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            9
+          ]
+        ],
+        "expected": 9
+      }
+    ],
+    "hints": [
+      "XOR cancels identical pairs (x ^ x == 0).",
+      "x ^ 0 == x.",
+      "Or count frequencies with Counter."
+    ]
+  },
+  {
+    "id": "py-i-018",
+    "title": "Longest consecutive sequence",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Return the length of the longest consecutive integer sequence in unsorted list nums.",
+    "function": "longest_consec",
+    "starter": "def longest_consec(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Put all values in a set.",
+      "Only start counting from sequence starts (x - 1 not in set).",
+      "Each number is visited at most twice."
+    ]
+  },
+  {
+    "id": "py-i-019",
+    "title": "Count subarrays sum equals k",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Count contiguous subarrays whose elements sum exactly to k (nums may contain negatives).",
+    "function": "subarray_sum_k",
+    "starter": "def subarray_sum_k(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            1
+          ],
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            -1,
+            0
+          ],
+          0
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Initialize prefix count map with {0: 1}.",
+      "At each prefix sum, add counts[pref - k].",
+      "Works even with negative numbers and zeros."
+    ]
+  },
+  {
+    "id": "py-i-020",
+    "title": "Word pattern bijection",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Return True if space-separated words in s follow the exact same bijection pattern as chars in pattern.",
+    "function": "word_pattern",
+    "starter": "def word_pattern(pattern, s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          "abba",
+          "dog cat cat dog"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "abba",
+          "dog dog dog dog"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "abc",
+          "a b"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Compare len(pattern) == len(words) first.",
+      "Check bijection in both directions.",
+      "Reject two pattern letters mapping to one word."
+    ]
+  },
+  {
+    "id": "py-i-021",
+    "title": "First repeated element",
+    "track": "Interview patterns",
+    "topic": "03. Hash maps and sets",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 03. hash maps and sets interview problems cleanly.",
+    "task": "Return the element whose second occurrence appears earliest in nums, or None if all are unique.",
+    "function": "first_second_dup",
+    "starter": "def first_second_dup(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "03. Hash maps and sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            1,
+            3,
+            3,
+            2
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Return immediately when x is already in seen.",
+      "Do NOT return the first element whose total count > 1 (e.g. [2,1,3,3,2] -> 3!).",
+      "Use a set."
+    ]
+  },
+  {
+    "id": "py-i-022",
+    "title": "Reverse list in-place copy",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Return a reversed copy of xs using two pointers (left/right swaps) without mutating input xs.",
+    "function": "two_ptr_reverse",
+    "starter": "def two_ptr_reverse(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": [
+          5
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Copy xs first so the input stays untouched.",
+      "Swap out[l] and out[r] while l < r.",
+      "Move l inward and r inward."
+    ]
+  },
+  {
+    "id": "py-i-023",
+    "title": "Sorted squares",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Given a non-decreasing integer list nums (may include negatives), return squares sorted non-decreasingly.",
+    "function": "sorted_squares",
+    "starter": "def sorted_squares(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -4,
+            -1,
+            0,
+            3,
+            10
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          9,
+          16,
+          100
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            -3,
+            -2,
+            -1
+          ]
+        ],
+        "expected": [
+          1,
+          4,
+          9
+        ]
+      }
+    ],
+    "hints": [
+      "The largest square is always at one of the two ends.",
+      "Fill output from right to left.",
+      "Move whichever end has larger abs value."
+    ]
+  },
+  {
+    "id": "py-i-024",
+    "title": "Merge two sorted lists",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Merge two sorted lists a and b into one sorted list without mutating either input.",
+    "function": "merge_sorted",
+    "starter": "def merge_sorted(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          []
+        ],
+        "expected": [
+          1
+        ]
+      }
+    ],
+    "hints": [
+      "Advance the pointer pointing to the smaller value.",
+      "Append leftovers once either pointer reaches the end.",
+      "Preserve duplicates."
+    ]
+  },
+  {
+    "id": "py-i-025",
+    "title": "Container with most water",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Given nonnegative heights, return the maximum area min(h[i], h[j]) * (j - i) for i < j.",
+    "function": "max_water",
+    "starter": "def max_water(heights):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ]
+        ],
+        "expected": 49
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            4,
+            3,
+            2,
+            1,
+            4
+          ]
+        ],
+        "expected": 16
+      }
+    ],
+    "hints": [
+      "Start pointers at both ends.",
+      "Always move the SHORTER wall inward.",
+      "Moving the taller wall can only decrease width without raising the height bound."
+    ]
+  },
+  {
+    "id": "py-i-026",
+    "title": "Remove duplicates from sorted",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Return a new list containing each distinct value once from sorted list nums.",
+    "function": "dedup_sorted",
+    "starter": "def dedup_sorted(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Compare each element only with the last appended item.",
+      "Handle empty list explicitly.",
+      "Avoid mutating input."
+    ]
+  },
+  {
+    "id": "py-i-027",
+    "title": "Three sum zero triplets",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Return all unique sorted triplets [a,b,c] summing to 0 from nums, sorted lexicographically.",
+    "function": "three_sum",
+    "starter": "def three_sum(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -1,
+            0,
+            1,
+            2,
+            -1,
+            -4
+          ]
+        ],
+        "expected": [
+          [
+            -1,
+            -1,
+            2
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Sort nums first.",
+      "Fix index i and run two pointers on (i+1 .. n-1).",
+      "Skip duplicate anchors and pointer values."
+    ]
+  },
+  {
+    "id": "py-i-028",
+    "title": "Valid palindrome with 1 delete",
+    "track": "Interview patterns",
+    "topic": "04. Two pointers",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 04. two pointers interview problems cleanly.",
+    "task": "Return True if s can become a palindrome by deleting at most one character.",
+    "function": "valid_pal_one",
+    "starter": "def valid_pal_one(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "04. Two pointers"
+    ],
+    "examples": [
+      {
+        "args": [
+          "abca"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "abc"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "racecar"
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Advance l and r while chars match.",
+      "On the first mismatch, try skipping either s[l] OR s[r].",
+      "Check both branches with a palindrome helper."
+    ]
+  },
+  {
+    "id": "py-i-029",
+    "title": "Max average subarray k",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Return the maximum average of any contiguous subarray of length k, rounded to 2 decimals.",
+    "function": "max_avg_k",
+    "starter": "def max_avg_k(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            12,
+            -5,
+            -6,
+            50,
+            3
+          ],
+          4
+        ],
+        "expected": 12.75
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          1
+        ],
+        "expected": 5.0
+      },
+      {
+        "args": [
+          [
+            -1,
+            -2,
+            -3
+          ],
+          2
+        ],
+        "expected": -1.5
+      }
+    ],
+    "hints": [
+      "Initialize window sum with sum(nums[:k]).",
+      "Slide by adding nums[i] and subtracting nums[i - k].",
+      "Divide best sum by k at the end."
+    ]
+  },
+  {
+    "id": "py-i-030",
+    "title": "Count windows above threshold",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Count contiguous subarrays of length k whose sum is strictly greater than threshold.",
+    "function": "count_hot_windows",
+    "starter": "def count_hot_windows(nums, k, threshold):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            2,
+            2,
+            2,
+            5,
+            5,
+            8
+          ],
+          3,
+          10
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          3,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          2,
+          3
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "Guard k > len(nums).",
+      "Use strict > threshold.",
+      "Slide sum with +nums[i] - nums[i-k]."
+    ]
+  },
+  {
+    "id": "py-i-031",
+    "title": "Longest unique substring",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Return the length of the longest substring without repeating characters.",
+    "function": "longest_unique_sub",
+    "starter": "def longest_unique_sub(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          "abcabcbb"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "bbbbb"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Maintain a duplicate-free window [l, r].",
+      "Jump l forward to last[ch] + 1 only if last[ch] >= l.",
+      "Never move l backward!"
+    ]
+  },
+  {
+    "id": "py-i-032",
+    "title": "Min subarray length >= target",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Given positive ints nums and positive target, return minimal length of contiguous subarray with sum >= target, or 0.",
+    "function": "min_len_sum",
+    "starter": "def min_len_sum(nums, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            3,
+            1,
+            2,
+            4,
+            3
+          ],
+          7
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1
+          ],
+          10
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          5
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "Because all ints are positive, expanding right increases sum and shrinking left decreases it.",
+      "Shrink while cur >= target and update min length.",
+      "Return 0 if never reached."
+    ]
+  },
+  {
+    "id": "py-i-033",
+    "title": "Max ones with k flips",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Given binary list nums (0/1) and int k, return max consecutive 1s achievable by flipping at most k zeros.",
+    "function": "longest_ones",
+    "starter": "def longest_ones(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          2
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ],
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ],
+          0
+        ],
+        "expected": 2
+      }
+    ],
+    "hints": [
+      "Track count of zeros inside window [l, r].",
+      "Shrink left while zeros > k.",
+      "Track maximum window width."
+    ]
+  },
+  {
+    "id": "py-i-034",
+    "title": "Find all anagram start indices",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Return sorted start indices of all substrings of s that are anagrams of nonempty p.",
+    "function": "find_anagrams",
+    "starter": "def find_anagrams(s, p):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          "cbaebabacd",
+          "abc"
+        ],
+        "expected": [
+          0,
+          6
+        ]
+      },
+      {
+        "args": [
+          "abab",
+          "ab"
+        ],
+        "expected": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          "a",
+          "ab"
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Slide a window of fixed length len(p).",
+      "Delete zero-count keys so Counter equality matches.",
+      "Record i - len(p) + 1 on match."
+    ]
+  },
+  {
+    "id": "py-i-035",
+    "title": "Distinct count per window k",
+    "track": "Interview patterns",
+    "topic": "05. Sliding window",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 05. sliding window interview problems cleanly.",
+    "task": "Return a list with the count of distinct integers in each contiguous window of length k.",
+    "function": "window_distinct",
+    "starter": "def window_distinct(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "05. Sliding window"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            3,
+            4,
+            2,
+            3
+          ],
+          4
+        ],
+        "expected": [
+          3,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1
+          ],
+          2
+        ],
+        "expected": [
+          1,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          2
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Maintain a frequency dict for the current window.",
+      "Delete a key when its count hits 0.",
+      "Append len(freq) at every full window."
+    ]
+  },
+  {
+    "id": "py-i-036",
+    "title": "Running cumulative sum",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Return the running prefix sum list of nums (same length). Empty input returns [].",
+    "function": "running_sum",
+    "starter": "def running_sum(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          3,
+          6,
+          10
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            2,
+            -3
+          ]
+        ],
+        "expected": [
+          -1,
+          1,
+          -2
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Maintain accumulator s starting at 0.",
+      "Add each element and append s.",
+      "Do not mutate nums."
+    ]
+  },
+  {
+    "id": "py-i-037",
+    "title": "Range sum query",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Given nums and inclusive index queries [l, r], return the list of range sums.",
+    "function": "range_sums",
+    "starter": "def range_sums(nums, queries):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            4,
+            6,
+            8
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          12,
+          18
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Build prefix array of length n + 1 starting with 0.",
+      "Inclusive range [l, r] equals pref[r + 1] - pref[l].",
+      "Handle single-element queries [i, i]."
+    ]
+  },
+  {
+    "id": "py-i-038",
+    "title": "Highest altitude reached",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Starting at altitude 0 with net gain steps gain, return the highest altitude reached.",
+    "function": "max_altitude",
+    "starter": "def max_altitude(gain):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -5,
+            1,
+            5,
+            0,
+            -7
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            -4,
+            -3,
+            -2
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "You always start at altitude 0, so best starts at 0.",
+      "Accumulate step gains.",
+      "Track the running max."
+    ]
+  },
+  {
+    "id": "py-i-039",
+    "title": "Product except self",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Return list where out[i] is product of all elements except nums[i], without using division.",
+    "function": "prod_except_self",
+    "starter": "def prod_except_self(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          24,
+          12,
+          8,
+          6
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            1,
+            0,
+            -3,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          9,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          3,
+          2
+        ]
+      }
+    ],
+    "hints": [
+      "Pass 1 stores prefix product strictly to the left of i.",
+      "Pass 2 multiplies suffix product strictly to the right of i.",
+      "Handles zeros cleanly with zero division."
+    ]
+  },
+  {
+    "id": "py-i-040",
+    "title": "Subarray sums divisible by k",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Count contiguous subarrays whose sum is divisible by positive integer k.",
+    "function": "subarrays_div_k",
+    "starter": "def subarrays_div_k(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            4,
+            5,
+            0,
+            -2,
+            -3,
+            1
+          ],
+          5
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          9
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ],
+          5
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Two prefixes with equal sum mod k define a divisible subarray.",
+      "Python's % always returns a nonnegative remainder for k > 0.",
+      "Seed remainder map with {0: 1}."
+    ]
+  },
+  {
+    "id": "py-i-041",
+    "title": "Longest zero-sum subarray",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Return the length of the longest contiguous subarray summing to 0.",
+    "function": "longest_zero_sum",
+    "starter": "def longest_zero_sum(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            15,
+            -2,
+            2,
+            -8,
+            1,
+            7,
+            10,
+            23
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Store ONLY the FIRST index where each prefix sum appears.",
+      "Seed map with {0: -1}.",
+      "If pref reappears, subarray length is i - first[pref]."
+    ]
+  },
+  {
+    "id": "py-i-042",
+    "title": "Count valid splits",
+    "track": "Interview patterns",
+    "topic": "06. Prefix sums",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 06. prefix sums interview problems cleanly.",
+    "task": "Count indices i (0 <= i < n - 1) where sum(nums[:i+1]) >= sum(nums[i+1:]).",
+    "function": "ways_to_split",
+    "starter": "def ways_to_split(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "06. Prefix sums"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            4,
+            -8,
+            7
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            2,
+            3,
+            1,
+            0
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            5
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Right sum equals total - left.",
+      "Stop at len(nums) - 1 so both sides remain nonempty.",
+      "Use >= comparison."
+    ]
+  },
+  {
+    "id": "py-i-043",
+    "title": "Merge overlapping intervals",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Given list of [start, end] intervals, merge all overlapping intervals and return sorted.",
+    "function": "merge_intervals",
+    "starter": "def merge_intervals(intervals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              18
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            15,
+            18
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Sort intervals by start time.",
+      "Overlap occurs when s <= prev_end.",
+      "Take max(prev_end, e) for nested intervals."
+    ]
+  },
+  {
+    "id": "py-i-044",
+    "title": "Meeting room conflict",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Return True if a person can attend all [start, end) meetings without overlap (touching endpoints allowed).",
+    "function": "can_attend_all",
+    "starter": "def can_attend_all(meetings):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              0,
+              30
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              15,
+              20
+            ]
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [
+            [
+              7,
+              10
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Sort meetings by start time.",
+      "Adjacent meetings overlap only if next_start < prev_end.",
+      "Equal endpoints [1,2] and [2,3] do NOT overlap."
+    ]
+  },
+  {
+    "id": "py-i-045",
+    "title": "K closest integers to zero",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Return k numbers closest to 0; tie-break by larger actual value (e.g. +2 over -2), returned sorted by that order.",
+    "function": "k_closest_zero",
+    "starter": "def k_closest_zero(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -2,
+            2,
+            1,
+            -3
+          ],
+          2
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            -4,
+            -2,
+            1,
+            4,
+            8
+          ],
+          3
+        ],
+        "expected": [
+          1,
+          -2,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          1
+        ],
+        "expected": [
+          5
+        ]
+      }
+    ],
+    "hints": [
+      "Use sort key (abs(x), -x).",
+      "Tie between -2 and +2 picks +2 first because -2 < 2.",
+      "Slice first k."
+    ]
+  },
+  {
+    "id": "py-i-046",
+    "title": "Sort by parity stable",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Return a new list with all even integers before all odd integers, preserving relative order inside each group.",
+    "function": "sort_parity",
+    "starter": "def sort_parity(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            2,
+            4
+          ]
+        ],
+        "expected": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            4
+          ]
+        ],
+        "expected": [
+          2,
+          4
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Python's sorted() is Timsort (stable!).",
+      "Key `x % 2` maps evens->0, odds->1.",
+      "Or partition into two lists and concatenate."
+    ]
+  },
+  {
+    "id": "py-i-047",
+    "title": "Sort students by score then name",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Given list of {'name': str, 'score': int}, return names sorted by score descending, name ascending.",
+    "function": "rank_students",
+    "starter": "def rank_students(rows):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "name": "Zoe",
+              "score": 90
+            },
+            {
+              "name": "Asha",
+              "score": 90
+            },
+            {
+              "name": "Dev",
+              "score": 95
+            }
+          ]
+        ],
+        "expected": [
+          "Dev",
+          "Asha",
+          "Zoe"
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            {
+              "name": "Bob",
+              "score": 50
+            }
+          ]
+        ],
+        "expected": [
+          "Bob"
+        ]
+      }
+    ],
+    "hints": [
+      "Negate numeric score for descending order.",
+      "Keep name positive for ascending alphabetical tie-break.",
+      "Return only names."
+    ]
+  },
+  {
+    "id": "py-i-048",
+    "title": "Find k-th largest element",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Return the k-th largest element in nums (1-indexed, duplicates count separately).",
+    "function": "kth_largest",
+    "starter": "def kth_largest(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            2,
+            1,
+            5,
+            6,
+            4
+          ],
+          2
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            3,
+            1,
+            2,
+            4,
+            5,
+            5,
+            6
+          ],
+          4
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            9
+          ],
+          1
+        ],
+        "expected": 9
+      }
+    ],
+    "hints": [
+      "Duplicates are NOT collapsed.",
+      "Use heapq.nlargest(k, nums)[-1] or sorted(..., reverse=True)[k - 1].",
+      "Watch 1-based k index."
+    ]
+  },
+  {
+    "id": "py-i-049",
+    "title": "Count inversions",
+    "track": "Interview patterns",
+    "topic": "07. Sorting and searching",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 07. sorting and searching interview problems cleanly.",
+    "task": "Count pairs (i, j) with i < j and nums[i] > nums[j].",
+    "function": "count_inversions",
+    "starter": "def count_inversions(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "07. Sorting and searching"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            4,
+            1,
+            3,
+            5
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Count inversions during merge sort merge step.",
+      "When r[j] < l[i], all remaining len(l) - i items form inversions.",
+      "Equal elements (l[i] == r[j]) are NOT inversions."
+    ]
+  },
+  {
+    "id": "py-i-050",
+    "title": "Classic binary search",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return the index of target in sorted unique list nums, or -1 if absent.",
+    "function": "bsearch",
+    "starter": "def bsearch(nums, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          9
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          2
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": -1
+      }
+    ],
+    "hints": [
+      "Use loop condition `l <= r` so single-element ranges are checked.",
+      "Update l = m + 1 or r = m - 1.",
+      "Return -1 if loop finishes."
+    ]
+  },
+  {
+    "id": "py-i-051",
+    "title": "Search insert position",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return the index where target is found or should be inserted in sorted nums (leftmost position).",
+    "function": "search_insert",
+    "starter": "def search_insert(nums, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            5,
+            6
+          ],
+          5
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            5,
+            6
+          ],
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            5,
+            6
+          ],
+          7
+        ],
+        "expected": 4
+      }
+    ],
+    "hints": [
+      "Use half-open interval [l, r) with r = len(nums).",
+      "Advance l = m + 1 strictly when nums[m] < target.",
+      "Otherwise narrow r = m."
+    ]
+  },
+  {
+    "id": "py-i-052",
+    "title": "Integer square root",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return floor(sqrt(n)) for nonnegative integer n using binary search (no math.sqrt).",
+    "function": "isqrt_bs",
+    "starter": "def isqrt_bs(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          8
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          16
+        ],
+        "expected": 4
+      }
+    ],
+    "hints": [
+      "Save m whenever m * m <= n.",
+      "Keep searching right to maximize m.",
+      "Return ans (or r after loop)."
+    ]
+  },
+  {
+    "id": "py-i-053",
+    "title": "First and last position",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return [first_idx, last_idx] of target in sorted nums, or [-1, -1] if absent.",
+    "function": "first_last_pos",
+    "starter": "def first_last_pos(nums, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            7,
+            7,
+            8,
+            8,
+            10
+          ],
+          8
+        ],
+        "expected": [
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            7,
+            7,
+            8,
+            8,
+            10
+          ],
+          6
+        ],
+        "expected": [
+          -1,
+          -1
+        ]
+      },
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": [
+          -1,
+          -1
+        ]
+      }
+    ],
+    "hints": [
+      "Run lower-bound binary search for first occurrence.",
+      "Run upper-bound search (minus 1) for last occurrence.",
+      "Return [-1, -1] if missing."
+    ]
+  },
+  {
+    "id": "py-i-054",
+    "title": "Search rotated sorted array",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return index of target in a distinct sorted array rotated at some pivot, or -1 if absent.",
+    "function": "search_rotated",
+    "starter": "def search_rotated(nums, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          0
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          3
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          0
+        ],
+        "expected": -1
+      }
+    ],
+    "hints": [
+      "At every mid, at least ONE half (left or right) is strictly sorted.",
+      "Check if target falls inside the sorted half.",
+      "Discard the half that cannot contain target."
+    ]
+  },
+  {
+    "id": "py-i-055",
+    "title": "Find minimum in rotated array",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return the minimum element in a nonempty distinct rotated sorted array.",
+    "function": "find_min_rot",
+    "starter": "def find_min_rot(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            4,
+            5,
+            1,
+            2
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            11,
+            13,
+            15,
+            17
+          ]
+        ],
+        "expected": 11
+      }
+    ],
+    "hints": [
+      "Compare nums[m] against nums[r].",
+      "If nums[m] > nums[r], the pivot lies strictly to the right.",
+      "Otherwise keep m by setting r = m."
+    ]
+  },
+  {
+    "id": "py-i-056",
+    "title": "Find any peak element index",
+    "track": "Interview patterns",
+    "topic": "08. Binary search",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 08. binary search interview problems cleanly.",
+    "task": "Return True if returned index is a valid peak in nums; here implement returning the peak index (using standard rightmost-slope rule: go right if nums[m] < nums[m+1]).",
+    "function": "find_peak",
+    "starter": "def find_peak(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "08. Binary search"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            1
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            3,
+            5,
+            6,
+            4
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "If nums[m] < nums[m + 1], a peak is guaranteed on the right.",
+      "Otherwise a peak exists at m or to the left (r = m).",
+      "Stops when l == r."
+    ]
+  },
+  {
+    "id": "py-i-057",
+    "title": "Evaluate postfix RPN",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "Evaluate Reverse Polish Notation token list supporting '+', '-', '*', '/' (truncate toward zero).",
+    "function": "eval_rpn",
+    "starter": "def eval_rpn(tokens):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            "2",
+            "1",
+            "+",
+            "3",
+            "*"
+          ]
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          [
+            "4",
+            "13",
+            "5",
+            "/",
+            "+"
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            "-7",
+            "2",
+            "/"
+          ]
+        ],
+        "expected": -3
+      }
+    ],
+    "hints": [
+      "Pop b FIRST, then a (order matters for - and /!).",
+      "Use int(a / b) to truncate negative division toward zero.",
+      "Push operands as integers."
+    ]
+  },
+  {
+    "id": "py-i-058",
+    "title": "Backspace string compare",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "Return True if strings s and t match after processing '#' as backspace.",
+    "function": "backspace_eq",
+    "starter": "def backspace_eq(s, t):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          "ab#c",
+          "ad#c"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "ab##",
+          "c#d#"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "a#c",
+          "b"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Use a stack list per string.",
+      "Pop only if stack is nonempty when seeing '#'.",
+      "Compare resulting strings."
+    ]
+  },
+  {
+    "id": "py-i-059",
+    "title": "Remove adjacent duplicates",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "Repeatedly remove adjacent pairs of identical characters until no pairs remain.",
+    "function": "remove_adj_dups",
+    "starter": "def remove_adj_dups(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          "abbaca"
+        ],
+        "expected": "ca"
+      },
+      {
+        "args": [
+          "azxxzy"
+        ],
+        "expected": "ay"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      }
+    ],
+    "hints": [
+      "Compare current char to stack top.",
+      "Pop on match; otherwise push.",
+      "Cascading removals happen automatically."
+    ]
+  },
+  {
+    "id": "py-i-060",
+    "title": "Daily warmer temperatures",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "For each day return how many days until a strictly warmer temperature (0 if none).",
+    "function": "daily_warmer",
+    "starter": "def daily_warmer(temps):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            73,
+            74,
+            75,
+            71,
+            69,
+            72,
+            76,
+            73
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          4,
+          2,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            30,
+            40,
+            50
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            50,
+            40,
+            30
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "hints": [
+      "Maintain a monotonic decreasing stack of indices.",
+      "Pop indices cooler than current temp and record i - j.",
+      "Remaining indices stay 0."
+    ]
+  },
+  {
+    "id": "py-i-061",
+    "title": "Next greater element right",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "For each element in nums, return the first strictly greater element to its right, or -1.",
+    "function": "next_greater",
+    "starter": "def next_greater(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            1,
+            2,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          4,
+          2,
+          4,
+          -1,
+          -1
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Store unresolved indices on a stack.",
+      "When a larger value arrives, resolve all smaller tops.",
+      "Default unresolved outputs to -1."
+    ]
+  },
+  {
+    "id": "py-i-062",
+    "title": "Asteroid collision",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "Positive asteroids move right, negative move left. Equal magnitudes destroy both; larger survives. Return survivors.",
+    "function": "asteroids",
+    "starter": "def asteroids(arr):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            10,
+            -5
+          ]
+        ],
+        "expected": [
+          5,
+          10
+        ]
+      },
+      {
+        "args": [
+          [
+            8,
+            -8
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            10,
+            2,
+            -5
+          ]
+        ],
+        "expected": [
+          10
+        ]
+      }
+    ],
+    "hints": [
+      "Collision occurs ONLY when stack top > 0 AND incoming < 0.",
+      "Two asteroids moving apart ([-5, 5]) never collide.",
+      "Use a while loop for chained explosions."
+    ]
+  },
+  {
+    "id": "py-i-063",
+    "title": "Sliding window maximum",
+    "track": "Interview patterns",
+    "topic": "09. Stack and queue",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 09. stack and queue interview problems cleanly.",
+    "task": "Return the maximum value inside every contiguous window of length k using a monotonic deque.",
+    "function": "sliding_max",
+    "starter": "def sliding_max(nums, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "09. Stack and queue"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            -1,
+            -3,
+            5,
+            3,
+            6,
+            7
+          ],
+          3
+        ],
+        "expected": [
+          3,
+          3,
+          5,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          1
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            8,
+            7
+          ],
+          2
+        ],
+        "expected": [
+          9,
+          8
+        ]
+      }
+    ],
+    "hints": [
+      "Maintain indices in decreasing order of value inside a deque.",
+      "Drop expired front index (<= i - k).",
+      "Pop smaller/equal rear indices before appending i."
+    ]
+  },
+  {
+    "id": "py-i-064",
+    "title": "Recursive sum of list",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Return the sum of integers in xs using recursion (empty list returns 0).",
+    "function": "rec_sum",
+    "starter": "def rec_sum(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            -5,
+            5
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Always define base case for empty list.",
+      "Combine head + recursive sum of tail.",
+      "Or pass an index pointer to avoid slicing copies."
+    ]
+  },
+  {
+    "id": "py-i-065",
+    "title": "Recursive string reverse",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Reverse string s using recursion.",
+    "function": "rec_reverse",
+    "starter": "def rec_reverse(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          "abc"
+        ],
+        "expected": "cba"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "a"
+        ],
+        "expected": "a"
+      }
+    ],
+    "hints": [
+      "Base case: length <= 1 returns s.",
+      "Put first char AFTER reversing the rest.",
+      "Concatenate strings."
+    ]
+  },
+  {
+    "id": "py-i-066",
+    "title": "Power function fast",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Compute base ** exp for nonnegative integer exp using recursive exponentiation by squaring.",
+    "function": "fast_pow",
+    "starter": "def fast_pow(base, exp):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          2,
+          10
+        ],
+        "expected": 1024
+      },
+      {
+        "args": [
+          3,
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          5,
+          3
+        ],
+        "expected": 125
+      }
+    ],
+    "hints": [
+      "Base case: exp == 0 returns 1.",
+      "Compute half = fast_pow(base, exp // 2) ONCE.",
+      "Square half, multiplying by base if exp is odd."
+    ]
+  },
+  {
+    "id": "py-i-067",
+    "title": "Sum of digits recursively",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Return the sum of decimal digits of integer n (use abs(n) for negatives).",
+    "function": "digit_sum",
+    "starter": "def digit_sum(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          1234
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          -95
+        ],
+        "expected": 14
+      }
+    ],
+    "hints": [
+      "Take abs(n) first.",
+      "Base case: n < 10 returns n.",
+      "Add last digit (n % 10) to recursive call on n // 10."
+    ]
+  },
+  {
+    "id": "py-i-068",
+    "title": "Flatten arbitrarily nested list",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Flatten an arbitrarily nested list of integers into a single flat list in order.",
+    "function": "deep_flatten",
+    "starter": "def deep_flatten(items):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            [
+              2,
+              [
+                3,
+                4
+              ]
+            ],
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            [],
+            []
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Check isinstance(x, list).",
+      "Recurse into nested lists and extend result.",
+      "Handle empty nested lists gracefully."
+    ]
+  },
+  {
+    "id": "py-i-069",
+    "title": "Generate balanced parentheses",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Return all valid balanced parentheses strings of n pairs in sorted order.",
+    "function": "gen_parens",
+    "starter": "def gen_parens(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          "()"
+        ]
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          "(())",
+          "()()"
+        ]
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": [
+          "((()))",
+          "(()())",
+          "(())()",
+          "()(())",
+          "()()()"
+        ]
+      }
+    ],
+    "hints": [
+      "Add '(' while open count < n.",
+      "Add ')' strictly while close count < open count.",
+      "Stop when length reaches 2 * n."
+    ]
+  },
+  {
+    "id": "py-i-070",
+    "title": "All subsets power set",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Return all subsets of list nums (preserve internal order within each subset), sorted by (len, tuple).",
+    "function": "power_set",
+    "starter": "def power_set(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": [
+          []
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": [
+          [],
+          [
+            5
+          ]
+        ]
+      }
+    ],
+    "hints": [
+      "At each index choose exclude or include.",
+      "Copy cur[:] when appending to res.",
+      "Backtrack by calling cur.pop()."
+    ]
+  },
+  {
+    "id": "py-i-071",
+    "title": "Permutations of distinct ints",
+    "track": "Interview patterns",
+    "topic": "10. Recursion",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 10. recursion interview problems cleanly.",
+    "task": "Return all permutations of distinct list nums sorted lexicographically.",
+    "function": "perms",
+    "starter": "def perms(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "10. Recursion"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": [
+          []
+        ]
+      }
+    ],
+    "hints": [
+      "Sort input first to emit lexicographical order.",
+      "Track used indices with a boolean array.",
+      "Unmark used[i] and pop on backtrack."
+    ]
+  },
+  {
+    "id": "py-i-072",
+    "title": "Transpose rectangular matrix",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Return the transpose of a rectangular 2D list without mutating the input.",
+    "function": "transpose",
+    "starter": "def transpose(grid):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            7
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Swap row and column loop indices.",
+      "zip(*grid) groups column tuples cleanly.",
+      "Convert tuples to lists."
+    ]
+  },
+  {
+    "id": "py-i-073",
+    "title": "Sum primary and secondary diagonals",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "For square matrix mat, return sum of both diagonals without double-counting the center cell.",
+    "function": "diag_sum",
+    "starter": "def diag_sum(mat):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8,
+              9
+            ]
+          ]
+        ],
+        "expected": 25
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            [
+              5
+            ]
+          ]
+        ],
+        "expected": 5
+      }
+    ],
+    "hints": [
+      "Primary diagonal is mat[i][i]; secondary is mat[i][n - 1 - i].",
+      "When n is odd, skip double-counting center cell (i == n-1-i).",
+      "Empty matrix returns 0."
+    ]
+  },
+  {
+    "id": "py-i-074",
+    "title": "Row sums of matrix",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Return a list containing the sum of each row in 2D list grid.",
+    "function": "row_sums",
+    "starter": "def row_sums(grid):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          3,
+          7
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            [],
+            [
+              5,
+              -2
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          3
+        ]
+      }
+    ],
+    "hints": [
+      "Sum each row individually.",
+      "Preserve empty rows as 0.",
+      "Return list matching len(grid)."
+    ]
+  },
+  {
+    "id": "py-i-075",
+    "title": "Rotate square 90\u00b0 clockwise",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Return a NEW matrix rotated 90 degrees clockwise without mutating the input.",
+    "function": "rotate_90",
+    "starter": "def rotate_90(mat):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8,
+              9
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            7,
+            4,
+            1
+          ],
+          [
+            8,
+            5,
+            2
+          ],
+          [
+            9,
+            6,
+            3
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              7
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            7
+          ]
+        ]
+      }
+    ],
+    "hints": [
+      "Rotating 90\u00b0 clockwise equals transpose followed by reversing each row.",
+      "Do NOT mutate mat.",
+      "Check [[1,2],[3,4]] -> [[3,1],[4,2]]."
+    ]
+  },
+  {
+    "id": "py-i-076",
+    "title": "Spiral traversal",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Return elements of rectangular matrix in clockwise spiral order.",
+    "function": "spiral_order",
+    "starter": "def spiral_order(mat):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              7,
+              8,
+              9
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          6,
+          9,
+          8,
+          7,
+          4,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Maintain four shrinking boundaries: top, bottom, left, right.",
+      "Re-check `t <= b` and `l <= r` before bottom and left sweeps.",
+      "Handles single-row and single-column matrices."
+    ]
+  },
+  {
+    "id": "py-i-077",
+    "title": "Set matrix zeroes copy",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Return a copy of matrix where if any cell is 0, its entire row and column become 0.",
+    "function": "zero_matrix",
+    "starter": "def zero_matrix(mat):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Record zero rows and columns FIRST before overwriting cells.",
+      "Never zero immediately during the detection pass.",
+      "Return a new matrix."
+    ]
+  },
+  {
+    "id": "py-i-078",
+    "title": "Count islands BFS/DFS",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Count connected components of 1s (4-directionally adjacent) in a 2D grid of 0/1 ints.",
+    "function": "count_islands",
+    "starter": "def count_islands(grid):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Use a visited set so the input grid stays untouched.",
+      "Explore all 4 orthogonal neighbors (not diagonals).",
+      "Increment count once per new component."
+    ]
+  },
+  {
+    "id": "py-i-079",
+    "title": "Search sorted 2D matrix",
+    "track": "Interview patterns",
+    "topic": "11. Matrix manipulation",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 11. matrix manipulation interview problems cleanly.",
+    "task": "Return True if target exists in a matrix whose rows and columns are sorted ascending.",
+    "function": "search_mat_2d",
+    "starter": "def search_mat_2d(mat, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "11. Matrix manipulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              3,
+              6,
+              9
+            ]
+          ],
+          5
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          9
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Start at top-right corner (r=0, c=cols-1).",
+      "Go left if value > target; go down if value < target.",
+      "Eliminates an entire row or column every step."
+    ]
+  },
+  {
+    "id": "py-i-080",
+    "title": "Reverse linked list values",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Given a linked list represented as a JSON array of node values, return the reversed linked list as an array.",
+    "function": "ll_reverse",
+    "starter": "def ll_reverse(head):\n    # head is a list of node values (JSON fixture for singly linked list)\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": [
+          5
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Practice three-pointer reversal (prev, cur, nxt).",
+      "Save cur.nxt before overwriting.",
+      "Return serialized node values as a list."
+    ]
+  },
+  {
+    "id": "py-i-081",
+    "title": "Middle of linked list",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Given linked list values array, return the second-half slice starting at the middle node (second middle if even).",
+    "function": "ll_middle",
+    "starter": "def ll_middle(head):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Fast pointer advances 2 steps while slow advances 1.",
+      "When fast finishes, slow sits at len//2.",
+      "Return tail from slow onward."
+    ]
+  },
+  {
+    "id": "py-i-082",
+    "title": "Remove matching node values",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Return the linked list values after removing every node equal to val.",
+    "function": "ll_remove",
+    "starter": "def ll_remove(head, val):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            6,
+            3,
+            6
+          ],
+          6
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            7,
+            7
+          ],
+          7
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Remove ALL matching nodes, not only the first.",
+      "Handle matches at head and tail cleanly.",
+      "Use a sentinel dummy node when manipulating pointers."
+    ]
+  },
+  {
+    "id": "py-i-083",
+    "title": "Merge two sorted linked lists",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Merge two sorted linked list arrays into one sorted array.",
+    "function": "ll_merge",
+    "starter": "def ll_merge(l1, l2):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          2,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "args": [
+          [],
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          [
+            0
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      }
+    ],
+    "hints": [
+      "Compare heads of l1 and l2.",
+      "Append smaller value and advance that list.",
+      "Attach remaining tail."
+    ]
+  },
+  {
+    "id": "py-i-084",
+    "title": "Delete duplicate nodes sorted",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Given a sorted linked list array, return values with duplicates removed (keep one of each).",
+    "function": "ll_dedup",
+    "starter": "def ll_dedup(head):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            3,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Compare each node with the previous kept node.",
+      "Skip equal neighbors.",
+      "Return empty list if input is empty."
+    ]
+  },
+  {
+    "id": "py-i-085",
+    "title": "Linked list palindrome",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Return True if the linked list values read identically forward and backward.",
+    "function": "ll_palindrome",
+    "starter": "def ll_palindrome(head):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            1
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Find middle, reverse second half, and compare.",
+      "Compare every mirror pair, not just ends.",
+      "Empty and 1-node lists are palindromes."
+    ]
+  },
+  {
+    "id": "py-i-086",
+    "title": "Rotate linked list right by k",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Rotate linked list values right by k places (k >= 0).",
+    "function": "ll_rotate",
+    "starter": "def ll_rotate(head, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        "expected": [
+          4,
+          5,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            2
+          ],
+          4
+        ],
+        "expected": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Reduce k modulo list length.",
+      "Rotating right moves last k nodes to front.",
+      "Handle k % n == 0 safely."
+    ]
+  },
+  {
+    "id": "py-i-087",
+    "title": "Remove nth from end",
+    "track": "Interview patterns",
+    "topic": "12. Linked lists",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 12. linked lists interview problems cleanly.",
+    "task": "Remove the n-th node from the end (1-indexed) and return the remaining linked list values.",
+    "function": "ll_remove_nth_end",
+    "starter": "def ll_remove_nth_end(head, n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "12. Linked lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          1
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "hints": [
+      "Use two pointers separated by gap n.",
+      "When removing the head (n == len), return head[1:].",
+      "Do not confuse from-end with from-start."
+    ]
+  },
+  {
+    "id": "py-i-088",
+    "title": "Binary tree max depth",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Given a binary tree in level-order array (None = empty child), return its maximum depth.",
+    "function": "tree_depth",
+    "starter": "def tree_depth(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "Children of index i sit at 2*i+1 and 2*i+2 in complete level-order encoding.",
+      "Base case: out-of-bounds or None returns 0.",
+      "Return 1 + max(left, right)."
+    ]
+  },
+  {
+    "id": "py-i-089",
+    "title": "Inorder traversal",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return the inorder traversal (left, root, right) of a level-order binary tree array.",
+    "function": "tree_inorder",
+    "starter": "def tree_inorder(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            2,
+            6,
+            1,
+            3,
+            5,
+            7
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Visit left child (2*i+1), record root, then right child (2*i+2).",
+      "Skip None entries.",
+      "For a BST, inorder produces sorted output."
+    ]
+  },
+  {
+    "id": "py-i-090",
+    "title": "Preorder traversal",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return the preorder traversal (root, left, right) of a level-order binary tree array.",
+    "function": "tree_preorder",
+    "starter": "def tree_preorder(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": [
+          7
+        ]
+      }
+    ],
+    "hints": [
+      "Append root BEFORE recursing into children.",
+      "Recurse left before right.",
+      "Iterative stack pushes right child first so left pops first."
+    ]
+  },
+  {
+    "id": "py-i-091",
+    "title": "Level-order BFS groups",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return a list of lists grouping node values level by level (top to bottom).",
+    "function": "tree_levels",
+    "starter": "def tree_levels(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ]
+        ],
+        "expected": [
+          [
+            3
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            15,
+            7
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Use a queue processing len(q) items per level.",
+      "Enqueue non-None left and right children.",
+      "Return [] for empty tree."
+    ]
+  },
+  {
+    "id": "py-i-092",
+    "title": "Check symmetric mirror tree",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return True if the binary tree is a mirror image of itself around the center.",
+    "function": "tree_symmetric",
+    "starter": "def tree_symmetric(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            3
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            null,
+            3,
+            null,
+            3
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Compare left.left with right.right AND left.right with right.left.",
+      "Two None nodes are symmetric.",
+      "Mismatched structure returns False."
+    ]
+  },
+  {
+    "id": "py-i-093",
+    "title": "Root-to-leaf path sum",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return True if any root-to-leaf path sums to targetSum.",
+    "function": "has_path_sum",
+    "starter": "def has_path_sum(vals, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            4,
+            8,
+            11,
+            null,
+            13,
+            4
+          ],
+          20
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          5
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Only accept target match at a LEAF node (both children absent/None).",
+      "Subtract node value on the way down.",
+      "Empty tree returns False even when target is 0."
+    ]
+  },
+  {
+    "id": "py-i-094",
+    "title": "Validate BST property",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return True if the level-order binary tree satisfies strict BST ordering (left < root < right everywhere).",
+    "function": "is_valid_bst",
+    "starter": "def is_valid_bst(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            1,
+            3
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            5,
+            1,
+            4,
+            null,
+            null,
+            3,
+            6
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            3
+          ]
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Pass strict (lo, hi) ancestor bounds down the tree.",
+      "Checking only direct parent-child misses global violations like 6 in root 5's left subtree!",
+      "Or confirm strict increasing inorder traversal."
+    ]
+  },
+  {
+    "id": "py-i-095",
+    "title": "Sum of left leaves",
+    "track": "Interview patterns",
+    "topic": "13. Trees and traversal",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 13. trees and traversal interview problems cleanly.",
+    "task": "Return the sum of all leaf nodes that are left children of their parent.",
+    "function": "sum_left_leaves",
+    "starter": "def sum_left_leaves(vals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "13. Trees and traversal"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            9,
+            20,
+            null,
+            null,
+            15,
+            7
+          ]
+        ],
+        "expected": 24
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Pass boolean `is_left` down during DFS.",
+      "Root itself is NOT a left leaf.",
+      "Return node value only if leaf AND is_left is True."
+    ]
+  },
+  {
+    "id": "py-i-096",
+    "title": "Assign cookies greedily",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Given child greed factors g and cookie sizes s, maximize satisfied children (cookie >= greed, 1 per child).",
+    "function": "assign_cookies",
+    "starter": "def assign_cookies(g, s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Sort both greed factors and cookie sizes.",
+      "Always give the smallest sufficient cookie to the least greedy child.",
+      "Advance cookie pointer every step."
+    ]
+  },
+  {
+    "id": "py-i-097",
+    "title": "Best time buy/sell stock",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Return maximum profit from a single buy followed by a later sell (0 if no profit possible).",
+    "function": "max_profit_one",
+    "starter": "def max_profit_one(prices):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            7,
+            6,
+            4,
+            3,
+            1
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Track the lowest price seen SO FAR.",
+      "Profit selling today is p - low.",
+      "Never sell before you buy."
+    ]
+  },
+  {
+    "id": "py-i-098",
+    "title": "Lemonade change",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Customers pay $5, $10, or $20 for $5 lemonade in order. Return True if exact change can always be given.",
+    "function": "lemonade_ok",
+    "starter": "def lemonade_ok(bills):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            5,
+            5,
+            5,
+            10,
+            20
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            5,
+            5,
+            10,
+            10,
+            20
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [
+            10,
+            10
+          ]
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Track counts of $5 and $10 bills only.",
+      "For $20 change, prefer giving ($10 + $5) BEFORE (3 x $5).",
+      "$5 bills are more versatile."
+    ]
+  },
+  {
+    "id": "py-i-099",
+    "title": "Jump game reachability",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Given max jump lengths nums, return True if index len(nums)-1 is reachable from index 0.",
+    "function": "can_jump",
+    "starter": "def can_jump(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            3,
+            1,
+            1,
+            4
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1,
+            0,
+            4
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Track farthest reachable index `reach`.",
+      "If current i > reach, you are stuck (False).",
+      "0s can be jumped over!"
+    ]
+  },
+  {
+    "id": "py-i-100",
+    "title": "Min removals for non-overlap",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Return minimum intervals to remove so remaining [start, end) intervals do not overlap.",
+    "function": "erase_overlap",
+    "starter": "def erase_overlap(intervals):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Sort by END time, not start time.",
+      "Always keep the interval finishing earliest.",
+      "Answer is total - kept."
+    ]
+  },
+  {
+    "id": "py-i-101",
+    "title": "Gas station circuit",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Return starting station index to complete circular trip once (gas[i] gained, cost[i] spent), or -1.",
+    "function": "can_complete_circuit",
+    "starter": "def can_complete_circuit(gas, cost):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            3,
+            4,
+            5,
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            3
+          ]
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "If total gas < total cost, answer is guaranteed -1.",
+      "When running tank dips below 0, restart at i + 1.",
+      "Reset tank to 0."
+    ]
+  },
+  {
+    "id": "py-i-102",
+    "title": "Minimum jumps to end",
+    "track": "Interview patterns",
+    "topic": "14. Greedy algorithms",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 14. greedy algorithms interview problems cleanly.",
+    "task": "Return minimum jumps required to reach index len(nums)-1 from index 0 (guaranteed reachable).",
+    "function": "min_jumps",
+    "starter": "def min_jumps(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "14. Greedy algorithms"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            2,
+            3,
+            1,
+            1,
+            4
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            2,
+            3,
+            0,
+            1,
+            4
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Treat each jump as a BFS level covering [0 .. cur_end].",
+      "Track farthest reachable index `far` inside the level.",
+      "Increment jumps when i hits cur_end."
+    ]
+  },
+  {
+    "id": "py-i-103",
+    "title": "Climbing stairs ways",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Count distinct ways to climb n stairs taking 1 or 2 steps at a time (n >= 0, ways(0)=1).",
+    "function": "climb_stairs",
+    "starter": "def climb_stairs(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 5
+      }
+    ],
+    "hints": [
+      "ways(n) = ways(n-1) + ways(n-2).",
+      "Base cases: ways(0)=1, ways(1)=1.",
+      "Track only the previous two values."
+    ]
+  },
+  {
+    "id": "py-i-104",
+    "title": "Min cost climbing stairs",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Given step costs cost, you can start at index 0 or 1 and climb 1 or 2 steps. Return min cost to reach top.",
+    "function": "min_cost_stairs",
+    "starter": "def min_cost_stairs(cost):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            15,
+            20
+          ]
+        ],
+        "expected": 15
+      },
+      {
+        "args": [
+          [
+            1,
+            100,
+            1,
+            1,
+            1,
+            100,
+            1,
+            1,
+            100,
+            1
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            5,
+            5
+          ]
+        ],
+        "expected": 5
+      }
+    ],
+    "hints": [
+      "Top sits at index len(cost).",
+      "dp[i] = min(dp[i-1]+cost[i-1], dp[i-2]+cost[i-2]).",
+      "Start dp[0]=dp[1]=0."
+    ]
+  },
+  {
+    "id": "py-i-105",
+    "title": "House robber max loot",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Return max sum of non-adjacent nonnegative integers in nums.",
+    "function": "rob",
+    "starter": "def rob(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            1
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            2,
+            7,
+            9,
+            3,
+            1
+          ]
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "At each house choose max(skip, rob + best_two_ago).",
+      "Alternating even/odd sums fails on [2, 1, 1, 2]!",
+      "Use two rolling variables."
+    ]
+  },
+  {
+    "id": "py-i-106",
+    "title": "Maximum subarray Kadane",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Return the largest sum of any nonempty contiguous subarray (handles all-negative lists).",
+    "function": "max_subarray",
+    "starter": "def max_subarray(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ]
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            -3,
+            -2,
+            -5
+          ]
+        ],
+        "expected": -2
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": 5
+      }
+    ],
+    "hints": [
+      "Initialize cur and best to nums[0], NOT 0.",
+      "At each x either restart at x or extend cur + x.",
+      "Track maximum."
+    ]
+  },
+  {
+    "id": "py-i-107",
+    "title": "Coin change minimum coins",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Return the fewest coins needed to make amount (unlimited supply), or -1 if impossible.",
+    "function": "coin_change",
+    "starter": "def coin_change(coins, amount):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            5
+          ],
+          11
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            2
+          ],
+          3
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          0
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Greedy largest-coin fails on coins=[1,3,4], amount=6!",
+      "Build dp[0..amount] bottom-up.",
+      "Return -1 if dp[amount] remains unreachable."
+    ]
+  },
+  {
+    "id": "py-i-108",
+    "title": "Unique grid paths",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Count unique paths from top-left to bottom-right of an m x n grid moving only right or down.",
+    "function": "unique_paths",
+    "starter": "def unique_paths(m, n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          3,
+          7
+        ],
+        "expected": 28
+      },
+      {
+        "args": [
+          3,
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          1,
+          1
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "First row and column each have exactly 1 path.",
+      "Each cell receives paths from above and left.",
+      "Compress 2D DP to 1 row."
+    ]
+  },
+  {
+    "id": "py-i-109",
+    "title": "Longest increasing subsequence",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Return the length of the longest strictly increasing subsequence of nums.",
+    "function": "lis_length",
+    "starter": "def lis_length(nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            9,
+            2,
+            5,
+            3,
+            7,
+            101,
+            18
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            7,
+            7,
+            7
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Subsequence need NOT be contiguous.",
+      "Use bisect_left for STRICT increasing sequences.",
+      "Maintain minimum tail for each length."
+    ]
+  },
+  {
+    "id": "py-i-110",
+    "title": "Edit distance Levenshtein",
+    "track": "Interview patterns",
+    "topic": "15. Dynamic programming",
+    "difficulty": "Hard",
+    "format": "code",
+    "learningObjective": "Solve 15. dynamic programming interview problems cleanly.",
+    "task": "Return minimum insert/delete/replace edits to convert string a into string b.",
+    "function": "edit_distance",
+    "starter": "def edit_distance(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "15. Dynamic programming"
+    ],
+    "examples": [
+      {
+        "args": [
+          "horse",
+          "ros"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "intention",
+          "execution"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "",
+          "abc"
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Matching chars inherit diagonal cost dp[i-1][j-1].",
+      "Mismatch takes 1 + min(replace, delete, insert).",
+      "Base row/col represent converting from/to ''."
+    ]
   }
 ]
