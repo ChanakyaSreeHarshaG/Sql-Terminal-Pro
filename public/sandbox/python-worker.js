@@ -300,11 +300,31 @@ def _trace_code(payload_json):
         return json.dumps({"ok": False, "error": f"SyntaxError on line {se.lineno}: {se.msg}"})
 
     obj_ids = {}
+    type_counts = {"list": 0, "dict": 0, "set": 0}
+    def _alpha_label(idx):
+        letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        if idx < 26:
+            return letters[idx]
+        return letters[idx % 26] + str(idx // 26 + 1)
+
     def _stable_id(obj):
-        if isinstance(obj, (list, dict, set)):
+        if isinstance(obj, list):
             key = id(obj)
             if key not in obj_ids:
-                obj_ids[key] = f"obj#{len(obj_ids) + 1}"
+                obj_ids[key] = f"List {_alpha_label(type_counts['list'])}"
+                type_counts["list"] += 1
+            return obj_ids[key]
+        if isinstance(obj, dict):
+            key = id(obj)
+            if key not in obj_ids:
+                obj_ids[key] = f"Dict {_alpha_label(type_counts['dict'])}"
+                type_counts["dict"] += 1
+            return obj_ids[key]
+        if isinstance(obj, set):
+            key = id(obj)
+            if key not in obj_ids:
+                obj_ids[key] = f"Set {_alpha_label(type_counts['set'])}"
+                type_counts["set"] += 1
             return obj_ids[key]
         return None
 
@@ -328,6 +348,10 @@ def _trace_code(payload_json):
                 pairs = list(v.items())[:6]
                 body = ", ".join(f"{_safe_repr(k, seen, depth+1)}: {_safe_repr(val, seen, depth+1)}" for k, val in pairs)
                 return f"{{{body}{', ...' if len(v) > 6 else ''}}}"
+            if isinstance(v, set):
+                items = list(v)[:8]
+                body = ", ".join(_safe_repr(x, seen, depth + 1) for x in items)
+                return f"{{{body}{', ...' if len(v) > 8 else ''}}}"
             return repr(v)[:80]
         finally:
             seen.discard(oid)
@@ -336,30 +360,41 @@ def _trace_code(payload_json):
     truncated = False
     stdout_buf = _CappedStream(_MAX_STDOUT)
     old_stdout = sys.stdout
-    prev_vars_sig = {}
     call_stack = []
+    pending_by_frame = {}
     src_lines = user_code.splitlines()
 
-    def _snapshot_vars(loc):
-        out = []
-        id_counts = {}
+    def _snapshot_raw(loc):
+        # Produces an immutable serialized snapshot immediately at capture time
+        # so subsequent in-place mutations never corrupt prior step views!
         raw_items = []
+        id_names = {}
         for k, v in loc.items():
             if k.startswith("__") or callable(v) or type(v).__name__ == "module":
                 continue
             oid = _stable_id(v)
-            if oid: id_counts[oid] = id_counts.get(oid, 0) + 1
+            if oid:
+                id_names.setdefault(oid, []).append(k)
             raw_items.append((k, v, oid))
+        snap = {}
         for k, v, oid in raw_items[:_MAX_ITEMS]:
             rep = _safe_repr(v)
-            sig = (oid, rep)
-            changed = prev_vars_sig.get(k) != sig
-            entry = {"name": k, "type": type(v).__name__, "repr": rep, "changed": changed}
+            entry = {
+                "name": k,
+                "type": type(v).__name__,
+                "repr": rep,
+            }
             if oid:
+                partners = [nm for nm in id_names.get(oid, []) if nm != k]
                 entry["objId"] = oid
-                entry["isAlias"] = id_counts.get(oid, 0) > 1
+                entry["isAlias"] = len(partners) > 0
+                if partners:
+                    entry["aliasPartners"] = partners
             if isinstance(v, list):
                 entry["items"] = [_safe_repr(x) for x in v[:_MAX_ITEMS]]
+                if len(v) > _MAX_ITEMS: entry["truncatedCount"] = len(v) - _MAX_ITEMS
+            elif isinstance(v, set):
+                entry["items"] = [_safe_repr(x) for x in list(v)[:_MAX_ITEMS]]
                 if len(v) > _MAX_ITEMS: entry["truncatedCount"] = len(v) - _MAX_ITEMS
             elif isinstance(v, dict):
                 entry["entries"] = [{"k": str(dk), "v": _safe_repr(dv)} for dk, dv in list(v.items())[:_MAX_ITEMS]]
@@ -367,9 +402,76 @@ def _trace_code(payload_json):
             elif isinstance(v, str):
                 entry["items"] = list(v[:_MAX_ITEMS])
                 if len(v) > _MAX_ITEMS: entry["truncatedCount"] = len(v) - _MAX_ITEMS
-            out.append(entry)
-            prev_vars_sig[k] = sig
-        return out
+            snap[k] = entry
+        return snap
+
+    def _diff_snapshots(prev_snap, cur_snap):
+        out = []
+        mutated_notes = []
+        created_notes = []
+        for k, entry in cur_snap.items():
+            prev = prev_snap.get(k)
+            rec = dict(entry)
+            if prev is None:
+                rec["changed"] = True
+                created_notes.append(f"{k} = {rec['repr']}")
+            elif prev.get("repr") != rec.get("repr") or prev.get("objId") != rec.get("objId"):
+                rec["changed"] = True
+                rec["previousValue"] = prev.get("repr")
+                if prev.get("objId") and prev.get("objId") == rec.get("objId"):
+                    rec["mutatedInPlace"] = True
+                    mutated_notes.append(f"{k} ({rec['objId']} mutated: {prev.get('repr')} -> {rec['repr']})")
+                else:
+                    mutated_notes.append(f"{k}: {prev.get('repr')} -> {rec['repr']}")
+            else:
+                rec["changed"] = False
+            out.append(rec)
+        return out, created_notes, mutated_notes
+
+    def _flush_frame(frame_key, loc, event="line", return_arg=None, exc_arg=None):
+        nonlocal truncated
+        pend = pending_by_frame.pop(frame_key, None)
+        if pend is None:
+            return
+        if len(steps) >= _MAX_TRACE:
+            truncated = True
+            return
+        cur_snap = _snapshot_raw(loc)
+        vars_out, created_notes, mutated_notes = _diff_snapshots(pend["snap"], cur_snap)
+        cur_stdout = stdout_buf.getvalue()
+        added_stdout = cur_stdout[len(pend["stdout"]):]
+        line_text = pend["lineText"]
+        fn_name = pend["fn"]
+
+        if event == "exception" and exc_arg is not None:
+            note = f"Exception on line {pend['line']}: {exc_arg[0].__name__}: {exc_arg[1]}"
+        elif event == "return" and fn_name != "<module>":
+            note = f"Completed & returning {_safe_repr(return_arg)} from {fn_name}()"
+        elif added_stdout:
+            note = f"Completed: {line_text} -> printed {added_stdout.strip()[:60]}"
+        elif mutated_notes:
+            note = f"Completed: {line_text} ({'; '.join(mutated_notes[:3])})"
+        elif created_notes:
+            note = f"Completed: {line_text} ({'; '.join(created_notes[:3])})"
+        else:
+            note = f"Completed: {line_text}" if line_text else "Completed statement"
+
+        step_obj = {
+            "step": len(steps) + 1,
+            "event": event,
+            "completed": True,
+            "line": pend["line"],
+            "fn": fn_name,
+            "vars": vars_out,
+            "stack": list(pend["stack"][:_MAX_FRAMES]),
+            "stdout": cur_stdout,
+            "note": note,
+        }
+        if event == "return":
+            step_obj["returnValue"] = _safe_repr(return_arg)
+        if event == "exception" and exc_arg is not None:
+            step_obj["error"] = f"{exc_arg[0].__name__}: {exc_arg[1]}"
+        steps.append(step_obj)
 
     def _tracer(frame, event, arg):
         nonlocal truncated
@@ -378,33 +480,51 @@ def _trace_code(payload_json):
         if len(steps) >= _MAX_TRACE:
             truncated = True
             return None
-        fn_name = frame.f_code.co_name
+        fk = id(frame)
+        fn_name = "<module>" if frame.f_code.co_name == "<module>" else frame.f_code.co_name
         lineno = frame.f_lineno
-        if event == "call" and len(call_stack) < _MAX_FRAMES:
-            call_stack.append({"fn": "<module>" if fn_name == "<module>" else fn_name, "line": lineno})
         line_text = src_lines[lineno - 1].strip() if 1 <= lineno <= len(src_lines) else ""
-        step_obj = {
-            "step": len(steps) + 1,
-            "event": event,
-            "line": lineno,
-            "fn": "<module>" if fn_name == "<module>" else fn_name,
-            "vars": _snapshot_vars(frame.f_locals),
-            "stack": list(call_stack[:_MAX_FRAMES]),
-            "stdout": stdout_buf.getvalue(),
-            "note": (
-                f"Entering {fn_name}()" if event == "call" and fn_name != "<module>"
-                else f"Returning {_safe_repr(arg)} from {fn_name}()" if event == "return"
-                else f"Exception: {arg[0].__name__}: {arg[1]}" if event == "exception"
-                else f"About to run: {line_text}" if line_text
-                else "Executing statement"
-            ),
-        }
+
+        if event == "call":
+            if len(call_stack) < _MAX_FRAMES:
+                call_stack.append({"fn": fn_name, "line": lineno})
+            if fn_name != "<module>":
+                cur_snap = _snapshot_raw(frame.f_locals)
+                steps.append({
+                    "step": len(steps) + 1,
+                    "event": "call",
+                    "completed": False,
+                    "line": lineno,
+                    "fn": fn_name,
+                    "vars": [dict(v, changed=True) for v in cur_snap.values()],
+                    "stack": list(call_stack[:_MAX_FRAMES]),
+                    "stdout": stdout_buf.getvalue(),
+                    "note": f"About to run {fn_name}() at line {lineno}",
+                })
+            return _tracer
+
+        if event == "line":
+            _flush_frame(fk, frame.f_locals, "line")
+            pending_by_frame[fk] = {
+                "line": lineno,
+                "fn": fn_name,
+                "lineText": line_text,
+                "snap": _snapshot_raw(frame.f_locals),
+                "stdout": stdout_buf.getvalue(),
+                "stack": list(call_stack),
+            }
+            return _tracer
+
         if event == "return":
-            step_obj["returnValue"] = _safe_repr(arg)
-            if call_stack: call_stack.pop()
+            _flush_frame(fk, frame.f_locals, "return", return_arg=arg)
+            if call_stack:
+                call_stack.pop()
+            return _tracer
+
         if event == "exception":
-            step_obj["error"] = f"{arg[0].__name__}: {arg[1]}"
-        steps.append(step_obj)
+            _flush_frame(fk, frame.f_locals, "exception", exc_arg=arg)
+            return _tracer
+
         return _tracer
 
     ns = {}
@@ -413,19 +533,26 @@ def _trace_code(payload_json):
     try:
         exec(compiled, ns)
     except Exception as ex:
-        steps.append({
-            "step": len(steps) + 1,
-            "event": "exception",
-            "line": traceback.extract_tb(ex.__traceback__)[-1].lineno if ex.__traceback__ else 1,
-            "fn": "<module>",
-            "vars": _snapshot_vars(ns),
-            "stack": [],
-            "stdout": stdout_buf.getvalue(),
-            "error": "".join(traceback.format_exception_only(type(ex), ex)).strip(),
-            "note": "Stopped on uncaught exception.",
-        })
+        err_line = traceback.extract_tb(ex.__traceback__)[-1].lineno if ex.__traceback__ else 1
+        err_msg = "".join(traceback.format_exception_only(type(ex), ex)).strip()
+        if not steps or steps[-1].get("event") != "exception":
+            steps.append({
+                "step": len(steps) + 1,
+                "event": "exception",
+                "completed": True,
+                "line": err_line,
+                "fn": "<module>",
+                "vars": list(_snapshot_raw(ns).values()),
+                "stack": [],
+                "stdout": stdout_buf.getvalue(),
+                "error": err_msg,
+                "note": f"Stopped on uncaught exception: {err_msg}",
+            })
     finally:
         sys.settrace(None)
+        # Flush any final pending line in global module frame
+        for fk in list(pending_by_frame.keys()):
+            _flush_frame(fk, ns, "line")
         sys.stdout = old_stdout
 
     return json.dumps({
@@ -688,12 +815,47 @@ def _trace_program(payload_json):
             return repr(v)
         return repr(v)[:60]
 
+    obj_ids = {}
+    type_counts = {"list": 0, "dict": 0, "set": 0}
+    def _alpha_lbl(idx):
+        letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        return letters[idx] if idx < 26 else letters[idx % 26] + str(idx // 26 + 1)
+
+    def _prog_oid(v):
+        if isinstance(v, list):
+            key = id(v)
+            if key not in obj_ids:
+                obj_ids[key] = f"List {_alpha_lbl(type_counts['list'])}"
+                type_counts["list"] += 1
+            return obj_ids[key]
+        if isinstance(v, dict):
+            key = id(v)
+            if key not in obj_ids:
+                obj_ids[key] = f"Dict {_alpha_lbl(type_counts['dict'])}"
+                type_counts["dict"] += 1
+            return obj_ids[key]
+        if isinstance(v, set):
+            key = id(v)
+            if key not in obj_ids:
+                obj_ids[key] = f"Set {_alpha_lbl(type_counts['set'])}"
+                type_counts["set"] += 1
+            return obj_ids[key]
+        return None
+
     def _snapshot(loc):
         out = {}
+        id_names = {}
+        raw = []
         for k, v in loc.items():
             if k.startswith("__") or callable(v) or type(v).__name__ == "module":
                 continue
-            out[k] = (type(v).__name__, _fmt_val(v))
+            oid = _prog_oid(v)
+            if oid:
+                id_names.setdefault(oid, []).append(k)
+            raw.append((k, v, oid))
+        for k, v, oid in raw:
+            partners = [nm for nm in id_names.get(oid, []) if nm != k] if oid else []
+            out[k] = (type(v).__name__, _fmt_val(v), oid, partners)
         return out
 
     def _explain(code_line, old_s, new_s, stdout_added, event, exc_text=None):
@@ -749,16 +911,23 @@ def _trace_program(payload_json):
         added = cur_out[len(p["out"]):]
         note, branch, it = _explain(p["code"], p["vars"], cur_s, added, event, exc_text)
         var_list = []
-        for k, (t, val) in list(cur_s.items())[:25]:
+        for k, tup in list(cur_s.items())[:25]:
+            t, val, oid, partners = tup
             prev_pair = p["vars"].get(k)
-            changed = (prev_pair is None) or (prev_pair[1] != val)
-            var_list.append({
+            changed = (prev_pair is None) or (prev_pair[1] != val) or (prev_pair[2] != oid)
+            var_entry = {
                 "name": k,
                 "type": t,
                 "value": val,
                 "previousValue": prev_pair[1] if prev_pair and changed else None,
                 "changed": changed,
-            })
+            }
+            if oid:
+                var_entry["objId"] = oid
+                var_entry["isAlias"] = len(partners) > 0
+                if partners:
+                    var_entry["aliasPartners"] = partners
+            var_list.append(var_entry)
         steps.append({
             "step": len(steps) + 1,
             "line": p["line"],

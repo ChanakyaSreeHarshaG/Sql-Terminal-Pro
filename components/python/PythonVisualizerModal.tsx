@@ -3,17 +3,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
-  ChevronLeft,
-  ChevronRight,
+  History,
   Layers,
-  Pause,
-  Play,
-  RotateCcw,
   Terminal,
   X,
 } from 'lucide-react';
 import type { PythonSandboxClient } from '@/lib/python/runnerClient';
 import type { PythonTraceError, PythonTraceResult, PythonTraceVar } from '@/lib/python/types';
+import SharedPlaybackBar from '@/components/visualizer/SharedPlaybackBar';
+import type { VizPlaybackSpeed } from '@/lib/visualizer/types';
 
 export interface PythonVizPreset {
   id: string;
@@ -135,20 +133,31 @@ function buildRunnableUserSnippet(
   };
 }
 
-function VariableVisualCard({ v }: { v: PythonTraceVar }) {
+function VariableVisualCard({
+  v,
+  selected,
+  onSelect,
+}: {
+  v: PythonTraceVar;
+  selected?: boolean;
+  onSelect?: (name: string) => void;
+}) {
   const isString = v.type === 'str' && v.repr.length >= 2 && v.repr.length <= 28;
   const unquoted = isString ? v.repr.slice(1, -1) : '';
 
   return (
-    <div
-      className="rounded-[6px] border p-2.5 transition-colors duration-150"
+    <button
+      type="button"
+      onClick={() => onSelect?.(v.name)}
+      aria-pressed={Boolean(selected)}
+      className="w-full text-left rounded-[6px] border p-2.5 transition-colors duration-150 cursor-pointer"
       style={{
         backgroundColor: v.changed ? 'var(--accent-soft)' : 'var(--bg-header)',
-        borderColor: v.changed ? 'var(--accent-border)' : 'var(--border)',
+        borderColor: selected ? 'var(--accent)' : v.changed ? 'var(--accent-border)' : 'var(--border)',
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 font-mono text-[12px]">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[12px]">
           <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
             {v.name}
           </span>
@@ -163,19 +172,29 @@ function VariableVisualCard({ v }: { v: PythonTraceVar }) {
                 backgroundColor: v.isAlias ? 'var(--warn-soft)' : 'var(--bg-app)',
                 color: v.isAlias ? 'var(--warn)' : 'var(--text-muted)',
               }}
-              title={v.isAlias ? 'Shares the exact same object reference in memory' : 'Object reference ID'}
+              title={
+                v.isAlias && v.aliasPartners?.length
+                  ? `Shares ${v.objId} in memory with: ${v.aliasPartners.join(', ')}`
+                  : 'Object reference ID'
+              }
             >
               {v.objId}
-              {v.isAlias ? ' · alias' : ''}
+              {v.isAlias && v.aliasPartners?.length ? ` · alias w/ ${v.aliasPartners.join(', ')}` : v.isAlias ? ' · alias' : ''}
             </span>
           )}
         </div>
         {v.changed && (
-          <span className="font-mono text-[10px] font-medium" style={{ color: 'var(--accent)' }}>
-            updated
+          <span className="font-mono text-[10px] font-medium" style={{ color: v.mutatedInPlace ? 'var(--warn)' : 'var(--accent)' }}>
+            {v.mutatedInPlace ? 'mutated' : 'updated'}
           </span>
         )}
       </div>
+
+      {v.previousValue !== undefined && v.changed && (
+        <div className="mt-1 font-mono text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+          was <span className="line-through">{v.previousValue}</span> → <span style={{ color: 'var(--text-primary)' }}>{v.repr}</span>
+        </div>
+      )}
 
       {/* Indexed list/tuple/set cells */}
       {v.items && v.items.length > 0 && (
@@ -254,7 +273,7 @@ function VariableVisualCard({ v }: { v: PythonTraceVar }) {
             {v.repr}
           </p>
         )}
-    </div>
+    </button>
   );
 }
 
@@ -276,7 +295,8 @@ export default function PythonVisualizerModal({
   const [traceRes, setTraceRes] = useState<PythonTraceResult | PythonTraceError | null>(null);
   const [stepIdx, setStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState<0.5 | 1 | 1.5 | 2>(1);
+  const [speed, setSpeed] = useState<VizPlaybackSpeed>(1);
+  const [selectedVarName, setSelectedVarName] = useState<string | null>(null);
   const [autoCalledNote, setAutoCalledNote] = useState(false);
   const reqSeqRef = useRef(0);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -592,7 +612,10 @@ export default function PythonVisualizerModal({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
                     <span>
-                      Step {stepIdx + 1} / {steps.length} · Line {currentStep.line} · <span style={{ color: 'var(--accent)' }}>{currentStep.event}</span>
+                      Step {stepIdx + 1} / {steps.length} · Line {currentStep.line} ·{' '}
+                      <span style={{ color: currentStep.completed === false ? 'var(--warn)' : 'var(--accent)' }}>
+                        {currentStep.completed === false ? 'about to run' : `completed (${currentStep.event})`}
+                      </span>
                     </span>
                     {traceRes && traceRes.ok && traceRes.truncated && (
                       <span style={{ color: 'var(--warn)' }}>capped at {steps.length} steps</span>
@@ -615,9 +638,14 @@ export default function PythonVisualizerModal({
 
                 {/* Variables / Memory */}
                 <section aria-label="Variables in scope">
-                  <h3 className="mb-2 text-[11.5px] font-semibold uppercase tracking-[0.04em]" style={{ color: 'var(--text-muted)' }}>
-                    Variables ({currentStep.vars.length})
-                  </h3>
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.04em]" style={{ color: 'var(--text-muted)' }}>
+                      Variables ({currentStep.vars.length})
+                    </h3>
+                    <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      Click a variable to inspect its history
+                    </span>
+                  </div>
                   {currentStep.vars.length === 0 ? (
                     <p className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
                       No local variables defined in this frame yet.
@@ -625,11 +653,73 @@ export default function PythonVisualizerModal({
                   ) : (
                     <div className="grid gap-2 sm:grid-cols-2">
                       {currentStep.vars.map((v) => (
-                        <VariableVisualCard key={v.name} v={v} />
+                        <VariableVisualCard
+                          key={v.name}
+                          v={v}
+                          selected={selectedVarName === v.name}
+                          onSelect={(name) => setSelectedVarName((cur) => (cur === name ? null : name))}
+                        />
                       ))}
                     </div>
                   )}
                 </section>
+
+                {/* Collapsible Memory & Variable History Inspector (click-to-jump!) */}
+                {selectedVarName && (
+                  <details
+                    open
+                    className="rounded-[6px] border overflow-hidden"
+                    style={{ borderColor: 'var(--accent-border)', backgroundColor: 'var(--bg-sidebar)' }}
+                  >
+                    <summary
+                      className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-[12px] font-semibold"
+                      style={{ backgroundColor: 'var(--bg-header)', color: 'var(--text-primary)' }}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <History className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                        <span>Memory &amp; history for <code className="font-mono">{selectedVarName}</code></span>
+                      </span>
+                      <span className="font-mono text-[10.5px] font-normal" style={{ color: 'var(--text-muted)' }}>
+                        click any step to jump
+                      </span>
+                    </summary>
+                    <div className="divide-y max-h-[180px] overflow-y-auto" style={{ borderColor: 'var(--border)' }}>
+                      {steps
+                        .map((st, idx) => ({
+                          idx,
+                          step: st.step,
+                          line: st.line,
+                          fn: st.fn,
+                          v: st.vars.find((x) => x.name === selectedVarName),
+                        }))
+                        .filter((r) => Boolean(r.v && (r.v.changed || r.idx === 0 || r.idx === stepIdx)))
+                        .map((r) => (
+                          <button
+                            key={`${r.idx}-${r.step}`}
+                            type="button"
+                            onClick={() => {
+                              setIsPlaying(false);
+                              setStepIdx(r.idx);
+                            }}
+                            className="flex w-full flex-wrap items-center justify-between gap-2 px-3 py-2 text-left font-mono text-[11px] hover:bg-white/5 cursor-pointer"
+                            style={{
+                              backgroundColor: r.idx === stepIdx ? 'var(--accent-soft)' : 'transparent',
+                            }}
+                          >
+                            <span style={{ color: r.idx === stepIdx ? 'var(--accent)' : 'var(--text-secondary)' }}>
+                              Step {r.step} · Ln {r.line} ({r.fn === '<module>' ? 'global' : `${r.fn}()`})
+                            </span>
+                            <span className="truncate max-w-[240px]" style={{ color: 'var(--text-primary)' }}>
+                              {r.v?.objId ? `[${r.v.objId}] ` : ''}
+                              {r.v?.previousValue !== undefined ? `${r.v.previousValue} → ` : ''}
+                              {r.v?.repr}
+                              {r.v?.aliasPartners?.length ? ` (alias w/ ${r.v.aliasPartners.join(', ')})` : ''}
+                            </span>
+                          </button>
+                        ))}
+                    </div>
+                  </details>
+                )}
 
                 {/* Call Stack & Output side-by-side on wider viewports */}
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -674,107 +764,34 @@ export default function PythonVisualizerModal({
           </div>
         </div>
 
-        {/* Bottom Transport Bar */}
-        <div
-          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-3 py-2.5 sm:px-4"
-          style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}
-        >
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-label="Restart trace"
-              disabled={steps.length === 0}
-              onClick={() => {
-                setIsPlaying(false);
-                setStepIdx(0);
-              }}
-              className="ide-icon-btn grid h-8 w-8 place-items-center rounded-[5px] border disabled:opacity-40 cursor-pointer"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Previous step"
-              disabled={stepIdx === 0 || steps.length === 0}
-              onClick={() => {
-                setIsPlaying(false);
-                setStepIdx((i) => Math.max(0, i - 1));
-              }}
-              className="ide-icon-btn grid h-8 w-8 place-items-center rounded-[5px] border disabled:opacity-40 cursor-pointer"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label={isPlaying ? 'Pause execution' : 'Play execution'}
-              disabled={steps.length <= 1}
-              onClick={() => {
-                if (stepIdx >= steps.length - 1) setStepIdx(0);
-                setIsPlaying((p) => !p);
-              }}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[5px] px-3 text-[12.5px] font-semibold disabled:opacity-40 cursor-pointer"
-              style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
-            >
-              {isPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />}
-              <span>{isPlaying ? 'Pause' : 'Play'}</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Next step"
-              disabled={stepIdx >= steps.length - 1 || steps.length === 0}
-              onClick={() => {
-                setIsPlaying(false);
-                setStepIdx((i) => Math.min(steps.length - 1, i + 1));
-              }}
-              className="ide-icon-btn grid h-8 w-8 place-items-center rounded-[5px] border disabled:opacity-40 cursor-pointer"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Scrubber */}
-          <div className="flex min-w-[140px] flex-1 items-center gap-2 px-1">
-            <input
-              type="range"
-              aria-label="Execution step scrubber"
-              min={0}
-              max={Math.max(0, steps.length - 1)}
-              value={Math.min(stepIdx, Math.max(0, steps.length - 1))}
-              disabled={steps.length <= 1}
-              onChange={(e) => {
-                setIsPlaying(false);
-                setStepIdx(Number(e.target.value));
-              }}
-              className="w-full accent-[var(--accent)] cursor-pointer"
-            />
-            <span className="shrink-0 font-mono text-[11.5px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-              {steps.length > 0 ? `${stepIdx + 1} / ${steps.length}` : '0 / 0'}
-            </span>
-          </div>
-
-          {/* Speed selector */}
-          <div className="flex items-center gap-1" role="group" aria-label="Playback speed">
-            {([0.5, 1, 1.5, 2] as const).map((sp) => (
-              <button
-                key={sp}
-                type="button"
-                aria-pressed={speed === sp}
-                onClick={() => setSpeed(sp)}
-                className="rounded-[4px] border px-1.5 py-0.5 font-mono text-[11px] cursor-pointer"
-                style={{
-                  backgroundColor: speed === sp ? 'var(--bg-elevated)' : 'transparent',
-                  borderColor: speed === sp ? 'var(--border)' : 'transparent',
-                  color: speed === sp ? 'var(--accent)' : 'var(--text-muted)',
-                }}
-              >
-                {sp}x
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* Unified Accessible Playback Transport Bar */}
+        <SharedPlaybackBar
+          stepIndex={stepIdx}
+          totalSteps={steps.length}
+          isPlaying={isPlaying}
+          speed={speed}
+          onRestart={() => {
+            setIsPlaying(false);
+            setStepIdx(0);
+          }}
+          onPrev={() => {
+            setIsPlaying(false);
+            setStepIdx((i) => Math.max(0, i - 1));
+          }}
+          onNext={() => {
+            setIsPlaying(false);
+            setStepIdx((i) => Math.min(steps.length - 1, i + 1));
+          }}
+          onTogglePlay={() => {
+            if (stepIdx >= steps.length - 1) setStepIdx(0);
+            setIsPlaying((p) => !p);
+          }}
+          onSeek={(idx) => {
+            setIsPlaying(false);
+            setStepIdx(idx);
+          }}
+          onSpeedChange={setSpeed}
+        />
       </div>
     </div>
   );

@@ -99,8 +99,11 @@ export interface PythonTraceVar {
   name: string;
   type: string;
   repr: string;
+  previousValue?: string;
   objId?: string;
   isAlias?: boolean;
+  aliasPartners?: string[];
+  mutatedInPlace?: boolean;
   items?: string[];
   truncatedCount?: number;
   entries?: { k: string; v: string }[];
@@ -115,6 +118,7 @@ export interface PythonTraceFrame {
 export interface PythonTraceStep {
   step: number;
   event: 'call' | 'line' | 'return' | 'exception';
+  completed?: boolean;
   line: number;
   fn: string;
   vars: PythonTraceVar[];
