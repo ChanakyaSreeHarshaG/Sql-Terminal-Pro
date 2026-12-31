@@ -1470,7 +1470,7 @@ def _viz_pandas_user_code(payload_json):
     for stmt in target_fn.body:
         ln = getattr(stmt, "lineno", target_fn.lineno)
         end_ln = getattr(stmt, "end_lineno", ln)
-        snippet = "\n".join(src_lines[ln - 1:end_ln]).strip()
+        snippet = "\\n".join(src_lines[ln - 1:end_ln]).strip()
         ops = _classify_pd_op(snippet)
         new_body.append(stmt)
         if isinstance(stmt, _pd_ast.Assign) and len(stmt.targets) == 1:
