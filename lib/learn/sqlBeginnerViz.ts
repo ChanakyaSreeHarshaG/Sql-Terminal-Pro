@@ -17,6 +17,7 @@
  */
 
 import type { SqlCellValue, SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
+import { buildComposableSqlPlan } from '@/lib/sqlVisualizer/engineV2';
 
 export interface BeginnerSqlVizRow {
   values: SqlCellValue[];
@@ -68,12 +69,29 @@ export function buildBeginnerSqlVisualization(db: SqliteLikeDb, rawSql: string):
     return { supported: false, reason: 'Fix any SQL syntax or table errors before visualizing.' };
   }
 
-  // Only visualize single straightforward SELECT queries without CTEs/subqueries/UNION
-  if (/^WITH\b/i.test(sql) || /\bUNION\b/i.test(sql) || /\(\s*SELECT\b/i.test(sql)) {
-    return {
-      supported: false,
-      reason: 'This advanced CTE/subquery structure is outside the beginner step-by-step visualizer. Run the query to inspect its exact SQLite output.',
-    };
+  // For CTEs, subqueries, UNION/INTERSECT/EXCEPT, or window functions, delegate to composable Engine V2!
+  if (/^WITH\b/i.test(sql) || /\b(UNION|INTERSECT|EXCEPT)\b/i.test(sql) || /\(\s*SELECT\b/i.test(sql) || /\bOVER\s*\(/i.test(sql)) {
+    const v2 = buildComposableSqlPlan(db, sql);
+    if (v2.supported) {
+      return {
+        supported: true,
+        sql: v2.sql,
+        steps: v2.steps.map((s) => ({
+          title: s.heading,
+          explanation: s.why,
+          clause: s.label,
+          columns: s.columns,
+          rows: s.rows.map((r) => ({
+            values: r.values.map((v) => (typeof v === 'object' && v !== null ? null : v)) as SqlCellValue[],
+            status: r.tone === 'mint' ? 'kept' : r.tone === 'amber' ? 'unmatched' : r.tone === 'blue' ? 'matched' : 'normal',
+          })),
+          note: s.note,
+        })),
+        finalColumns: v2.finalColumns,
+        finalRowCount: v2.finalRowCount,
+      };
+    }
+    return { supported: false, reason: v2.detail };
   }
 
   const steps: BeginnerSqlVizStep[] = [];

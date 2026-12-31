@@ -44,6 +44,10 @@ export interface VisualStep {
   isWindowSortNote?: boolean;
 }
 
+import { buildComposableSqlPlan, type RankComparisonData } from './engineV2';
+
+export type { RankComparisonData };
+
 export type VisualizePlanResult =
   | {
       supported: true;
@@ -53,18 +57,22 @@ export type VisualizePlanResult =
         | 'group_by_having'
         | 'running_sum'
         | 'scalar_cte_benchmark'
-        | 'gaps_and_islands';
+        | 'gaps_and_islands'
+        | 'composable_v2';
       templateLabel: string;
       sql: string;
       steps: VisualStep[];
       finalColumns: string[];
       finalRowCount: number;
       computeMs: number;
+      rankComparison?: RankComparisonData;
+      detectedConstructs?: string[];
     }
   | {
       supported: false;
       reason: string;
       detail?: string;
+      unsupportedConstructs?: string[];
     };
 
 const MAX_DISPLAY_ROWS = 60;
@@ -1061,11 +1069,29 @@ export function buildVisualizationPlan(db: SqliteLikeDb, rawSql: string): Visual
       }
     }
 
+    // Try composable SQLite-aware Engine V2 (handles DENSE_RANK, RANK, CTE chains, UNION/INTERSECT/EXCEPT, multi-joins, etc.)
+    const v2 = buildComposableSqlPlan(db, check.clean);
+    if (v2.supported) {
+      const elapsed = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;
+      return {
+        supported: true,
+        templateId: 'composable_v2',
+        templateLabel: v2.templateLabel,
+        sql: rawSql,
+        steps: v2.steps,
+        finalColumns: v2.finalColumns,
+        finalRowCount: v2.finalRowCount,
+        computeMs: elapsed,
+        rankComparison: v2.rankComparison,
+        detectedConstructs: v2.detectedConstructs,
+      };
+    }
+
     return {
       supported: false,
       reason: UNAVAILABLE,
-      detail:
-        'Supported templates: ROW_NUMBER() top-N, LEFT JOIN, GROUP BY + HAVING, running SUM(), scalar CTE benchmark, and gaps & islands. Run and Check remain fully available.',
+      detail: v2.detail,
+      unsupportedConstructs: v2.unsupportedConstructs,
     };
   } catch (err) {
     return {
