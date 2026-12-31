@@ -32,6 +32,7 @@ import {
   type ImportValidationResult,
   type LearningStoreV1,
 } from '@/lib/storage/learningStore';
+import PythonProgressSection from '@/components/python/PythonProgressSection';
 
 interface ProgressDashboardProps {
   learningStore: LearningStoreV1;
@@ -52,6 +53,7 @@ interface ProgressDashboardProps {
   onApplyImport: (payload: ExportBackupPayload, mode: 'merge' | 'replace') => void;
   onClearLearningHistory: () => void;
   onResetAllProgress: () => void;
+  onOpenPythonLab?: () => void;
 }
 
 type PatternFilter = 'all' | 'not_started' | 'in_progress' | 'completed' | 'needs_revision';
@@ -83,7 +85,9 @@ export default function ProgressDashboard({
   onApplyImport,
   onClearLearningHistory,
   onResetAllProgress,
+  onOpenPythonLab,
 }: ProgressDashboardProps) {
+  const [techTab, setTechTab] = useState<'all' | 'sql' | 'python'>('all');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
   const [mistakeFilter, setMistakeFilter] = useState<MistakeFilter>('unresolved');
   const [customGoalInput, setCustomGoalInput] = useState(String(learningStore.dailyGoal.target));
@@ -205,13 +209,44 @@ export default function ProgressDashboard({
             Progress &amp; revision
           </span>
         </div>
-        <span className="font-mono text-[12px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-          {overview.totalSolved} / {overview.totalQuestions} solved
-        </span>
+        <div className="flex items-center gap-3">
+          <div
+            role="tablist"
+            aria-label="Technology progress filter"
+            className="flex items-center rounded-[5px] border p-0.5 text-[11.5px]"
+            style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
+          >
+            {(['all', 'sql', 'python'] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={techTab === t}
+                onClick={() => setTechTab(t)}
+                className="rounded-[3px] px-2 py-0.5 font-medium capitalize cursor-pointer"
+                style={{
+                  backgroundColor: techTab === t ? 'var(--bg-elevated)' : 'transparent',
+                  color: techTab === t ? 'var(--accent)' : 'var(--text-secondary)',
+                }}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <span className="hidden sm:inline font-mono text-[12px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            SQL {overview.totalSolved} / {overview.totalQuestions}
+          </span>
+        </div>
       </div>
 
       {/* Main Content Container */}
       <div className="mx-auto w-full max-w-[1160px] space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        {(techTab === 'all' || techTab === 'python') && (
+          <PythonProgressSection onOpenPythonLab={onOpenPythonLab} />
+        )}
+
+        {techTab === 'python' ? null : (
+        <>
         {/* Notices */}
         {(corruptedWarning || storageError) && (
           <div
@@ -949,6 +984,8 @@ export default function ProgressDashboard({
             </div>
           )}
         </section>
+        </>
+        )}
       </div>
     </main>
   );

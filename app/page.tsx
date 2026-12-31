@@ -60,6 +60,15 @@ const PythonWorkspace = dynamic(() => import('@/components/python/PythonWorkspac
   ),
 });
 
+const PythonInterviewShell = dynamic(() => import('@/components/python/PythonInterviewShell'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading Python mock interviews…
+    </div>
+  ),
+});
+
 const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
 
 export default function SqlTerminalFocusPage() {
@@ -80,7 +89,11 @@ export default function SqlTerminalFocusPage() {
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeModule, setActiveModule] = useState<LabModule>('sql');
-  const [pyProgress, setPyProgress] = useState<{ solved: number; total: number }>({ solved: 0, total: 30 });
+  const [pyProgress, setPyProgress] = useState<{ solved: number; total: number }>({ solved: 0, total: 230 });
+  const [pyRuntime, setPyRuntime] = useState<{ state: 'loading' | 'ready' | 'error'; label: string }>({
+    state: 'loading',
+    label: 'Initializing Pyodide runtime…',
+  });
   const [activeNav, setActiveNav] = useState<'practice' | 'interview' | 'progress'>('practice');
   const [interviewLocked, setInterviewLocked] = useState(false);
   const progressOpen = activeNav === 'progress';
@@ -1047,6 +1060,15 @@ export default function SqlTerminalFocusPage() {
     setPyProgress({ solved, total });
   }, []);
 
+  const handlePyRuntimeChange = useCallback(
+    (st: { state: 'loading' | 'ready' | 'error'; label: string }) => {
+      setPyRuntime((prev) =>
+        prev.state === st.state && prev.label === st.label ? prev : { state: st.state, label: st.label }
+      );
+    },
+    []
+  );
+
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
     else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
@@ -1105,7 +1127,12 @@ export default function SqlTerminalFocusPage() {
                     color: active ? 'var(--accent)' : 'var(--text-secondary)',
                   }}
                 >
-                  {mod === 'sql' ? 'SQL' : 'Py'}
+                  {mod === 'sql' ? 'SQL' : (
+                    <>
+                      <span className="hidden sm:inline">Python</span>
+                      <span className="sm:hidden">PY</span>
+                    </>
+                  )}
                 </button>
               );
             })}
@@ -1199,41 +1226,31 @@ export default function SqlTerminalFocusPage() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setActiveModule('sql');
-                saveActiveModule('sql');
-                setActiveNav('interview');
-              }}
+              onClick={() => setActiveNav('interview')}
               aria-current={activeNav === 'interview' ? 'page' : undefined}
               className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{
                 color: activeNav === 'interview' ? 'var(--accent)' : 'var(--text-secondary)',
                 backgroundColor: activeNav === 'interview' ? 'var(--accent-soft)' : 'transparent',
               }}
-              title="Timed SQL Mock Interviews & Replay (SQL only)"
+              title="Timed Mock Interviews & Snapshot Replay"
             >
               <Timer className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Interview</span>
-              <span className="hidden lg:inline font-mono text-[10px] opacity-65">SQL</span>
             </button>
             <button
               type="button"
-              onClick={() => {
-                setActiveModule('sql');
-                saveActiveModule('sql');
-                setActiveNav('progress');
-              }}
+              onClick={() => setActiveNav('progress')}
               aria-current={activeNav === 'progress' ? 'page' : undefined}
               className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{
                 color: activeNav === 'progress' ? 'var(--accent)' : 'var(--text-secondary)',
                 backgroundColor: activeNav === 'progress' ? 'var(--accent-soft)' : 'transparent',
               }}
-              title="SQL Progress & Smart Revision (SQL only)"
+              title="Progress & Smart Revision across SQL and Python"
             >
               <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Progress</span>
-              <span className="hidden lg:inline font-mono text-[10px] opacity-65">SQL</span>
             </button>
           </nav>
 
@@ -1382,6 +1399,13 @@ export default function SqlTerminalFocusPage() {
           isFocusMode={isFocusMode}
           onExitFocus={() => setIsFocusMode(false)}
           onSolvedCountChange={handlePySolvedChange}
+          onRuntimeStatusChange={handlePyRuntimeChange}
+          onCursorChange={setCursorPos}
+        />
+      ) : activeModule === 'python' && interviewOpen ? (
+        <PythonInterviewShell
+          fontSize={fontSize}
+          onActiveLockChange={setInterviewLocked}
         />
       ) : interviewOpen ? (
         <InterviewShell
@@ -1421,6 +1445,7 @@ export default function SqlTerminalFocusPage() {
           storageError={storageError}
           corruptedWarning={corruptedWarning}
           onBack={() => setProgressOpen(false)}
+          onOpenPythonLab={() => handleSwitchModule('python')}
           onOpenQuestion={handleOpenQuestionFromProgress}
           onPostponeRevision={(qid, days) => {
             persistLearning((prev) => {
@@ -1774,21 +1799,30 @@ export default function SqlTerminalFocusPage() {
             aria-hidden="true"
             className="h-[6px] w-[6px] shrink-0 rounded-full"
             style={{
-              backgroundColor: engineError
-                ? 'var(--error)'
-                : engineReady
-                  ? 'var(--accent)'
-                  : 'var(--warn)',
+              backgroundColor:
+                activeModule === 'python' && activeNav === 'practice'
+                  ? pyRuntime.state === 'error'
+                    ? 'var(--error)'
+                    : pyRuntime.state === 'ready'
+                      ? 'var(--accent)'
+                      : 'var(--warn)'
+                  : engineError
+                    ? 'var(--error)'
+                    : engineReady
+                      ? 'var(--accent)'
+                      : 'var(--warn)',
             }}
           />
           <span className="truncate">
             {activeModule === 'python' && activeNav === 'practice'
-              ? 'Python 3.12 · Sandboxed locally (Pyodide)'
-              : engineError
-                ? `SQLite error · ${engineError}`
-                : engineReady
-                  ? 'SQLite · Runs locally'
-                  : 'Loading SQLite…'}
+              ? pyRuntime.label
+              : activeModule === 'python' && activeNav === 'interview'
+                ? 'Python 3.12 · Mock interview sandbox'
+                : engineError
+                  ? `SQLite error · ${engineError}`
+                  : engineReady
+                    ? 'SQLite · Runs locally'
+                    : 'Loading SQLite…'}
           </span>
         </div>
 
