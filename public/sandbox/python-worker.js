@@ -1421,9 +1421,11 @@ def _viz_pandas_user_code(payload_json):
         if len(out_steps) >= MAX_STEPS:
             truncated[0] = True
             return val
-        if not isinstance(val, (pd.DataFrame, pd.Series)):
+        is_df_or_ser = isinstance(val, (pd.DataFrame, pd.Series))
+        is_return_step = "return" in (op_tags or [])
+        if not is_df_or_ser and not is_return_step:
             return val
-        meta = _df_meta_summary(val)
+        meta = _df_meta_summary(val) if is_df_or_ser else None
         prev_m = last_meta[0]
         deltas = None
         highlight_cols = []
@@ -1438,16 +1440,20 @@ def _viz_pandas_user_code(payload_json):
                 "dupCount": meta["dups"],
             }
             highlight_cols = cols_added[:6]
-        last_meta[0] = meta
+        if meta is not None:
+            last_meta[0] = meta
+        preview_obj = _df_to_preview(val.copy(), title) if is_df_or_ser else _df_to_preview(val, title)
+        final_expl = explanation if is_df_or_ser else f"Returned {type(val).__name__}: {repr(val)[:80]}"
+        final_ops = op_tags if is_df_or_ser else list(op_tags or []) + [type(val).__name__]
         out_steps.append({
             "title": title,
-            "explanation": explanation,
+            "explanation": final_expl,
             "code": code_snippet,
             "line": lineno,
-            "ops": op_tags,
+            "ops": final_ops,
             "highlightCols": highlight_cols,
             "deltas": deltas,
-            "preview": _df_to_preview(val.copy(), title),
+            "preview": preview_obj,
         })
         return val
 
@@ -1542,9 +1548,9 @@ def _viz_pandas_user_code(payload_json):
         if not callable(fn):
             return json.dumps({"ok": False, "error": f"'{fn_name}' is not callable.", "unsupportedConstructs": []})
         final_val = fn(**args_kwargs)
-        # If no explicit Return captured final frame, record it
-        if isinstance(final_val, (pd.DataFrame, pd.Series)) and (not out_steps or out_steps[-1]["title"] != "Return result"):
-            _record_step("Return result", "Final output returned by your function.", "return", final_val, ["return"], target_fn.lineno)
+        # If no explicit Return captured final frame or scalar, record it honestly
+        if not out_steps or out_steps[-1]["title"] != "Return result":
+            _record_step("Return result", f"Final output returned ({type(final_val).__name__}).", "return", final_val, ["return"], target_fn.lineno)
         return json.dumps({
             "ok": True,
             "mode": "user_ast",

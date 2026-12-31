@@ -32,6 +32,12 @@ INSERT INTO "staff" VALUES('Kai',30);
 CREATE TABLE teams(id,team);
 INSERT INTO "teams" VALUES(10,'Data');
 INSERT INTO "teams" VALUES(20,'Sales');
+-- Isolated teaching table demonstrating ROW_NUMBER vs RANK vs DENSE_RANK ties (NEVER used in grading!)
+CREATE TABLE rank_tie_demo(item,price);
+INSERT INTO "rank_tie_demo" VALUES('Item A',100);
+INSERT INTO "rank_tie_demo" VALUES('Item B',100);
+INSERT INTO "rank_tie_demo" VALUES('Item C',90);
+INSERT INTO "rank_tie_demo" VALUES('Item D',80);
 COMMIT;
 `;
 
@@ -129,5 +135,17 @@ SELECT MIN(day) AS start_day,
 FROM numbered
 GROUP BY grp
 ORDER BY start_day;`,
+  },
+  {
+    id: 'ranking-ties',
+    shortLabel: 'Ranking ties',
+    title: 'ROW_NUMBER vs RANK vs DENSE_RANK on ties',
+    task: 'Isolated teaching example (prices 100, 100, 90, 80) showing how tied prices diverge across the three ranking functions.',
+    sql: `SELECT item, price,
+  ROW_NUMBER() OVER (ORDER BY price DESC) AS row_num,
+  RANK() OVER (ORDER BY price DESC) AS rnk,
+  DENSE_RANK() OVER (ORDER BY price DESC) AS dense_rnk
+FROM rank_tie_demo
+ORDER BY price DESC, item ASC;`,
   },
 ];

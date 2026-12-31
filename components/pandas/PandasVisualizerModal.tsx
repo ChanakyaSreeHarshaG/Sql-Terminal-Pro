@@ -200,7 +200,7 @@ export default function PandasVisualizerModal({
               </div>
             )}
             <span className="font-mono text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-              {sourceMode === 'user' ? 'Single AST-instrumented execution' : 'Real Pandas 2.2 · Guided'}
+              {sourceMode === 'user' ? 'Single AST-instrumented execution · independent of grading' : 'Real Pandas 2.2 · Guided'}
               {truncated ? ' · truncated at 25 steps' : ''}
             </span>
           </div>
