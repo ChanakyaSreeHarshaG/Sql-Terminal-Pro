@@ -691,7 +691,7 @@ export default function ProgressDashboard({
                       color: active ? 'var(--accent)' : 'var(--text-secondary)',
                     }}
                   >
-                    {t === 'sql' ? 'SQL' : t}
+                    {t}
                   </button>
                 );
               })}

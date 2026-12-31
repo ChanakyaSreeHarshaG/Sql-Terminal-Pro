@@ -76,6 +76,9 @@ export interface VerifiedManifestEntry {
   eligibilityStatus?: string;
   eligibilityReason?: string;
   eligibilityDetail?: string;
+  contractVersion?: string;
+  requireOrder?: boolean;
+  distinctPolicy?: string;
 }
 
 export interface VerifiedManifest {
@@ -90,6 +93,7 @@ export interface VerifiedManifest {
     failed: number;
     pending: number;
     interviewEligible: number;
+    sql55OverridesAuthored?: number;
   };
   entries: Record<string, VerifiedManifestEntry>;
 }

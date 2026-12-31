@@ -235,7 +235,7 @@ export default function LearnShell({
       const parts = window.location.pathname.split('/').filter(Boolean);
       if (parts[1] !== 'learn') return;
       const urlTech: LearnTech = parts[0] === 'sql' ? 'sql' : 'python';
-      const slugList = urlTech === 'sql' ? SQL_LEARN_LESSONS : PY_LESSONS;
+      const slugList = urlTech === 'sql' ? SQL_LESSONS : PY_LESSONS;
       setTech(urlTech);
       if (parts.length <= 2) {
         setView('roadmap');
