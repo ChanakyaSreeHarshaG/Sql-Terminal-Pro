@@ -181,7 +181,8 @@ export default function ProgressDashboard({
   };
 
   return (
-    <div
+    <main
+      aria-label="Progress and revision dashboard"
       className="flex min-h-0 flex-1 flex-col overflow-y-auto"
       style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}
     >
@@ -949,6 +950,6 @@ export default function ProgressDashboard({
           )}
         </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -877,7 +877,7 @@ export default function SqlTerminalFocusPage() {
     // Temporarily give the inline visualizer enough vertical room (show header + >= 3 rows)
     // without overwriting the user's saved layout preference!
     const rightH = rightPaneRef.current?.getBoundingClientRect().height ?? 760;
-    const minVisPx = 410;
+    const minVisPx = 490;
     const maxEditorPct = Math.max(24, Math.min(layout.editorPct, Math.round(((rightH - minVisPx) / rightH) * 100)));
     if (rightH > 560 && maxEditorPct < layout.editorPct) {
       setVisTempEditorPct(maxEditorPct);
@@ -894,7 +894,7 @@ export default function SqlTerminalFocusPage() {
       if (window.innerWidth < 768) setMobileTab('results');
       else {
         const rightH = rightPaneRef.current?.getBoundingClientRect().height ?? 760;
-        const minVisPx = 410;
+        const minVisPx = 490;
         const maxEditorPct = Math.max(24, Math.min(layout.editorPct, Math.round(((rightH - minVisPx) / rightH) * 100)));
         if (rightH > 560 && maxEditorPct < layout.editorPct) setVisTempEditorPct(maxEditorPct);
       }
