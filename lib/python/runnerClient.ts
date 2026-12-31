@@ -3,6 +3,8 @@ import type {
   PythonEvalResult,
   PythonRunMode,
   PythonTestCase,
+  PythonTraceError,
+  PythonTraceResult,
 } from './types';
 
 const PROTOCOL = 'sozo-py-sandbox-v1';
@@ -96,6 +98,7 @@ export class PythonSandboxClient {
     functionName: string;
     examples: PythonTestCase[];
     hidden: PythonTestCase[];
+    vfs?: Record<string, string>;
     mode: PythonRunMode;
     timeoutMs?: number;
   }): Promise<PythonEvalResult | PythonEvalError> {
@@ -123,6 +126,7 @@ export class PythonSandboxClient {
             functionName: params.functionName,
             examples: params.examples,
             hidden: params.mode === 'check' ? params.hidden : [],
+            vfs: params.vfs,
             mode: params.mode,
           },
         },
@@ -158,6 +162,58 @@ export class PythonSandboxClient {
       timedOut: Boolean(res.timedOut),
       error: typeof res.error === 'string' ? res.error : 'Python execution failed.',
       stdout: typeof res.stdout === 'string' ? res.stdout : undefined,
+    };
+  }
+
+  async trace(params: {
+    code: string;
+    vfs?: Record<string, string>;
+    timeoutMs?: number;
+  }): Promise<PythonTraceResult | PythonTraceError> {
+    if (!this.initialized) {
+      const initRes = await this.init();
+      if (!initRes.ok) {
+        return { ok: false, error: initRes.error ?? 'Python runtime failed to start.' };
+      }
+    }
+    if (!this.iframe?.contentWindow) {
+      return { ok: false, error: 'Python sandbox is unavailable.' };
+    }
+
+    const id = this.seq++;
+    const res = await new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage(
+        {
+          protocol: PROTOCOL,
+          type: 'trace',
+          id,
+          timeoutMs: params.timeoutMs ?? 5000,
+          payload: { code: params.code, vfs: params.vfs },
+        },
+        '*'
+      );
+    });
+
+    if (res.timedOut || res.cancelled || (res.ok === false && res.type === 'error')) {
+      this.initialized = false;
+    }
+
+    if (res.ok === true && Array.isArray(res.steps)) {
+      return {
+        ok: true,
+        steps: res.steps as PythonTraceResult['steps'],
+        truncated: Boolean(res.truncated),
+        totalCaptured: Number(res.totalCaptured ?? res.steps.length),
+        executionMs: Number(res.executionMs ?? 0),
+      };
+    }
+
+    return {
+      ok: false,
+      cancelled: Boolean(res.cancelled),
+      timedOut: Boolean(res.timedOut),
+      error: typeof res.error === 'string' ? res.error : 'Could not trace Python execution.',
     };
   }
 

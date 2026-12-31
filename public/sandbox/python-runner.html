@@ -65,7 +65,7 @@
         reply({ id: data.id, type: 'init', ok: Boolean(data.ok), error: data.error });
         return;
       }
-      if (data.type === 'eval' && data.id === rid) {
+      if ((data.type === 'eval' || data.type === 'trace') && data.id === rid) {
         reply(data);
       }
     };
@@ -110,9 +110,9 @@
       return;
     }
 
-    if (msg.type === 'eval') {
+    if (msg.type === 'eval' || msg.type === 'trace') {
       if (!msg.payload || typeof msg.payload.code !== 'string' || msg.payload.code.length > 50000) {
-        reply({ id: msg.id, type: 'eval', ok: false, error: 'Invalid or oversized Python submission.' });
+        reply({ id: msg.id, type: msg.type, ok: false, error: 'Invalid or oversized Python submission.' });
         return;
       }
       try {
@@ -126,15 +126,15 @@
           terminateWorker();
           reply({
             id: rid,
-            type: 'eval',
+            type: msg.type,
             ok: false,
             timedOut: true,
             error: 'Execution exceeded the ' + Math.round(timeoutMs / 1000) + 's limit and was terminated.',
           });
         }, timeoutMs);
-        worker.postMessage({ id: msg.id, type: 'eval', payload: msg.payload });
+        worker.postMessage({ id: msg.id, type: msg.type, payload: msg.payload });
       } catch (err) {
-        reply({ id: msg.id, type: 'eval', ok: false, error: err && err.message ? String(err.message) : 'Evaluation failed.' });
+        reply({ id: msg.id, type: msg.type, ok: false, error: err && err.message ? String(err.message) : 'Execution failed.' });
       }
       return;
     }
