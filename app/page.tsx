@@ -19,6 +19,7 @@ import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
 import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
 import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlVisualizerPanel';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
+import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixtures';
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import {
@@ -687,13 +688,23 @@ export default function SqlTerminalFocusPage() {
               eCols = [];
             }
           }
-          const diff = compareQueryResults(
+          let diff = compareQueryResults(
             uCols,
             uRows,
             eCols,
             eRows,
             currentQuestion.solutionSql
           );
+          // Prevent deliberately wrong 0-row queries with exact expected column names from passing
+          if (diff.state === 'correct' && eRows.length === 0) {
+            const sec = verifyAgainstSecondaryFixture(
+              sqlModuleRef.current,
+              activeDb.initSql,
+              currentQuestion,
+              executed
+            );
+            if (sec) diff = sec;
+          }
           setVerification(diff);
           if (diff.state === 'correct') {
             setDiagnoses([]);

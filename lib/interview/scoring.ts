@@ -1,6 +1,10 @@
 import { compareQueryResults } from '@/lib/sqlUtils';
 import type { SqlQuestion } from '@/data/sqlPracticeData';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
+import {
+  verifyAgainstSecondaryFixture,
+  type EphemeralDbModule,
+} from '@/lib/validation/secondaryFixtures';
 import type { InterviewQuestionResult, OutputSnapshot } from './types';
 
 export const MAX_SNAPSHOT_ROWS = 40;
@@ -54,6 +58,9 @@ export function evaluateInterviewQuestion(
     timeSpentSeconds: number;
     flagged: boolean;
     attemptCount: number;
+    /** Optional ephemeral DB builder & base SQL for secondary non-empty validation on 0-row seed questions */
+    sqlModule?: EphemeralDbModule | null;
+    baseInitSql?: string;
   }
 ): InterviewQuestionResult {
   const base: Omit<InterviewQuestionResult, 'status' | 'points'> = {
@@ -103,7 +110,17 @@ export function evaluateInterviewQuestion(
     const uCols = res?.[0]?.columns ?? getZeroRowColumns(db, submittedSql);
     const uRows = res?.[0]?.values ?? [];
 
-    const diff = compareQueryResults(uCols, uRows, expectedCols, expectedRows, question.solutionSql);
+    let diff = compareQueryResults(uCols, uRows, expectedCols, expectedRows, question.solutionSql);
+    // Reject deliberately wrong 0-row queries (even with matching column names) using isolated secondary fixtures
+    if (diff.state === 'correct' && expectedRows.length === 0) {
+      const sec = verifyAgainstSecondaryFixture(
+        meta.sqlModule,
+        meta.baseInitSql,
+        question,
+        submittedSql
+      );
+      if (sec) diff = sec;
+    }
     const isCorrect = diff.state === 'correct';
 
     return {

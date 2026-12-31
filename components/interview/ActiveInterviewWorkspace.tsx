@@ -212,10 +212,13 @@ export default function ActiveInterviewWorkspace({
             (e.type === 'query_executed' || e.type === 'query_error' || e.type === 'answer_submitted')
         ).length;
         const db = getDb(q.database);
+        const dbDef = DATABASES.find((d) => d.id === q.database);
         return evaluateInterviewQuestion(q, db, submittedSql, {
           timeSpentSeconds: timePerQRef.current[q.id] ?? 0,
           flagged: flaggedRef.current.has(q.id),
           attemptCount,
+          sqlModule,
+          baseInitSql: dbDef?.initSql,
         });
       });
 
@@ -239,7 +242,7 @@ export default function ActiveInterviewWorkspace({
         events: [...eventsRef.current, finalEvent],
       });
     },
-    [session, sessionQuestions, getDb, makeEvent, onFinalize]
+    [session, sessionQuestions, getDb, makeEvent, onFinalize, sqlModule]
   );
 
   // Countdown driven by absolute UTC deadlineAt so background tabs & refreshes never drift!
