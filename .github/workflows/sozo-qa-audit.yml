@@ -1,0 +1,40 @@
+# Prepared (inactive locally) GitHub Actions workflow template for SOZO Data Lab QA.
+# Do NOT push/activate remotely until explicitly approved.
+name: SOZO Data Lab QA Audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'lib/validation/**'
+      - 'lib/sqlUtils.ts'
+      - 'scripts/qa/**'
+
+jobs:
+  lightweight-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run qa:inventory
+      - run: npm run qa:sql
+
+  full-curriculum-audit:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run qa:all
