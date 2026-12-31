@@ -9,13 +9,13 @@ export const PY_DRAFTS_KEY = 'sozo_python_drafts_v1';
 export const PY_BOOKMARKS_KEY = 'sozo_python_bookmarks_v1';
 export const PY_ACTIVE_Q_KEY = 'sozo_python_active_qid_v1';
 
-export type LabModule = 'sql' | 'python';
+export type LabModule = 'sql' | 'python' | 'pandas';
 
 export function loadActiveModule(): LabModule {
   if (typeof window === 'undefined') return 'sql';
   try {
     const v = window.localStorage.getItem(SOZO_MODULE_KEY);
-    return v === 'python' ? 'python' : 'sql'; // Existing users ALWAYS start in SQL!
+    return v === 'python' ? 'python' : v === 'pandas' ? 'pandas' : 'sql'; // Existing users ALWAYS start in SQL!
   } catch {
     return 'sql';
   }

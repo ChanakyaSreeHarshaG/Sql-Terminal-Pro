@@ -21,7 +21,7 @@ import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlV
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixtures';
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
-import { loadActiveModule, saveActiveModule, type LabModule } from '@/lib/python/storage';
+import { loadActiveModule, saveActiveModule, savePythonActiveQId, type LabModule } from '@/lib/python/storage';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import {
   createEmptyLearningStore,
@@ -69,6 +69,24 @@ const PythonInterviewShell = dynamic(() => import('@/components/python/PythonInt
   ),
 });
 
+const PandasWorkspace = dynamic(() => import('@/components/pandas/PandasWorkspace'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading Pandas Lab…
+    </div>
+  ),
+});
+
+const PandasInterviewShell = dynamic(() => import('@/components/pandas/PandasInterviewShell'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading Pandas mock interviews…
+    </div>
+  ),
+});
+
 const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
 
 export default function SqlTerminalFocusPage() {
@@ -89,10 +107,15 @@ export default function SqlTerminalFocusPage() {
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeModule, setActiveModule] = useState<LabModule>('sql');
-  const [pyProgress, setPyProgress] = useState<{ solved: number; total: number }>({ solved: 0, total: 230 });
+  const [pyProgress, setPyProgress] = useState<{ solved: number; total: number }>({ solved: 0, total: 300 });
+  const [pdProgress, setPdProgress] = useState<{ solved: number; total: number }>({ solved: 0, total: 100 });
   const [pyRuntime, setPyRuntime] = useState<{ state: 'loading' | 'ready' | 'error'; label: string }>({
     state: 'loading',
     label: 'Initializing Pyodide runtime…',
+  });
+  const [pdRuntime, setPdRuntime] = useState<{ state: 'loading' | 'ready' | 'error'; label: string }>({
+    state: 'loading',
+    label: 'Preparing Pandas runtime…',
   });
   const [activeNav, setActiveNav] = useState<'practice' | 'interview' | 'progress'>('practice');
   const [interviewLocked, setInterviewLocked] = useState(false);
@@ -1069,6 +1092,42 @@ export default function SqlTerminalFocusPage() {
     []
   );
 
+  const handlePdSolvedChange = useCallback((solved: number, total: number) => {
+    setPdProgress({ solved, total });
+  }, []);
+
+  const handlePdRuntimeChange = useCallback(
+    (st: { state: 'loading' | 'ready' | 'error'; label: string }) => {
+      setPdRuntime((prev) =>
+        prev.state === st.state && prev.label === st.label ? prev : { state: st.state, label: st.label }
+      );
+    },
+    []
+  );
+
+  const handleOpenCrossLang = useCallback(
+    (mod: LabModule, id: string) => {
+      if (mod === 'python') {
+        savePythonActiveQId(id);
+        setActiveModule('python');
+        saveActiveModule('python');
+        setActiveNav('practice');
+      } else if (mod === 'sql') {
+        setActiveModule('sql');
+        saveActiveModule('sql');
+        setActiveNav('practice');
+        const hitPat = PATTERN_QUESTIONS.findIndex((q) => q.id === id);
+        if (hitPat >= 0) {
+          setPracticeMode('patterns');
+          setSelectedPatternId('all');
+          setSelectedDifficulty('All');
+          setQuestionIndex(hitPat);
+        }
+      }
+    },
+    []
+  );
+
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
     else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
@@ -1113,7 +1172,7 @@ export default function SqlTerminalFocusPage() {
             className="flex shrink-0 items-center rounded-[5px] border p-0.5"
             style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
           >
-            {(['sql', 'python'] as const).map((mod) => {
+            {(['sql', 'python', 'pandas'] as const).map((mod) => {
               const active = activeModule === mod;
               return (
                 <button
@@ -1127,10 +1186,15 @@ export default function SqlTerminalFocusPage() {
                     color: active ? 'var(--accent)' : 'var(--text-secondary)',
                   }}
                 >
-                  {mod === 'sql' ? 'SQL' : (
+                  {mod === 'sql' ? 'SQL' : mod === 'python' ? (
                     <>
                       <span className="hidden sm:inline">Python</span>
                       <span className="sm:hidden">PY</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="hidden sm:inline">Pandas</span>
+                      <span className="sm:hidden">PD</span>
                     </>
                   )}
                 </button>
@@ -1281,7 +1345,9 @@ export default function SqlTerminalFocusPage() {
             >
               {activeModule === 'python'
                 ? `${pyProgress.solved} / ${pyProgress.total} solved`
-                : `${trackSolved} / ${trackTotal} solved`}
+                : activeModule === 'pandas'
+                  ? `${pdProgress.solved} / ${pdProgress.total} solved`
+                  : `${trackSolved} / ${trackTotal} solved`}
             </span>
             <div
               className="h-[3px] w-[72px] overflow-hidden rounded-full"
@@ -1294,7 +1360,9 @@ export default function SqlTerminalFocusPage() {
                   width: `${
                     activeModule === 'python'
                       ? Math.min(100, (pyProgress.solved / Math.max(1, pyProgress.total)) * 100)
-                      : progressPct
+                      : activeModule === 'pandas'
+                        ? Math.min(100, (pdProgress.solved / Math.max(1, pdProgress.total)) * 100)
+                        : progressPct
                   }%`,
                   backgroundColor: 'var(--accent)',
                 }}
@@ -1402,8 +1470,22 @@ export default function SqlTerminalFocusPage() {
           onRuntimeStatusChange={handlePyRuntimeChange}
           onCursorChange={setCursorPos}
         />
+      ) : activeModule === 'pandas' && activeNav === 'practice' ? (
+        <PandasWorkspace
+          fontSize={fontSize}
+          isFocusMode={isFocusMode}
+          onSolvedCountChange={handlePdSolvedChange}
+          onRuntimeStatusChange={handlePdRuntimeChange}
+          onCursorChange={setCursorPos}
+          onOpenCrossLang={handleOpenCrossLang}
+        />
       ) : activeModule === 'python' && interviewOpen ? (
         <PythonInterviewShell
+          fontSize={fontSize}
+          onActiveLockChange={setInterviewLocked}
+        />
+      ) : activeModule === 'pandas' && interviewOpen ? (
+        <PandasInterviewShell
           fontSize={fontSize}
           onActiveLockChange={setInterviewLocked}
         />
@@ -1446,6 +1528,7 @@ export default function SqlTerminalFocusPage() {
           corruptedWarning={corruptedWarning}
           onBack={() => setProgressOpen(false)}
           onOpenPythonLab={() => handleSwitchModule('python')}
+          onOpenPandasLab={() => handleSwitchModule('pandas')}
           onOpenQuestion={handleOpenQuestionFromProgress}
           onPostponeRevision={(qid, days) => {
             persistLearning((prev) => {
@@ -1806,23 +1889,33 @@ export default function SqlTerminalFocusPage() {
                     : pyRuntime.state === 'ready'
                       ? 'var(--accent)'
                       : 'var(--warn)'
-                  : engineError
-                    ? 'var(--error)'
-                    : engineReady
-                      ? 'var(--accent)'
-                      : 'var(--warn)',
+                  : activeModule === 'pandas' && activeNav === 'practice'
+                    ? pdRuntime.state === 'error'
+                      ? 'var(--error)'
+                      : pdRuntime.state === 'ready'
+                        ? 'var(--accent)'
+                        : 'var(--warn)'
+                    : engineError
+                      ? 'var(--error)'
+                      : engineReady
+                        ? 'var(--accent)'
+                        : 'var(--warn)',
             }}
           />
           <span className="truncate">
             {activeModule === 'python' && activeNav === 'practice'
               ? pyRuntime.label
-              : activeModule === 'python' && activeNav === 'interview'
-                ? 'Python 3.12 · Mock interview sandbox'
-                : engineError
-                  ? `SQLite error · ${engineError}`
-                  : engineReady
-                    ? 'SQLite · Runs locally'
-                    : 'Loading SQLite…'}
+              : activeModule === 'pandas' && activeNav === 'practice'
+                ? pdRuntime.label
+                : activeModule === 'python' && activeNav === 'interview'
+                  ? 'Python 3.12 · Mock interview sandbox'
+                  : activeModule === 'pandas' && activeNav === 'interview'
+                    ? 'Pandas 2.2 · Mock interview sandbox'
+                    : engineError
+                      ? `SQLite error · ${engineError}`
+                      : engineReady
+                        ? 'SQLite · Runs locally'
+                        : 'Loading SQLite…'}
           </span>
         </div>
 

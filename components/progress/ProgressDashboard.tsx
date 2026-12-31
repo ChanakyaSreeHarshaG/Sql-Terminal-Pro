@@ -33,6 +33,7 @@ import {
   type LearningStoreV1,
 } from '@/lib/storage/learningStore';
 import PythonProgressSection from '@/components/python/PythonProgressSection';
+import PandasProgressSection from '@/components/pandas/PandasProgressSection';
 
 interface ProgressDashboardProps {
   learningStore: LearningStoreV1;
@@ -54,6 +55,7 @@ interface ProgressDashboardProps {
   onClearLearningHistory: () => void;
   onResetAllProgress: () => void;
   onOpenPythonLab?: () => void;
+  onOpenPandasLab?: () => void;
 }
 
 type PatternFilter = 'all' | 'not_started' | 'in_progress' | 'completed' | 'needs_revision';
@@ -86,8 +88,9 @@ export default function ProgressDashboard({
   onClearLearningHistory,
   onResetAllProgress,
   onOpenPythonLab,
+  onOpenPandasLab,
 }: ProgressDashboardProps) {
-  const [techTab, setTechTab] = useState<'all' | 'sql' | 'python'>('all');
+  const [techTab, setTechTab] = useState<'all' | 'sql' | 'python' | 'pandas'>('all');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
   const [mistakeFilter, setMistakeFilter] = useState<MistakeFilter>('unresolved');
   const [customGoalInput, setCustomGoalInput] = useState(String(learningStore.dailyGoal.target));
@@ -216,7 +219,7 @@ export default function ProgressDashboard({
             className="flex items-center rounded-[5px] border p-0.5 text-[11.5px]"
             style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
           >
-            {(['all', 'sql', 'python'] as const).map((t) => (
+            {(['all', 'sql', 'python', 'pandas'] as const).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -244,8 +247,11 @@ export default function ProgressDashboard({
         {(techTab === 'all' || techTab === 'python') && (
           <PythonProgressSection onOpenPythonLab={onOpenPythonLab} />
         )}
+        {(techTab === 'all' || techTab === 'pandas') && (
+          <PandasProgressSection onOpenPandasLab={onOpenPandasLab} />
+        )}
 
-        {techTab === 'python' ? null : (
+        {techTab === 'python' || techTab === 'pandas' ? null : (
         <>
         {/* Notices */}
         {(corruptedWarning || storageError) && (
