@@ -99,7 +99,6 @@ export default function SozoAppHeader({
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search"
             aria-keyshortcuts="Control+K Meta+K"
             className="inline-flex h-8 items-center gap-2 rounded-[6px] border px-2.5 text-[12px] cursor-pointer"
             style={{
@@ -109,7 +108,7 @@ export default function SozoAppHeader({
             }}
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Search</span>
+            <span className="sr-only sm:not-sr-only">Search</span>
             <kbd aria-hidden="true" className="hidden lg:inline rounded-[3px] border px-1 py-0.5 font-mono text-[10px]" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
               Ctrl K
             </kbd>
