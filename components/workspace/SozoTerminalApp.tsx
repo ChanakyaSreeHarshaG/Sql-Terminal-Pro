@@ -20,6 +20,7 @@ import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
 import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlVisualizerPanel';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixtures';
+import { getSqlRequireOrderOverride } from '@/lib/validation/sqlContractOverrides';
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
 import { loadActiveModule, loadPythonStringSet, PY_BOOKMARKS_KEY, PY_SOLVED_KEY, saveActiveModule, savePythonActiveQId, type LabModule } from '@/lib/python/storage';
 import { loadLearnProgress } from '@/lib/learn/storage';
@@ -932,12 +933,14 @@ export default function SqlTerminalFocusPage({
               eCols = [];
             }
           }
+          const reqOrder = getSqlRequireOrderOverride(currentQuestion.id);
           let diff = compareQueryResults(
             uCols,
             uRows,
             eCols,
             eRows,
-            currentQuestion.solutionSql
+            currentQuestion.solutionSql,
+            typeof reqOrder === 'boolean' ? { requireOrder: reqOrder } : undefined
           );
           // Re-verify against isolated secondary validation fixtures when defined
           // (prevents 0-row exploits AND tie-breaking ordering blind spots)

@@ -53,7 +53,7 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     category: 'Pattern 1: Top N per Group',
     title: 'Top 2 Most Expensive Products per Category',
     description:
-      'Find all products at the top 2 distinct price levels within each category, including all tied products (for example, prices 100, 100, 90, 80 return 3 products: both 100s and the 90). Return category_name, product_name, and price, ordered by category_name ASC, price DESC. Equal prices within the same category may appear in any order. (Contract v2 — revised for explicit tie handling.)',
+      'Find all products at the top 2 distinct price levels within each category, including all tied products (for example, prices 100, 100, 90, 80 return 3 products: both 100s and the 90). Return category_name, product_name, and price, ordered by category_name ASC, price DESC. Equal prices within the same category may appear in any order.',
     hint:
       'Use DENSE_RANK() OVER (PARTITION BY p.category_id ORDER BY p.price DESC) and keep rnk <= 2. Unlike ROW_NUMBER() (arbitrary tie cut-off at 2 rows) and RANK() (assigns 1, 1, 3 so the second distinct price level 90 is missed), DENSE_RANK() assigns 1, 1, 2.',
     starterSql: "WITH RankedProducts AS (\n  SELECT c.category_name, p.product_name, p.price,\n    DENSE_RANK() OVER (PARTITION BY p.category_id ORDER BY p.price DESC) AS rnk\n  FROM products p\n  JOIN categories c ON p.category_id = c.category_id\n)\nSELECT category_name, product_name, price\nFROM RankedProducts\nWHERE rnk <= 2\nORDER BY category_name, price DESC;",
@@ -1877,13 +1877,13 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     database: 'enterprise',
     difficulty: 'Medium',
     category: 'Pattern 17: CTEs and Subqueries',
-    title: 'Employees Earning Above Department Peer Average',
+    title: 'Employees Earning 20%+ Above Department Peer Average',
     description:
-      'Find all employees who earn strictly more than the average salary of their OTHER peers in the same department (excluding the employee themselves from the peer average). Single-person departments have no peers and must be excluded. Return emp_id, first_name, salary, and dept_id in any order. (Contract v2 — elevated beyond Core SQL ent-med-8.)',
+      'Find all employees who earn at least 20% more than the average salary of their OTHER colleagues in the same department (excluding the employee themselves from the peer average). Exclude single-person departments and any case where the peer average is NULL or not positive. Compare using unrounded values, then return emp_id, first_name, salary, dept_id, peer_avg_salary (rounded to 2 decimals), and pct_above_peer_avg (rounded to 2 decimals). Rows may appear in any order.',
     hint:
-      'Use a correlated subquery with e2.dept_id = e1.dept_id AND e2.emp_id <> e1.emp_id. In SQLite, AVG() returns NULL when no peer rows exist, so salary > (NULL) evaluates to UNKNOWN and naturally excludes single-person departments.',
-    starterSql: "SELECT e1.emp_id, e1.first_name, e1.salary, e1.dept_id\nFROM employees e1\nWHERE e1.salary > (\n  SELECT AVG(e2.salary)\n  FROM employees e2\n  WHERE e2.dept_id = e1.dept_id\n    AND e2.emp_id <> e1.emp_id\n);",
-    solutionSql: "SELECT e1.emp_id, e1.first_name, e1.salary, e1.dept_id\nFROM employees e1\nWHERE e1.salary > (\n  SELECT AVG(e2.salary)\n  FROM employees e2\n  WHERE e2.dept_id = e1.dept_id\n    AND e2.emp_id <> e1.emp_id\n);"
+      'Use a correlated subquery or peer CTE joining e2.dept_id = e1.dept_id AND e2.emp_id <> e1.emp_id. Filter peer_avg > 0 AND e1.salary >= peer_avg * 1.20. For example, in a 2-person team earning 100,000 and 125,000, the peer average for 125,000 is 100,000 (+25% — qualifies!), whereas including yourself yields 112,500 (20% threshold 135,000 — fails).',
+    starterSql: "WITH PeerStats AS (\n  SELECT e1.emp_id, e1.first_name, e1.salary, e1.dept_id,\n    AVG(e2.salary) AS peer_avg\n  FROM employees e1\n  JOIN employees e2\n    ON e2.dept_id = e1.dept_id\n   AND e2.emp_id <> e1.emp_id\n  GROUP BY e1.emp_id, e1.first_name, e1.salary, e1.dept_id\n)\nSELECT emp_id, first_name, salary, dept_id,\n  ROUND(peer_avg, 2) AS peer_avg_salary,\n  ROUND(((salary - peer_avg) / peer_avg) * 100.0, 2) AS pct_above_peer_avg\nFROM PeerStats\nWHERE peer_avg > 0\n  AND salary >= peer_avg * 1.20;",
+    solutionSql: "WITH PeerStats AS (\n  SELECT e1.emp_id, e1.first_name, e1.salary, e1.dept_id,\n    AVG(e2.salary) AS peer_avg\n  FROM employees e1\n  JOIN employees e2\n    ON e2.dept_id = e1.dept_id\n   AND e2.emp_id <> e1.emp_id\n  GROUP BY e1.emp_id, e1.first_name, e1.salary, e1.dept_id\n)\nSELECT emp_id, first_name, salary, dept_id,\n  ROUND(peer_avg, 2) AS peer_avg_salary,\n  ROUND(((salary - peer_avg) / peer_avg) * 100.0, 2) AS pct_above_peer_avg\nFROM PeerStats\nWHERE peer_avg > 0\n  AND salary >= peer_avg * 1.20;"
   },
   {
     id: 'pat-17-3',

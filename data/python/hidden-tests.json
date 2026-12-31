@@ -4273,51 +4273,78 @@
   "py-f-008": [
     {
       "args": [
+        2005,
+        2000
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        1999,
+        2000
+      ],
+      "expected": [
+        2000
+      ]
+    },
+    {
+      "args": [
+        2096,
+        2104
+      ],
+      "expected": [
+        2096,
+        2104
+      ]
+    },
+    {
+      "args": [
+        2396,
+        2404
+      ],
+      "expected": [
+        2396,
+        2400,
+        2404
+      ]
+    },
+    {
+      "args": [
+        1596,
+        1604
+      ],
+      "expected": [
+        1596,
+        1600,
+        1604
+      ]
+    },
+    {
+      "args": [
+        2021,
         2023
       ],
-      "expected": false
+      "expected": []
     },
     {
       "args": [
-        2100
+        1799,
+        1805
       ],
-      "expected": false
+      "expected": [
+        1804
+      ]
     },
     {
       "args": [
-        2400
-      ],
-      "expected": true
-    },
-    {
-      "args": [
-        1600
-      ],
-      "expected": true
-    },
-    {
-      "args": [
+        2020,
         2028
       ],
-      "expected": true
-    },
-    {
-      "args": [
-        1800
-      ],
-      "expected": false
-    },
-    {
-      "args": [
-        1996
-      ],
-      "expected": true
-    },
-    {
-      "args": [
-        2025
-      ],
-      "expected": false
+      "expected": [
+        2020,
+        2024,
+        2028
+      ]
     }
   ],
   "py-f-009": [
@@ -5498,49 +5525,97 @@
       "args": [
         ""
       ],
-      "expected": 0
+      "expected": {
+        "a": 0,
+        "e": 0,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      }
     },
     {
       "args": [
         "Python"
       ],
-      "expected": 1
+      "expected": {
+        "a": 0,
+        "e": 0,
+        "i": 0,
+        "o": 1,
+        "u": 0
+      }
     },
     {
       "args": [
         "Data Lab"
       ],
-      "expected": 3
+      "expected": {
+        "a": 3,
+        "e": 0,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      }
     },
     {
       "args": [
         "bcdfg"
       ],
-      "expected": 0
+      "expected": {
+        "a": 0,
+        "e": 0,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      }
     },
     {
       "args": [
         "Ooo"
       ],
-      "expected": 3
+      "expected": {
+        "a": 0,
+        "e": 0,
+        "i": 0,
+        "o": 3,
+        "u": 0
+      }
     },
     {
       "args": [
         "SOZO"
       ],
-      "expected": 2
+      "expected": {
+        "a": 0,
+        "e": 0,
+        "i": 0,
+        "o": 2,
+        "u": 0
+      }
     },
     {
       "args": [
         "12345"
       ],
-      "expected": 0
+      "expected": {
+        "a": 0,
+        "e": 0,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      }
     },
     {
       "args": [
         "aEiOuX"
       ],
-      "expected": 5
+      "expected": {
+        "a": 1,
+        "e": 1,
+        "i": 1,
+        "o": 1,
+        "u": 1
+      }
     }
   ],
   "py-f-029": [

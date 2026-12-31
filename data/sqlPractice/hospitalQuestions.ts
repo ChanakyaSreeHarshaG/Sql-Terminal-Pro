@@ -443,10 +443,11 @@ export const HOSPITAL_QUESTIONS: SqlQuestion[] = [
     difficulty: 'Medium',
     category: 'String Length',
     title: 'Longest Diagnosis Names',
-    description: 'Show diagnosis and the character length of diagnosis for the 3 longest diagnoses in the admissions table.',
-    hint: 'DISTINCT diagnosis, LENGTH(diagnosis) AS len ORDER BY len DESC LIMIT 3.',
-    starterSql: "SELECT DISTINCT diagnosis, LENGTH(diagnosis) AS diagnosis_length\nFROM admissions\nORDER BY diagnosis_length DESC\nLIMIT 3;",
-    solutionSql: "SELECT DISTINCT diagnosis, LENGTH(diagnosis) AS diagnosis_length\nFROM admissions\nORDER BY diagnosis_length DESC\nLIMIT 3;"
+    description:
+      'Show diagnosis and the character length of diagnosis (as diagnosis_length) for the 3 longest DISTINCT diagnosis names in the admissions table. Order by diagnosis_length DESC, then diagnosis ASC to break ties deterministically.',
+    hint: 'SELECT DISTINCT diagnosis, LENGTH(diagnosis) AS diagnosis_length ... ORDER BY diagnosis_length DESC, diagnosis ASC LIMIT 3.',
+    starterSql: "SELECT DISTINCT diagnosis, LENGTH(diagnosis) AS diagnosis_length\nFROM admissions\nORDER BY diagnosis_length DESC, diagnosis ASC\nLIMIT 3;",
+    solutionSql: "SELECT DISTINCT diagnosis, LENGTH(diagnosis) AS diagnosis_length\nFROM admissions\nORDER BY diagnosis_length DESC, diagnosis ASC\nLIMIT 3;"
   },
   {
     id: 'hosp-med-41',

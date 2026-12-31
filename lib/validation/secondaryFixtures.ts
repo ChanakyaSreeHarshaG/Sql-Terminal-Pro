@@ -1,5 +1,6 @@
 import type { SqlQuestion } from '@/data/sqlPracticeData';
 import { compareQueryResults, type VerificationDiff } from '@/lib/sqlUtils';
+import { getSqlRequireOrderOverride } from './sqlContractOverrides';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 
 /**
@@ -108,16 +109,18 @@ export const SECONDARY_VALIDATION_SQL: Record<string, string> = {
            (9903, 'Tier Two Item', 99, 90.00),
            (9904, 'Tier Three Item', 99, 80.00);
   `,
-  // Batch 8.4: Peer-exclusion & single-person department fixture for pat-17-2
+  // Batch 8.5: Mathematically discriminating fixture for pat-17-2 (20% premium over peer avg)
+  // Dept 98: 100,000 and 125,000 -> exclusive peer avg for 125,000 is 100,000 (+25% -> QUALIFIES!).
+  // Inclusive avg would be 112,500 (20% threshold = 135,000 -> FAILS!).
+  // Dept 99: Solo employee (500,000) MUST be excluded (no peers).
   'pat-17-2': `
     INSERT INTO departments (dept_id, dept_name, location)
     VALUES (98, 'PeerTest', 'Remote'),
            (99, 'SoloTest', 'Remote');
     INSERT INTO employees (emp_id, first_name, last_name, email, salary, dept_id, manager_id, hire_date)
     VALUES (981, 'SoloLead', 'Only', 'solo@x.test', 500000, 99, NULL, '2024-01-01'),
-           (982, 'PeerLow', 'A', 'p1@x.test', 100000, 98, NULL, '2024-01-01'),
-           (983, 'PeerMid', 'B', 'p2@x.test', 160000, 98, 982, '2024-01-02'),
-           (984, 'PeerHigh', 'C', 'p3@x.test', 200000, 98, 982, '2024-01-03');
+           (982, 'PeerBase', 'A', 'p1@x.test', 100000, 98, NULL, '2024-01-01'),
+           (983, 'PeerHigh', 'B', 'p2@x.test', 125000, 98, 982, '2024-01-02');
   `,
 };
 
@@ -190,12 +193,14 @@ export function verifyAgainstSecondaryFixture(
 
     const expected = readColumns(tmpDb, question.solutionSql);
     const actual = readColumns(tmpDb, userSql);
+    const reqOrder = getSqlRequireOrderOverride(question.id);
     const diff = compareQueryResults(
       actual.columns,
       actual.values,
       expected.columns,
       expected.values,
-      question.solutionSql
+      question.solutionSql,
+      typeof reqOrder === 'boolean' ? { requireOrder: reqOrder } : undefined
     );
 
     if (diff.state === 'correct') return diff;

@@ -383,15 +383,15 @@
     ]
   },
   "py-f-008": {
-    "reference": "def is_leap(year):\n    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)\n",
-    "alternative": "def is_leap(year):\n    if year % 400 == 0: return True\n    if year % 100 == 0: return False\n    return year % 4 == 0\n",
-    "explanation": "A year is leap if divisible by 400, or divisible by 4 and not 100.",
-    "complexity": "Time O(1), Space O(1)",
-    "timeComplexity": "O(1)",
-    "spaceComplexity": "O(1)",
+    "reference": "def leap_years_in_range(start_year, end_year):\n    return [y for y in range(start_year, end_year + 1) if (y % 4 == 0 and y % 100 != 0) or (y % 400 == 0)]\n",
+    "alternative": "def leap_years_in_range(start_year, end_year):\n    out = []\n    for y in range(start_year, end_year + 1):\n        if y % 400 == 0 or (y % 4 == 0 and y % 100 != 0):\n            out.append(y)\n    return out\n",
+    "explanation": "Iterates through the inclusive range and applies the Gregorian century rule (400-year exception) to build the sorted list.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
     "commonMistakes": [
-      "Checking only year % 4 == 0",
-      "Forgetting year % 400 == 0"
+      "Forgetting end_year + 1 for inclusive range",
+      "Including century 1900 or excluding 2000"
     ]
   },
   "py-f-009": {
@@ -617,13 +617,14 @@
     ]
   },
   "py-f-028": {
-    "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in 'aeiou')\n",
-    "alternative": "def count_vowels(s):\n    v = set('aeiouAEIOU')\n    return sum(ch in v for ch in s)\n",
-    "explanation": "Checking ch in 'aeiou' after lowercasing handles mixed case in O(n).",
+    "reference": "def vowel_frequencies(s):\n    counts = {v: 0 for v in 'aeiou'}\n    for ch in s.lower():\n        if ch in counts:\n            counts[ch] += 1\n    return counts\n",
+    "alternative": "def vowel_frequencies(s):\n    low = s.lower()\n    return {v: low.count(v) for v in 'aeiou'}\n",
+    "explanation": "Pre-seeding all five vowel keys guarantees absent vowels report 0 while lowercasing handles mixed-case input cleanly.",
     "complexity": "Time O(n), Space O(1)",
     "timeComplexity": "O(n)",
     "spaceComplexity": "O(1)",
     "commonMistakes": [
+      "Omitting vowels with count 0",
       "Forgetting uppercase vowels"
     ]
   },

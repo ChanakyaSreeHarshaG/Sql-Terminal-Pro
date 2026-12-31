@@ -1930,16 +1930,16 @@
   },
   {
     "id": "py-f-008",
-    "title": "Leap year check",
+    "title": "Leap years in a range",
     "track": "Fundamentals",
     "topic": "Operators and conditions",
     "level": 2,
     "difficulty": "Easy",
     "format": "code",
     "learningObjective": "Practise operators and conditions accurately in Python.",
-    "task": "Return True if year is a Gregorian leap year (divisible by 4, except centuries unless divisible by 400).",
-    "function": "is_leap",
-    "starter": "def is_leap(year):\n    pass\n",
+    "task": "Return a sorted list of all Gregorian leap years in the inclusive range [start_year, end_year]. A year is a leap year if divisible by 4, except centuries unless divisible by 400. If start_year > end_year, return [].",
+    "function": "leap_years_in_range",
+    "starter": "def leap_years_in_range(start_year, end_year):\n    pass\n",
     "contract": "Return value",
     "usesVirtualFs": false,
     "vizSupported": true,
@@ -1950,29 +1950,38 @@
     "examples": [
       {
         "args": [
-          2000
+          1996,
+          2004
         ],
-        "expected": true
+        "expected": [
+          1996,
+          2000,
+          2004
+        ]
       },
       {
         "args": [
-          1900
+          1899,
+          1901
         ],
-        "expected": false
+        "expected": []
       },
       {
         "args": [
+          2024,
           2024
         ],
-        "expected": true
+        "expected": [
+          2024
+        ]
       }
     ],
     "hints": [
-      "Check the 400-year exception first.",
-      "Regular centuries like 1900 are NOT leap years.",
-      "Combine rules with clear boolean logic."
+      "Iterate inclusively with range(start_year, end_year + 1).",
+      "Apply (y % 4 == 0 and y % 100 != 0) or (y % 400 == 0).",
+      "Century 1900 is NOT a leap year; 2000 IS a leap year."
     ],
-    "comparePolicy": "numeric"
+    "comparePolicy": "ordered"
   },
   {
     "id": "py-f-009",
@@ -2919,16 +2928,16 @@
   },
   {
     "id": "py-f-028",
-    "title": "Count vowels",
+    "title": "Vowel frequency dictionary",
     "track": "Fundamentals",
     "topic": "Strings",
     "level": 3,
     "difficulty": "Easy",
     "format": "code",
     "learningObjective": "Practise strings accurately in Python.",
-    "task": "Count vowels (a, e, i, o, u) case-insensitively in string s.",
-    "function": "count_vowels",
-    "starter": "def count_vowels(s):\n    pass\n",
+    "task": "Return a dictionary mapping each lowercase vowel ('a', 'e', 'i', 'o', 'u') to its count in string s (case-insensitive). Always include all five vowel keys even when their count is 0.",
+    "function": "vowel_frequencies",
+    "starter": "def vowel_frequencies(s):\n    pass\n",
     "contract": "Return value",
     "usesVirtualFs": false,
     "vizSupported": true,
@@ -2941,27 +2950,45 @@
         "args": [
           "Hello"
         ],
-        "expected": 2
+        "expected": {
+          "a": 0,
+          "e": 1,
+          "i": 0,
+          "o": 1,
+          "u": 0
+        }
       },
       {
         "args": [
           "AEIOU"
         ],
-        "expected": 5
+        "expected": {
+          "a": 1,
+          "e": 1,
+          "i": 1,
+          "o": 1,
+          "u": 1
+        }
       },
       {
         "args": [
           "rhythm"
         ],
-        "expected": 0
+        "expected": {
+          "a": 0,
+          "e": 0,
+          "i": 0,
+          "o": 0,
+          "u": 0
+        }
       }
     ],
     "hints": [
-      "Lowercase the string or include uppercase vowels.",
-      "Check membership in 'aeiou'.",
-      "Sum matching characters."
+      "Initialize counts = {v: 0 for v in 'aeiou'} so absent vowels stay at 0.",
+      "Iterate over s.lower() and increment counts[ch] when ch is in counts.",
+      "Return the dictionary with all 5 keys."
     ],
-    "comparePolicy": "numeric"
+    "comparePolicy": "dict_strict"
   },
   {
     "id": "py-f-029",

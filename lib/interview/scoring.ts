@@ -5,6 +5,7 @@ import {
   verifyAgainstSecondaryFixture,
   type EphemeralDbModule,
 } from '@/lib/validation/secondaryFixtures';
+import { getSqlRequireOrderOverride } from '@/lib/validation/sqlContractOverrides';
 import type { InterviewQuestionResult, OutputSnapshot } from './types';
 
 export const MAX_SNAPSHOT_ROWS = 40;
@@ -110,7 +111,15 @@ export function evaluateInterviewQuestion(
     const uCols = res?.[0]?.columns ?? getZeroRowColumns(db, submittedSql);
     const uRows = res?.[0]?.values ?? [];
 
-    let diff = compareQueryResults(uCols, uRows, expectedCols, expectedRows, question.solutionSql);
+    const reqOrder = getSqlRequireOrderOverride(question.id);
+    let diff = compareQueryResults(
+      uCols,
+      uRows,
+      expectedCols,
+      expectedRows,
+      question.solutionSql,
+      typeof reqOrder === 'boolean' ? { requireOrder: reqOrder } : undefined
+    );
     // Re-verify against isolated secondary fixtures when defined (prevents 0-row exploits and tie-breaking blind spots)
     if (diff.state === 'correct') {
       const sec = verifyAgainstSecondaryFixture(
