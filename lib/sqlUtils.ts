@@ -124,6 +124,59 @@ export function tokenizeSql(code: string): SqlToken[] {
 }
 
 /**
+ * Detects whether a SQL query has a top-level (depth-0) ORDER BY clause,
+ * ignoring ORDER BY inside window OVER (...), CTEs, subqueries, comments,
+ * and string literals. Prevents valid alternative SQL solutions from being
+ * falsely rejected solely because the canonical query uses a window function.
+ */
+export function hasTopLevelOrderBy(sql: string): boolean {
+  let depth = 0;
+  let i = 0;
+  let stripped = '';
+  while (i < sql.length) {
+    const ch = sql[i];
+    const next = sql[i + 1];
+    if (ch === '-' && next === '-') {
+      while (i < sql.length && sql[i] !== '\n') i++;
+      stripped += ' ';
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < sql.length && !(sql[i] === '*' && sql[i + 1] === '/')) i++;
+      i += 2;
+      stripped += ' ';
+      continue;
+    }
+    if (ch === "'") {
+      i++;
+      while (i < sql.length) {
+        if (sql[i] === "'" && sql[i + 1] === "'") { i += 2; continue; }
+        if (sql[i] === "'") { i++; break; }
+        i++;
+      }
+      stripped += ' ';
+      continue;
+    }
+    if (ch === '(') {
+      depth++;
+      stripped += ' ';
+      i++;
+      continue;
+    }
+    if (ch === ')') {
+      depth = Math.max(0, depth - 1);
+      stripped += ' ';
+      i++;
+      continue;
+    }
+    stripped += depth === 0 ? ch : ' ';
+    i++;
+  }
+  return /\bORDER\s+BY\b/i.test(stripped);
+}
+
+/**
  * Lightweight helper to detect virtual alias columns exposed in schema metadata.
  */
 export function isVirtualAliasColumn(col: { type: string }): boolean {
@@ -486,7 +539,7 @@ export function compareQueryResults(
   }
 
   const sortedMatch = missingRows === 0 && extraRows === 0;
-  const requiresOrder = /\bORDER\s+BY\b/i.test(solutionSql);
+  const requiresOrder = hasTopLevelOrderBy(solutionSql);
 
   // Preserve legitimate alternative SQL solutions when order isn't required and values match
   if (sortedMatch && !requiresOrder) {
