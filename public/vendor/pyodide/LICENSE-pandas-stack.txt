@@ -1,0 +1,25 @@
+Third-Party Open-Source License Attribution — Self-Hosted Pandas Stack (Pyodide 0.27.7)
+======================================================================================
+
+All wheels are pinned from pyodide-lock.json (Pyodide 0.27.7, Python 3.12.7, ABI 2024_0)
+and served same-origin with zero external runtime requests.
+
+1. pandas 2.2.3 (pandas-2.2.3-cp312-cp312-pyodide_2024_0_wasm32.whl)
+   License: BSD 3-Clause License — Copyright (c) AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team
+   https://github.com/pandas-dev/pandas/blob/main/LICENSE
+
+2. numpy 2.0.2 (numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl)
+   License: BSD 3-Clause License — Copyright (c) NumPy Developers
+   https://github.com/numpy/numpy/blob/main/LICENSE.txt
+
+3. python-dateutil 2.9.0.post0 (python_dateutil-2.9.0.post0-py2.py3-none-any.whl)
+   License: Apache 2.0 / BSD 3-Clause — Copyright (c) Gustavo Niemeyer / Paul Ganssle
+   https://github.com/dateutil/dateutil/blob/master/LICENSE
+
+4. pytz 2024.1 (pytz-2024.1-py2.py3-none-any.whl)
+   License: MIT License — Copyright (c) Stuart Bishop
+   https://github.com/stub42/pytz/blob/master/LICENSE.txt
+
+5. six 1.16.0 (six-1.16.0-py2.py3-none-any.whl)
+   License: MIT License — Copyright (c) Benjamin Peterson
+   https://github.com/benjaminp/six/blob/master/LICENSE
