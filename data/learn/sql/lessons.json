@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "sql-l01",
+    "tech": "sql",
+    "order": 1,
+    "moduleGroup": "Foundations",
+    "title": "Databases, Tables and Rows",
+    "slug": "databases-tables-rows",
+    "exerciseIds": [
+      "learn-sql-001",
+      "learn-sql-002",
+      "learn-sql-003",
+      "learn-sql-004",
+      "learn-sql-005"
+    ],
+    "prerequisites": [],
+    "whatIsIt": "A database stores organized data in tables. Each table has rows (individual records) and columns (attributes like name or salary).",
+    "whyUseIt": "Instead of messy spreadsheets, relational tables keep data clean, linked, and fast to query with SQL.",
+    "syntax": "SELECT *\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT *\nFROM employees;",
+      "expectedOutput": "All 8 employees rows and all 6 columns.",
+      "lineByLine": [
+        {
+          "line": "SELECT *",
+          "explanation": "SELECT chooses columns; * means every column."
+        },
+        {
+          "line": "FROM employees;",
+          "explanation": "FROM names the table to read from."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Misspelling the table name (employee vs employees).",
+      "Forgetting FROM before the table name.",
+      "Mixing up rows (records) and columns (fields)."
+    ],
+    "knowledgeCheck": {
+      "question": "In an employees table, what does one row represent?",
+      "options": [
+        "One data type",
+        "One employee record",
+        "All salaries",
+        "A column name"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each row holds all details about one single employee."
+    },
+    "nextLessonId": "sql-l02",
+    "tablesUsed": [
+      "employees"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Databases contain tables.",
+      "Rows are records; columns are fields.",
+      "SELECT * FROM table reads every row and column."
+    ]
+  },
+  {
+    "id": "sql-l02",
+    "tech": "sql",
+    "order": 2,
+    "moduleGroup": "Foundations",
+    "title": "SELECT and Columns",
+    "slug": "select-columns",
+    "exerciseIds": [
+      "learn-sql-006",
+      "learn-sql-007",
+      "learn-sql-008",
+      "learn-sql-009",
+      "learn-sql-010",
+      "learn-sql-011",
+      "learn-sql-012"
+    ],
+    "prerequisites": [
+      "sql-l01"
+    ],
+    "whatIsIt": "Instead of *, list specific column names separated by commas after SELECT.",
+    "whyUseIt": "Reading only the columns you need makes queries cleaner, faster, and easier to understand.",
+    "syntax": "SELECT name, salary\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT name, department\nFROM employees;",
+      "expectedOutput": "2 columns: name and department (8 rows).",
+      "lineByLine": [
+        {
+          "line": "SELECT name, department",
+          "explanation": "Requests only name and department separated by a comma."
+        },
+        {
+          "line": "FROM employees;",
+          "explanation": "Reads from the employees table."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Forgetting the comma between column names.",
+      "Putting an extra comma right before FROM.",
+      "Misspelling a column name (salaryy)."
+    ],
+    "knowledgeCheck": {
+      "question": "What separates column names in SELECT?",
+      "options": [
+        "Spaces only",
+        "Commas (,)",
+        "Semicolons (;)",
+        "Periods (.)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Columns in SELECT are separated by commas."
+    },
+    "nextLessonId": "sql-l03",
+    "tablesUsed": [
+      "employees"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "List exact column names after SELECT.",
+      "Separate columns with commas.",
+      "No trailing comma before FROM."
+    ]
+  },
+  {
+    "id": "sql-l03",
+    "tech": "sql",
+    "order": 3,
+    "moduleGroup": "Foundations",
+    "title": "Aliases and Expressions",
+    "slug": "aliases-expressions",
+    "exerciseIds": [
+      "learn-sql-013",
+      "learn-sql-014",
+      "learn-sql-015",
+      "learn-sql-016"
+    ],
+    "prerequisites": [
+      "sql-l02"
+    ],
+    "whatIsIt": "AS renames a column in the output. You can also calculate new values with +, -, *, /.",
+    "whyUseIt": "Reports need readable column headers and derived figures like monthly salary or bonuses.",
+    "syntax": "SELECT name, salary / 12 AS monthly_salary\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT name, salary * 0.1 AS bonus\nFROM employees;",
+      "expectedOutput": "name and computed bonus column.",
+      "lineByLine": [
+        {
+          "line": "salary * 0.1",
+          "explanation": "Calculates 10% of each row’s salary."
+        },
+        {
+          "line": "AS bonus",
+          "explanation": "Gives the calculated column a clear name."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Adding spaces inside an alias without quotes.",
+      "Expecting AS to rename the actual table column permanently.",
+      "Using integer division unintentionally in SQLite."
+    ],
+    "knowledgeCheck": {
+      "question": "Does AS bonus permanently change the table schema?",
+      "options": [
+        "Yes",
+        "No, only the query output header",
+        "Only for numbers",
+        "Only with FROM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aliases only label the returned result set."
+    },
+    "nextLessonId": "sql-l04",
+    "tablesUsed": [
+      "employees"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Use AS to give output columns readable names.",
+      "Use expressions like salary * 1.1 to calculate values.",
+      "Multiply by 1.0 or 0.1 for decimals in SQLite."
+    ]
+  },
+  {
+    "id": "sql-l04",
+    "tech": "sql",
+    "order": 4,
+    "moduleGroup": "Foundations",
+    "title": "DISTINCT",
+    "slug": "distinct",
+    "exerciseIds": [
+      "learn-sql-017",
+      "learn-sql-018",
+      "learn-sql-019",
+      "learn-sql-020"
+    ],
+    "prerequisites": [
+      "sql-l02"
+    ],
+    "whatIsIt": "SELECT DISTINCT removes duplicate rows from the query result.",
+    "whyUseIt": "Use it when you want a unique list of departments, cities, or categories.",
+    "syntax": "SELECT DISTINCT department\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT DISTINCT department\nFROM employees;",
+      "expectedOutput": "Unique departments (no repeats).",
+      "lineByLine": [
+        {
+          "line": "SELECT DISTINCT department",
+          "explanation": "Keeps each unique department value once."
+        },
+        {
+          "line": "FROM employees;",
+          "explanation": "Reads from employees."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Writing DISTINCT after the column name instead of right after SELECT.",
+      "Expecting DISTINCT on two columns to deduplicate only the first column."
+    ],
+    "knowledgeCheck": {
+      "question": "Where must DISTINCT appear?",
+      "options": [
+        "After FROM",
+        "Immediately after SELECT",
+        "At the end",
+        "Inside WHERE"
+      ],
+      "correctIndex": 1,
+      "explanation": "DISTINCT always immediately follows SELECT."
+    },
+    "nextLessonId": "sql-l05",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "DISTINCT eliminates duplicate result rows.",
+      "Apply DISTINCT right after SELECT.",
+      "Works on single or multiple columns together."
+    ]
+  },
+  {
+    "id": "sql-l05",
+    "tech": "sql",
+    "order": 5,
+    "moduleGroup": "Filtering",
+    "title": "WHERE",
+    "slug": "where",
+    "exerciseIds": [
+      "learn-sql-021",
+      "learn-sql-022",
+      "learn-sql-023",
+      "learn-sql-024",
+      "learn-sql-025",
+      "learn-sql-026",
+      "learn-sql-027"
+    ],
+    "prerequisites": [
+      "sql-l02"
+    ],
+    "whatIsIt": "WHERE filters rows so only records matching a condition are returned.",
+    "whyUseIt": "Most real questions ask about a specific slice: IT staff, salaries above 35,000, or completed orders.",
+    "syntax": "SELECT *\nFROM employees\nWHERE salary > 35000;",
+    "workedExample": {
+      "code": "SELECT name, salary\nFROM employees\nWHERE salary > 35000;",
+      "expectedOutput": "Only employees earning more than 35000.",
+      "lineByLine": [
+        {
+          "line": "WHERE salary > 35000",
+          "explanation": "Keeps rows where salary exceeds 35000; drops the rest."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Using == instead of = in SQL.",
+      "Forgetting single quotes around text values like 'IT'.",
+      "Using a SELECT alias inside WHERE."
+    ],
+    "knowledgeCheck": {
+      "question": "Which quote style is standard for text values in SQL?",
+      "options": [
+        "Single quotes 'IT'",
+        "No quotes IT",
+        "Backticks `IT`",
+        "Parentheses (IT)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard SQL wraps text literals in single quotes."
+    },
+    "nextLessonId": "sql-l06",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "WHERE filters rows before display.",
+      "Use single quotes for text values.",
+      "Use = (not ==) to test equality."
+    ]
+  },
+  {
+    "id": "sql-l06",
+    "tech": "sql",
+    "order": 6,
+    "moduleGroup": "Filtering",
+    "title": "AND, OR and NOT",
+    "slug": "and-or-not",
+    "exerciseIds": [
+      "learn-sql-028",
+      "learn-sql-029",
+      "learn-sql-030",
+      "learn-sql-031",
+      "learn-sql-032"
+    ],
+    "prerequisites": [
+      "sql-l05"
+    ],
+    "whatIsIt": "Combine multiple WHERE conditions using AND (both true), OR (at least one true), and NOT (reverse).",
+    "whyUseIt": "Business filters regularly check multiple columns at once.",
+    "syntax": "SELECT name\nFROM employees\nWHERE department = 'IT' AND salary >= 45000;",
+    "workedExample": {
+      "code": "SELECT name, department, salary\nFROM employees\nWHERE department = 'IT' AND salary >= 45000;",
+      "expectedOutput": "IT employees earning at least 45000.",
+      "lineByLine": [
+        {
+          "line": "AND",
+          "explanation": "Both sides must be true to keep a row."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Mixing AND and OR without parentheses.",
+      "Writing department = 'IT' OR 'HR' instead of repeating the column name."
+    ],
+    "knowledgeCheck": {
+      "question": "Why use parentheses when combining AND and OR?",
+      "options": [
+        "SQL requires them always",
+        "To prevent AND from binding tighter than OR unexpectedly",
+        "To sort faster",
+        "They add columns"
+      ],
+      "correctIndex": 1,
+      "explanation": "AND evaluates before OR unless grouped with parentheses."
+    },
+    "nextLessonId": "sql-l07",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "AND requires both conditions.",
+      "OR requires at least one condition.",
+      "Use parentheses when mixing AND and OR."
+    ]
+  },
+  {
+    "id": "sql-l07",
+    "tech": "sql",
+    "order": 7,
+    "moduleGroup": "Filtering",
+    "title": "IN, BETWEEN and LIKE",
+    "slug": "in-between-like",
+    "exerciseIds": [
+      "learn-sql-033",
+      "learn-sql-034",
+      "learn-sql-035",
+      "learn-sql-036",
+      "learn-sql-037",
+      "learn-sql-038"
+    ],
+    "prerequisites": [
+      "sql-l06"
+    ],
+    "whatIsIt": "IN checks membership in a list, BETWEEN checks an inclusive range, and LIKE matches text patterns (% = any chars, _ = one char).",
+    "whyUseIt": "These shortcuts keep complex WHERE filters concise and readable.",
+    "syntax": "SELECT name\nFROM employees\nWHERE department IN ('IT', 'HR');",
+    "workedExample": {
+      "code": "SELECT name, department\nFROM employees\nWHERE department IN ('IT', 'HR');",
+      "expectedOutput": "Employees in IT or HR.",
+      "lineByLine": [
+        {
+          "line": "IN ('IT', 'HR')",
+          "explanation": "Matches any value inside the list."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Thinking BETWEEN excludes endpoints (it is INCLUSIVE of both!).",
+      "Forgetting % wildcard with LIKE."
+    ],
+    "knowledgeCheck": {
+      "question": "In SQL, does salary BETWEEN 30000 AND 40000 include 30000 and 40000?",
+      "options": [
+        "Yes, both endpoints included",
+        "No",
+        "Only 30000",
+        "Only 40000"
+      ],
+      "correctIndex": 0,
+      "explanation": "BETWEEN is inclusive on both ends."
+    },
+    "nextLessonId": "sql-l08",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "IN matches a list of values.",
+      "BETWEEN is inclusive.",
+      "LIKE uses % (many chars) and _ (one char)."
+    ]
+  },
+  {
+    "id": "sql-l08",
+    "tech": "sql",
+    "order": 8,
+    "moduleGroup": "Filtering",
+    "title": "NULL Handling",
+    "slug": "null-handling",
+    "exerciseIds": [
+      "learn-sql-039",
+      "learn-sql-040",
+      "learn-sql-041",
+      "learn-sql-042",
+      "learn-sql-043"
+    ],
+    "prerequisites": [
+      "sql-l05"
+    ],
+    "whatIsIt": "NULL means missing or unknown — it is NOT zero or an empty string. Check it with IS NULL / IS NOT NULL and replace it with COALESCE().",
+    "whyUseIt": "Using = NULL never matches anything in SQL, causing subtle bugs.",
+    "syntax": "SELECT name\nFROM employees\nWHERE city IS NULL;",
+    "workedExample": {
+      "code": "SELECT name, COALESCE(city, 'Unknown') AS city\nFROM employees;",
+      "expectedOutput": "Replaces missing city with Unknown.",
+      "lineByLine": [
+        {
+          "line": "COALESCE(city, 'Unknown')",
+          "explanation": "Returns city if present, otherwise 'Unknown'."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Writing WHERE city = NULL instead of WHERE city IS NULL.",
+      "Assuming NULL equals empty string."
+    ],
+    "knowledgeCheck": {
+      "question": "Which expression checks for missing city correctly?",
+      "options": [
+        "city = NULL",
+        "city == NULL",
+        "city IS NULL",
+        "city LIKE NULL"
+      ],
+      "correctIndex": 2,
+      "explanation": "Always use IS NULL or IS NOT NULL."
+    },
+    "nextLessonId": "sql-l09",
+    "tablesUsed": [
+      "employees"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "NULL means unknown/missing.",
+      "Use IS NULL / IS NOT NULL.",
+      "Use COALESCE(col, fallback) to display defaults."
+    ]
+  },
+  {
+    "id": "sql-l09",
+    "tech": "sql",
+    "order": 9,
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "ORDER BY and LIMIT",
+    "slug": "order-by-limit",
+    "exerciseIds": [
+      "learn-sql-044",
+      "learn-sql-045",
+      "learn-sql-046",
+      "learn-sql-047",
+      "learn-sql-048"
+    ],
+    "prerequisites": [
+      "sql-l05"
+    ],
+    "whatIsIt": "ORDER BY sorts results (ASC low-to-high, DESC high-to-low). LIMIT keeps only the top N rows.",
+    "whyUseIt": "Rankings, leaderboards, and top-spender reports depend on sorting plus limiting.",
+    "syntax": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;",
+    "workedExample": {
+      "code": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;",
+      "expectedOutput": "Top 3 highest-paid employees.",
+      "lineByLine": [
+        {
+          "line": "ORDER BY salary DESC",
+          "explanation": "Sorts highest salary first."
+        },
+        {
+          "line": "LIMIT 3;",
+          "explanation": "Returns only the first 3 rows."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Putting LIMIT before ORDER BY.",
+      "Forgetting DESC when asking for highest/largest values."
+    ],
+    "knowledgeCheck": {
+      "question": "What is the default sort direction of ORDER BY?",
+      "options": [
+        "DESC",
+        "ASC",
+        "Random",
+        "By primary key"
+      ],
+      "correctIndex": 1,
+      "explanation": "ORDER BY sorts ascending (ASC) unless you specify DESC."
+    },
+    "nextLessonId": "sql-l10",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "ORDER BY sorts ASC (default) or DESC.",
+      "LIMIT caps returned rows.",
+      "Always put LIMIT after ORDER BY."
+    ]
+  },
+  {
+    "id": "sql-l10",
+    "tech": "sql",
+    "order": 10,
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Aggregate Functions",
+    "slug": "aggregate-functions",
+    "exerciseIds": [
+      "learn-sql-049",
+      "learn-sql-050",
+      "learn-sql-051",
+      "learn-sql-052",
+      "learn-sql-053",
+      "learn-sql-054",
+      "learn-sql-055"
+    ],
+    "prerequisites": [
+      "sql-l05"
+    ],
+    "whatIsIt": "COUNT(), SUM(), AVG(), MIN(), and MAX() summarize many rows into a single number.",
+    "whyUseIt": "Dashboards and KPIs summarize tables into totals, averages, and counts.",
+    "syntax": "SELECT COUNT(*) AS total_staff\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT COUNT(*) AS total_employees, AVG(salary) AS avg_salary\nFROM employees;",
+      "expectedOutput": "Row count and mean salary.",
+      "lineByLine": [
+        {
+          "line": "COUNT(*)",
+          "explanation": "Counts every row in the table."
+        },
+        {
+          "line": "AVG(salary)",
+          "explanation": "Averages non-NULL salaries."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Confusing COUNT(*) with COUNT(column) — COUNT(column) skips NULLs!",
+      "Using aggregates directly inside WHERE."
+    ],
+    "knowledgeCheck": {
+      "question": "Which ignores NULL values inside a column?",
+      "options": [
+        "COUNT(*)",
+        "COUNT(city)",
+        "Both ignore NULLs",
+        "Neither"
+      ],
+      "correctIndex": 1,
+      "explanation": "COUNT(col) counts only non-NULL entries, while COUNT(*) counts every row."
+    },
+    "nextLessonId": "sql-l11",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "COUNT, SUM, AVG, MIN, MAX summarize rows.",
+      "COUNT(col) skips NULLs.",
+      "Never use aggregates inside WHERE."
+    ]
+  },
+  {
+    "id": "sql-l11",
+    "tech": "sql",
+    "order": 11,
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "GROUP BY",
+    "slug": "group-by",
+    "exerciseIds": [
+      "learn-sql-056",
+      "learn-sql-057",
+      "learn-sql-058",
+      "learn-sql-059",
+      "learn-sql-060",
+      "learn-sql-061",
+      "learn-sql-062"
+    ],
+    "prerequisites": [
+      "sql-l10"
+    ],
+    "whatIsIt": "GROUP BY splits rows into buckets (like per department) so aggregate functions calculate one summary per bucket.",
+    "whyUseIt": "It answers “how many per department?” or “total sales by category?”.",
+    "syntax": "SELECT department, COUNT(*)\nFROM employees\nGROUP BY department;",
+    "workedExample": {
+      "code": "SELECT department, COUNT(*) AS staff_count\nFROM employees\nGROUP BY department;",
+      "expectedOutput": "One row per department with its count.",
+      "lineByLine": [
+        {
+          "line": "GROUP BY department",
+          "explanation": "Groups rows sharing the same department."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Selecting a non-grouped column without wrapping it in an aggregate.",
+      "Putting GROUP BY before WHERE."
+    ],
+    "knowledgeCheck": {
+      "question": "Which clause filters individual rows BEFORE GROUP BY runs?",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHERE filters rows first; then GROUP BY forms buckets."
+    },
+    "nextLessonId": "sql-l12",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "GROUP BY summarizes per category.",
+      "Every non-aggregate SELECT column belongs in GROUP BY.",
+      "WHERE runs before GROUP BY."
+    ]
+  },
+  {
+    "id": "sql-l12",
+    "tech": "sql",
+    "order": 12,
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "HAVING",
+    "slug": "having",
+    "exerciseIds": [
+      "learn-sql-063",
+      "learn-sql-064",
+      "learn-sql-065",
+      "learn-sql-066"
+    ],
+    "prerequisites": [
+      "sql-l11"
+    ],
+    "whatIsIt": "HAVING filters groups AFTER GROUP BY calculates aggregates.",
+    "whyUseIt": "Use HAVING for rules like “departments with at least 2 employees” or “categories above 30,000 in sales”.",
+    "syntax": "SELECT department, COUNT(*) AS cnt\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 2;",
+    "workedExample": {
+      "code": "SELECT department, COUNT(*) AS cnt\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 2;",
+      "expectedOutput": "Departments having 2 or more employees.",
+      "lineByLine": [
+        {
+          "line": "HAVING COUNT(*) >= 2",
+          "explanation": "Drops groups whose count is below 2."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Putting COUNT(*) >= 2 inside WHERE (error: misuse of aggregate).",
+      "Using HAVING before GROUP BY."
+    ],
+    "knowledgeCheck": {
+      "question": "Which clause filters aggregated groups?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "DISTINCT",
+        "LIMIT"
+      ],
+      "correctIndex": 1,
+      "explanation": "HAVING filters groups after aggregation."
+    },
+    "nextLessonId": "sql-l13",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "WHERE filters rows before grouping.",
+      "HAVING filters groups after grouping.",
+      "Always write HAVING after GROUP BY."
+    ]
+  },
+  {
+    "id": "sql-l13",
+    "tech": "sql",
+    "order": 13,
+    "moduleGroup": "Joins",
+    "title": "INNER JOIN",
+    "slug": "inner-join",
+    "exerciseIds": [
+      "learn-sql-067",
+      "learn-sql-068",
+      "learn-sql-069",
+      "learn-sql-070",
+      "learn-sql-071",
+      "learn-sql-072"
+    ],
+    "prerequisites": [
+      "sql-l01",
+      "sql-l05"
+    ],
+    "whatIsIt": "INNER JOIN combines rows from two tables where a matching key (like department_name or employee_id) exists in BOTH tables.",
+    "whyUseIt": "Primary keys (PK) and foreign keys (FK) avoid duplicating data across tables; JOIN reconnects them.",
+    "syntax": "SELECT e.name, d.location\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.department_name;",
+    "workedExample": {
+      "code": "SELECT e.name, d.location\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.department_name;",
+      "expectedOutput": "Employees matched with their department office.",
+      "lineByLine": [
+        {
+          "line": "INNER JOIN departments d",
+          "explanation": "Links employees (e) with departments (d)."
+        },
+        {
+          "line": "ON e.department = d.department_name",
+          "explanation": "Matching condition connecting the two tables."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Forgetting the ON condition (creates a giant Cartesian product).",
+      "Ambiguous column error when two tables share a column name."
+    ],
+    "knowledgeCheck": {
+      "question": "What happens to unmatched rows in an INNER JOIN?",
+      "options": [
+        "They are excluded",
+        "They show NULLs",
+        "They duplicate",
+        "Error"
+      ],
+      "correctIndex": 0,
+      "explanation": "INNER JOIN keeps only rows matching in both tables."
+    },
+    "nextLessonId": "sql-l14",
+    "tablesUsed": [
+      "employees",
+      "departments",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "PK uniquely identifies a row; FK links to it.",
+      "INNER JOIN keeps only matching pairs.",
+      "Always prefix shared columns with table aliases."
+    ]
+  },
+  {
+    "id": "sql-l14",
+    "tech": "sql",
+    "order": 14,
+    "moduleGroup": "Joins",
+    "title": "LEFT JOIN",
+    "slug": "left-join",
+    "exerciseIds": [
+      "learn-sql-073",
+      "learn-sql-074",
+      "learn-sql-075",
+      "learn-sql-076",
+      "learn-sql-077"
+    ],
+    "prerequisites": [
+      "sql-l13"
+    ],
+    "whatIsIt": "LEFT JOIN keeps ALL rows from the left table and attaches matching rows from the right table (filling unmatched right columns with NULL).",
+    "whyUseIt": "Find missing records — like employees with no orders or departments with zero staff.",
+    "syntax": "SELECT d.department_name, e.name\nFROM departments d\nLEFT JOIN employees e\n  ON d.department_name = e.department;",
+    "workedExample": {
+      "code": "SELECT d.department_name, e.name\nFROM departments d\nLEFT JOIN employees e\n  ON d.department_name = e.department;",
+      "expectedOutput": "All departments including Operations (NULL name).",
+      "lineByLine": [
+        {
+          "line": "LEFT JOIN employees e",
+          "explanation": "Preserves every row from departments even with zero employees."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Filtering a right-table column in WHERE (accidentally turns LEFT JOIN into INNER JOIN!).",
+      "Swapping left and right table order."
+    ],
+    "knowledgeCheck": {
+      "question": "In LEFT JOIN, what fills columns of the right table when no match exists?",
+      "options": [
+        "0",
+        "Empty string",
+        "NULL",
+        "Row is dropped"
+      ],
+      "correctIndex": 2,
+      "explanation": "Unmatched right-side columns become NULL."
+    },
+    "nextLessonId": "sql-l15",
+    "tablesUsed": [
+      "employees",
+      "departments",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "LEFT JOIN keeps every left row.",
+      "Unmatched right columns become NULL.",
+      "Use WHERE right.id IS NULL to find unmatched rows."
+    ]
+  },
+  {
+    "id": "sql-l15",
+    "tech": "sql",
+    "order": 15,
+    "moduleGroup": "Joins",
+    "title": "Multiple-Table JOINs",
+    "slug": "multi-table-joins",
+    "exerciseIds": [
+      "learn-sql-078",
+      "learn-sql-079",
+      "learn-sql-080",
+      "learn-sql-081"
+    ],
+    "prerequisites": [
+      "sql-l14"
+    ],
+    "whatIsIt": "Chain multiple JOIN clauses to connect three or more related tables in one query.",
+    "whyUseIt": "Real analytics queries link customers, orders, staff, and departments together.",
+    "syntax": "SELECT o.order_id, e.name, d.location\nFROM orders o\nJOIN employees e ON o.employee_id = e.employee_id\nJOIN departments d ON e.department = d.department_name;",
+    "workedExample": {
+      "code": "SELECT o.order_id, e.name, d.location\nFROM orders o\nJOIN employees e ON o.employee_id = e.employee_id\nJOIN departments d ON e.department = d.department_name;",
+      "expectedOutput": "Orders enriched with employee name and department city.",
+      "lineByLine": [
+        {
+          "line": "JOIN employees e ...",
+          "explanation": "First links orders to employees."
+        },
+        {
+          "line": "JOIN departments d ...",
+          "explanation": "Then links employees to departments."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Joining to the wrong alias.",
+      "Forgetting to group by or inspect row multiplication."
+    ],
+    "knowledgeCheck": {
+      "question": "Can you chain more than two tables in one SELECT?",
+      "options": [
+        "No, max 2",
+        "Yes, chain JOIN ... ON ... for each table",
+        "Only with UNION",
+        "Only in subqueries"
+      ],
+      "correctIndex": 1,
+      "explanation": "You can chain as many JOINs as needed."
+    },
+    "nextLessonId": "sql-l16",
+    "tablesUsed": [
+      "employees",
+      "departments",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Chain JOIN ... ON ... step by step.",
+      "Use clear short aliases (o, e, d).",
+      "Verify join keys to avoid duplicate rows."
+    ]
+  },
+  {
+    "id": "sql-l16",
+    "tech": "sql",
+    "order": 16,
+    "moduleGroup": "Advanced Queries",
+    "title": "CASE Expressions",
+    "slug": "case-expressions",
+    "exerciseIds": [
+      "learn-sql-082",
+      "learn-sql-083",
+      "learn-sql-084",
+      "learn-sql-085"
+    ],
+    "prerequisites": [
+      "sql-l06"
+    ],
+    "whatIsIt": "CASE WHEN ... THEN ... ELSE ... END adds conditional labels inside a query (like SQL’s if/elif/else).",
+    "whyUseIt": "Group salaries into bands, flag high-value orders, or build conditional counts cleanly.",
+    "syntax": "SELECT name, CASE WHEN salary >= 45000 THEN 'High' ELSE 'Standard' END AS band\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT name, CASE WHEN salary >= 45000 THEN 'High' ELSE 'Standard' END AS band\nFROM employees;",
+      "expectedOutput": "Employees tagged High or Standard.",
+      "lineByLine": [
+        {
+          "line": "CASE WHEN ... THEN ... ELSE ... END",
+          "explanation": "Evaluates top-to-bottom and returns the first match."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Forgetting the closing END keyword.",
+      "Ordering thresholds from lowest to highest by mistake."
+    ],
+    "knowledgeCheck": {
+      "question": "Which keyword closes a CASE expression?",
+      "options": [
+        "STOP",
+        "END",
+        "CLOSE",
+        "DONE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Every CASE expression must end with END."
+    },
+    "nextLessonId": "sql-l17",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "CASE works like if/elif/else in SQL.",
+      "Always close with END.",
+      "Order WHEN checks from most specific/highest down."
+    ]
+  },
+  {
+    "id": "sql-l17",
+    "tech": "sql",
+    "order": 17,
+    "moduleGroup": "Advanced Queries",
+    "title": "Subqueries",
+    "slug": "subqueries",
+    "exerciseIds": [
+      "learn-sql-086",
+      "learn-sql-087",
+      "learn-sql-088",
+      "learn-sql-089",
+      "learn-sql-090"
+    ],
+    "prerequisites": [
+      "sql-l05",
+      "sql-l10"
+    ],
+    "whatIsIt": "A subquery is a SELECT query wrapped inside parentheses inside another query.",
+    "whyUseIt": "Compare every row against a dynamic benchmark like the average salary without hardcoding numbers.",
+    "syntax": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
+    "workedExample": {
+      "code": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
+      "expectedOutput": "Employees earning above company average.",
+      "lineByLine": [
+        {
+          "line": "(SELECT AVG(salary) FROM employees)",
+          "explanation": "Computes the single average value first."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Forgetting parentheses around the inner query.",
+      "Returning multiple rows inside a > comparison instead of IN."
+    ],
+    "knowledgeCheck": {
+      "question": "When can a subquery be used with > ?",
+      "options": [
+        "Always",
+        "When it returns a single scalar value",
+        "When it has 2 columns",
+        "Never"
+      ],
+      "correctIndex": 1,
+      "explanation": "Comparison operators like > expect a single value (scalar subquery)."
+    },
+    "nextLessonId": "sql-l18",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": false,
+    "summaryPoints": [
+      "Wrap subqueries in parentheses.",
+      "Scalar subqueries return 1 value.",
+      "Use IN when a subquery returns a list of values."
+    ]
+  },
+  {
+    "id": "sql-l18",
+    "tech": "sql",
+    "order": 18,
+    "moduleGroup": "Advanced Queries",
+    "title": "CTEs (WITH)",
+    "slug": "ctes",
+    "exerciseIds": [
+      "learn-sql-091",
+      "learn-sql-092",
+      "learn-sql-093",
+      "learn-sql-094"
+    ],
+    "prerequisites": [
+      "sql-l17"
+    ],
+    "whatIsIt": "A Common Table Expression (WITH name AS (...)) gives a temporary query result a clear name before the main SELECT.",
+    "whyUseIt": "CTEs break multi-step SQL into readable, top-to-bottom building blocks.",
+    "syntax": "WITH avg_sal AS (\n  SELECT AVG(salary) AS val FROM employees\n)\nSELECT name, salary\nFROM employees, avg_sal\nWHERE salary > avg_sal.val;",
+    "workedExample": {
+      "code": "WITH completed AS (\n  SELECT * FROM orders WHERE status = 'Completed'\n)\nSELECT category, SUM(amount) AS revenue\nFROM completed\nGROUP BY category;",
+      "expectedOutput": "Completed revenue by category.",
+      "lineByLine": [
+        {
+          "line": "WITH completed AS (...)",
+          "explanation": "Defines a clean temporary step named completed."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Putting a semicolon between WITH and the main SELECT.",
+      "Forgetting commas between multiple CTEs."
+    ],
+    "knowledgeCheck": {
+      "question": "Where does WITH appear in a query?",
+      "options": [
+        "After WHERE",
+        "At the very beginning before SELECT",
+        "After LIMIT",
+        "Inside GROUP BY"
+      ],
+      "correctIndex": 1,
+      "explanation": "CTEs are declared at the start of the query with WITH."
+    },
+    "nextLessonId": "sql-l19",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": false,
+    "summaryPoints": [
+      "WITH names intermediate query steps.",
+      "No semicolon between the CTE and final SELECT.",
+      "Makes complex queries readable."
+    ]
+  },
+  {
+    "id": "sql-l19",
+    "tech": "sql",
+    "order": 19,
+    "moduleGroup": "Advanced Queries",
+    "title": "Window Function Introduction",
+    "slug": "window-functions-intro",
+    "exerciseIds": [
+      "learn-sql-095",
+      "learn-sql-096",
+      "learn-sql-097",
+      "learn-sql-098"
+    ],
+    "prerequisites": [
+      "sql-l09",
+      "sql-l11"
+    ],
+    "whatIsIt": "Window functions (OVER (...)) calculate rankings or running totals WITHOUT collapsing rows like GROUP BY does.",
+    "whyUseIt": "Keep every employee or order row while also showing rank, department average, or cumulative sum.",
+    "syntax": "SELECT name, salary,\n  RANK() OVER (ORDER BY salary DESC) AS rnk\nFROM employees;",
+    "workedExample": {
+      "code": "SELECT name, department, salary,\n  RANK() OVER (ORDER BY salary DESC) AS rnk\nFROM employees;",
+      "expectedOutput": "All employees with salary rank.",
+      "lineByLine": [
+        {
+          "line": "OVER (ORDER BY salary DESC)",
+          "explanation": "Defines the window order without shrinking rows."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Trying to filter window functions directly in WHERE (wrap in a CTE first).",
+      "Forgetting the OVER (...) clause."
+    ],
+    "knowledgeCheck": {
+      "question": "How do window functions differ from GROUP BY?",
+      "options": [
+        "They collapse rows",
+        "They keep all rows while adding calculated columns",
+        "They drop NULLs",
+        "They only work on strings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Window functions preserve every input row."
+    },
+    "nextLessonId": "sql-l20",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "supportsViz": false,
+    "summaryPoints": [
+      "Window functions always use OVER (...).",
+      "PARTITION BY splits into independent windows.",
+      "Wrap in a CTE to filter on rank results."
+    ]
+  },
+  {
+    "id": "sql-l20",
+    "tech": "sql",
+    "order": 20,
+    "moduleGroup": "Analysis",
+    "title": "Introductory Business Analysis",
+    "slug": "business-analysis",
+    "exerciseIds": [
+      "learn-sql-099",
+      "learn-sql-100"
+    ],
+    "prerequisites": [
+      "sql-l12",
+      "sql-l14",
+      "sql-l16",
+      "sql-l18"
+    ],
+    "whatIsIt": "Combine filtering, joins, grouping, and CASE to answer practical business questions end to end.",
+    "whyUseIt": "Data analysts turn raw tables into concise, trustworthy business answers.",
+    "syntax": "WITH paid AS (\n  SELECT * FROM orders WHERE status = 'Completed'\n)\nSELECT e.department, SUM(p.amount) AS revenue\nFROM paid p\nJOIN employees e ON p.employee_id = e.employee_id\nGROUP BY e.department\nORDER BY revenue DESC;",
+    "workedExample": {
+      "code": "WITH paid AS (\n  SELECT * FROM orders WHERE status = 'Completed'\n)\nSELECT e.department, SUM(p.amount) AS revenue\nFROM paid p\nJOIN employees e ON p.employee_id = e.employee_id\nGROUP BY e.department\nORDER BY revenue DESC;",
+      "expectedOutput": "Completed revenue ranked by department.",
+      "lineByLine": [
+        {
+          "line": "WITH paid AS (...)",
+          "explanation": "Isolates valid completed revenue first."
+        },
+        {
+          "line": "JOIN employees e",
+          "explanation": "Attributes each order to its employee’s department."
+        }
+      ]
+    },
+    "commonMistakes": [
+      "Counting Cancelled or Pending orders inside completed revenue.",
+      "Forgetting to sort final rankings."
+    ],
+    "knowledgeCheck": {
+      "question": "When calculating completed revenue, which step should happen first?",
+      "options": [
+        "ORDER BY",
+        "Filter status = 'Completed'",
+        "LIMIT",
+        "CASE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Filter out non-completed orders before summing."
+    },
+    "nextLessonId": null,
+    "tablesUsed": [
+      "employees",
+      "departments",
+      "orders"
+    ],
+    "supportsViz": false,
+    "summaryPoints": [
+      "Combine CTEs, JOINs, GROUP BY, and ORDER BY cleanly.",
+      "Verify business definitions like Completed vs Pending.",
+      "Continue into SOZO Practice for 272 more SQL challenges!"
+    ]
+  }
+]

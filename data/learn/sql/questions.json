@@ -1,0 +1,2846 @@
+[
+  {
+    "id": "learn-sql-001",
+    "lessonId": "sql-l01",
+    "order": 1,
+    "topic": "Databases, Tables and Rows",
+    "moduleGroup": "Foundations",
+    "title": "Display all employees",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Display every column and every row from the employees table.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT * FROM employees;",
+    "alternativeSql": "SELECT employee_id, name, department, salary, city, manager_id FROM employees;",
+    "hints": [
+      "Use SELECT *.",
+      "Specify FROM employees.",
+      "End with a semicolon."
+    ],
+    "explanation": "You ran your first SQL query reading all rows and columns.",
+    "learningSummary": "You ran your first SQL query reading all rows and columns.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-002",
+    "lessonId": "sql-l01",
+    "order": 2,
+    "topic": "Databases, Tables and Rows",
+    "moduleGroup": "Foundations",
+    "title": "Display all departments",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Display every column and every row from the departments table.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT * FROM departments;",
+    "alternativeSql": "SELECT department_id, department_name, location, budget FROM departments;",
+    "hints": [
+      "Use SELECT *.",
+      "Query departments.",
+      "FROM departments;"
+    ],
+    "explanation": "SELECT * works on any table in the database.",
+    "learningSummary": "SELECT * works on any table in the database.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-003",
+    "lessonId": "sql-l01",
+    "order": 3,
+    "topic": "Databases, Tables and Rows",
+    "moduleGroup": "Foundations",
+    "title": "Display all orders",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Display every column and every row from the orders table.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT * FROM orders;",
+    "alternativeSql": "SELECT order_id, employee_id, customer_name, category, amount, order_date, status FROM orders;",
+    "hints": [
+      "Use SELECT *.",
+      "Use FROM orders.",
+      "Check table spelling."
+    ],
+    "explanation": "You inspected all three beginner tables.",
+    "learningSummary": "You inspected all three beginner tables.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-004",
+    "lessonId": "sql-l01",
+    "order": 4,
+    "topic": "Databases, Tables and Rows",
+    "moduleGroup": "Foundations",
+    "title": "What is a column?",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "prompt": "In a relational table, what does a column represent?",
+    "outputFormat": "Select the correct option.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "options": [
+      "One single employee",
+      "A shared attribute like salary across all rows",
+      "A database backup",
+      "A query error"
+    ],
+    "correctOptionIndex": 1,
+    "referenceSql": "",
+    "alternativeSql": "",
+    "hints": [
+      "Think vertically.",
+      "Examples: name, department, salary.",
+      "A single attribute across all rows."
+    ],
+    "explanation": "Columns define attributes; rows hold individual records.",
+    "learningSummary": "Columns define attributes; rows hold individual records.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-005",
+    "lessonId": "sql-l01",
+    "order": 5,
+    "topic": "Databases, Tables and Rows",
+    "moduleGroup": "Foundations",
+    "title": "Fix the missing FROM keyword",
+    "difficulty": "Easy",
+    "format": "debug",
+    "prompt": "Fix the query so it selects every row from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT * employees;",
+    "referenceSql": "SELECT * FROM employees;",
+    "alternativeSql": "SELECT employee_id, name, department, salary, city, manager_id FROM employees;",
+    "hints": [
+      "SQL needs FROM before the table name.",
+      "Add FROM between * and employees.",
+      "SELECT * FROM employees;"
+    ],
+    "explanation": "FROM always tells SQLite which table to read.",
+    "learningSummary": "FROM always tells SQLite which table to read.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-006",
+    "lessonId": "sql-l02",
+    "order": 6,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Employee names only",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show only the name column from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name FROM employees;",
+    "alternativeSql": "SELECT e.name FROM employees e;",
+    "hints": [
+      "Replace * with name.",
+      "Keep FROM employees.",
+      "SELECT name FROM employees;"
+    ],
+    "explanation": "Selecting one column keeps output focused.",
+    "learningSummary": "Selecting one column keeps output focused.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-007",
+    "lessonId": "sql-l02",
+    "order": 7,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Names and departments",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show the name and department columns from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, department FROM employees;",
+    "alternativeSql": "SELECT e.name, e.department FROM employees e;",
+    "hints": [
+      "Separate column names with a comma.",
+      "Use name, department.",
+      "FROM employees;"
+    ],
+    "explanation": "List columns separated by commas.",
+    "learningSummary": "List columns separated by commas.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-008",
+    "lessonId": "sql-l02",
+    "order": 8,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Names and salaries",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show the name and salary columns from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees;",
+    "alternativeSql": "SELECT e.name, e.salary FROM employees e;",
+    "hints": [
+      "Select name, salary.",
+      "FROM employees.",
+      "Check spelling."
+    ],
+    "explanation": "Choosing exact columns improves clarity.",
+    "learningSummary": "Choosing exact columns improves clarity.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-009",
+    "lessonId": "sql-l02",
+    "order": 9,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Department names and cities",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show department_name and location from departments.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department_name, location FROM departments;",
+    "alternativeSql": "SELECT d.department_name, d.location FROM departments d;",
+    "hints": [
+      "Query departments table.",
+      "Columns: department_name, location.",
+      "Separate with comma."
+    ],
+    "explanation": "Different tables have their own column names.",
+    "learningSummary": "Different tables have their own column names.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-010",
+    "lessonId": "sql-l02",
+    "order": 10,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Order customer and amount",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id, customer_name, and amount from orders.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, customer_name, amount FROM orders;",
+    "alternativeSql": "SELECT o.order_id, o.customer_name, o.amount FROM orders o;",
+    "hints": [
+      "Query orders table.",
+      "List all three columns.",
+      "Watch underscores."
+    ],
+    "explanation": "You can pick any number of columns in any order.",
+    "learningSummary": "You can pick any number of columns in any order.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-011",
+    "lessonId": "sql-l02",
+    "order": 11,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Fix the missing comma",
+    "difficulty": "Easy",
+    "format": "debug",
+    "prompt": "Fix this SQL query so it returns name and city from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT name city FROM employees;",
+    "referenceSql": "SELECT name, city FROM employees;",
+    "alternativeSql": "SELECT e.name, e.city FROM employees e;",
+    "hints": [
+      "Put a comma between name and city.",
+      "No comma before FROM.",
+      "SELECT name, city FROM employees;"
+    ],
+    "explanation": "Missing commas are one of the most common SQL typos.",
+    "learningSummary": "Missing commas are one of the most common SQL typos.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-012",
+    "lessonId": "sql-l02",
+    "order": 12,
+    "topic": "SELECT and Columns",
+    "moduleGroup": "Foundations",
+    "title": "Complete the FROM clause",
+    "difficulty": "Easy",
+    "format": "fill",
+    "prompt": "Fill in the missing table name to list name and salary.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT name, salary FROM ___;",
+    "referenceSql": "SELECT name, salary FROM employees;",
+    "alternativeSql": "SELECT e.name, e.salary FROM employees e;",
+    "hints": [
+      "Which table holds name and salary?",
+      "Type employees.",
+      "Remove blanks."
+    ],
+    "explanation": "SELECT lists columns; FROM names the source table.",
+    "learningSummary": "SELECT lists columns; FROM names the source table.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-013",
+    "lessonId": "sql-l03",
+    "order": 13,
+    "topic": "Aliases and Expressions",
+    "moduleGroup": "Foundations",
+    "title": "Rename name column",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Select name aliased as employee_name from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name AS employee_name FROM employees;",
+    "alternativeSql": "SELECT name employee_name FROM employees;",
+    "hints": [
+      "Use AS employee_name.",
+      "Keep FROM employees.",
+      "Exact alias spelling."
+    ],
+    "explanation": "AS renames columns in the output cleanly.",
+    "learningSummary": "AS renames columns in the output cleanly.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-014",
+    "lessonId": "sql-l03",
+    "order": 14,
+    "topic": "Aliases and Expressions",
+    "moduleGroup": "Foundations",
+    "title": "Calculate 10% bonus",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary * 0.1 AS bonus from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary * 0.1 AS bonus FROM employees;",
+    "alternativeSql": "SELECT name, (salary / 10.0) AS bonus FROM employees;",
+    "hints": [
+      "Multiply salary * 0.1.",
+      "Alias AS bonus.",
+      "FROM employees;"
+    ],
+    "explanation": "Expressions compute derived values per row.",
+    "learningSummary": "Expressions compute derived values per row.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-015",
+    "lessonId": "sql-l03",
+    "order": 15,
+    "topic": "Aliases and Expressions",
+    "moduleGroup": "Foundations",
+    "title": "Salary after 2000 raise",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary + 2000 AS raised_salary from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary + 2000 AS raised_salary FROM employees;",
+    "alternativeSql": "SELECT name, (2000 + salary) AS raised_salary FROM employees;",
+    "hints": [
+      "Use salary + 2000.",
+      "Alias AS raised_salary.",
+      "FROM employees;"
+    ],
+    "explanation": "You can add, subtract, multiply, or divide columns.",
+    "learningSummary": "You can add, subtract, multiply, or divide columns.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-016",
+    "lessonId": "sql-l03",
+    "order": 16,
+    "topic": "Aliases and Expressions",
+    "moduleGroup": "Foundations",
+    "title": "Half of department budget",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show department_name and budget / 2.0 AS half_budget from departments.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department_name, budget / 2.0 AS half_budget FROM departments;",
+    "alternativeSql": "SELECT department_name, budget * 0.5 AS half_budget FROM departments;",
+    "hints": [
+      "Use / 2.0 for decimal division in SQLite.",
+      "Alias AS half_budget.",
+      "FROM departments;"
+    ],
+    "explanation": "Dividing by 2.0 avoids integer truncation in SQLite.",
+    "learningSummary": "Dividing by 2.0 avoids integer truncation in SQLite.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-017",
+    "lessonId": "sql-l04",
+    "order": 17,
+    "topic": "DISTINCT",
+    "moduleGroup": "Foundations",
+    "title": "Unique departments",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Return each unique department from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT DISTINCT department FROM employees;",
+    "alternativeSql": "SELECT department FROM employees GROUP BY department;",
+    "hints": [
+      "Put DISTINCT right after SELECT.",
+      "Column is department.",
+      "FROM employees;"
+    ],
+    "explanation": "DISTINCT removes duplicate values.",
+    "learningSummary": "DISTINCT removes duplicate values.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-018",
+    "lessonId": "sql-l04",
+    "order": 18,
+    "topic": "DISTINCT",
+    "moduleGroup": "Foundations",
+    "title": "Unique order categories",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Return each unique category from orders.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT DISTINCT category FROM orders;",
+    "alternativeSql": "SELECT category FROM orders GROUP BY category;",
+    "hints": [
+      "Query orders table.",
+      "Use SELECT DISTINCT category.",
+      "End with ;"
+    ],
+    "explanation": "Useful for exploring category values in a table.",
+    "learningSummary": "Useful for exploring category values in a table.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-019",
+    "lessonId": "sql-l04",
+    "order": 19,
+    "topic": "DISTINCT",
+    "moduleGroup": "Foundations",
+    "title": "Unique order statuses",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Return each unique status from orders.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT DISTINCT status FROM orders;",
+    "alternativeSql": "SELECT status FROM orders GROUP BY status;",
+    "hints": [
+      "Use SELECT DISTINCT status.",
+      "FROM orders.",
+      "No duplicates returned."
+    ],
+    "explanation": "Shows all distinct states in a column.",
+    "learningSummary": "Shows all distinct states in a column.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-020",
+    "lessonId": "sql-l04",
+    "order": 20,
+    "topic": "DISTINCT",
+    "moduleGroup": "Foundations",
+    "title": "Fix DISTINCT position",
+    "difficulty": "Easy",
+    "format": "debug",
+    "prompt": "Fix the query so it returns distinct cities from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT city DISTINCT FROM employees;",
+    "referenceSql": "SELECT DISTINCT city FROM employees;",
+    "alternativeSql": "SELECT city FROM employees GROUP BY city;",
+    "hints": [
+      "DISTINCT must come BEFORE the column name.",
+      "SELECT DISTINCT city FROM employees;",
+      "Keep FROM employees;"
+    ],
+    "explanation": "DISTINCT always immediately follows SELECT.",
+    "learningSummary": "DISTINCT always immediately follows SELECT.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-021",
+    "lessonId": "sql-l05",
+    "order": 21,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "Salaries above 35000",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show all columns for employees earning more than 35000.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT * FROM employees WHERE salary > 35000;",
+    "alternativeSql": "SELECT employee_id, name, department, salary, city, manager_id FROM employees WHERE 35000 < salary;",
+    "hints": [
+      "Use WHERE salary > 35000.",
+      "Strictly greater than (>).",
+      "SELECT * FROM employees."
+    ],
+    "explanation": "WHERE filters rows by a numeric threshold.",
+    "learningSummary": "WHERE filters rows by a numeric threshold.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-022",
+    "lessonId": "sql-l05",
+    "order": 22,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "IT department employees",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary for employees in the 'IT' department.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees WHERE department = 'IT';",
+    "alternativeSql": "SELECT e.name, e.salary FROM employees e WHERE e.department = 'IT';",
+    "hints": [
+      "Wrap 'IT' in single quotes.",
+      "Use single =.",
+      "FROM employees WHERE department = ..."
+    ],
+    "explanation": "Text comparisons use single quotes and =.",
+    "learningSummary": "Text comparisons use single quotes and =.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-023",
+    "lessonId": "sql-l05",
+    "order": 23,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "Employees in Hyderabad",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and department for employees whose city is 'Hyderabad'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, department FROM employees WHERE city = 'Hyderabad';",
+    "alternativeSql": "SELECT e.name, e.department FROM employees e WHERE e.city = 'Hyderabad';",
+    "hints": [
+      "Filter city = 'Hyderabad'.",
+      "Return name, department.",
+      "Case matters in SQLite =."
+    ],
+    "explanation": "String equality in SQLite is case-sensitive by default.",
+    "learningSummary": "String equality in SQLite is case-sensitive by default.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-024",
+    "lessonId": "sql-l05",
+    "order": 24,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "Completed orders",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id and amount for orders where status is 'Completed'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, amount FROM orders WHERE status = 'Completed';",
+    "alternativeSql": "SELECT o.order_id, o.amount FROM orders o WHERE o.status = 'Completed';",
+    "hints": [
+      "Query orders table.",
+      "WHERE status = 'Completed'.",
+      "Select order_id, amount."
+    ],
+    "explanation": "Filtering status isolates valid sales rows.",
+    "learningSummary": "Filtering status isolates valid sales rows.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-025",
+    "lessonId": "sql-l05",
+    "order": 25,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "Large orders >= 15000",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id, customer_name, and amount for orders with amount >= 15000.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, customer_name, amount FROM orders WHERE amount >= 15000;",
+    "alternativeSql": "SELECT o.order_id, o.customer_name, o.amount FROM orders o WHERE o.amount >= 15000;",
+    "hints": [
+      "Use >= to include 15000.",
+      "Query orders.",
+      "Watch exact column names."
+    ],
+    "explanation": ">= includes boundary values.",
+    "learningSummary": ">= includes boundary values.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-026",
+    "lessonId": "sql-l05",
+    "order": 26,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "Exclude HR department",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and department for employees NOT equal to 'HR'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, department FROM employees WHERE department != 'HR';",
+    "alternativeSql": "SELECT name, department FROM employees WHERE department <> 'HR';",
+    "hints": [
+      "Use != or <> for not equal.",
+      "Wrap 'HR' in single quotes.",
+      "FROM employees."
+    ],
+    "explanation": "Both != and <> mean not equal in SQLite.",
+    "learningSummary": "Both != and <> mean not equal in SQLite.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-027",
+    "lessonId": "sql-l05",
+    "order": 27,
+    "topic": "WHERE",
+    "moduleGroup": "Filtering",
+    "title": "Fix missing quotes around text",
+    "difficulty": "Easy",
+    "format": "debug",
+    "prompt": "Fix the query to find orders in the 'Software' category.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT order_id, amount FROM orders WHERE category = Software;",
+    "referenceSql": "SELECT order_id, amount FROM orders WHERE category = 'Software';",
+    "alternativeSql": "SELECT o.order_id, o.amount FROM orders o WHERE o.category = 'Software';",
+    "hints": [
+      "Without quotes, SQL thinks Software is a column name.",
+      "Change Software to 'Software'.",
+      "Keep single quotes."
+    ],
+    "explanation": "Always wrap text values in single quotes.",
+    "learningSummary": "Always wrap text values in single quotes.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-028",
+    "lessonId": "sql-l06",
+    "order": 28,
+    "topic": "AND, OR and NOT",
+    "moduleGroup": "Filtering",
+    "title": "IT earning >= 45000",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary for employees in 'IT' AND earning >= 45000.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees WHERE department = 'IT' AND salary >= 45000;",
+    "alternativeSql": "SELECT name, salary FROM employees WHERE salary >= 45000 AND department = 'IT';",
+    "hints": [
+      "Use AND to require both checks.",
+      "department = 'IT'",
+      "salary >= 45000"
+    ],
+    "explanation": "AND keeps rows matching both conditions.",
+    "learningSummary": "AND keeps rows matching both conditions.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-029",
+    "lessonId": "sql-l06",
+    "order": 29,
+    "topic": "AND, OR and NOT",
+    "moduleGroup": "Filtering",
+    "title": "Sales or HR employees",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and department for employees in 'Sales' OR 'HR'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, department FROM employees WHERE department = 'Sales' OR department = 'HR';",
+    "alternativeSql": "SELECT name, department FROM employees WHERE department IN ('Sales', 'HR');",
+    "hints": [
+      "Repeat department = on both sides of OR.",
+      "'Sales' OR 'HR'",
+      "Use single quotes."
+    ],
+    "explanation": "OR matches rows satisfying either condition.",
+    "learningSummary": "OR matches rows satisfying either condition.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-030",
+    "lessonId": "sql-l06",
+    "order": 30,
+    "topic": "AND, OR and NOT",
+    "moduleGroup": "Filtering",
+    "title": "Not Cancelled orders",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id and status for orders where NOT status = 'Cancelled'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, status FROM orders WHERE NOT status = 'Cancelled';",
+    "alternativeSql": "SELECT order_id, status FROM orders WHERE status != 'Cancelled';",
+    "hints": [
+      "Use WHERE NOT status = 'Cancelled'.",
+      "Query orders.",
+      "Exact columns: order_id, status."
+    ],
+    "explanation": "NOT reverses a boolean condition.",
+    "learningSummary": "NOT reverses a boolean condition.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-031",
+    "lessonId": "sql-l06",
+    "order": 31,
+    "topic": "AND, OR and NOT",
+    "moduleGroup": "Filtering",
+    "title": "Grouped OR with AND",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id, category, and amount for orders in ('Software' OR 'Hardware') AND amount >= 10000.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, category, amount FROM orders WHERE (category = 'Software' OR category = 'Hardware') AND amount >= 10000;",
+    "alternativeSql": "SELECT order_id, category, amount FROM orders WHERE category IN ('Software', 'Hardware') AND amount >= 10000;",
+    "hints": [
+      "Wrap the OR inside parentheses.",
+      "Then AND amount >= 10000.",
+      "Without parens, AND binds tighter!"
+    ],
+    "explanation": "Parentheses keep OR + AND logic unambiguous.",
+    "learningSummary": "Parentheses keep OR + AND logic unambiguous.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-032",
+    "lessonId": "sql-l06",
+    "order": 32,
+    "topic": "AND, OR and NOT",
+    "moduleGroup": "Filtering",
+    "title": "Operator precedence check",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "prompt": "Without parentheses, which runs first in SQL?",
+    "outputFormat": "Select the correct option.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "options": [
+      "OR",
+      "AND",
+      "Left to right only",
+      "Random"
+    ],
+    "correctOptionIndex": 1,
+    "referenceSql": "",
+    "alternativeSql": "",
+    "hints": [
+      "Standard SQL matches Python logic rules.",
+      "AND binds tighter than OR.",
+      "Always group with ( )."
+    ],
+    "explanation": "AND evaluates before OR.",
+    "learningSummary": "AND evaluates before OR.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-033",
+    "lessonId": "sql-l07",
+    "order": 33,
+    "topic": "IN, BETWEEN and LIKE",
+    "moduleGroup": "Filtering",
+    "title": "Filter departments with IN",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and department for employees in 'IT', 'HR', or 'Finance' using IN.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, department FROM employees WHERE department IN ('IT', 'HR', 'Finance');",
+    "alternativeSql": "SELECT name, department FROM employees WHERE department = 'IT' OR department = 'HR' OR department = 'Finance';",
+    "hints": [
+      "Use department IN ('IT', 'HR', 'Finance').",
+      "Single quotes around each value.",
+      "FROM employees."
+    ],
+    "explanation": "IN cleanly replaces long OR chains.",
+    "learningSummary": "IN cleanly replaces long OR chains.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-034",
+    "lessonId": "sql-l07",
+    "order": 34,
+    "topic": "IN, BETWEEN and LIKE",
+    "moduleGroup": "Filtering",
+    "title": "Salary range with BETWEEN",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary for employees earning BETWEEN 35000 AND 45000 (inclusive).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees WHERE salary BETWEEN 35000 AND 45000;",
+    "alternativeSql": "SELECT name, salary FROM employees WHERE salary >= 35000 AND salary <= 45000;",
+    "hints": [
+      "BETWEEN includes both 35000 and 45000.",
+      "Use AND between bounds.",
+      "FROM employees."
+    ],
+    "explanation": "BETWEEN is inclusive on both ends.",
+    "learningSummary": "BETWEEN is inclusive on both ends.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-035",
+    "lessonId": "sql-l07",
+    "order": 35,
+    "topic": "IN, BETWEEN and LIKE",
+    "moduleGroup": "Filtering",
+    "title": "Names starting with A",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name for employees whose name starts with 'A' using LIKE.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name FROM employees WHERE name LIKE 'A%';",
+    "alternativeSql": "SELECT name FROM employees WHERE substr(name, 1, 1) = 'A';",
+    "hints": [
+      "% matches any remaining characters.",
+      "LIKE 'A%'",
+      "Query employees."
+    ],
+    "explanation": "LIKE with % matches prefixes.",
+    "learningSummary": "LIKE with % matches prefixes.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-036",
+    "lessonId": "sql-l07",
+    "order": 36,
+    "topic": "IN, BETWEEN and LIKE",
+    "moduleGroup": "Filtering",
+    "title": "Customers containing Corp or Ltd",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show customer_name from orders where customer_name LIKE '%Ltd%'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT customer_name FROM orders WHERE customer_name LIKE '%Ltd%';",
+    "alternativeSql": "SELECT customer_name FROM orders WHERE instr(customer_name, 'Ltd') > 0;",
+    "hints": [
+      "Put % on both sides for contains.",
+      "LIKE '%Ltd%'",
+      "Query orders."
+    ],
+    "explanation": "Wrapping with % matches anywhere in the text.",
+    "learningSummary": "Wrapping with % matches anywhere in the text.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-037",
+    "lessonId": "sql-l07",
+    "order": 37,
+    "topic": "IN, BETWEEN and LIKE",
+    "moduleGroup": "Filtering",
+    "title": "Orders in January 2026",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id and order_date for orders between '2026-01-01' and '2026-01-31'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, order_date FROM orders WHERE order_date BETWEEN '2026-01-01' AND '2026-01-31';",
+    "alternativeSql": "SELECT order_id, order_date FROM orders WHERE order_date LIKE '2026-01-%';",
+    "hints": [
+      "ISO dates sort chronologically as text.",
+      "BETWEEN '2026-01-01' AND '2026-01-31'.",
+      "Query orders."
+    ],
+    "explanation": "YYYY-MM-DD dates work seamlessly with BETWEEN.",
+    "learningSummary": "YYYY-MM-DD dates work seamlessly with BETWEEN.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-038",
+    "lessonId": "sql-l07",
+    "order": 38,
+    "topic": "IN, BETWEEN and LIKE",
+    "moduleGroup": "Filtering",
+    "title": "Exclude categories with NOT IN",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id and category for orders NOT IN ('Hardware', 'Cancelled').",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, category FROM orders WHERE category NOT IN ('Hardware', 'Cancelled');",
+    "alternativeSql": "SELECT order_id, category FROM orders WHERE category != 'Hardware' AND category != 'Cancelled';",
+    "hints": [
+      "Use NOT IN (...).",
+      "Query orders.",
+      "Exact columns: order_id, category."
+    ],
+    "explanation": "NOT IN excludes any value in the list.",
+    "learningSummary": "NOT IN excludes any value in the list.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-039",
+    "lessonId": "sql-l08",
+    "order": 39,
+    "topic": "NULL Handling",
+    "moduleGroup": "Filtering",
+    "title": "Employees with missing city",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name for employees where city IS NULL.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name FROM employees WHERE city IS NULL;",
+    "alternativeSql": "SELECT e.name FROM employees e WHERE e.city IS NULL;",
+    "hints": [
+      "Use IS NULL (never = NULL).",
+      "Query employees.",
+      "Select name."
+    ],
+    "explanation": "IS NULL finds missing values reliably.",
+    "learningSummary": "IS NULL finds missing values reliably.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-040",
+    "lessonId": "sql-l08",
+    "order": 40,
+    "topic": "NULL Handling",
+    "moduleGroup": "Filtering",
+    "title": "Employees with known city",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and city for employees where city IS NOT NULL.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, city FROM employees WHERE city IS NOT NULL;",
+    "alternativeSql": "SELECT e.name, e.city FROM employees e WHERE e.city IS NOT NULL;",
+    "hints": [
+      "Use IS NOT NULL.",
+      "Select name, city.",
+      "FROM employees."
+    ],
+    "explanation": "IS NOT NULL excludes missing rows.",
+    "learningSummary": "IS NOT NULL excludes missing rows.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-041",
+    "lessonId": "sql-l08",
+    "order": 41,
+    "topic": "NULL Handling",
+    "moduleGroup": "Filtering",
+    "title": "Top manager without manager_id",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name for the employee whose manager_id IS NULL.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name FROM employees WHERE manager_id IS NULL;",
+    "alternativeSql": "SELECT e.name FROM employees e WHERE e.manager_id IS NULL;",
+    "hints": [
+      "Filter manager_id IS NULL.",
+      "Select name.",
+      "FROM employees."
+    ],
+    "explanation": "NULL often represents the top node of a hierarchy.",
+    "learningSummary": "NULL often represents the top node of a hierarchy.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-042",
+    "lessonId": "sql-l08",
+    "order": 42,
+    "topic": "NULL Handling",
+    "moduleGroup": "Filtering",
+    "title": "Replace missing city",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and COALESCE(city, 'Unknown') AS city for all employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, COALESCE(city, 'Unknown') AS city FROM employees;",
+    "alternativeSql": "SELECT name, CASE WHEN city IS NULL THEN 'Unknown' ELSE city END AS city FROM employees;",
+    "hints": [
+      "Use COALESCE(city, 'Unknown').",
+      "Alias AS city.",
+      "No WHERE needed."
+    ],
+    "explanation": "COALESCE replaces NULL with a friendly default.",
+    "learningSummary": "COALESCE replaces NULL with a friendly default.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-043",
+    "lessonId": "sql-l08",
+    "order": 43,
+    "topic": "NULL Handling",
+    "moduleGroup": "Filtering",
+    "title": "Fix = NULL bug",
+    "difficulty": "Easy",
+    "format": "debug",
+    "prompt": "Fix the query so it returns employees whose city is missing.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT name FROM employees WHERE city = NULL;",
+    "referenceSql": "SELECT name FROM employees WHERE city IS NULL;",
+    "alternativeSql": "SELECT e.name FROM employees e WHERE e.city IS NULL;",
+    "hints": [
+      "= NULL always evaluates to UNKNOWN (no rows).",
+      "Change = NULL to IS NULL.",
+      "SELECT name FROM employees WHERE city IS NULL;"
+    ],
+    "explanation": "Never compare with = NULL in SQL.",
+    "learningSummary": "Never compare with = NULL in SQL.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-044",
+    "lessonId": "sql-l09",
+    "order": 44,
+    "topic": "ORDER BY and LIMIT",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Sort by salary descending",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary sorted from highest salary to lowest.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees ORDER BY salary DESC;",
+    "alternativeSql": "SELECT name, salary FROM employees ORDER BY 2 DESC;",
+    "hints": [
+      "Use ORDER BY salary DESC.",
+      "DESC sorts highest first.",
+      "No LIMIT needed."
+    ],
+    "explanation": "ORDER BY ... DESC ranks values highest to lowest.",
+    "learningSummary": "ORDER BY ... DESC ranks values highest to lowest.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-045",
+    "lessonId": "sql-l09",
+    "order": 45,
+    "topic": "ORDER BY and LIMIT",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Top 3 highest salaries",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary for the top 3 highest-paid employees (highest first).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3;",
+    "alternativeSql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3 OFFSET 0;",
+    "hints": [
+      "Sort salary DESC first.",
+      "Then LIMIT 3.",
+      "Keep LIMIT after ORDER BY."
+    ],
+    "explanation": "ORDER BY + LIMIT returns top-N rankings.",
+    "learningSummary": "ORDER BY + LIMIT returns top-N rankings.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-046",
+    "lessonId": "sql-l09",
+    "order": 46,
+    "topic": "ORDER BY and LIMIT",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Lowest 2 salaries",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and salary for the 2 lowest-paid employees (lowest first).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees ORDER BY salary ASC LIMIT 2;",
+    "alternativeSql": "SELECT name, salary FROM employees ORDER BY salary LIMIT 2;",
+    "hints": [
+      "Use ASC (default) order.",
+      "LIMIT 2.",
+      "Query employees."
+    ],
+    "explanation": "ASC sorts from lowest to highest.",
+    "learningSummary": "ASC sorts from lowest to highest.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-047",
+    "lessonId": "sql-l09",
+    "order": 47,
+    "topic": "ORDER BY and LIMIT",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Alphabetical employee list",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show name and department sorted alphabetically by name (A-Z).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT name, department FROM employees ORDER BY name ASC;",
+    "alternativeSql": "SELECT name, department FROM employees ORDER BY name;",
+    "hints": [
+      "ORDER BY name ASC.",
+      "Query employees.",
+      "Exact columns: name, department."
+    ],
+    "explanation": "ORDER BY works on text as well as numbers.",
+    "learningSummary": "ORDER BY works on text as well as numbers.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-048",
+    "lessonId": "sql-l09",
+    "order": 48,
+    "topic": "ORDER BY and LIMIT",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Top 3 largest orders",
+    "difficulty": "Easy",
+    "format": "code",
+    "prompt": "Show order_id and amount for the 3 largest orders (highest first).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT order_id, amount FROM orders ORDER BY amount DESC LIMIT 3;",
+    "alternativeSql": "SELECT order_id, amount FROM orders ORDER BY 2 DESC LIMIT 3;",
+    "hints": [
+      "Query orders.",
+      "ORDER BY amount DESC.",
+      "LIMIT 3."
+    ],
+    "explanation": "Ranking orders highlights top revenue transactions.",
+    "learningSummary": "Ranking orders highlights top revenue transactions.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-049",
+    "lessonId": "sql-l10",
+    "order": 49,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Total employee count",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Count total rows in employees aliased as total_employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT COUNT(*) AS total_employees FROM employees;",
+    "alternativeSql": "SELECT COUNT(employee_id) AS total_employees FROM employees;",
+    "hints": [
+      "Use COUNT(*).",
+      "Alias AS total_employees.",
+      "FROM employees."
+    ],
+    "explanation": "COUNT(*) counts every row in a table.",
+    "learningSummary": "COUNT(*) counts every row in a table.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-050",
+    "lessonId": "sql-l10",
+    "order": 50,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Count known cities",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Count employees who have a non-NULL city, aliased as known_cities.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT COUNT(city) AS known_cities FROM employees;",
+    "alternativeSql": "SELECT COUNT(*) AS known_cities FROM employees WHERE city IS NOT NULL;",
+    "hints": [
+      "COUNT(city) skips NULLs automatically.",
+      "Alias AS known_cities.",
+      "FROM employees."
+    ],
+    "explanation": "COUNT(column) excludes NULL values.",
+    "learningSummary": "COUNT(column) excludes NULL values.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-051",
+    "lessonId": "sql-l10",
+    "order": 51,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Total company payroll",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Calculate SUM(salary) aliased as total_payroll from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT SUM(salary) AS total_payroll FROM employees;",
+    "alternativeSql": "SELECT SUM(e.salary) AS total_payroll FROM employees e;",
+    "hints": [
+      "Use SUM(salary).",
+      "Alias AS total_payroll.",
+      "FROM employees."
+    ],
+    "explanation": "SUM totals a numeric column across rows.",
+    "learningSummary": "SUM totals a numeric column across rows.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-052",
+    "lessonId": "sql-l10",
+    "order": 52,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Average salary",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Calculate AVG(salary) aliased as avg_salary from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT AVG(salary) AS avg_salary FROM employees;",
+    "alternativeSql": "SELECT SUM(salary) * 1.0 / COUNT(salary) AS avg_salary FROM employees;",
+    "hints": [
+      "Use AVG(salary).",
+      "Alias AS avg_salary.",
+      "FROM employees."
+    ],
+    "explanation": "AVG calculates the arithmetic mean.",
+    "learningSummary": "AVG calculates the arithmetic mean.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-053",
+    "lessonId": "sql-l10",
+    "order": 53,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Minimum and maximum salary",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Return MIN(salary) AS min_salary and MAX(salary) AS max_salary from employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT MIN(salary) AS min_salary, MAX(salary) AS max_salary FROM employees;",
+    "alternativeSql": "SELECT MIN(e.salary) AS min_salary, MAX(e.salary) AS max_salary FROM employees e;",
+    "hints": [
+      "Use MIN(salary) and MAX(salary).",
+      "Alias both columns.",
+      "Separate with comma."
+    ],
+    "explanation": "Multiple aggregates can sit in one SELECT.",
+    "learningSummary": "Multiple aggregates can sit in one SELECT.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-054",
+    "lessonId": "sql-l10",
+    "order": 54,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Completed order revenue",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Return SUM(amount) AS completed_revenue for orders with status = 'Completed'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT SUM(amount) AS completed_revenue FROM orders WHERE status = 'Completed';",
+    "alternativeSql": "SELECT COALESCE(SUM(CASE WHEN status = 'Completed' THEN amount ELSE 0 END), 0) AS completed_revenue FROM orders;",
+    "hints": [
+      "Filter WHERE status = 'Completed'.",
+      "Then SUM(amount).",
+      "Alias AS completed_revenue."
+    ],
+    "explanation": "WHERE runs before SUM to filter contributing rows.",
+    "learningSummary": "WHERE runs before SUM to filter contributing rows.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-055",
+    "lessonId": "sql-l10",
+    "order": 55,
+    "topic": "Aggregate Functions",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Count distinct departments",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Count unique departments in employees aliased as dept_count.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT COUNT(DISTINCT department) AS dept_count FROM employees;",
+    "alternativeSql": "SELECT COUNT(*) AS dept_count FROM (SELECT DISTINCT department FROM employees);",
+    "hints": [
+      "Put DISTINCT inside COUNT().",
+      "Alias AS dept_count.",
+      "FROM employees."
+    ],
+    "explanation": "COUNT(DISTINCT col) counts unique values cleanly.",
+    "learningSummary": "COUNT(DISTINCT col) counts unique values cleanly.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-056",
+    "lessonId": "sql-l11",
+    "order": 56,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Headcount per department",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show department and COUNT(*) AS emp_count grouped by department.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department, COUNT(*) AS emp_count FROM employees GROUP BY department;",
+    "alternativeSql": "SELECT department, COUNT(employee_id) AS emp_count FROM employees GROUP BY department;",
+    "hints": [
+      "Include department and COUNT(*).",
+      "Add GROUP BY department.",
+      "Alias AS emp_count."
+    ],
+    "explanation": "GROUP BY computes one count per unique department.",
+    "learningSummary": "GROUP BY computes one count per unique department.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-057",
+    "lessonId": "sql-l11",
+    "order": 57,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Payroll per department",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show department and SUM(salary) AS total_salary grouped by department.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department, SUM(salary) AS total_salary FROM employees GROUP BY department;",
+    "alternativeSql": "SELECT department, SUM(e.salary) AS total_salary FROM employees e GROUP BY department;",
+    "hints": [
+      "GROUP BY department.",
+      "SUM(salary) AS total_salary.",
+      "FROM employees."
+    ],
+    "explanation": "Aggregates summarize each group separately.",
+    "learningSummary": "Aggregates summarize each group separately.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-058",
+    "lessonId": "sql-l11",
+    "order": 58,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Average salary per department",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show department and AVG(salary) AS avg_salary grouped by department.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department;",
+    "alternativeSql": "SELECT department, SUM(salary) * 1.0 / COUNT(*) AS avg_salary FROM employees GROUP BY department;",
+    "hints": [
+      "Use AVG(salary).",
+      "GROUP BY department.",
+      "Alias AS avg_salary."
+    ],
+    "explanation": "Compare department pay levels in one query.",
+    "learningSummary": "Compare department pay levels in one query.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-059",
+    "lessonId": "sql-l11",
+    "order": 59,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Orders count by status",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show status and COUNT(*) AS order_count from orders grouped by status.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status;",
+    "alternativeSql": "SELECT status, COUNT(order_id) AS order_count FROM orders GROUP BY status;",
+    "hints": [
+      "Query orders table.",
+      "GROUP BY status.",
+      "COUNT(*) AS order_count."
+    ],
+    "explanation": "Tracks Completed vs Pending vs Cancelled counts.",
+    "learningSummary": "Tracks Completed vs Pending vs Cancelled counts.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-060",
+    "lessonId": "sql-l11",
+    "order": 60,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Sales total by category",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show category and SUM(amount) AS total_amount from orders grouped by category.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT category, SUM(amount) AS total_amount FROM orders GROUP BY category;",
+    "alternativeSql": "SELECT category, SUM(o.amount) AS total_amount FROM orders o GROUP BY category;",
+    "hints": [
+      "Query orders.",
+      "GROUP BY category.",
+      "SUM(amount) AS total_amount."
+    ],
+    "explanation": "Breaks revenue down by product line.",
+    "learningSummary": "Breaks revenue down by product line.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-061",
+    "lessonId": "sql-l11",
+    "order": 61,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Completed revenue by customer",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "For 'Completed' orders only, show customer_name and SUM(amount) AS revenue grouped by customer_name.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT customer_name, SUM(amount) AS revenue FROM orders WHERE status = 'Completed' GROUP BY customer_name;",
+    "alternativeSql": "SELECT customer_name, SUM(amount) AS revenue FROM orders WHERE status != 'Pending' AND status != 'Cancelled' GROUP BY customer_name;",
+    "hints": [
+      "Put WHERE status = 'Completed' BEFORE GROUP BY.",
+      "Then GROUP BY customer_name.",
+      "SUM(amount) AS revenue."
+    ],
+    "explanation": "Filter rows with WHERE before grouping with GROUP BY.",
+    "learningSummary": "Filter rows with WHERE before grouping with GROUP BY.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-062",
+    "lessonId": "sql-l11",
+    "order": 62,
+    "topic": "GROUP BY",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Max salary per department",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show department and MAX(salary) AS max_salary grouped by department.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department, MAX(salary) AS max_salary FROM employees GROUP BY department;",
+    "alternativeSql": "SELECT e.department, MAX(e.salary) AS max_salary FROM employees e GROUP BY e.department;",
+    "hints": [
+      "Use MAX(salary).",
+      "GROUP BY department.",
+      "Alias AS max_salary."
+    ],
+    "explanation": "Finds the top earner benchmark in each group.",
+    "learningSummary": "Finds the top earner benchmark in each group.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-063",
+    "lessonId": "sql-l12",
+    "order": 63,
+    "topic": "HAVING",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Departments with >= 2 staff",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show department and COUNT(*) AS emp_count for departments with at least 2 employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT department, COUNT(*) AS emp_count FROM employees GROUP BY department HAVING COUNT(*) >= 2;",
+    "alternativeSql": "SELECT department, COUNT(*) AS emp_count FROM employees GROUP BY department HAVING emp_count >= 2;",
+    "hints": [
+      "Use HAVING COUNT(*) >= 2 after GROUP BY.",
+      "Never put COUNT(*) in WHERE.",
+      "Exact alias: emp_count."
+    ],
+    "explanation": "HAVING filters groups after aggregation.",
+    "learningSummary": "HAVING filters groups after aggregation.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-064",
+    "lessonId": "sql-l12",
+    "order": 64,
+    "topic": "HAVING",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Categories above 25000 total",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show category and SUM(amount) AS total_amount for categories whose SUM(amount) > 25000.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT category, SUM(amount) AS total_amount FROM orders GROUP BY category HAVING SUM(amount) > 25000;",
+    "alternativeSql": "SELECT category, SUM(amount) AS total_amount FROM orders GROUP BY category HAVING total_amount > 25000;",
+    "hints": [
+      "Query orders.",
+      "GROUP BY category.",
+      "HAVING SUM(amount) > 25000."
+    ],
+    "explanation": "Filters out smaller categories cleanly.",
+    "learningSummary": "Filters out smaller categories cleanly.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-065",
+    "lessonId": "sql-l12",
+    "order": 65,
+    "topic": "HAVING",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Repeat customers (>= 2 orders)",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show customer_name and COUNT(*) AS order_count for customers with at least 2 orders.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT customer_name, COUNT(*) AS order_count FROM orders GROUP BY customer_name HAVING COUNT(*) >= 2;",
+    "alternativeSql": "SELECT customer_name, COUNT(*) AS order_count FROM orders GROUP BY customer_name HAVING order_count >= 2;",
+    "hints": [
+      "GROUP BY customer_name.",
+      "HAVING COUNT(*) >= 2.",
+      "Alias AS order_count."
+    ],
+    "explanation": "Identifies repeat buyers from transaction logs.",
+    "learningSummary": "Identifies repeat buyers from transaction logs.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-066",
+    "lessonId": "sql-l12",
+    "order": 66,
+    "topic": "HAVING",
+    "moduleGroup": "Sorting & Aggregates",
+    "title": "Move aggregate from WHERE to HAVING",
+    "difficulty": "Medium",
+    "format": "debug",
+    "prompt": "Fix this query so it returns departments with AVG(salary) >= 40000.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT department, AVG(salary) AS avg_sal FROM employees WHERE AVG(salary) >= 40000 GROUP BY department;",
+    "referenceSql": "SELECT department, AVG(salary) AS avg_sal FROM employees GROUP BY department HAVING AVG(salary) >= 40000;",
+    "alternativeSql": "SELECT department, AVG(salary) AS avg_sal FROM employees GROUP BY department HAVING avg_sal >= 40000;",
+    "hints": [
+      "Aggregates cannot be used inside WHERE.",
+      "Move condition into HAVING after GROUP BY.",
+      "Check >= 40000."
+    ],
+    "explanation": "Use WHERE for rows, HAVING for groups.",
+    "learningSummary": "Use WHERE for rows, HAVING for groups.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-067",
+    "lessonId": "sql-l13",
+    "order": 67,
+    "topic": "INNER JOIN",
+    "moduleGroup": "Joins",
+    "title": "Employee with department city",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show e.name and d.location by INNER JOINing employees and departments on department = department_name.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name, d.location FROM employees e INNER JOIN departments d ON e.department = d.department_name;",
+    "alternativeSql": "SELECT e.name, d.location FROM employees e JOIN departments d ON e.department = d.department_name;",
+    "hints": [
+      "INNER JOIN departments d",
+      "ON e.department = d.department_name",
+      "Select e.name, d.location."
+    ],
+    "explanation": "INNER JOIN matches related records across two tables.",
+    "learningSummary": "INNER JOIN matches related records across two tables.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-068",
+    "lessonId": "sql-l13",
+    "order": 68,
+    "topic": "INNER JOIN",
+    "moduleGroup": "Joins",
+    "title": "Orders with employee name",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show o.order_id, e.name, and o.amount by joining orders and employees on employee_id.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT o.order_id, e.name, o.amount FROM orders o INNER JOIN employees e ON o.employee_id = e.employee_id;",
+    "alternativeSql": "SELECT o.order_id, e.name, o.amount FROM orders o JOIN employees e ON o.employee_id = e.employee_id;",
+    "hints": [
+      "Join on o.employee_id = e.employee_id.",
+      "Prefix columns with o. and e..",
+      "FROM orders o."
+    ],
+    "explanation": "PK/FK joins link facts to dimension names.",
+    "learningSummary": "PK/FK joins link facts to dimension names.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-069",
+    "lessonId": "sql-l13",
+    "order": 69,
+    "topic": "INNER JOIN",
+    "moduleGroup": "Joins",
+    "title": "Employee department budget",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show e.name, d.department_name, and d.budget for matched employees and departments.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name, d.department_name, d.budget FROM employees e INNER JOIN departments d ON e.department = d.department_name;",
+    "alternativeSql": "SELECT e.name, d.department_name, d.budget FROM departments d JOIN employees e ON d.department_name = e.department;",
+    "hints": [
+      "Join employees and departments.",
+      "ON e.department = d.department_name.",
+      "Select all three columns."
+    ],
+    "explanation": "Join order does not affect INNER JOIN results.",
+    "learningSummary": "Join order does not affect INNER JOIN results.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-070",
+    "lessonId": "sql-l13",
+    "order": 70,
+    "topic": "INNER JOIN",
+    "moduleGroup": "Joins",
+    "title": "Completed orders with handler",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show o.order_id, e.name, and o.amount for 'Completed' orders only.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT o.order_id, e.name, o.amount FROM orders o INNER JOIN employees e ON o.employee_id = e.employee_id WHERE o.status = 'Completed';",
+    "alternativeSql": "SELECT o.order_id, e.name, o.amount FROM orders o JOIN employees e ON o.employee_id = e.employee_id WHERE o.status = 'Completed';",
+    "hints": [
+      "Put WHERE after the JOIN ... ON clause.",
+      "o.status = 'Completed'",
+      "Select o.order_id, e.name, o.amount."
+    ],
+    "explanation": "Combine JOIN with WHERE to filter matched rows.",
+    "learningSummary": "Combine JOIN with WHERE to filter matched rows.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-071",
+    "lessonId": "sql-l13",
+    "order": 71,
+    "topic": "INNER JOIN",
+    "moduleGroup": "Joins",
+    "title": "Sales total per employee name",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show e.name and SUM(o.amount) AS total_sales by joining orders and employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name, SUM(o.amount) AS total_sales FROM orders o INNER JOIN employees e ON o.employee_id = e.employee_id GROUP BY e.employee_id, e.name;",
+    "alternativeSql": "SELECT e.name, SUM(o.amount) AS total_sales FROM employees e JOIN orders o ON e.employee_id = o.employee_id GROUP BY e.employee_id, e.name;",
+    "hints": [
+      "Join orders and employees.",
+      "GROUP BY e.employee_id, e.name.",
+      "SUM(o.amount) AS total_sales."
+    ],
+    "explanation": "Grouping by PK + name prevents merging two people with the same name.",
+    "learningSummary": "Grouping by PK + name prevents merging two people with the same name.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-072",
+    "lessonId": "sql-l13",
+    "order": 72,
+    "topic": "INNER JOIN",
+    "moduleGroup": "Joins",
+    "title": "INNER JOIN unmatched rows",
+    "difficulty": "Medium",
+    "format": "mcq",
+    "prompt": "In employees INNER JOIN departments, Marketing has no row in departments. What happens to Ananya (Marketing)?",
+    "outputFormat": "Select the correct option.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "options": [
+      "Shown with NULL location",
+      "Excluded from the result",
+      "Causes a SQL error",
+      "Shown twice"
+    ],
+    "correctOptionIndex": 1,
+    "referenceSql": "",
+    "alternativeSql": "",
+    "hints": [
+      "INNER JOIN keeps ONLY rows matching both sides.",
+      "No match means dropped.",
+      "LEFT JOIN keeps unmatched rows instead."
+    ],
+    "explanation": "INNER JOIN excludes unmatched rows from both tables.",
+    "learningSummary": "INNER JOIN excludes unmatched rows from both tables.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-073",
+    "lessonId": "sql-l14",
+    "order": 73,
+    "topic": "LEFT JOIN",
+    "moduleGroup": "Joins",
+    "title": "All departments including empty",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show d.department_name and e.name for ALL departments using LEFT JOIN employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments",
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT d.department_name, e.name FROM departments d LEFT JOIN employees e ON d.department_name = e.department;",
+    "alternativeSql": "SELECT d.department_name, e.name FROM departments d LEFT OUTER JOIN employees e ON d.department_name = e.department;",
+    "hints": [
+      "Put departments on the LEFT side.",
+      "LEFT JOIN employees e.",
+      "ON d.department_name = e.department."
+    ],
+    "explanation": "LEFT JOIN keeps every row from the left table.",
+    "learningSummary": "LEFT JOIN keeps every row from the left table.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-074",
+    "lessonId": "sql-l14",
+    "order": 74,
+    "topic": "LEFT JOIN",
+    "moduleGroup": "Joins",
+    "title": "Departments with zero employees",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show d.department_name for departments that have NO employees.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments",
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT d.department_name FROM departments d LEFT JOIN employees e ON d.department_name = e.department WHERE e.employee_id IS NULL;",
+    "alternativeSql": "SELECT department_name FROM departments WHERE department_name NOT IN (SELECT department FROM employees);",
+    "hints": [
+      "LEFT JOIN employees e.",
+      "Add WHERE e.employee_id IS NULL.",
+      "Anti-join finds missing matches."
+    ],
+    "explanation": "LEFT JOIN + IS NULL is the classic anti-join pattern.",
+    "learningSummary": "LEFT JOIN + IS NULL is the classic anti-join pattern.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-075",
+    "lessonId": "sql-l14",
+    "order": 75,
+    "topic": "LEFT JOIN",
+    "moduleGroup": "Joins",
+    "title": "All employees including zero orders",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show e.name and COUNT(o.order_id) AS order_count for every employee.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name, COUNT(o.order_id) AS order_count FROM employees e LEFT JOIN orders o ON e.employee_id = o.employee_id GROUP BY e.employee_id, e.name;",
+    "alternativeSql": "SELECT e.name, COALESCE(COUNT(o.order_id), 0) AS order_count FROM employees e LEFT JOIN orders o ON e.employee_id = o.employee_id GROUP BY e.employee_id, e.name;",
+    "hints": [
+      "Use COUNT(o.order_id), NOT COUNT(*)!",
+      "COUNT(*) would return 1 for unmatched NULL rows.",
+      "GROUP BY e.employee_id, e.name."
+    ],
+    "explanation": "Always count the right-table PK on LEFT JOINs so zero shows as 0.",
+    "learningSummary": "Always count the right-table PK on LEFT JOINs so zero shows as 0.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-076",
+    "lessonId": "sql-l14",
+    "order": 76,
+    "topic": "LEFT JOIN",
+    "moduleGroup": "Joins",
+    "title": "Employees with zero orders",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show e.name for employees who have never handled an order.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name FROM employees e LEFT JOIN orders o ON e.employee_id = o.employee_id WHERE o.order_id IS NULL;",
+    "alternativeSql": "SELECT name FROM employees WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.employee_id = employees.employee_id);",
+    "hints": [
+      "LEFT JOIN orders o.",
+      "Filter WHERE o.order_id IS NULL.",
+      "Select e.name."
+    ],
+    "explanation": "Finds inactive or unassigned entities cleanly.",
+    "learningSummary": "Finds inactive or unassigned entities cleanly.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-077",
+    "lessonId": "sql-l14",
+    "order": 77,
+    "topic": "LEFT JOIN",
+    "moduleGroup": "Joins",
+    "title": "Employees with department fallback",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show e.name and COALESCE(d.location, 'Unassigned') AS location using LEFT JOIN.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name, COALESCE(d.location, 'Unassigned') AS location FROM employees e LEFT JOIN departments d ON e.department = d.department_name;",
+    "alternativeSql": "SELECT e.name, CASE WHEN d.location IS NULL THEN 'Unassigned' ELSE d.location END AS location FROM employees e LEFT JOIN departments d ON e.department = d.department_name;",
+    "hints": [
+      "LEFT JOIN preserves Ananya (Marketing).",
+      "Wrap d.location in COALESCE(..., 'Unassigned').",
+      "Alias AS location."
+    ],
+    "explanation": "LEFT JOIN + COALESCE gives clean user-facing labels.",
+    "learningSummary": "LEFT JOIN + COALESCE gives clean user-facing labels.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-078",
+    "lessonId": "sql-l15",
+    "order": 78,
+    "topic": "Multiple-Table JOINs",
+    "moduleGroup": "Joins",
+    "title": "Orders with staff and office",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show o.order_id, e.name, and d.location by joining orders, employees, and departments.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT o.order_id, e.name, d.location FROM orders o INNER JOIN employees e ON o.employee_id = e.employee_id INNER JOIN departments d ON e.department = d.department_name;",
+    "alternativeSql": "SELECT o.order_id, e.name, d.location FROM orders o JOIN employees e ON o.employee_id = e.employee_id JOIN departments d ON e.department = d.department_name;",
+    "hints": [
+      "Join orders -> employees first.",
+      "Then employees -> departments.",
+      "Select o.order_id, e.name, d.location."
+    ],
+    "explanation": "Chain JOINs sequentially through foreign keys.",
+    "learningSummary": "Chain JOINs sequentially through foreign keys.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-079",
+    "lessonId": "sql-l15",
+    "order": 79,
+    "topic": "Multiple-Table JOINs",
+    "moduleGroup": "Joins",
+    "title": "Orders keeping unmatched departments",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show o.order_id, e.name, and d.location using INNER JOIN to employees and LEFT JOIN to departments.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT o.order_id, e.name, d.location FROM orders o INNER JOIN employees e ON o.employee_id = e.employee_id LEFT JOIN departments d ON e.department = d.department_name;",
+    "alternativeSql": "SELECT o.order_id, e.name, d.location FROM orders o JOIN employees e ON o.employee_id = e.employee_id LEFT OUTER JOIN departments d ON e.department = d.department_name;",
+    "hints": [
+      "INNER JOIN employees e.",
+      "LEFT JOIN departments d.",
+      "Preserves every order even if dept missing."
+    ],
+    "explanation": "Mixing INNER and LEFT JOIN controls which rows survive.",
+    "learningSummary": "Mixing INNER and LEFT JOIN controls which rows survive.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-080",
+    "lessonId": "sql-l15",
+    "order": 80,
+    "topic": "Multiple-Table JOINs",
+    "moduleGroup": "Joins",
+    "title": "Revenue by office location",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show d.location and SUM(o.amount) AS total_amount joining orders, employees, and departments.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees",
+      "departments"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT d.location, SUM(o.amount) AS total_amount FROM orders o INNER JOIN employees e ON o.employee_id = e.employee_id INNER JOIN departments d ON e.department = d.department_name GROUP BY d.location;",
+    "alternativeSql": "SELECT d.location, SUM(o.amount) AS total_amount FROM departments d JOIN employees e ON d.department_name = e.department JOIN orders o ON e.employee_id = o.employee_id GROUP BY d.location;",
+    "hints": [
+      "Join all 3 tables.",
+      "GROUP BY d.location.",
+      "SUM(o.amount) AS total_amount."
+    ],
+    "explanation": "Connects transaction amounts up to office locations.",
+    "learningSummary": "Connects transaction amounts up to office locations.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-081",
+    "lessonId": "sql-l15",
+    "order": 81,
+    "topic": "Multiple-Table JOINs",
+    "moduleGroup": "Joins",
+    "title": "Completed orders per department",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show d.department_name and COUNT(o.order_id) AS completed_orders for 'Completed' orders across 3 tables.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments",
+      "employees",
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT d.department_name, COUNT(o.order_id) AS completed_orders FROM departments d INNER JOIN employees e ON d.department_name = e.department INNER JOIN orders o ON e.employee_id = o.employee_id WHERE o.status = 'Completed' GROUP BY d.department_name;",
+    "alternativeSql": "SELECT d.department_name, COUNT(*) AS completed_orders FROM orders o JOIN employees e ON o.employee_id = e.employee_id JOIN departments d ON e.department = d.department_name WHERE o.status = 'Completed' GROUP BY d.department_name;",
+    "hints": [
+      "Filter o.status = 'Completed'.",
+      "Join all three tables.",
+      "GROUP BY d.department_name."
+    ],
+    "explanation": "Three-table joins unlock rich department KPIs.",
+    "learningSummary": "Three-table joins unlock rich department KPIs.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-082",
+    "lessonId": "sql-l16",
+    "order": 82,
+    "topic": "CASE Expressions",
+    "moduleGroup": "Advanced Queries",
+    "title": "Label salary bands",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show name and salary_band: 'High' if salary >= 45000, else 'Standard'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, CASE WHEN salary >= 45000 THEN 'High' ELSE 'Standard' END AS salary_band FROM employees;",
+    "alternativeSql": "SELECT name, CASE WHEN salary < 45000 THEN 'Standard' ELSE 'High' END AS salary_band FROM employees;",
+    "hints": [
+      "Use CASE WHEN ... THEN ... ELSE ... END.",
+      "Alias AS salary_band.",
+      "FROM employees."
+    ],
+    "explanation": "CASE adds business labels directly in SQL.",
+    "learningSummary": "CASE adds business labels directly in SQL.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-083",
+    "lessonId": "sql-l16",
+    "order": 83,
+    "topic": "CASE Expressions",
+    "moduleGroup": "Advanced Queries",
+    "title": "Three-tier order sizes",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Show order_id and size_tier: 'Large' (>= 15000), 'Medium' (>= 10000), else 'Small'.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, CASE WHEN amount >= 15000 THEN 'Large' WHEN amount >= 10000 THEN 'Medium' ELSE 'Small' END AS size_tier FROM orders;",
+    "alternativeSql": "SELECT order_id, CASE WHEN amount < 10000 THEN 'Small' WHEN amount < 15000 THEN 'Medium' ELSE 'Large' END AS size_tier FROM orders;",
+    "hints": [
+      "Order thresholds high to low.",
+      "End with END AS size_tier.",
+      "Query orders."
+    ],
+    "explanation": "Multi-branch CASE evaluates top to bottom.",
+    "learningSummary": "Multi-branch CASE evaluates top to bottom.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-084",
+    "lessonId": "sql-l16",
+    "order": 84,
+    "topic": "CASE Expressions",
+    "moduleGroup": "Advanced Queries",
+    "title": "Conditional completed count",
+    "difficulty": "Medium",
+    "format": "code",
+    "prompt": "Count total orders as total_orders and completed orders as completed_orders using SUM(CASE...).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT COUNT(*) AS total_orders, SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS completed_orders FROM orders;",
+    "alternativeSql": "SELECT COUNT(*) AS total_orders, COUNT(CASE WHEN status = 'Completed' THEN 1 END) AS completed_orders FROM orders;",
+    "hints": [
+      "SUM(CASE WHEN condition THEN 1 ELSE 0 END).",
+      "Works in all SQL dialects.",
+      "Alias both columns."
+    ],
+    "explanation": "Conditional aggregation builds pivot summaries in one pass.",
+    "learningSummary": "Conditional aggregation builds pivot summaries in one pass.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-085",
+    "lessonId": "sql-l16",
+    "order": 85,
+    "topic": "CASE Expressions",
+    "moduleGroup": "Advanced Queries",
+    "title": "Fix missing END in CASE",
+    "difficulty": "Medium",
+    "format": "debug",
+    "prompt": "Fix this CASE expression so SQLite accepts it.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "SELECT name, CASE WHEN salary >= 40000 THEN 'Senior' ELSE 'Junior' AS level FROM employees;",
+    "referenceSql": "SELECT name, CASE WHEN salary >= 40000 THEN 'Senior' ELSE 'Junior' END AS level FROM employees;",
+    "alternativeSql": "SELECT name, CASE WHEN salary < 40000 THEN 'Junior' ELSE 'Senior' END AS level FROM employees;",
+    "hints": [
+      "Every CASE needs a closing END.",
+      "Place END right before AS level.",
+      "FROM employees."
+    ],
+    "explanation": "Missing END is the #1 CASE syntax error.",
+    "learningSummary": "Missing END is the #1 CASE syntax error.",
+    "vizSupported": true
+  },
+  {
+    "id": "learn-sql-086",
+    "lessonId": "sql-l17",
+    "order": 86,
+    "topic": "Subqueries",
+    "moduleGroup": "Advanced Queries",
+    "title": "Above average salary",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show name and salary for employees earning strictly more than the overall average salary.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+    "alternativeSql": "SELECT e.name, e.salary FROM employees e WHERE e.salary > (SELECT SUM(salary) * 1.0 / COUNT(*) FROM employees);",
+    "hints": [
+      "Put (SELECT AVG(salary) FROM employees) in WHERE.",
+      "Compare with >.",
+      "No hardcoded numbers!"
+    ],
+    "explanation": "Scalar subqueries compute dynamic thresholds.",
+    "learningSummary": "Scalar subqueries compute dynamic thresholds.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-087",
+    "lessonId": "sql-l17",
+    "order": 87,
+    "topic": "Subqueries",
+    "moduleGroup": "Advanced Queries",
+    "title": "Highest paid employee",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show name and salary for employee(s) earning the maximum salary.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name, salary FROM employees WHERE salary = (SELECT MAX(salary) FROM employees);",
+    "alternativeSql": "SELECT name, salary FROM employees WHERE salary >= (SELECT MAX(salary) FROM employees);",
+    "hints": [
+      "Subquery computes MAX(salary).",
+      "Compare salary = (...).",
+      "Handles ties accurately."
+    ],
+    "explanation": "Unlike LIMIT 1, = MAX(...) preserves ties.",
+    "learningSummary": "Unlike LIMIT 1, = MAX(...) preserves ties.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-088",
+    "lessonId": "sql-l17",
+    "order": 88,
+    "topic": "Subqueries",
+    "moduleGroup": "Advanced Queries",
+    "title": "Employees who placed orders",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show name for employees whose employee_id appears in orders using IN (subquery).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees",
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT name FROM employees WHERE employee_id IN (SELECT employee_id FROM orders);",
+    "alternativeSql": "SELECT name FROM employees e WHERE EXISTS (SELECT 1 FROM orders o WHERE o.employee_id = e.employee_id);",
+    "hints": [
+      "Use employee_id IN (SELECT employee_id FROM orders).",
+      "No duplicate names returned!",
+      "Query employees."
+    ],
+    "explanation": "IN (subquery) cleanly checks existence without row multiplication.",
+    "learningSummary": "IN (subquery) cleanly checks existence without row multiplication.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-089",
+    "lessonId": "sql-l17",
+    "order": 89,
+    "topic": "Subqueries",
+    "moduleGroup": "Advanced Queries",
+    "title": "Orders above average amount",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show order_id and amount for orders strictly above the average order amount.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT order_id, amount FROM orders WHERE amount > (SELECT AVG(amount) FROM orders);",
+    "alternativeSql": "SELECT o.order_id, o.amount FROM orders o WHERE o.amount > (SELECT SUM(amount) * 1.0 / COUNT(*) FROM orders);",
+    "hints": [
+      "Use (SELECT AVG(amount) FROM orders).",
+      "Filter amount > (...).",
+      "Query orders."
+    ],
+    "explanation": "Subqueries work seamlessly on transaction tables.",
+    "learningSummary": "Subqueries work seamlessly on transaction tables.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-090",
+    "lessonId": "sql-l17",
+    "order": 90,
+    "topic": "Subqueries",
+    "moduleGroup": "Advanced Queries",
+    "title": "Above department average",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show name, department, and salary for employees earning above their own department average (correlated subquery).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "SELECT e.name, e.department, e.salary FROM employees e WHERE e.salary > (SELECT AVG(e2.salary) FROM employees e2 WHERE e2.department = e.department);",
+    "alternativeSql": "SELECT e.name, e.department, e.salary FROM employees e JOIN (SELECT department, AVG(salary) AS avg_s FROM employees GROUP BY department) d ON e.department = d.department WHERE e.salary > d.avg_s;",
+    "hints": [
+      "Alias outer table e and inner table e2.",
+      "Match e2.department = e.department inside subquery.",
+      "Compare e.salary > (...)."
+    ],
+    "explanation": "Correlated subqueries benchmark each row against its own group.",
+    "learningSummary": "Correlated subqueries benchmark each row against its own group.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-091",
+    "lessonId": "sql-l18",
+    "order": 91,
+    "topic": "CTEs (WITH)",
+    "moduleGroup": "Advanced Queries",
+    "title": "Completed revenue by category (CTE)",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Use a CTE named completed for status = 'Completed', then return category and SUM(amount) AS revenue.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "WITH completed AS (SELECT * FROM orders WHERE status = 'Completed') SELECT category, SUM(amount) AS revenue FROM completed GROUP BY category;",
+    "alternativeSql": "SELECT category, SUM(amount) AS revenue FROM orders WHERE status = 'Completed' GROUP BY category;",
+    "hints": [
+      "Start with WITH completed AS (...).",
+      "No semicolon before final SELECT.",
+      "GROUP BY category."
+    ],
+    "explanation": "CTEs make multi-step logic easy to read.",
+    "learningSummary": "CTEs make multi-step logic easy to read.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-092",
+    "lessonId": "sql-l18",
+    "order": 92,
+    "topic": "CTEs (WITH)",
+    "moduleGroup": "Advanced Queries",
+    "title": "Above average via CTE",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Use a CTE computing AVG(salary) AS avg_s, then return name and salary above avg_s.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "WITH stats AS (SELECT AVG(salary) AS avg_s FROM employees) SELECT e.name, e.salary FROM employees e CROSS JOIN stats WHERE e.salary > stats.avg_s;",
+    "alternativeSql": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+    "hints": [
+      "Define WITH stats AS (SELECT AVG(salary) AS avg_s FROM employees).",
+      "CROSS JOIN stats (1 row).",
+      "Filter e.salary > stats.avg_s."
+    ],
+    "explanation": "Single-row CTEs replace repeated scalar subqueries.",
+    "learningSummary": "Single-row CTEs replace repeated scalar subqueries.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-093",
+    "lessonId": "sql-l18",
+    "order": 93,
+    "topic": "CTEs (WITH)",
+    "moduleGroup": "Advanced Queries",
+    "title": "High-earning department counts",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Use a CTE for employees with salary >= 40000, then count them per department as senior_count.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "WITH seniors AS (SELECT * FROM employees WHERE salary >= 40000) SELECT department, COUNT(*) AS senior_count FROM seniors GROUP BY department;",
+    "alternativeSql": "SELECT department, COUNT(*) AS senior_count FROM employees WHERE salary >= 40000 GROUP BY department;",
+    "hints": [
+      "Filter salary >= 40000 in the CTE.",
+      "GROUP BY department in final SELECT.",
+      "COUNT(*) AS senior_count."
+    ],
+    "explanation": "Step-by-step filtering keeps complex analytics clear.",
+    "learningSummary": "Step-by-step filtering keeps complex analytics clear.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-094",
+    "lessonId": "sql-l18",
+    "order": 94,
+    "topic": "CTEs (WITH)",
+    "moduleGroup": "Advanced Queries",
+    "title": "Top order category (CTE)",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Use a CTE summing amount per category, then return the single category with highest total_amount.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "WITH cat_totals AS (SELECT category, SUM(amount) AS total_amount FROM orders GROUP BY category) SELECT category, total_amount FROM cat_totals ORDER BY total_amount DESC LIMIT 1;",
+    "alternativeSql": "SELECT category, SUM(amount) AS total_amount FROM orders GROUP BY category ORDER BY total_amount DESC LIMIT 1;",
+    "hints": [
+      "Build cat_totals first.",
+      "Then ORDER BY total_amount DESC LIMIT 1.",
+      "No semicolon between CTE and SELECT."
+    ],
+    "explanation": "CTEs cleanly separate aggregation from final ranking.",
+    "learningSummary": "CTEs cleanly separate aggregation from final ranking.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-095",
+    "lessonId": "sql-l19",
+    "order": 95,
+    "topic": "Window Function Introduction",
+    "moduleGroup": "Advanced Queries",
+    "title": "Rank employees by salary",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show name, salary, and RANK() OVER (ORDER BY salary DESC) AS salary_rank ordered by salary_rank ASC.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT name, salary, RANK() OVER (ORDER BY salary DESC) AS salary_rank FROM employees ORDER BY salary_rank ASC, name ASC;",
+    "alternativeSql": "SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_rank FROM employees ORDER BY salary_rank ASC, name ASC;",
+    "hints": [
+      "Use RANK() OVER (ORDER BY salary DESC).",
+      "Alias AS salary_rank.",
+      "ORDER BY salary_rank ASC, name ASC."
+    ],
+    "explanation": "Window functions rank rows without collapsing them.",
+    "learningSummary": "Window functions rank rows without collapsing them.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-096",
+    "lessonId": "sql-l19",
+    "order": 96,
+    "topic": "Window Function Introduction",
+    "moduleGroup": "Advanced Queries",
+    "title": "Row number orders by date",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show order_id, order_date, and ROW_NUMBER() OVER (ORDER BY order_date ASC, order_id ASC) AS seq.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT order_id, order_date, ROW_NUMBER() OVER (ORDER BY order_date ASC, order_id ASC) AS seq FROM orders ORDER BY seq ASC;",
+    "alternativeSql": "SELECT order_id, order_date, ROW_NUMBER() OVER (ORDER BY order_date, order_id) AS seq FROM orders ORDER BY seq;",
+    "hints": [
+      "Use ROW_NUMBER() OVER (ORDER BY order_date ASC, order_id ASC).",
+      "Alias AS seq.",
+      "Tie-break with order_id."
+    ],
+    "explanation": "Tie-breakers make ROW_NUMBER deterministic.",
+    "learningSummary": "Tie-breakers make ROW_NUMBER deterministic.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-097",
+    "lessonId": "sql-l19",
+    "order": 97,
+    "topic": "Window Function Introduction",
+    "moduleGroup": "Advanced Queries",
+    "title": "Running order total",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show order_id, order_date, amount, and cumulative SUM(amount) OVER (ORDER BY order_date, order_id) AS running_total.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT order_id, order_date, amount, SUM(amount) OVER (ORDER BY order_date ASC, order_id ASC) AS running_total FROM orders ORDER BY order_date ASC, order_id ASC;",
+    "alternativeSql": "SELECT order_id, order_date, amount, (SELECT SUM(o2.amount) FROM orders o2 WHERE (o2.order_date < o.order_date) OR (o2.order_date = o.order_date AND o2.order_id <= o.order_id)) AS running_total FROM orders o ORDER BY o.order_date ASC, o.order_id ASC;",
+    "hints": [
+      "SUM(amount) OVER (ORDER BY order_date, order_id).",
+      "Alias AS running_total.",
+      "No GROUP BY needed!"
+    ],
+    "explanation": "Running totals track cumulative growth row by row.",
+    "learningSummary": "Running totals track cumulative growth row by row.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-098",
+    "lessonId": "sql-l19",
+    "order": 98,
+    "topic": "Window Function Introduction",
+    "moduleGroup": "Advanced Queries",
+    "title": "Highest earner per department",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Use ROW_NUMBER() PARTITION BY department ORDER BY salary DESC, employee_id ASC inside a CTE to return the top earner per department.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "employees"
+    ],
+    "requiresOrder": false,
+    "starter": "",
+    "referenceSql": "WITH ranked AS (SELECT name, department, salary, ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC, employee_id ASC) AS rn FROM employees) SELECT name, department, salary FROM ranked WHERE rn = 1;",
+    "alternativeSql": "SELECT e.name, e.department, e.salary FROM employees e WHERE e.salary = (SELECT MAX(e2.salary) FROM employees e2 WHERE e2.department = e.department);",
+    "hints": [
+      "PARTITION BY department resets rank per dept.",
+      "Filter WHERE rn = 1 in the outer SELECT.",
+      "Use a CTE first."
+    ],
+    "explanation": "Top-1-per-group is one of the most useful SQL interview patterns.",
+    "learningSummary": "Top-1-per-group is one of the most useful SQL interview patterns.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-099",
+    "lessonId": "sql-l20",
+    "order": 99,
+    "topic": "Introductory Business Analysis",
+    "moduleGroup": "Analysis",
+    "title": "Completed revenue by department",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Use a CTE or JOIN to show each employee department's completed revenue (status = 'Completed') sorted highest first.",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "orders",
+      "employees"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "WITH paid AS (SELECT * FROM orders WHERE status = 'Completed') SELECT e.department, SUM(p.amount) AS revenue FROM paid p INNER JOIN employees e ON p.employee_id = e.employee_id GROUP BY e.department ORDER BY revenue DESC;",
+    "alternativeSql": "SELECT e.department, SUM(o.amount) AS revenue FROM orders o JOIN employees e ON o.employee_id = e.employee_id WHERE o.status = 'Completed' GROUP BY e.department ORDER BY revenue DESC;",
+    "hints": [
+      "Filter status = 'Completed'.",
+      "Join orders to employees.",
+      "GROUP BY e.department and ORDER BY revenue DESC."
+    ],
+    "explanation": "Answers a real executive question across tables cleanly.",
+    "learningSummary": "Answers a real executive question across tables cleanly.",
+    "vizSupported": false
+  },
+  {
+    "id": "learn-sql-100",
+    "lessonId": "sql-l20",
+    "order": 100,
+    "topic": "Introductory Business Analysis",
+    "moduleGroup": "Analysis",
+    "title": "Department order summary",
+    "difficulty": "Hard",
+    "format": "code",
+    "prompt": "Show every department with completed_orders count and completed_revenue total (use LEFT JOIN so departments with 0 sales still show 0).",
+    "outputFormat": "Result table matching expected columns and rows.",
+    "constraints": "Use valid SQLite syntax.",
+    "tablesUsed": [
+      "departments",
+      "employees",
+      "orders"
+    ],
+    "requiresOrder": true,
+    "starter": "",
+    "referenceSql": "SELECT d.department_name, SUM(CASE WHEN o.status = 'Completed' THEN 1 ELSE 0 END) AS completed_orders, SUM(CASE WHEN o.status = 'Completed' THEN o.amount ELSE 0 END) AS completed_revenue FROM departments d LEFT JOIN employees e ON d.department_name = e.department LEFT JOIN orders o ON e.employee_id = o.employee_id GROUP BY d.department_name ORDER BY completed_revenue DESC, d.department_name ASC;",
+    "alternativeSql": "WITH comp AS (SELECT e.department, COUNT(o.order_id) AS c, SUM(o.amount) AS r FROM orders o JOIN employees e ON o.employee_id = e.employee_id WHERE o.status = 'Completed' GROUP BY e.department) SELECT d.department_name, COALESCE(comp.c, 0) AS completed_orders, COALESCE(comp.r, 0) AS completed_revenue FROM departments d LEFT JOIN comp ON d.department_name = comp.department ORDER BY completed_revenue DESC, d.department_name ASC;",
+    "hints": [
+      "Start FROM departments d LEFT JOIN employees e LEFT JOIN orders o.",
+      "Use CASE WHEN o.status = Completed THEN ... ELSE 0 END.",
+      "Order by completed_revenue DESC, d.department_name ASC."
+    ],
+    "explanation": "Combines LEFT JOIN, CASE, GROUP BY, and ORDER BY in one business report!",
+    "learningSummary": "Combines LEFT JOIN, CASE, GROUP BY, and ORDER BY in one business report!",
+    "vizSupported": false
+  }
+]
