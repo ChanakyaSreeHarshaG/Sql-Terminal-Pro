@@ -8,6 +8,7 @@ import {
   History,
   Maximize2,
   Minimize2,
+  PlayCircle,
 } from 'lucide-react';
 import { explainSqliteError, type VerificationDiff } from '@/lib/sqlUtils';
 
@@ -29,6 +30,8 @@ interface FocusResultsPanelProps {
   isExpanded: boolean;
   isMobileView?: boolean;
   onToggleExpand: () => void;
+  onOpenVisualize?: () => void;
+  visualizeBtnRef?: React.RefObject<HTMLButtonElement | null>;
   onNextQuestion: () => void;
   nextLabel: string;
 }
@@ -143,6 +146,8 @@ export default function FocusResultsPanel({
   isExpanded,
   isMobileView = false,
   onToggleExpand,
+  onOpenVisualize,
+  visualizeBtnRef,
   onNextQuestion,
   nextLabel,
 }: FocusResultsPanelProps) {
@@ -267,6 +272,23 @@ export default function FocusResultsPanel({
             >
               {isExpected ? 'Back to output' : 'Expected'}
             </button>
+            {onOpenVisualize && (
+              <button
+                ref={visualizeBtnRef}
+                type="button"
+                onClick={onOpenVisualize}
+                aria-label="Visualize"
+                className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border px-2 py-1 text-[11px] font-medium cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-elevated)',
+                  borderColor: 'var(--border)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <PlayCircle className="h-3 w-3" aria-hidden="true" />
+                <span>Visualize</span>
+              </button>
+            )}
           </div>
         ) : (
           <div role="tablist" aria-label="Results view tabs" className="flex h-full items-center gap-4">

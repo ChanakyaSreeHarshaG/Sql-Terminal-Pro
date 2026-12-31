@@ -16,6 +16,8 @@ import FocusSqlEditor from '@/components/focus/FocusSqlEditor';
 import FocusResultsPanel, { type QueryResult } from '@/components/focus/FocusResultsPanel';
 import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
 import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
+import SqlVisualizerPanel from '@/components/focus/SqlVisualizerPanel';
+import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 
 const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
 
@@ -35,6 +37,7 @@ export default function SqlTerminalFocusPage() {
   const [resultsExpanded, setResultsExpanded] = useState(false);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [visualizeOpen, setVisualizeOpen] = useState(false);
   const [trackMenuOpen, setTrackMenuOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'problem' | 'editor' | 'results'>('problem');
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
@@ -56,20 +59,19 @@ export default function SqlTerminalFocusPage() {
   const [savedUserCode, setSavedUserCode] = useState<Record<string, string>>({});
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
 
-  const sqlModuleRef = useRef<{
-    Database: new () => {
-      run: (sql: string) => void;
-      exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[];
-    };
-  } | null>(null);
-  const dbRef = useRef<{
-    run: (sql: string) => void;
-    exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[];
-  } | null>(null);
+  type SqlCtorModule = {
+    Database: new () => SqliteLikeDb & { run: (sql: string) => void; close?: () => void };
+  };
+  const [sqlModuleState, setSqlModuleState] = useState<SqlCtorModule | null>(null);
+  const [practiceDbState, setPracticeDbState] = useState<SqliteLikeDb | null>(null);
+  const sqlModuleRef = useRef<SqlCtorModule | null>(null);
+  const dbRef = useRef<(SqliteLikeDb & { run: (sql: string) => void; close?: () => void }) | null>(null);
   const savedCodeRef = useRef<Record<string, string>>({});
   const workspaceRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
   const questionsBtnRef = useRef<HTMLButtonElement>(null);
+  const visualizeBtnDeskRef = useRef<HTMLButtonElement>(null);
+  const visualizeBtnMobRef = useRef<HTMLButtonElement>(null);
   const trackMenuRef = useRef<HTMLDivElement>(null);
 
   // Hydrate persisted preferences & progress safely after mount (prevents SSR hydration mismatches!)
@@ -214,6 +216,7 @@ export default function SqlTerminalFocusPage() {
       const db = new mod.Database();
       db.run(dbDef.initSql);
       dbRef.current = db;
+      setPracticeDbState(db);
     } catch (err) {
       console.error('Failed to init SQLite schema:', err);
     }
@@ -242,6 +245,7 @@ export default function SqlTerminalFocusPage() {
         });
         if (!mounted || !SQL) return;
         sqlModuleRef.current = SQL;
+        setSqlModuleState(SQL);
         const target = DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1];
         initDb(target, SQL);
         setEngineReady(true);
@@ -326,13 +330,13 @@ export default function SqlTerminalFocusPage() {
         setDrawerOpen((o) => !o);
         return;
       }
-      if (e.key === 'Escape' && isFocusMode && !drawerOpen && !trackMenuOpen) {
+      if (e.key === 'Escape' && isFocusMode && !drawerOpen && !trackMenuOpen && !visualizeOpen) {
         setIsFocusMode(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isFocusMode, drawerOpen, trackMenuOpen]);
+  }, [isFocusMode, drawerOpen, trackMenuOpen, visualizeOpen]);
 
   const handleSqlChange = useCallback(
     (code: string) => {
@@ -566,6 +570,19 @@ export default function SqlTerminalFocusPage() {
   const isLastOfList = questionIndex >= filteredQuestions.length - 1;
   const isStale = lastExecutedSql !== null && sqlCode !== lastExecutedSql;
   const isPreviouslySolved = Boolean(currentQuestion && solvedIds.has(currentQuestion.id));
+
+  const handleCloseVisualize = useCallback(() => {
+    setVisualizeOpen(false);
+    requestAnimationFrame(() => {
+      if (window.innerWidth < 768) visualizeBtnMobRef.current?.focus();
+      else visualizeBtnDeskRef.current?.focus();
+    });
+  }, []);
+
+  const handleOpenVisualizeDesktop = useCallback(() => {
+    setVisualizeOpen(true);
+    setResultsExpanded(false);
+  }, []);
 
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
@@ -830,8 +847,16 @@ export default function SqlTerminalFocusPage() {
                 engineReady={engineReady}
                 onChange={handleSqlChange}
                 onToggleWordWrap={handleToggleWordWrap}
-                onRun={() => executeQuery(false)}
-                onCheck={() => executeQuery(true)}
+                onRun={() => {
+                  setVisualizeOpen(false);
+                  executeQuery(false);
+                }}
+                onCheck={() => {
+                  setVisualizeOpen(false);
+                  executeQuery(true);
+                }}
+                onVisualize={handleOpenVisualizeDesktop}
+                visualizeBtnRef={visualizeBtnDeskRef}
                 onReset={() => {
                   handleSqlChange('');
                   setQueryResult(null);
@@ -860,19 +885,30 @@ export default function SqlTerminalFocusPage() {
             </div>
 
             <div className="min-h-[120px] flex-1 overflow-hidden">
-              <FocusResultsPanel
-                result={queryResult}
-                expectedResult={expectedResult}
-                verification={verification}
-                isPreviouslySolved={isPreviouslySolved}
-                isStale={isStale}
-                isPreview={isResultPreview}
-                isLoading={isRunning}
-                isExpanded={resultsExpanded}
-                onToggleExpand={() => setResultsExpanded((x) => !x)}
-                onNextQuestion={handleNextQuestion}
-                nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
-              />
+              {visualizeOpen ? (
+                <SqlVisualizerPanel
+                  userSql={sqlCode}
+                  practiceDb={practiceDbState}
+                  sqlModule={sqlModuleState}
+                  questionId={currentQuestion?.id ?? 'none'}
+                  onBackToResults={handleCloseVisualize}
+                  onClose={handleCloseVisualize}
+                />
+              ) : (
+                <FocusResultsPanel
+                  result={queryResult}
+                  expectedResult={expectedResult}
+                  verification={verification}
+                  isPreviouslySolved={isPreviouslySolved}
+                  isStale={isStale}
+                  isPreview={isResultPreview}
+                  isLoading={isRunning}
+                  isExpanded={resultsExpanded}
+                  onToggleExpand={() => setResultsExpanded((x) => !x)}
+                  onNextQuestion={handleNextQuestion}
+                  nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -919,8 +955,16 @@ export default function SqlTerminalFocusPage() {
                 engineReady={engineReady}
                 onChange={handleSqlChange}
                 onToggleWordWrap={handleToggleWordWrap}
-                onRun={() => executeQuery(false)}
-                onCheck={() => executeQuery(true)}
+                onRun={() => {
+                  setVisualizeOpen(false);
+                  executeQuery(false);
+                }}
+                onCheck={() => {
+                  setVisualizeOpen(false);
+                  executeQuery(true);
+                }}
+                onVisualize={handleOpenVisualizeDesktop}
+                visualizeBtnRef={visualizeBtnDeskRef}
                 onReset={() => {
                   handleSqlChange('');
                   setQueryResult(null);
@@ -936,23 +980,37 @@ export default function SqlTerminalFocusPage() {
 
           {mobileTab === 'results' && (
             <div className="h-full min-h-0 w-full">
-              <FocusResultsPanel
-                isMobileView
-                result={queryResult}
-                expectedResult={expectedResult}
-                verification={verification}
-                isPreviouslySolved={isPreviouslySolved}
-                isStale={isStale}
-                isPreview={isResultPreview}
-                isLoading={isRunning}
-                isExpanded={false}
-                onToggleExpand={() => {}}
-                onNextQuestion={() => {
-                  handleNextQuestion();
-                  setMobileTab('problem');
-                }}
-                nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
-              />
+              {visualizeOpen ? (
+                <SqlVisualizerPanel
+                  isMobileView
+                  userSql={sqlCode}
+                  practiceDb={practiceDbState}
+                  sqlModule={sqlModuleState}
+                  questionId={currentQuestion?.id ?? 'none'}
+                  onBackToResults={handleCloseVisualize}
+                  onClose={handleCloseVisualize}
+                />
+              ) : (
+                <FocusResultsPanel
+                  isMobileView
+                  result={queryResult}
+                  expectedResult={expectedResult}
+                  verification={verification}
+                  isPreviouslySolved={isPreviouslySolved}
+                  isStale={isStale}
+                  isPreview={isResultPreview}
+                  isLoading={isRunning}
+                  isExpanded={false}
+                  onToggleExpand={() => {}}
+                  onOpenVisualize={() => setVisualizeOpen(true)}
+                  visualizeBtnRef={visualizeBtnMobRef}
+                  onNextQuestion={() => {
+                    handleNextQuestion();
+                    setMobileTab('problem');
+                  }}
+                  nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
+                />
+              )}
             </div>
           )}
         </div>

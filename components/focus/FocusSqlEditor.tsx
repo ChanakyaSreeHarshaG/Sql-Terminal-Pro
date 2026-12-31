@@ -7,6 +7,7 @@ import {
   Minimize2,
   MoreHorizontal,
   Play,
+  PlayCircle,
   RotateCcw,
   Sparkles,
   Trash2,
@@ -28,6 +29,8 @@ interface FocusSqlEditorProps {
   onToggleWordWrap: () => void;
   onRun: () => void;
   onCheck: () => void;
+  onVisualize?: () => void;
+  visualizeBtnRef?: React.RefObject<HTMLButtonElement | null>;
   onReset: () => void;
   onToggleFocus: () => void;
   onCursorChange: (pos: { line: number; col: number }) => void;
@@ -45,6 +48,8 @@ export default function FocusSqlEditor({
   onToggleWordWrap,
   onRun,
   onCheck,
+  onVisualize,
+  visualizeBtnRef,
   onReset,
   onToggleFocus,
   onCursorChange,
@@ -388,6 +393,25 @@ export default function FocusSqlEditor({
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
+
+          {onVisualize && (
+            <button
+              ref={visualizeBtnRef}
+              type="button"
+              onClick={onVisualize}
+              disabled={!engineReady}
+              aria-label="Visualize"
+              title="Visualize logical SQL execution"
+              className="ide-icon-btn hidden md:inline-flex h-[30px] items-center gap-1 rounded-[5px] border px-2 text-[12px] font-medium disabled:opacity-45 cursor-pointer"
+              style={{
+                borderColor: 'var(--border)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Visualize</span>
+            </button>
+          )}
 
           <button
             type="button"
