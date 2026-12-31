@@ -73,12 +73,16 @@ export interface VerifiedManifestEntry {
   lastVerifiedCommit: string;
   lastVerifiedAt: string;
   interviewEligible: boolean;
+  eligibilityStatus?: string;
+  eligibilityReason?: string;
+  eligibilityDetail?: string;
 }
 
 export interface VerifiedManifest {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   generatedAt: string;
   commit: string;
+  previousCommitNote?: string;
   totals: {
     total: number;
     verified: number;

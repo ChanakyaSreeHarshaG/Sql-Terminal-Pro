@@ -97,6 +97,28 @@ export const SECONDARY_VALIDATION_SQL: Record<string, string> = {
     VALUES (99911, 'DupName', 'One', 'F', '1992-01-01', 'Toronto', 'ON', NULL, 165, 60),
            (99912, 'DupName', 'Two', 'M', '1993-02-02', 'Toronto', 'ON', NULL, 178, 75);
   `,
+  // Batch 8.4: Tie-breaking fixture proving DENSE_RANK (100, 100, 90, 80 -> 3 products)
+  // vs ROW_NUMBER (2 products) vs RANK (2 products, skips rank 2)
+  'pat-1-2': `
+    INSERT INTO categories (category_id, category_name)
+    VALUES (99, 'TieCheck Gear');
+    INSERT INTO products (product_id, product_name, category_id, price)
+    VALUES (9901, 'Apex Alpha', 99, 100.00),
+           (9902, 'Apex Beta', 99, 100.00),
+           (9903, 'Tier Two Item', 99, 90.00),
+           (9904, 'Tier Three Item', 99, 80.00);
+  `,
+  // Batch 8.4: Peer-exclusion & single-person department fixture for pat-17-2
+  'pat-17-2': `
+    INSERT INTO departments (dept_id, dept_name, location)
+    VALUES (98, 'PeerTest', 'Remote'),
+           (99, 'SoloTest', 'Remote');
+    INSERT INTO employees (emp_id, first_name, last_name, email, salary, dept_id, manager_id, hire_date)
+    VALUES (981, 'SoloLead', 'Only', 'solo@x.test', 500000, 99, NULL, '2024-01-01'),
+           (982, 'PeerLow', 'A', 'p1@x.test', 100000, 98, NULL, '2024-01-01'),
+           (983, 'PeerMid', 'B', 'p2@x.test', 160000, 98, 982, '2024-01-02'),
+           (984, 'PeerHigh', 'C', 'p3@x.test', 200000, 98, 982, '2024-01-03');
+  `,
 };
 
 /**

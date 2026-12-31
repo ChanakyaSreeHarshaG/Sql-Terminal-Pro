@@ -143,7 +143,7 @@ export default function PandasInterviewShell({
   }, [view, active, runtimeReady, finalize]);
 
   const start = useCallback((modeId: PandasInterviewModeId, modeName: string, count: number, minutes: number) => {
-    let pool = PANDAS_QUESTIONS.filter((q) => VERIFIED_ENTRIES[q.id]?.interviewEligible ?? true);
+    let pool = PANDAS_QUESTIONS.filter((q) => Boolean(VERIFIED_ENTRIES[q.id]?.interviewEligible));
     if (modeId === 'pd-cleaning') pool = pool.filter((q) => ['Data cleaning', 'Missing value handling'].includes(q.topic));
     else if (modeId === 'pd-analyst') pool = pool.filter((q) => ['Grouping and aggregation', 'Merge and joins', 'Business case studies'].includes(q.topic));
     else if (modeId === 'pd-advanced') pool = pool.filter((q) => q.difficulty !== 'Easy');

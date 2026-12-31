@@ -2541,7 +2541,7 @@
     "title": "Above department average",
     "difficulty": "Hard",
     "format": "code",
-    "prompt": "Show name, department, and salary for employees earning above their own department average (correlated subquery).",
+    "prompt": "Guided practice: show name, department, and salary for employees earning above their own department's average salary (including themselves in that department average). Try a correlated subquery linking inner e2.department to outer e.department; results may appear in any order. (Core SQL ent-med-8 practices this independently, and Pattern pat-17-2 elevates it to exclude the employee from their peer average.)",
     "outputFormat": "Result table matching expected columns and rows.",
     "constraints": "Use valid SQLite syntax.",
     "tablesUsed": [

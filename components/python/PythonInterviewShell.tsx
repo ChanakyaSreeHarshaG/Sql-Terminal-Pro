@@ -182,7 +182,7 @@ export default function PythonInterviewShell({
 
   const startInterview = useCallback(
     (modeId: PythonInterviewModeId, modeName: string, count: number, minutes: number) => {
-      let pool = PYTHON_QUESTIONS.filter((q) => !q.usesVirtualFs && (VERIFIED_ENTRIES[q.id]?.interviewEligible ?? true));
+      let pool = PYTHON_QUESTIONS.filter((q) => !q.usesVirtualFs && Boolean(VERIFIED_ENTRIES[q.id]?.interviewEligible));
       if (modeId === 'py-fundamentals') pool = pool.filter((q) => q.track === 'Fundamentals');
       else if (modeId === 'py-coding') pool = pool.filter((q) => q.track === 'Interview patterns' && q.difficulty !== 'Hard');
       else if (modeId === 'py-advanced') pool = pool.filter((q) => q.track === 'Interview patterns' && q.difficulty !== 'Easy');

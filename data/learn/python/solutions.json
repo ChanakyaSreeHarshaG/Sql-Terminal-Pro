@@ -1025,8 +1025,7 @@
   },
   "learn-py-130": {
     "reference": "def triple(n):\n    return n * 3\nprint(triple(4))",
-    "alternative": "triple = lambda n: n * 3\nprint(triple(4))",
-    "explanation": "Define a function before calling it.",
+    "explanation": "Define a function before calling it. This arrange exercise requires ordering the three provided blocks (def, indented return, and print call).",
     "commonMistakes": [
       "def line comes first."
     ]
@@ -1122,7 +1121,7 @@
   "learn-py-142": {
     "reference": "a = int(input())\nb = int(input())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
     "alternative": "a = int(input())\nb = int(input())\nif b == 0:\n    print(\"Cannot divide by zero\")\nelse:\n    print(a / b)",
-    "explanation": "Catching ZeroDivisionError stops crashes cleanly.",
+    "explanation": "Catching ZeroDivisionError stops crashes cleanly. Note: the alternative using `if b == 0` is a valid defensive comparison (LBYL) shown for contrast; output-based tests alone do not enforce `try/except`, so use `try/except` here to practice exception handling.",
     "commonMistakes": [
       "Perform print(a / b) inside try:"
     ]

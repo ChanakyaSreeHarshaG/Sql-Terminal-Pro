@@ -176,6 +176,108 @@ export function hasTopLevelOrderBy(sql: string): boolean {
   return /\bORDER\s+BY\b/i.test(stripped);
 }
 
+interface OrderKeySpec {
+  col: string;
+  dir: 'ASC' | 'DESC';
+}
+
+/**
+ * Extracts simple top-level ORDER BY column specs (e.g. "category_name ASC, price DESC")
+ * so partial-order grading can accept any valid permutation among tied rows.
+ */
+function parseTopLevelOrderBy(sql: string): OrderKeySpec[] {
+  let depth = 0;
+  let i = 0;
+  let stripped = '';
+  while (i < sql.length) {
+    const ch = sql[i];
+    const next = sql[i + 1];
+    if (ch === '-' && next === '-') {
+      while (i < sql.length && sql[i] !== '\n') i++;
+      stripped += ' ';
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < sql.length && !(sql[i] === '*' && sql[i + 1] === '/')) i++;
+      i += 2;
+      stripped += ' ';
+      continue;
+    }
+    if (ch === "'") {
+      i++;
+      while (i < sql.length) {
+        if (sql[i] === "'" && sql[i + 1] === "'") { i += 2; continue; }
+        if (sql[i] === "'") { i++; break; }
+        i++;
+      }
+      stripped += ' ';
+      continue;
+    }
+    if (ch === '(') { depth++; stripped += ' '; i++; continue; }
+    if (ch === ')') { depth = Math.max(0, depth - 1); stripped += ' '; i++; continue; }
+    stripped += depth === 0 ? ch : ' ';
+    i++;
+  }
+  const m = stripped.match(/\bORDER\s+BY\s+([\s\S]+?)(?:\s+LIMIT\b|\s+OFFSET\b|;|\s*$)/i);
+  if (!m) return [];
+  const specs: OrderKeySpec[] = [];
+  for (const raw of m[1].split(',')) {
+    const item = raw.trim();
+    if (!item) continue;
+    // Match optional alias.col + optional ASC/DESC
+    const cm = item.match(/^(?:[a-zA-Z_][\w]*\.)?([a-zA-Z_][\w]*)(?:\s+(ASC|DESC))?(?:\s+NULLS\s+(?:FIRST|LAST))?$/i);
+    if (!cm) return []; // Bail out to strict exact order if expression sort is used
+    specs.push({ col: cm[1].toLowerCase(), dir: cm[2]?.toUpperCase() === 'DESC' ? 'DESC' : 'ASC' });
+  }
+  return specs;
+}
+
+function compareSqlOrderValues(a: string | number | null, b: string | number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return -1; // SQLite sorts NULLs smallest under ASC
+  if (b === null) return 1;
+  if (typeof a === 'number' && typeof b === 'number') {
+    if (Math.abs(a - b) <= 1e-9) return 0;
+    return a < b ? -1 : 1;
+  }
+  const na = Number(a);
+  const nb = Number(b);
+  if (Number.isFinite(na) && Number.isFinite(nb) && String(a).trim() !== '' && String(b).trim() !== '') {
+    if (Math.abs(na - nb) <= 1e-9) return 0;
+    return na < nb ? -1 : 1;
+  }
+  const sa = String(a);
+  const sb = String(b);
+  return sa < sb ? -1 : sa > sb ? 1 : 0;
+}
+
+/**
+ * Returns true iff userRows are non-decreasing (ASC) / non-increasing (DESC) under spec.
+ * Any permutation within tied sort keys satisfies this invariant.
+ */
+function satisfiesOrderSpec(
+  userCols: string[],
+  userRows: (string | number | null)[][],
+  spec: OrderKeySpec[]
+): boolean {
+  const lowerCols = userCols.map((c) => c.trim().toLowerCase());
+  const resolved = spec.map((s) => ({ idx: lowerCols.indexOf(s.col), dir: s.dir }));
+  if (resolved.some((r) => r.idx < 0)) return false;
+  for (let i = 1; i < userRows.length; i++) {
+    const prev = userRows[i - 1];
+    const curr = userRows[i];
+    for (const r of resolved) {
+      const cmp = compareSqlOrderValues(prev[r.idx], curr[r.idx]);
+      if (cmp === 0) continue;
+      if (r.dir === 'ASC' && cmp > 0) return false;
+      if (r.dir === 'DESC' && cmp < 0) return false;
+      break;
+    }
+  }
+  return true;
+}
+
 /**
  * Lightweight helper to detect virtual alias columns exposed in schema metadata.
  */
@@ -548,6 +650,19 @@ export function compareQueryResults(
   // Preserve legitimate alternative SQL solutions when order isn't required and values match
   if (sortedMatch && !requiresOrder) {
     return { state: 'correct', columnCompatible: true, message: 'Correct answer · All expected rows matched.' };
+  }
+
+  // Partial-order tie acceptance: when rows match as a multiset and solutionSql has a
+  // top-level ORDER BY over projected columns, accept ANY valid permutation within ties!
+  if (sortedMatch && requiresOrder && colNamesMatch) {
+    const topOrderSpec = parseTopLevelOrderBy(solutionSql);
+    if (topOrderSpec.length > 0 && satisfiesOrderSpec(userCols, userRows, topOrderSpec)) {
+      return {
+        state: 'correct',
+        columnCompatible: true,
+        message: 'Correct answer · All expected rows matched (valid tie order).',
+      };
+    }
   }
 
   // If column names/order are incompatible AND values differ, return structured column mismatch
