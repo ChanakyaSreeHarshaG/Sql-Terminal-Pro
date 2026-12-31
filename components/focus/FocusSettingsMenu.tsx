@@ -326,7 +326,7 @@ export default function FocusSettingsMenu({
                 ? 'Keyboard shortcuts'
                 : modal === 'progress'
                   ? 'Progress overview'
-                  : 'About SQL Terminal Pro'
+                  : 'About SOZO Data Lab'
             }
             className="w-full max-w-[400px] rounded-[6px] border p-5"
             style={{
@@ -341,7 +341,7 @@ export default function FocusSettingsMenu({
                   ? 'Keyboard shortcuts'
                   : modal === 'progress'
                     ? 'Progress overview'
-                    : 'SQL Terminal Pro'}
+                    : 'SOZO Data Lab'}
               </h3>
               <button
                 type="button"
@@ -384,7 +384,7 @@ export default function FocusSettingsMenu({
               <div className="mt-4 space-y-4 text-[13px]">
                 {[
                   ['Interview patterns', patSolved, PATTERN_QUESTIONS.length],
-                  ['Standard practice', stdSolved, SQL_PRACTICE_QUESTIONS.length],
+                  ['Core SQL', stdSolved, SQL_PRACTICE_QUESTIONS.length],
                   ['Total solved', stdSolved + patSolved, SQL_PRACTICE_QUESTIONS.length + PATTERN_QUESTIONS.length],
                 ].map(([label, count, total]) => {
                   const pct = Math.round(((count as number) / (total as number)) * 100);
@@ -408,7 +408,7 @@ export default function FocusSettingsMenu({
             {modal === 'about' && (
               <div className="mt-4 space-y-2 text-[13px] leading-[1.6]" style={{ color: 'var(--text-secondary)' }}>
                 <p>
-                  SQL Terminal Pro executes all queries locally in your browser using SQLite WebAssembly.
+                  SOZO Data Lab executes all SQL, Python, and Pandas exercises locally in your browser.
                   Your code drafts, bookmarks, and solved progress remain stored strictly in local storage.
                 </p>
                 <p className="font-mono text-[12px]" style={{ color: 'var(--text-muted)' }}>

@@ -655,12 +655,20 @@ export default function SqlTerminalFocusPage({
     };
   }, [trackMenuOpen]);
 
-  // Global keyboard shortcuts (Ctrl+K drawer disabled during active mock interviews)
+  // Workspace-scoped keyboard shortcuts (ONLY GlobalSearchModal owns Ctrl+K on browse pages!)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        const isSqlPracticeWorkspace =
+          shellView === 'workspace' &&
+          activeModule === 'sql' &&
+          activeNav === 'practice' &&
+          !interviewLocked;
+        if (!isSqlPracticeWorkspace) return; // Never collide with GlobalSearchModal!
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag === 'textarea' || (document.activeElement as HTMLElement)?.isContentEditable) return;
         e.preventDefault();
-        if (!interviewLocked) setDrawerOpen((o) => !o);
+        setDrawerOpen((o) => !o);
         return;
       }
       if (e.key === 'Escape' && isFocusMode && !drawerOpen && !trackMenuOpen && !visualizeOpen) {
@@ -669,7 +677,7 @@ export default function SqlTerminalFocusPage({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isFocusMode, drawerOpen, trackMenuOpen, visualizeOpen, interviewLocked]);
+  }, [shellView, activeModule, activeNav, isFocusMode, drawerOpen, trackMenuOpen, visualizeOpen, interviewLocked]);
 
   const handleSqlChange = useCallback(
     (code: string) => {
@@ -1514,7 +1522,7 @@ export default function SqlTerminalFocusPage({
                   navigateHash('home');
                 }
               }}
-              aria-label={lastHashOrigin === 'hub' ? `Back to ${activeModule} hub` : 'Back to overview'}
+              aria-label={lastHashOrigin === 'hub' ? `${activeModule.toUpperCase()} hub` : 'Home'}
               className="ide-icon-btn inline-flex h-8 shrink-0 items-center gap-1 rounded-[5px] border px-2 text-[12px] font-medium cursor-pointer"
               style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
             >
@@ -1547,7 +1555,7 @@ export default function SqlTerminalFocusPage({
               className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
-              <span>{practiceMode === 'patterns' ? 'Interview patterns' : 'Standard practice'}</span>
+              <span>{practiceMode === 'patterns' ? 'Interview patterns' : 'Core SQL'}</span>
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
@@ -1563,7 +1571,7 @@ export default function SqlTerminalFocusPage({
               >
                 {[
                   { id: 'patterns' as const, label: 'Interview patterns', meta: '200 Qs' },
-                  { id: 'standard' as const, label: 'Standard practice', meta: '72 Qs' },
+                  { id: 'standard' as const, label: 'Core SQL', meta: '72 Qs' },
                 ].map((opt) => (
                   <button
                     key={opt.id}
@@ -1877,6 +1885,8 @@ export default function SqlTerminalFocusPage({
       ) : activeNav === 'learn' ? (
         <LearnShell
           initialTech={activeModule === 'sql' ? 'sql' : 'python'}
+          initialLessonId={routeOverride?.lessonId}
+          initialExerciseId={routeOverride?.questionId}
           theme={theme}
           fontSize={fontSize}
           wordWrap={wordWrap}

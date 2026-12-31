@@ -46,6 +46,7 @@ import type {
 import { PythonSandboxClient } from '@/lib/python/runnerClient';
 import { compareQueryResults } from '@/lib/sqlUtils';
 import { LEARN_SQL_SECONDARY_FIXTURES } from '@/lib/validation/secondaryFixtures';
+import { PYTHON_LEARN_LESSONS, SQL_LEARN_LESSONS } from '@/lib/curriculum/registry';
 import PythonCodeEditor from '@/components/python/PythonCodeEditor';
 import LearnRoadmap from './LearnRoadmap';
 import PythonBeginnerVizModal from './PythonBeginnerVizModal';
@@ -70,28 +71,43 @@ interface SqlDbInstance {
 
 interface LearnShellProps {
   initialTech: LearnTech;
+  initialLessonId?: string;
+  initialExerciseId?: string;
   theme: 'dark' | 'light';
   fontSize: number;
   wordWrap: boolean;
   onOpenPractice: (module: 'sql' | 'python', questionId?: string) => void;
 }
 
+function getLessonSlug(tech: LearnTech, lessonId: string): string {
+  const list = tech === 'sql' ? SQL_LEARN_LESSONS : PYTHON_LEARN_LESSONS;
+  return list.find((l) => l.id === lessonId)?.slug ?? lessonId;
+}
+
 export default function LearnShell({
   initialTech,
+  initialLessonId,
+  initialExerciseId,
   fontSize,
   wordWrap,
   onOpenPractice,
 }: LearnShellProps) {
   const [tech, setTech] = useState<LearnTech>(initialTech);
-  const [view, setView] = useState<'roadmap' | 'lesson'>('roadmap');
+  const hasExplicitRouteTarget = Boolean(initialLessonId || initialExerciseId);
+  const [view, setView] = useState<'roadmap' | 'lesson'>(hasExplicitRouteTarget ? 'lesson' : 'roadmap');
   const [progress, setProgress] = useState<LearnProgressV1>(() => loadLearnProgress());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
 
   const lessons = tech === 'python' ? PY_LESSONS : SQL_LESSONS;
   const [activeLessonId, setActiveLessonId] = useState<string>(() => {
-    const saved = loadLearnProgress().lastActiveLessonId[initialTech];
     const list = initialTech === 'python' ? PY_LESSONS : SQL_LESSONS;
+    if (initialLessonId && list.some((l) => l.id === initialLessonId)) return initialLessonId;
+    if (initialExerciseId) {
+      const owner = list.find((l) => l.exerciseIds.includes(initialExerciseId));
+      if (owner) return owner.id;
+    }
+    const saved = loadLearnProgress().lastActiveLessonId[initialTech];
     return saved && list.some((l) => l.id === saved) ? saved : list[0].id;
   });
   const activeLesson = useMemo(
@@ -99,8 +115,36 @@ export default function LearnShell({
     [lessons, activeLessonId]
   );
 
-  const [activeExIdx, setActiveExIdx] = useState(0);
+  const [activeExIdx, setActiveExIdx] = useState<number>(() => {
+    if (!initialExerciseId) return 0;
+    const list = initialTech === 'python' ? PY_LESSONS : SQL_LESSONS;
+    const les = (initialLessonId && list.find((l) => l.id === initialLessonId)) || list.find((l) => l.exerciseIds.includes(initialExerciseId));
+    if (!les) return 0;
+    const idx = les.exerciseIds.indexOf(initialExerciseId);
+    return idx >= 0 ? idx : 0;
+  });
   const activeExerciseId = activeLesson.exerciseIds[activeExIdx] ?? activeLesson.exerciseIds[0];
+
+  // Keep browser URL synchronized with active tech / lesson / exercise (supports deep links, refresh, Back/Forward!)
+  const pushLearnUrl = useCallback(
+    (nextTech: LearnTech, nextView: 'roadmap' | 'lesson', lessonId?: string, exerciseId?: string, mode: 'push' | 'replace' = 'push') => {
+      if (typeof window === 'undefined') return;
+      const target =
+        nextView === 'roadmap' || !lessonId
+          ? `/${nextTech}/learn`
+          : exerciseId
+            ? `/${nextTech}/learn/${getLessonSlug(nextTech, lessonId)}/${exerciseId}`
+            : `/${nextTech}/learn/${getLessonSlug(nextTech, lessonId)}`;
+      if (window.location.pathname === target) return;
+      try {
+        if (mode === 'replace') window.history.replaceState(null, '', target);
+        else window.history.pushState(null, '', target);
+      } catch {
+        // Ignore history restrictions
+      }
+    },
+    []
+  );
 
   const pyEx = useMemo(
     () => (tech === 'python' ? PY_QUESTIONS.find((q) => q.id === activeExerciseId) ?? PY_QUESTIONS[0] : null),
@@ -161,18 +205,53 @@ export default function LearnShell({
   const pyClientRef = useRef<PythonSandboxClient | null>(null);
   const sqlDbRef = useRef<SqlDbInstance | null>(null);
 
-  // Sync tech prop changes softly
+  // Sync tech / deep-link props softly (EXPLICIT route target ALWAYS overrides stored default!)
   useEffect(() => {
     queueMicrotask(() => {
       setTech(initialTech);
       const list = initialTech === 'python' ? PY_LESSONS : SQL_LESSONS;
-      const saved = loadLearnProgress().lastActiveLessonId[initialTech];
-      setActiveLessonId(saved && list.some((l) => l.id === saved) ? saved : list[0].id);
-      setActiveExIdx(0);
-      setView('roadmap');
+      if (initialLessonId || initialExerciseId) {
+        const les =
+          (initialLessonId && list.find((l) => l.id === initialLessonId)) ||
+          (initialExerciseId && list.find((l) => l.exerciseIds.includes(initialExerciseId))) ||
+          list[0];
+        const exIdx = initialExerciseId ? Math.max(0, les.exerciseIds.indexOf(initialExerciseId)) : 0;
+        setActiveLessonId(les.id);
+        setActiveExIdx(exIdx);
+        setView('lesson');
+      } else {
+        const saved = loadLearnProgress().lastActiveLessonId[initialTech];
+        setActiveLessonId(saved && list.some((l) => l.id === saved) ? saved : list[0].id);
+        setActiveExIdx(0);
+        setView('roadmap');
+      }
       setExampleSandbox({ active: false, code: '', stdin: '' });
     });
-  }, [initialTech]);
+  }, [initialTech, initialLessonId, initialExerciseId]);
+
+  // Browser Back / Forward sync for Learn routes
+  useEffect(() => {
+    const onPop = () => {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts[1] !== 'learn') return;
+      const urlTech: LearnTech = parts[0] === 'sql' ? 'sql' : 'python';
+      const slugList = urlTech === 'sql' ? SQL_LEARN_LESSONS : PY_LESSONS;
+      setTech(urlTech);
+      if (parts.length <= 2) {
+        setView('roadmap');
+        return;
+      }
+      const slug = parts[2];
+      const exId = parts[3];
+      const meta = (urlTech === 'sql' ? SQL_LEARN_LESSONS : PYTHON_LEARN_LESSONS).find((l) => l.slug === slug);
+      const les = (meta && (urlTech === 'sql' ? SQL_LESSONS : PY_LESSONS).find((l) => l.id === meta.id)) || slugList[0];
+      setActiveLessonId(les.id);
+      setActiveExIdx(exId ? Math.max(0, les.exerciseIds.indexOf(exId)) : 0);
+      setView('lesson');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // Load current exercise draft, stdin & reset ephemeral state on exercise switch
   useEffect(() => {
@@ -254,14 +333,18 @@ export default function LearnShell({
 
   const handleOpenLesson = useCallback(
     (lessonId: string) => {
+      const list = tech === 'python' ? PY_LESSONS : SQL_LESSONS;
+      const targetLesson = list.find((l) => l.id === lessonId);
+      const firstEx = targetLesson?.exerciseIds[0];
       setActiveLessonId(lessonId);
       setActiveExIdx(0);
       setLeftTab('concept');
       setView('lesson');
       setDrawerOpen(false);
       updateProgress((p) => markLessonOpened(p, tech, lessonId));
+      pushLearnUrl(tech, 'lesson', lessonId, firstEx, 'push');
     },
-    [tech, updateProgress]
+    [tech, updateProgress, pushLearnUrl]
   );
 
   const handleCodeChange = useCallback(
@@ -618,7 +701,10 @@ export default function LearnShell({
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
-            onClick={() => setView('roadmap')}
+            onClick={() => {
+              setView('roadmap');
+              pushLearnUrl(tech, 'roadmap', undefined, undefined, 'push');
+            }}
             className="ide-icon-btn inline-flex h-7 items-center gap-1 rounded-[4px] px-2 font-medium cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
           >
@@ -651,7 +737,11 @@ export default function LearnShell({
           <button
             type="button"
             disabled={activeExIdx === 0}
-            onClick={() => setActiveExIdx((i) => Math.max(0, i - 1))}
+            onClick={() => {
+              const nextIdx = Math.max(0, activeExIdx - 1);
+              setActiveExIdx(nextIdx);
+              pushLearnUrl(tech, 'lesson', activeLesson.id, activeLesson.exerciseIds[nextIdx], 'push');
+            }}
             aria-label="Previous exercise"
             className="ide-icon-btn inline-flex h-7 w-7 items-center justify-center rounded-[4px] cursor-pointer disabled:opacity-35"
             style={{ color: 'var(--text-secondary)' }}
@@ -661,7 +751,11 @@ export default function LearnShell({
           <button
             type="button"
             disabled={isLastInLesson}
-            onClick={() => setActiveExIdx((i) => Math.min(activeLesson.exerciseIds.length - 1, i + 1))}
+            onClick={() => {
+              const nextIdx = Math.min(activeLesson.exerciseIds.length - 1, activeExIdx + 1);
+              setActiveExIdx(nextIdx);
+              pushLearnUrl(tech, 'lesson', activeLesson.id, activeLesson.exerciseIds[nextIdx], 'push');
+            }}
             aria-label="Next exercise"
             className="ide-icon-btn inline-flex h-7 w-7 items-center justify-center rounded-[4px] cursor-pointer disabled:opacity-35"
             style={{ color: 'var(--text-secondary)' }}
@@ -1301,7 +1395,11 @@ export default function LearnShell({
                       {!isLastInLesson ? (
                         <button
                           type="button"
-                          onClick={() => setActiveExIdx((i) => i + 1)}
+                          onClick={() => {
+                            const nextIdx = activeExIdx + 1;
+                            setActiveExIdx(nextIdx);
+                            pushLearnUrl(tech, 'lesson', activeLesson.id, activeLesson.exerciseIds[nextIdx], 'push');
+                          }}
                           className="rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
                           style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                         >

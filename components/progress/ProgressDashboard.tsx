@@ -169,7 +169,7 @@ export default function ProgressDashboard({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sql-terminal-pro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `sozo-data-lab-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setImportStatusMsg('Backup JSON downloaded.');
@@ -235,7 +235,7 @@ export default function ProgressDashboard({
                   color: techTab === t ? 'var(--accent)' : 'var(--text-secondary)',
                 }}
               >
-                {t}
+                {t === 'sql' ? 'SQL' : t}
               </button>
             ))}
           </div>
@@ -691,7 +691,7 @@ export default function ProgressDashboard({
                       color: active ? 'var(--accent)' : 'var(--text-secondary)',
                     }}
                   >
-                    {t}
+                    {t === 'sql' ? 'SQL' : t}
                   </button>
                 );
               })}

@@ -233,7 +233,7 @@ export default function QuestionLibraryView({
   const totalDone = exercises.filter((e) => solved.has(e.id)).length;
 
   return (
-    <main className="mx-auto w-full max-w-[1080px] flex-1 space-y-6 px-4 py-8 sm:px-8">
+    <main className="mx-auto w-full max-w-[1080px] flex-1 space-y-4 sm:space-y-6 px-4 py-4 sm:py-8 sm:px-8">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
         {breadcrumbs.map((bc, idx) => (
           <React.Fragment key={bc.label}>
@@ -296,7 +296,7 @@ export default function QuestionLibraryView({
             onClick={() => setMobileFiltersOpen((v) => !v)}
             aria-expanded={mobileFiltersOpen}
             aria-controls="library-filter-panel"
-            className="inline-flex h-9 items-center gap-1.5 rounded-[6px] border px-3 text-[12.5px] font-medium md:hidden cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[6px] border px-3 text-[12.5px] font-medium md:hidden [@media(max-height:480px)]:inline-flex cursor-pointer"
             style={{
               borderColor: activeFilterCount > 0 ? 'var(--accent-border)' : 'var(--border)',
               backgroundColor: activeFilterCount > 0 ? 'var(--accent-soft)' : 'var(--bg-panel)',
@@ -307,8 +307,8 @@ export default function QuestionLibraryView({
             <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
           </button>
 
-          {/* Desktop inline filter controls */}
-          <div className="hidden md:flex md:flex-wrap md:items-center md:gap-2.5">
+          {/* Desktop inline filter controls (collapses behind Filters toggle on short landscape screens!) */}
+          <div className="hidden md:flex md:flex-wrap md:items-center md:gap-2.5 [@media(max-height:480px)]:hidden">
             <select
               aria-label="Filter by status"
               value={status}
@@ -379,11 +379,11 @@ export default function QuestionLibraryView({
           </div>
         </div>
 
-        {/* Mobile collapsible filter drawer */}
+        {/* Mobile / short-landscape collapsible filter drawer */}
         {mobileFiltersOpen && (
           <div
             id="library-filter-panel"
-            className="grid grid-cols-1 gap-2.5 rounded-[8px] border p-3 sm:grid-cols-2 md:hidden"
+            className="grid grid-cols-1 gap-2.5 rounded-[8px] border p-3 sm:grid-cols-2 md:hidden [@media(max-height:480px)]:grid"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-sidebar)' }}
           >
             <select

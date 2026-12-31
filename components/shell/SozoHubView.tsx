@@ -130,7 +130,7 @@ export function SozoHubView({
       title: 'Practice exercises',
       desc:
         tech === 'sql'
-          ? `${CURRICULUM_COUNTS.sql.practiceExercises} independent SQL challenges across Standard Practice and 20 interview patterns with SQLite visualization.`
+          ? `${CURRICULUM_COUNTS.sql.practiceExercises} independent SQL challenges across Core SQL and 20 interview patterns with SQLite visualization.`
           : tech === 'python'
             ? `${CURRICULUM_COUNTS.python.practiceExercises} coding exercises spanning Fundamentals, Interview Patterns and Data Engineering with CPython tracing.`
             : `${CURRICULUM_COUNTS.pandas.practiceExercises} DataFrame challenges covering cleaning, grouping, merges, windows, time series and analytics.`,

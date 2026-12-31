@@ -415,13 +415,13 @@ export default function PythonWorkspace({
                   ref={drawerBtnRef}
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  aria-label="Open Python exercises"
-                  title="Browse all 230 Python exercises"
+                  aria-label="Quick switch Python exercises"
+                  title={`Browse all ${PYTHON_QUESTIONS.length} Python exercises`}
                   className="ide-icon-btn inline-flex h-[28px] shrink-0 items-center gap-1 rounded-[4px] border px-2 text-[12px] font-medium cursor-pointer"
                   style={{ borderColor: 'var(--border)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-app)' }}
                 >
                   <Menu className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>List</span>
+                  <span>Quick switch</span>
                 </button>
 
                 <div role="tablist" aria-label="Python problem tabs" className="flex h-full items-center gap-3 sm:gap-4">

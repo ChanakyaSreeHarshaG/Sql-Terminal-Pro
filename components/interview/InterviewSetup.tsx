@@ -370,7 +370,7 @@ export default function InterviewSetup({
                 style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
               >
                 <option value="patterns">Interview patterns (200 Qs)</option>
-                <option value="standard">Standard practice (72 Qs)</option>
+                <option value="standard">Core SQL (72 Qs)</option>
                 <option value="both">Both tracks (272 Qs)</option>
               </select>
             </label>
@@ -517,7 +517,7 @@ export default function InterviewSetup({
       )}
 
       <p className="mt-4 text-[12px]" style={{ color: 'var(--text-muted)' }}>
-        All questions are sourced from the built-in 272-question SQL Terminal Pro library (not attributed to specific companies).
+        Scored interviews draw from {eligibleIds.size} verified-contract questions out of the 272-question SOZO Data Lab SQL library ({272 - eligibleIds.size} pending contract review remain excluded from all scored pools, including Custom).
       </p>
     </div>
   );

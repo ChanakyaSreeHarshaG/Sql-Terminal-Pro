@@ -343,12 +343,13 @@ export default function PandasWorkspace({
                   ref={drawerBtnRef}
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  aria-label="Open Pandas exercises"
+                  aria-label="Quick switch Pandas exercises"
+                  title={`Browse all ${PANDAS_QUESTIONS.length} Pandas exercises`}
                   className="ide-icon-btn inline-flex h-[28px] shrink-0 items-center gap-1 rounded-[4px] border px-2 text-[12px] font-medium cursor-pointer"
                   style={{ borderColor: 'var(--border)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-app)' }}
                 >
                   <Menu className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>List</span>
+                  <span>Quick switch</span>
                 </button>
                 <div role="tablist" aria-label="Pandas problem tabs" className="flex h-full items-center gap-3">
                   {(['problem', 'hints', 'solution'] as const).map((t) => (

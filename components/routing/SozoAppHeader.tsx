@@ -99,7 +99,8 @@ export default function SozoAppHeader({
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search curriculum (Ctrl+K)"
+            aria-label="Search"
+            aria-keyshortcuts="Control+K Meta+K"
             className="inline-flex h-8 items-center gap-2 rounded-[6px] border px-2.5 text-[12px] cursor-pointer"
             style={{
               borderColor: 'var(--border)',
