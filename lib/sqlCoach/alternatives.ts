@@ -477,6 +477,273 @@ ORDER BY total_orders DESC;`,
     edgeCases:
       'COALESCE(..., 0) guarantees customers who have never ordered report 0 rather than NULL.',
   },
+  {
+    id: 'pat-1-8-subquery-rank',
+    questionId: 'pat-1-8',
+    approachName: 'Pre-aggregated CTE + inline subquery filter',
+    sql: `WITH ps AS (
+  SELECT p.category_id, p.product_name, SUM(oi.quantity) AS total_qty
+  FROM products p
+  JOIN order_items oi ON p.product_id = oi.product_id
+  GROUP BY p.product_id, p.category_id, p.product_name
+)
+SELECT category_id, product_name, total_qty
+FROM (
+  SELECT
+    category_id,
+    product_name,
+    total_qty,
+    ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY total_qty DESC) AS rn
+  FROM ps
+) t
+WHERE rn <= 2
+ORDER BY category_id, total_qty DESC;`,
+    explanation:
+      'Aggregates quantity sold per product in a CTE, then computes the per-category rank inside a derived table and keeps the top two.',
+    differences:
+      'Uses one named CTE plus an inline subquery instead of two chained CTEs.',
+    edgeCases:
+      'ROW_NUMBER() returns at most 2 products per category; if ties must all be included, use DENSE_RANK() instead.',
+  },
+  {
+    id: 'pat-2-7-cte',
+    questionId: 'pat-2-7',
+    approachName: 'DENSE_RANK() CTE + MAX() NULL fallback',
+    sql: `WITH ranked AS (
+  SELECT DISTINCT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS dr
+  FROM employees
+)
+SELECT MAX(salary) AS nth_highest_salary
+FROM ranked
+WHERE dr = 10;`,
+    explanation:
+      'Assigns dense ranks to distinct salaries and wraps the filtered value in MAX() so SQL returns a single NULL row when fewer than 10 distinct salaries exist.',
+    differences:
+      'Portable across PostgreSQL, SQL Server, Oracle, and SQLite without relying on OFFSET syntax or scalar subquery edge cases.',
+    edgeCases:
+      'Returns exactly one row containing NULL when no row satisfies dr = 10.',
+  },
+  {
+    id: 'pat-3-2-subquery',
+    questionId: 'pat-3-2',
+    approachName: 'Inline derived table + WHERE filter',
+    sql: `SELECT country, customer_count
+FROM (
+  SELECT country, COUNT(*) AS customer_count
+  FROM customers
+  GROUP BY country
+) sub
+WHERE customer_count > 1
+ORDER BY customer_count DESC;`,
+    explanation:
+      'Groups customers by country inside a derived table, then filters the aliased count with WHERE in the outer query.',
+    differences:
+      'Separates the grouping step from the threshold filter without repeating COUNT(*) in HAVING.',
+    edgeCases:
+      'Produces identical output to GROUP BY country HAVING COUNT(*) > 1.',
+  },
+  {
+    id: 'pat-4-3-not-exists',
+    questionId: 'pat-4-3',
+    approachName: 'NOT EXISTS anti-join',
+    sql: `SELECT c.customer_id, c.customer_name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM orders o
+  WHERE o.customer_id = c.customer_id
+);`,
+    explanation:
+      'Selects customers for whom no matching row exists in orders.',
+    differences:
+      'Avoids the NULL trap of NOT IN and prevents row multiplication from joins.',
+    edgeCases:
+      'Even if orders.customer_id contains NULLs, NOT EXISTS still returns unmatched customers accurately.',
+  },
+  {
+    id: 'pat-4-6-not-exists',
+    questionId: 'pat-4-6',
+    approachName: 'NOT EXISTS anti-join',
+    sql: `SELECT e.emp_id, e.first_name, e.last_name
+FROM employees e
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM employees r
+  WHERE r.manager_id = e.emp_id
+);`,
+    explanation:
+      'Retains each employee who is not referenced as manager_id by any other employee row.',
+    differences:
+      'Does not need an explicit manager_id IS NOT NULL guard inside the subquery.',
+    edgeCases:
+      'Safe against NULL manager_id values at the top of the org chart.',
+  },
+  {
+    id: 'pat-4-7-not-exists',
+    questionId: 'pat-4-7',
+    approachName: 'NOT EXISTS completed orders check',
+    sql: `SELECT c.customer_id, c.customer_name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM orders o
+  WHERE o.customer_id = c.customer_id
+    AND o.status = 'Completed'
+);`,
+    explanation:
+      'Keeps customers who have no Completed order—covering both customers with zero orders and those with only Cancelled/Pending orders.',
+    differences:
+      'Filters status inside the EXISTS predicate rather than post-filtering after a LEFT JOIN.',
+    edgeCases:
+      'Putting status = "Completed" in the outer WHERE of a LEFT JOIN would mistakenly drop customers with no orders at all.',
+  },
+  {
+    id: 'pat-4-8-not-exists',
+    questionId: 'pat-4-8',
+    approachName: 'NOT EXISTS high earners check',
+    sql: `SELECT d.dept_name
+FROM departments d
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM employees e
+  WHERE e.dept_id = d.dept_id
+    AND e.salary > 200000
+);`,
+    explanation:
+      'Returns department names where no employee earns strictly above 200,000.',
+    differences:
+      'Explicitly correlates on dept_id so departments with zero employees are also retained.',
+    edgeCases:
+      'Safe even if an employee row has a NULL dept_id.',
+  },
+  {
+    id: 'pat-4-9-not-exists',
+    questionId: 'pat-4-9',
+    approachName: 'NOT EXISTS withdrawals check',
+    sql: `SELECT DISTINCT t.account_id
+FROM transactions t
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM transactions w
+  WHERE w.account_id = t.account_id
+    AND w.txn_type = 'Withdrawal'
+);`,
+    explanation:
+      'Finds distinct accounts that appear in transactions without any Withdrawal row for the same account_id.',
+    differences:
+      'Replaces NOT IN with a NULL-safe correlated anti-join.',
+    edgeCases:
+      'Returns zero rows on the default seed if all accounts have withdrawals; verified on the isolated secondary validation fixture.',
+  },
+  {
+    id: 'pat-13-3-strftime',
+    questionId: 'pat-13-3',
+    approachName: 'strftime() year grouping',
+    sql: `SELECT strftime('%Y', hire_date) AS hire_year, COUNT(*) AS hires
+FROM employees
+GROUP BY hire_year
+ORDER BY hire_year;`,
+    explanation:
+      'Extracts the four-digit hire year using SQLite strftime() rather than substring slicing.',
+    differences:
+      'Expresses calendar-year extraction explicitly.',
+    edgeCases:
+      'Returns NULL for invalid date strings instead of slicing arbitrary text.',
+  },
+  {
+    id: 'pat-18-10-not-exists',
+    questionId: 'pat-18-10',
+    approachName: 'NOT EXISTS leaf employees',
+    sql: `SELECT e.emp_id, e.first_name, e.last_name
+FROM employees e
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM employees s
+  WHERE s.manager_id = e.emp_id
+);`,
+    explanation:
+      'Identifies leaf nodes in the org hierarchy by selecting employees whom no other employee reports to.',
+    differences:
+      'Avoids NOT IN NULL pitfalls when top-level employees have manager_id IS NULL.',
+    edgeCases:
+      'Works reliably even with disconnected hierarchy roots.',
+  },
+  {
+    id: 'pat-20-3-cte-join',
+    questionId: 'pat-20-3',
+    approachName: 'Pre-aggregated department stats CTE',
+    sql: `WITH stats AS (
+  SELECT dept_id, COUNT(*) AS emp_count, SUM(salary) AS total_payroll
+  FROM employees
+  GROUP BY dept_id
+)
+SELECT d.dept_id, d.dept_name, s.emp_count, s.total_payroll
+FROM departments d
+JOIN stats s ON d.dept_id = s.dept_id
+ORDER BY s.total_payroll DESC;`,
+    explanation:
+      'Aggregates headcount and payroll once per department before joining department metadata.',
+    differences:
+      'Keeps department-level aggregates decoupled from dimension attributes.',
+    edgeCases:
+      'Use LEFT JOIN with COALESCE if departments with zero employees must appear.',
+  },
+  {
+    id: 'pat-20-4-cte-agg',
+    questionId: 'pat-20-4',
+    approachName: 'Pre-aggregated order_items CTE',
+    sql: `WITH qty AS (
+  SELECT product_id, SUM(quantity) AS total_units_sold
+  FROM order_items
+  GROUP BY product_id
+)
+SELECT p.product_id, p.product_name, p.price, q.total_units_sold
+FROM products p
+JOIN qty q ON p.product_id = q.product_id
+ORDER BY q.total_units_sold DESC;`,
+    explanation:
+      'Computes total units sold per product inside a CTE prior to joining product price and name.',
+    differences:
+      'Eliminates needing to list every product attribute in GROUP BY.',
+    edgeCases:
+      'Prevents price duplication across multi-row order_items joins.',
+  },
+  {
+    id: 'ent-med-12-not-exists',
+    questionId: 'ent-med-12',
+    approachName: 'NOT EXISTS anti-join',
+    sql: `SELECT e.employee_id, e.first_name, e.last_name
+FROM employees e
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM employee_projects ep
+  WHERE ep.employee_id = e.employee_id
+);`,
+    explanation:
+      'Selects employees with zero matching assignment rows in employee_projects.',
+    differences:
+      'NULL-safe alternative to NOT IN.',
+    edgeCases:
+      'Retains employees accurately even if employee_projects contains NULL employee_id values.',
+  },
+  {
+    id: 'hosp-med-38-not-exists',
+    questionId: 'hosp-med-38',
+    approachName: 'NOT EXISTS anti-join',
+    sql: `SELECT p.patient_id, p.first_name, p.last_name
+FROM patients p
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM admissions a
+  WHERE a.patient_id = p.patient_id
+);`,
+    explanation:
+      'Returns patients who have no matching record in the admissions table.',
+    differences:
+      'Safer than NOT IN if admissions.patient_id is nullable.',
+    edgeCases:
+      'Avoids duplicate rows if a patient has multiple admissions (unlike ungrouped JOINs).',
+  },
 ];
 
 export function getAlternativesForQuestion(questionId: string): AlternativeSolution[] {

@@ -9,6 +9,7 @@ import {
   BookOpen,
   Check,
   Eye,
+  Flag,
   Lightbulb,
   Menu,
   Play,
@@ -48,6 +49,7 @@ import PythonCodeEditor from '@/components/python/PythonCodeEditor';
 import LearnRoadmap from './LearnRoadmap';
 import PythonBeginnerVizModal from './PythonBeginnerVizModal';
 import SqlBeginnerVizModal from './SqlBeginnerVizModal';
+import ReportProblemDialog from '@/components/feedback/ReportProblemDialog';
 
 const PY_LESSONS = pyLessonsRaw as unknown as LearnLessonSpec[];
 const PY_QUESTIONS = pyQuestionsRaw as unknown as LearnPythonExercise[];
@@ -83,6 +85,7 @@ export default function LearnShell({
   const [view, setView] = useState<'roadmap' | 'lesson'>('roadmap');
   const [progress, setProgress] = useState<LearnProgressV1>(() => loadLearnProgress());
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const lessons = tech === 'python' ? PY_LESSONS : SQL_LESSONS;
   const [activeLessonId, setActiveLessonId] = useState<string>(() => {
@@ -641,6 +644,17 @@ export default function LearnShell({
             style={{ color: 'var(--text-secondary)' }}
           >
             <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setReportOpen(true)}
+            aria-label="Report a problem"
+            title="Report a problem (local JSON only)"
+            className="ide-icon-btn ml-1 inline-flex h-7 items-center gap-1 rounded-[4px] px-1.5 text-[11.5px] font-medium cursor-pointer"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <Flag className="h-3.5 w-3.5" />
+            <span className="hidden lg:inline">Report</span>
           </button>
         </div>
       </div>
@@ -1493,6 +1507,23 @@ export default function LearnShell({
         open={sqlViz.open}
         result={sqlViz.result}
         onClose={() => setSqlViz({ open: false, result: null })}
+      />
+
+      <ReportProblemDialog
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        tech={tech}
+        mode="learn"
+        questionId={activeExerciseId}
+        questionTitle={pyEx?.title ?? sqlEx?.title ?? activeLesson.title}
+        currentCode={code}
+        visibleOutput={
+          tech === 'python'
+            ? pyOut || evalMsg?.title || ''
+            : sqlOut
+              ? `${sqlOut.columns.join(', ')}\n${sqlOut.values.slice(0, 10).map((r) => r.join(', ')).join('\n')}`
+              : evalMsg?.title || ''
+        }
       />
     </div>
   );

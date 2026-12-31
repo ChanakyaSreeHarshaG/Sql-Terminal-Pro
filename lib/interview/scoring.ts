@@ -111,8 +111,8 @@ export function evaluateInterviewQuestion(
     const uRows = res?.[0]?.values ?? [];
 
     let diff = compareQueryResults(uCols, uRows, expectedCols, expectedRows, question.solutionSql);
-    // Reject deliberately wrong 0-row queries (even with matching column names) using isolated secondary fixtures
-    if (diff.state === 'correct' && expectedRows.length === 0) {
+    // Re-verify against isolated secondary fixtures when defined (prevents 0-row exploits and tie-breaking blind spots)
+    if (diff.state === 'correct') {
       const sec = verifyAgainstSecondaryFixture(
         meta.sqlModule,
         meta.baseInitSql,

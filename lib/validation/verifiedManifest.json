@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T11:10:03.764Z",
+  "generatedAt": "2026-12-31T13:45:26.710Z",
   "commit": "cc86257",
   "totals": {
     "total": 672,
-    "verified": 600,
-    "needsReview": 72,
+    "verified": 617,
+    "needsReview": 55,
     "failed": 0,
     "pending": 0,
-    "interviewEligible": 600
+    "interviewEligible": 617
   },
   "entries": {
     "hosp-easy-1": {
@@ -725,20 +725,20 @@
     "pat-1-8": {
       "id": "pat-1-8",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "b75654a40cc0a8dd",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-1-9": {
       "id": "pat-1-9",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "1050d4cf315674c2",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-1-10": {
       "id": "pat-1-10",
@@ -806,11 +806,11 @@
     "pat-2-7": {
       "id": "pat-2-7",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "739f081b3a9eee8b",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-2-8": {
       "id": "pat-2-8",
@@ -851,11 +851,11 @@
     "pat-3-2": {
       "id": "pat-3-2",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "244c3d92e1d0b2b3",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-3-3": {
       "id": "pat-3-3",
@@ -995,11 +995,11 @@
     "pat-4-8": {
       "id": "pat-4-8",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "d3b80b4a743bb7ea",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-4-9": {
       "id": "pat-4-9",
@@ -1292,11 +1292,11 @@
     "pat-8-1": {
       "id": "pat-8-1",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "d813f6d6fa86104c",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-8-2": {
       "id": "pat-8-2",
@@ -1373,11 +1373,11 @@
     "pat-8-10": {
       "id": "pat-8-10",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "067c8aa0520bcd14",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-9-1": {
       "id": "pat-9-1",
@@ -1652,11 +1652,11 @@
     "pat-12-1": {
       "id": "pat-12-1",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "9a955e592b0bae22",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-12-2": {
       "id": "pat-12-2",
@@ -2282,20 +2282,20 @@
     "pat-19-1": {
       "id": "pat-19-1",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "5cb8b0cf65c9ea86",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-2": {
       "id": "pat-19-2",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "089424cc58454950",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-3": {
       "id": "pat-19-3",
@@ -2309,38 +2309,38 @@
     "pat-19-4": {
       "id": "pat-19-4",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "72ced53a866c113c",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-5": {
       "id": "pat-19-5",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "417d97f83354f1d2",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-6": {
       "id": "pat-19-6",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "611f6987684402ba",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-7": {
       "id": "pat-19-7",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "0063a79e79bc701b",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-8": {
       "id": "pat-19-8",
@@ -2354,20 +2354,20 @@
     "pat-19-9": {
       "id": "pat-19-9",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "f0583683a160d8b4",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-19-10": {
       "id": "pat-19-10",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "b99f56a8581142b8",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-20-1": {
       "id": "pat-20-1",
@@ -2399,11 +2399,11 @@
     "pat-20-4": {
       "id": "pat-20-4",
       "tech": "sql",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "eca90077767aa286",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:45:26.710Z",
+      "interviewEligible": true
     },
     "pat-20-5": {
       "id": "pat-20-5",

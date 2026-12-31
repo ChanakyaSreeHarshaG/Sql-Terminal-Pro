@@ -392,7 +392,8 @@ export function compareQueryResults(
   userRows: (string | number | null)[][],
   expectedCols: string[],
   expectedRows: (string | number | null)[][],
-  solutionSql: string
+  solutionSql: string,
+  options?: { requireOrder?: boolean }
 ): VerificationDiff {
   // 0 expected rows check — MUST still validate column compatibility so arbitrary wrong
   // empty queries (e.g. SELECT 1 AS wrong WHERE 1=0) cannot pass solely by returning 0 rows!
@@ -539,7 +540,10 @@ export function compareQueryResults(
   }
 
   const sortedMatch = missingRows === 0 && extraRows === 0;
-  const requiresOrder = hasTopLevelOrderBy(solutionSql);
+  const requiresOrder =
+    typeof options?.requireOrder === 'boolean'
+      ? options.requireOrder
+      : hasTopLevelOrderBy(solutionSql);
 
   // Preserve legitimate alternative SQL solutions when order isn't required and values match
   if (sortedMatch && !requiresOrder) {

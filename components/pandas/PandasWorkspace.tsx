@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Copy,
   Eye,
+  Flag,
   Lightbulb,
   Menu,
   Play,
@@ -45,6 +46,7 @@ import PythonCodeEditor from '@/components/python/PythonCodeEditor';
 import DataFrameViewer from './DataFrameViewer';
 import PandasQuestionDrawer from './PandasQuestionDrawer';
 import PandasVisualizerModal from './PandasVisualizerModal';
+import ReportProblemDialog from '@/components/feedback/ReportProblemDialog';
 
 const PANDAS_QUESTIONS = questionsRaw as unknown as PandasQuestion[];
 const PANDAS_SOLUTIONS = solutionsRaw as Record<string, PandasSolutionEntry>;
@@ -118,6 +120,7 @@ export default function PandasWorkspace({
   const [solKind, setSolKind] = useState<'reference' | 'alternative'>('reference');
   const [copiedSol, setCopiedSol] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [vizOpen, setVizOpen] = useState(false);
   const [wordWrap, setWordWrap] = useState(false);
 
@@ -492,6 +495,9 @@ export default function PandasWorkspace({
                 <button type="button" aria-label="Reset starter code" onClick={() => updateCode(question.starter)} className="ide-icon-btn grid h-[30px] w-[30px] place-items-center rounded-[5px] cursor-pointer" style={{ color: 'var(--text-secondary)' }}>
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
+                <button type="button" aria-label="Report a problem" title="Report a problem (local JSON only)" onClick={() => setReportOpen(true)} className="ide-icon-btn grid h-[30px] w-[30px] place-items-center rounded-[5px] cursor-pointer" style={{ color: 'var(--text-muted)' }}>
+                  <Flag className="h-3.5 w-3.5" />
+                </button>
                 <button
                   type="button"
                   disabled={runtimeState !== 'ready'}
@@ -672,6 +678,16 @@ export default function PandasWorkspace({
         clientRef={clientRef}
         initialPresetId={question.vizPresetId}
         onClose={() => setVizOpen(false)}
+      />
+
+      <ReportProblemDialog
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        tech="pandas"
+        mode="practice"
+        questionId={question.id}
+        questionTitle={question.title}
+        currentCode={code}
       />
     </div>
   );

@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Copy,
   Eye,
+  Flag,
   Lightbulb,
   Menu,
   Play,
@@ -45,6 +46,7 @@ import type {
 import PythonQuestionDrawer from './PythonQuestionDrawer';
 import PythonCodeEditor from './PythonCodeEditor';
 import PythonVisualizerModal from './PythonVisualizerModal';
+import ReportProblemDialog from '@/components/feedback/ReportProblemDialog';
 
 const PYTHON_QUESTIONS = questionsRaw as PythonQuestion[];
 const PYTHON_SOLUTIONS = solutionsRaw as Record<string, PythonSolutionEntry>;
@@ -112,6 +114,7 @@ export default function PythonWorkspace({
   const [solutionRevealed, setSolutionRevealed] = useState(false);
   const [solutionKind, setSolutionKind] = useState<'reference' | 'alternative'>('reference');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [vizOpen, setVizOpen] = useState(false);
   const [vizMode, setVizMode] = useState<'user' | 'preset'>('user');
   const [wordWrap, setWordWrap] = useState(false);
@@ -710,6 +713,16 @@ export default function PythonWorkspace({
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
+                <button
+                  type="button"
+                  aria-label="Report a problem"
+                  title="Report a problem (local JSON only)"
+                  onClick={() => setReportOpen(true)}
+                  className="ide-icon-btn grid h-[30px] w-[30px] place-items-center rounded-[5px] cursor-pointer"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
 
                 <button
                   ref={vizBtnRef}
@@ -1042,6 +1055,16 @@ export default function PythonWorkspace({
         initialMode={vizMode}
         triggerRef={vizBtnRef}
         onClose={() => setVizOpen(false)}
+      />
+
+      <ReportProblemDialog
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        tech="python"
+        mode="practice"
+        questionId={question.id}
+        questionTitle={question.title}
+        currentCode={code}
       />
     </div>
   );

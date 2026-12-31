@@ -3,15 +3,13 @@ import { compareQueryResults, type VerificationDiff } from '@/lib/sqlUtils';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 
 /**
- * Isolated secondary validation datasets for the 10 canonical questions whose
- * bundled seed databases legitimately return 0 rows.
+ * Isolated secondary validation datasets for canonical questions whose bundled
+ * seed databases either return 0 rows (10 questions) or contain order ties that
+ * mask reversed ORDER BY mutations (pat-1-8, pat-3-2, pat-20-4).
  *
  * These SQL inserts run strictly inside a disposable, ephemeral in-memory
  * SQLite instance during Practice Check and Interview scoring — the visible
  * practice database is NEVER mutated.
- *
- * Purpose: prevent deliberately incorrect queries that return 0 rows with the
- * exact expected column names (e.g. `WHERE 1 = 0`) from falsely passing.
  */
 export const SECONDARY_VALIDATION_SQL: Record<string, string> = {
   'hosp-med-19': `
@@ -57,6 +55,25 @@ export const SECONDARY_VALIDATION_SQL: Record<string, string> = {
   'pat-17-10': `
     INSERT INTO user_logins (login_id, user_id, login_date)
     VALUES (9901, 7777, '2024-11-01');
+  `,
+  // Batch 8.1: Secondary datasets breaking seed-data ties so reversed ORDER BY fails!
+  'pat-1-8': `
+    INSERT INTO order_items (order_id, product_id, quantity, unit_price)
+    VALUES (1001, 201, 5, 3499.0),
+           (1002, 202, 2, 2499.0),
+           (1003, 203, 9, 2199.0),
+           (1004, 205, 4, 1399.0);
+  `,
+  'pat-3-2': `
+    INSERT INTO customers (customer_id, customer_name, email, country, signup_date)
+    VALUES (991, 'Sec A', 'seca@x.test', 'India', '2024-05-01'),
+           (992, 'Sec B', 'secb@x.test', 'India', '2024-05-02'),
+           (993, 'Sec C', 'secc@x.test', 'USA', '2024-05-03');
+  `,
+  'pat-20-4': `
+    INSERT INTO order_items (order_id, product_id, quantity, unit_price)
+    VALUES (1001, 201, 7, 3499.0),
+           (1002, 202, 3, 2499.0);
   `,
 };
 

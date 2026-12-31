@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Flag,
   Info,
   Keyboard,
   LayoutGrid,
@@ -27,6 +28,7 @@ interface FocusSettingsMenuProps {
   onOpenPractice?: () => void;
   onOpenInterview?: () => void;
   onOpenProgress?: () => void;
+  onReportProblem?: () => void;
 }
 
 type ModalKind = null | 'shortcuts' | 'progress' | 'about';
@@ -44,6 +46,7 @@ export default function FocusSettingsMenu({
   onOpenPractice,
   onOpenInterview,
   onOpenProgress,
+  onReportProblem,
 }: FocusSettingsMenuProps) {
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState<ModalKind>(null);
@@ -273,6 +276,22 @@ export default function FocusSettingsMenu({
             <LayoutGrid className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
             <span>Progress overview</span>
           </button>
+
+          {onReportProblem && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                onReportProblem();
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left cursor-pointer"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <Flag className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
+              <span>Report a problem</span>
+            </button>
+          )}
 
           <button
             type="button"

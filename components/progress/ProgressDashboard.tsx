@@ -378,6 +378,37 @@ export default function ProgressDashboard({
               Complete a few practice questions to unlock first-attempt accuracy insights.
             </p>
           )}
+          {(() => {
+            const weakPattern = patternRows.find((r) => r.status === 'Needs practice');
+            const firstDue = dueRevisions[0] ? questionsMap.get(dueRevisions[0].questionId) : null;
+            if (!weakPattern && !firstDue) return null;
+            return (
+              <div
+                className="flex flex-col justify-between gap-2 rounded-[6px] border px-4 py-3 text-[12.5px] sm:flex-row sm:items-center"
+                style={{ backgroundColor: 'var(--bg-panel)', borderColor: 'var(--border)' }}
+              >
+                <div style={{ color: 'var(--text-secondary)' }}>
+                  <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    Recommended focus:{' '}
+                  </span>
+                  {firstDue
+                    ? `Review due question "${firstDue.title}" (${firstDue.category.replace(/^Pattern \d+:\s*/, '')}).`
+                    : `Revisit ${weakPattern!.name} — currently flagged Needs practice from your tracked attempts.`}
+                </div>
+                {firstDue && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuestion(firstDue.id, { blankRetry: true })}
+                    className="inline-flex shrink-0 items-center gap-1 font-semibold cursor-pointer"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    <span>Retry now</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            );
+          })()}
         </section>
 
         {/* 03. Today's Revision Queue */}

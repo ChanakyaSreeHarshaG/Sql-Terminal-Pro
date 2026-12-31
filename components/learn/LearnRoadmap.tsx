@@ -87,7 +87,7 @@ export default function LearnRoadmap({
             </h1>
             <p className="mt-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
               {meta.lessons} beginner lessons · {meta.learnExercises} guided exercises ·{' '}
-              {tech === 'python' ? 'Real stdin/stdout Program Mode' : 'Readable HR & orders SQLite tables'}
+              {tech === 'python' ? 'Write programs that take input and display results' : 'Readable HR & orders SQLite tables'}
             </p>
           </div>
           <div
@@ -199,7 +199,7 @@ export default function LearnRoadmap({
                           </span>
                         )}
                       </div>
-                      <p className="truncate text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                      <p className="mt-0.5 text-[12px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                         {stage.summary}
                       </p>
                     </div>
@@ -254,7 +254,7 @@ export default function LearnRoadmap({
                               </span>
                               {les.title}
                             </div>
-                            <p className="line-clamp-1 text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                            <p className="mt-0.5 text-[11.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                               {les.whatIsIt}
                             </p>
                           </div>

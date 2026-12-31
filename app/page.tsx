@@ -29,6 +29,7 @@ import type { AppPrimaryNav } from '@/lib/learn/types';
 import { SozoLogoMark } from '@/components/shell/SozoBrandMarks';
 import SozoHomeView from '@/components/shell/SozoHomeView';
 import { SozoHubView, SozoSavedView, type SavedBookmarkItem } from '@/components/shell/SozoHubView';
+import ReportProblemDialog from '@/components/feedback/ReportProblemDialog';
 import pyQuestionsListRaw from '@/data/python/questions.json';
 import pdQuestionsListRaw from '@/data/pandas/questions.json';
 import pyLearnLessonsRaw from '@/data/learn/python/lessons.json';
@@ -140,6 +141,7 @@ export default function SqlTerminalFocusPage() {
   const [activeNav, setActiveNavState] = useState<AppPrimaryNav>('practice');
   const [shellView, setShellView] = useState<'home' | 'hub' | 'saved' | 'workspace'>('home');
   const [mobileBrowseMenu, setMobileBrowseMenu] = useState(false);
+  const [sqlReportOpen, setSqlReportOpen] = useState(false);
   const [learnSolvedIds, setLearnSolvedIds] = useState<Set<string>>(new Set());
   const [pySolvedReal, setPySolvedReal] = useState<number>(0);
   const [pdSolvedReal, setPdSolvedReal] = useState<number>(0);
@@ -862,8 +864,9 @@ export default function SqlTerminalFocusPage() {
             eRows,
             currentQuestion.solutionSql
           );
-          // Prevent deliberately wrong 0-row queries with exact expected column names from passing
-          if (diff.state === 'correct' && eRows.length === 0) {
+          // Re-verify against isolated secondary validation fixtures when defined
+          // (prevents 0-row exploits AND tie-breaking ordering blind spots)
+          if (diff.state === 'correct') {
             const sec = verifyAgainstSecondaryFixture(
               sqlModuleRef.current,
               activeDb.initSql,
@@ -1466,6 +1469,7 @@ export default function SqlTerminalFocusPage() {
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
+            {shellView !== 'hub' && (
             <button
               type="button"
               aria-label="Toggle navigation menu"
@@ -1476,6 +1480,7 @@ export default function SqlTerminalFocusPage() {
             >
               <Menu className="h-4.5 w-4.5" />
             </button>
+            )}
           </div>
 
           {mobileBrowseMenu && (
@@ -1681,6 +1686,11 @@ export default function SqlTerminalFocusPage() {
             onOpenPractice={() => { setActiveNav('practice'); navigateHash(`practice/${activeModule}`); }}
             onOpenInterview={() => { setActiveNav('interview'); navigateHash(`interview/${activeModule}`); }}
             onOpenProgress={() => { setActiveNav('progress'); navigateHash('progress'); }}
+            onReportProblem={
+              activeModule === 'sql' && activeNav === 'practice' && !interviewLocked && currentQuestion
+                ? () => setSqlReportOpen(true)
+                : undefined
+            }
           />
         </div>
       </header>
@@ -1816,6 +1826,14 @@ export default function SqlTerminalFocusPage() {
             const list = (activeModule === 'python' ? pyLearnLessonsRaw : sqlLearnLessonsRaw) as Array<{ id: string; order: number; title: string; exerciseIds: string[] }>;
             const next = list.find((l) => l.exerciseIds.some((id) => !learnSolvedIds.has(id)));
             if (!next) return null;
+            // Avoid duplicating the exact same lesson already shown as the hero Continue / Recommended card!
+            const continueTitle =
+              lastActivity && lastActivity.tech === activeModule
+                ? lastActivity.title
+                : activeModule === 'python'
+                  ? 'Your First Python Program'
+                  : 'Databases, Tables and Rows';
+            if (next.title === continueTitle) return null;
             return {
               id: next.id,
               order: next.order,
@@ -2372,6 +2390,23 @@ export default function SqlTerminalFocusPage() {
         onSelectQuestion={handleSelectQuestionById}
         triggerRef={questionsBtnRef}
       />
+
+      {currentQuestion && !interviewLocked && (
+        <ReportProblemDialog
+          open={sqlReportOpen}
+          onClose={() => setSqlReportOpen(false)}
+          tech="sql"
+          mode="practice"
+          questionId={currentQuestion.id}
+          questionTitle={currentQuestion.title}
+          currentCode={sqlCode}
+          visibleOutput={
+            queryResult
+              ? `${queryResult.columns.join(', ')}\n${queryResult.values.slice(0, 10).map((r) => r.join(', ')).join('\n')}`
+              : verification.message || ''
+          }
+        />
+      )}
     </div>
   );
 }
