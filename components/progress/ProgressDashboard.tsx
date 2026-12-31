@@ -34,6 +34,7 @@ import {
 } from '@/lib/storage/learningStore';
 import PythonProgressSection from '@/components/python/PythonProgressSection';
 import PandasProgressSection from '@/components/pandas/PandasProgressSection';
+import LearnProgressSection from '@/components/learn/LearnProgressSection';
 
 interface ProgressDashboardProps {
   learningStore: LearningStoreV1;
@@ -56,6 +57,7 @@ interface ProgressDashboardProps {
   onResetAllProgress: () => void;
   onOpenPythonLab?: () => void;
   onOpenPandasLab?: () => void;
+  onOpenLearn?: (tech: 'python' | 'sql') => void;
 }
 
 type PatternFilter = 'all' | 'not_started' | 'in_progress' | 'completed' | 'needs_revision';
@@ -89,6 +91,7 @@ export default function ProgressDashboard({
   onResetAllProgress,
   onOpenPythonLab,
   onOpenPandasLab,
+  onOpenLearn,
 }: ProgressDashboardProps) {
   const [techTab, setTechTab] = useState<'all' | 'sql' | 'python' | 'pandas'>('all');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
@@ -244,6 +247,9 @@ export default function ProgressDashboard({
 
       {/* Main Content Container */}
       <div className="mx-auto w-full max-w-[1160px] space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        {techTab === 'all' && onOpenLearn && (
+          <LearnProgressSection onOpenLearn={onOpenLearn} />
+        )}
         {(techTab === 'all' || techTab === 'python') && (
           <PythonProgressSection onOpenPythonLab={onOpenPythonLab} />
         )}

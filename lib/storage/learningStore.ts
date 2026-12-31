@@ -222,6 +222,8 @@ export interface ExportBackupPayload {
     wordWrap?: boolean;
   };
   learning: LearningStoreV1;
+  /** Optional beginner Learn track snapshot (backward-compatible) */
+  learnProgress?: Record<string, unknown>;
 }
 
 export interface ImportValidationResult {
@@ -259,6 +261,15 @@ export function buildExportBackup(
       wordWrap: wordWrap ?? undefined,
     },
     learning,
+    learnProgress: (() => {
+      if (typeof window === 'undefined') return undefined;
+      try {
+        const raw = window.localStorage.getItem('sozo_learn_progress_v1');
+        return raw ? (JSON.parse(raw) as Record<string, unknown>) : undefined;
+      } catch {
+        return undefined;
+      }
+    })(),
   };
 }
 

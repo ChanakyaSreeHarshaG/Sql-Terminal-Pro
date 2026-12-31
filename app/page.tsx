@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { BarChart3, ChevronDown, Code2, Menu, PanelLeftOpen, Timer } from 'lucide-react';
+import { BarChart3, BookOpen, ChevronDown, Code2, Menu, PanelLeftOpen, Timer } from 'lucide-react';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -22,6 +22,8 @@ import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixtures';
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
 import { loadActiveModule, saveActiveModule, savePythonActiveQId, type LabModule } from '@/lib/python/storage';
+import { loadLastPrimaryNav, saveLastPrimaryNav } from '@/lib/learn/storage';
+import type { AppPrimaryNav } from '@/lib/learn/types';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import {
   createEmptyLearningStore,
@@ -32,6 +34,15 @@ import {
   type LearningStoreV1,
 } from '@/lib/storage/learningStore';
 import { computeNextRevision, postponeRevisionEntry } from '@/lib/revision/scheduler';
+
+const LearnShell = dynamic(() => import('@/components/learn/LearnShell'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading learning workspace…
+    </div>
+  ),
+});
 
 const ProgressDashboard = dynamic(() => import('@/components/progress/ProgressDashboard'), {
   ssr: false,
@@ -117,7 +128,15 @@ export default function SqlTerminalFocusPage() {
     state: 'loading',
     label: 'Preparing Pandas runtime…',
   });
-  const [activeNav, setActiveNav] = useState<'practice' | 'interview' | 'progress'>('practice');
+  const [activeNav, setActiveNavState] = useState<AppPrimaryNav>('practice');
+  const [showFreshChoice, setShowFreshChoice] = useState(false);
+  const setActiveNav = useCallback((v: AppPrimaryNav | ((cur: AppPrimaryNav) => AppPrimaryNav)) => {
+    setActiveNavState((cur) => {
+      const next = typeof v === 'function' ? v(cur) : v;
+      saveLastPrimaryNav(next);
+      return next;
+    });
+  }, []);
   const [interviewLocked, setInterviewLocked] = useState(false);
   const progressOpen = activeNav === 'progress';
   const interviewOpen = activeNav === 'interview';
@@ -126,7 +145,7 @@ export default function SqlTerminalFocusPage() {
       const next = typeof v === 'function' ? v(cur === 'progress') : v;
       return next ? 'progress' : 'practice';
     });
-  }, []);
+  }, [setActiveNav]);
   const [blankRetryQId, setBlankRetryQId] = useState<string | null>(null);
   const [visualizeOpen, setVisualizeOpen] = useState(false);
   const [visLaunchConfig, setVisLaunchConfig] = useState<{
@@ -235,6 +254,14 @@ export default function SqlTerminalFocusPage() {
 
         // Restore last active SOZO Data Lab module (existing SQL users always default to 'sql')
         setActiveModule(loadActiveModule());
+        const savedNav = loadLastPrimaryNav();
+        if (savedNav) {
+          setActiveNavState(savedNav);
+        } else {
+          const hasAnySolved = Boolean(savedSolved && JSON.parse(savedSolved).length > 0);
+          const hasLearn = Boolean(localStorage.getItem('sozo_learn_progress_v1'));
+          if (!hasAnySolved && !hasLearn) setShowFreshChoice(true);
+        }
       } catch {
         // Ignore corrupt localStorage entries safely
       }
@@ -1075,9 +1102,9 @@ export default function SqlTerminalFocusPage() {
   const handleSwitchModule = useCallback((next: LabModule) => {
     setActiveModule(next);
     saveActiveModule(next);
-    setActiveNav('practice');
+    setActiveNav((cur) => (cur === 'learn' && next !== 'pandas' ? 'learn' : 'practice'));
     setIsFocusMode(false);
-  }, []);
+  }, [setActiveNav]);
 
   const handlePySolvedChange = useCallback((solved: number, total: number) => {
     setPyProgress({ solved, total });
@@ -1125,7 +1152,7 @@ export default function SqlTerminalFocusPage() {
         }
       }
     },
-    []
+    [setActiveNav]
   );
 
   const handleNextQuestion = () => {
@@ -1273,11 +1300,25 @@ export default function SqlTerminalFocusPage() {
             </button>
           )}
 
-          {/* Primary Navigation: Practice | Interview (SQL) | Progress (SQL) */}
+          {/* Primary Navigation: Learn | Practice | Interview | Progress */}
           <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-0.5">
             <button
               type="button"
-              onClick={() => setActiveNav('practice')}
+              onClick={() => { setShowFreshChoice(false); setActiveNav('learn'); }}
+              aria-current={activeNav === 'learn' ? 'page' : undefined}
+              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
+              style={{
+                color: activeNav === 'learn' ? 'var(--accent)' : 'var(--text-secondary)',
+                backgroundColor: activeNav === 'learn' ? 'var(--accent-soft)' : 'transparent',
+              }}
+              title="Learn Python & SQL from zero"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Learn</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setShowFreshChoice(false); setActiveNav('practice'); }}
               aria-current={activeNav === 'practice' ? 'page' : undefined}
               className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{
@@ -1385,9 +1426,10 @@ export default function SqlTerminalFocusPage() {
               setIsFocusMode(false);
               setActiveNav('practice');
             }}
-            onOpenPractice={() => setActiveNav('practice')}
-            onOpenInterview={() => setActiveNav('interview')}
-            onOpenProgress={() => setActiveNav('progress')}
+            onOpenLearn={() => { setShowFreshChoice(false); setActiveNav('learn'); }}
+            onOpenPractice={() => { setShowFreshChoice(false); setActiveNav('practice'); }}
+            onOpenInterview={() => { setShowFreshChoice(false); setActiveNav('interview'); }}
+            onOpenProgress={() => { setShowFreshChoice(false); setActiveNav('progress'); }}
           />
         </div>
       </header>
@@ -1460,8 +1502,57 @@ export default function SqlTerminalFocusPage() {
         </div>
       )}
 
-      {/* Full-Width Lazy-Loaded Python Lab, Interview Simulator, Progress Dashboard, OR Main SQL IDE */}
-      {activeModule === 'python' && activeNav === 'practice' ? (
+      {/* Compact Optional Fresh-User Choice Strip (never forces experienced users) */}
+      {showFreshChoice && (
+        <div
+          role="region"
+          aria-label="Getting started choice"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-2 text-[12px]"
+          style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+        >
+          <span>New here? Choose how you would like to begin:</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => { setShowFreshChoice(false); handleSwitchModule('python'); setActiveNav('learn'); }}
+              className="rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
+              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+            >
+              Start learning
+            </button>
+            <button
+              type="button"
+              onClick={() => { setShowFreshChoice(false); setActiveNav('practice'); }}
+              className="rounded-[4px] border px-2.5 py-1 text-[11.5px] font-medium cursor-pointer"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
+            >
+              Continue to practice
+            </button>
+            <button
+              type="button"
+              onClick={() => { setShowFreshChoice(false); setActiveNav('interview'); }}
+              className="rounded-[4px] border px-2.5 py-1 text-[11.5px] font-medium cursor-pointer"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
+            >
+              Take an assessment
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Full-Width Lazy-Loaded Learn, Python Lab, Interview Simulator, Progress Dashboard, OR Main SQL IDE */}
+      {activeNav === 'learn' ? (
+        <LearnShell
+          initialTech={activeModule === 'sql' ? 'sql' : 'python'}
+          theme={theme}
+          fontSize={fontSize}
+          wordWrap={wordWrap}
+          onOpenPractice={(mod) => {
+            handleSwitchModule(mod);
+            setActiveNav('practice');
+          }}
+        />
+      ) : activeModule === 'python' && activeNav === 'practice' ? (
         <PythonWorkspace
           fontSize={fontSize}
           isFocusMode={isFocusMode}
@@ -1529,6 +1620,10 @@ export default function SqlTerminalFocusPage() {
           onBack={() => setProgressOpen(false)}
           onOpenPythonLab={() => handleSwitchModule('python')}
           onOpenPandasLab={() => handleSwitchModule('pandas')}
+          onOpenLearn={(tech) => {
+            handleSwitchModule(tech);
+            setActiveNav('learn');
+          }}
           onOpenQuestion={handleOpenQuestionFromProgress}
           onPostponeRevision={(qid, days) => {
             persistLearning((prev) => {

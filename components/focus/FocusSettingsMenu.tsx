@@ -23,6 +23,7 @@ interface FocusSettingsMenuProps {
   onFontSizeChange: (size: number) => void;
   onToggleFocus: () => void;
   onResetLayout: () => void;
+  onOpenLearn?: () => void;
   onOpenPractice?: () => void;
   onOpenInterview?: () => void;
   onOpenProgress?: () => void;
@@ -39,6 +40,7 @@ export default function FocusSettingsMenu({
   onFontSizeChange,
   onToggleFocus,
   onResetLayout,
+  onOpenLearn,
   onOpenPractice,
   onOpenInterview,
   onOpenProgress,
@@ -193,6 +195,22 @@ export default function FocusSettingsMenu({
             <Keyboard className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
             <span>Keyboard shortcuts</span>
           </button>
+
+          {onOpenLearn && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                onOpenLearn();
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left cursor-pointer"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+              <span>Learn from zero</span>
+            </button>
+          )}
 
           {onOpenPractice && (
             <button
