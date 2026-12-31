@@ -4,11 +4,15 @@
 :root,
 [data-theme="dark"] {
   --bg-app: #121417;
+  --bg-editor: #101215;
+  --bg-gutter: #13161a;
   --bg-sidebar: #16181c;
   --bg-header: #191c20;
   --bg-elevated: #22262c;
+  --bg-row-hover: rgba(255, 255, 255, 0.03);
   --border: #2d3138;
-  --border-subtle: #24282f;
+  --border-subtle: #22262d;
+  --indent-guide: rgba(171, 178, 189, 0.12);
   --text-primary: #edf0f3;
   --text-secondary: #abb2bd;
   --text-muted: #7c8594;
@@ -18,6 +22,7 @@
   --accent-soft: rgba(137, 223, 198, 0.12);
   --accent-border: rgba(137, 223, 198, 0.35);
   --sql-keyword: #b7b5ec;
+  --sql-function: #7ec8e3;
   --sql-number: #e7c696;
   --sql-string: #9fd9b5;
   --sql-comment: #76808e;
@@ -26,10 +31,11 @@
   --error-border: rgba(255, 173, 169, 0.35);
   --warn: #e7c696;
   --warn-soft: rgba(231, 198, 150, 0.1);
+  --warn-border: rgba(231, 198, 150, 0.3);
   --diff-easy: #89dfc6;
   --diff-medium: #e7c696;
   --diff-hard: #ffada9;
-  --active-line: rgba(255, 255, 255, 0.04);
+  --active-line: rgba(255, 255, 255, 0.045);
   --scrollbar-thumb: rgba(171, 178, 189, 0.22);
   --scrollbar-thumb-hover: rgba(171, 178, 189, 0.38);
   color-scheme: dark;
@@ -38,11 +44,15 @@
 /* Warm Porcelain Light */
 [data-theme="light"] {
   --bg-app: #ffffff;
+  --bg-editor: #fcfdfd;
+  --bg-gutter: #f5f7f6;
   --bg-sidebar: #f7f8f7;
-  --bg-header: #f1f3f2;
-  --bg-elevated: #e7ebea;
-  --border: #d8dedc;
-  --border-subtle: #e5eae8;
+  --bg-header: #eff2f1;
+  --bg-elevated: #e5e9e8;
+  --bg-row-hover: rgba(25, 34, 37, 0.03);
+  --border: #d4dbda;
+  --border-subtle: #e4e9e7;
+  --indent-guide: rgba(81, 94, 101, 0.15);
   --text-primary: #192225;
   --text-secondary: #4a575e;
   --text-muted: #56636a;
@@ -52,16 +62,18 @@
   --accent-soft: rgba(8, 104, 83, 0.08);
   --accent-border: rgba(8, 104, 83, 0.28);
   --sql-keyword: #614db0;
-  --sql-number: #9a5b00;
-  --sql-string: #1e6b47;
-  --sql-comment: #6d7a80;
+  --sql-function: #0e6094;
+  --sql-number: #8f5400;
+  --sql-string: #1a6642;
+  --sql-comment: #66737a;
   --error: #ae2544;
   --error-soft: rgba(174, 37, 68, 0.07);
   --error-border: rgba(174, 37, 68, 0.28);
-  --warn: #8a5600;
+  --warn: #804f00;
   --warn-soft: rgba(154, 91, 0, 0.08);
+  --warn-border: rgba(138, 86, 0, 0.26);
   --diff-easy: #086853;
-  --diff-medium: #8a5600;
+  --diff-medium: #804f00;
   --diff-hard: #ae2544;
   --active-line: rgba(25, 34, 37, 0.04);
   --scrollbar-thumb: rgba(81, 94, 101, 0.25);
@@ -87,7 +99,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow: hidden;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 /* Focus rings */
@@ -115,7 +127,7 @@ body {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* Subtle fast IDE transitions */
+/* Restrained IDE transitions */
 @keyframes focusFadeIn {
   from {
     opacity: 0;
@@ -127,8 +139,35 @@ body {
   }
 }
 
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 .focus-fade {
-  animation: focusFadeIn 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: focusFadeIn 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.drawer-slide {
+  animation: drawerSlideIn 190ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Editor row hover subtle polish */
+.sql-table-row:hover {
+  background-color: var(--bg-row-hover);
+}
+
+/* Interactive button hover subtle lift via opacity/surface */
+.ide-icon-btn {
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.ide-icon-btn:hover:not(:disabled) {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

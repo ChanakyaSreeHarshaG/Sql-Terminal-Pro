@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Sparkles,
   Trash2,
+  WrapText,
 } from 'lucide-react';
 import type { DatabaseDefinition } from '@/data/sqlPracticeData';
 import { buildAutocompleteItems, findMatchingParen, formatSql } from '@/lib/sqlUtils';
@@ -19,10 +20,12 @@ interface FocusSqlEditorProps {
   sql: string;
   activeDb: DatabaseDefinition;
   fontSize: number;
+  wordWrap: boolean;
   isRunning: boolean;
   isFocusMode: boolean;
   engineReady: boolean;
   onChange: (sql: string) => void;
+  onToggleWordWrap: () => void;
   onRun: () => void;
   onCheck: () => void;
   onReset: () => void;
@@ -34,10 +37,12 @@ export default function FocusSqlEditor({
   sql,
   activeDb,
   fontSize,
+  wordWrap,
   isRunning,
   isFocusMode,
   engineReady,
   onChange,
+  onToggleWordWrap,
   onRun,
   onCheck,
   onReset,
@@ -48,11 +53,14 @@ export default function FocusSqlEditor({
   const preRef = useRef<HTMLPreElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const mirrorRef = useRef<HTMLDivElement>(null);
+  const savedSelectionRef = useRef<{ start: number; end: number }>({ start: 0, end: 0 });
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [cursorOffset, setCursorOffset] = useState(0);
   const [activeLine, setActiveLine] = useState(1);
   const [editorScrollTop, setEditorScrollTop] = useState(0);
+  const [lineHeights, setLineHeights] = useState<number[]>([]);
 
   // Schema-aware autocomplete state
   const [acOpen, setAcOpen] = useState(false);
@@ -67,6 +75,43 @@ export default function FocusSqlEditor({
       .filter((item) => item.label.toLowerCase().startsWith(low) && item.label.toLowerCase() !== low)
       .slice(0, 7);
   }, [acCandidates, acOpen, acPrefix]);
+
+  const lines = useMemo(() => sql.split('\n'), [sql]);
+  const lineHeightPx = Math.round(fontSize * 1.62);
+
+  // Measure per-line visual heights when wordWrap is enabled so line numbers & active line stay 100% synced
+  const measureLineHeights = useCallback(() => {
+    if (!wordWrap || !mirrorRef.current) {
+      setLineHeights([]);
+      return;
+    }
+    const children = mirrorRef.current.children;
+    const heights: number[] = [];
+    for (let i = 0; i < children.length; i += 1) {
+      const h = (children[i] as HTMLElement).getBoundingClientRect().height;
+      heights.push(Math.max(lineHeightPx, Math.round(h)));
+    }
+    setLineHeights(heights);
+  }, [wordWrap, lineHeightPx]);
+
+  useEffect(() => {
+    measureLineHeights();
+    if (!wordWrap || !taRef.current || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => measureLineHeights());
+    ro.observe(taRef.current);
+    return () => ro.disconnect();
+  }, [wordWrap, lines, fontSize, measureLineHeights]);
+
+  // Preserve cursor position across layout toggles (focus mode, word wrap, tab switches)
+  useEffect(() => {
+    const ta = taRef.current;
+    if (!ta) return;
+    if (document.activeElement === ta) {
+      const { start, end } = savedSelectionRef.current;
+      const max = ta.value.length;
+      ta.setSelectionRange(Math.min(start, max), Math.min(end, max));
+    }
+  }, [isFocusMode, wordWrap]);
 
   // Close overflow menu on outside click / Escape
   useEffect(() => {
@@ -88,11 +133,13 @@ export default function FocusSqlEditor({
   const syncCursor = useCallback(
     (el: HTMLTextAreaElement) => {
       const pos = el.selectionStart ?? 0;
+      const end = el.selectionEnd ?? pos;
+      savedSelectionRef.current = { start: pos, end };
       setCursorOffset(pos);
       const before = el.value.slice(0, pos);
-      const lines = before.split('\n');
-      const line = lines.length;
-      const col = (lines[lines.length - 1]?.length ?? 0) + 1;
+      const parts = before.split('\n');
+      const line = parts.length;
+      const col = (parts[parts.length - 1]?.length ?? 0) + 1;
       setActiveLine(line);
       onCursorChange({ line, col });
     },
@@ -257,25 +304,49 @@ export default function FocusSqlEditor({
     taRef.current?.focus();
   };
 
-  const lineCount = Math.max(1, sql.split('\n').length);
-  const lineHeightPx = Math.round(fontSize * 1.62);
   const matchedPair = useMemo(() => findMatchingParen(sql, cursorOffset), [sql, cursorOffset]);
+
+  // Calculate active line top & height accounting for optional word wrapping
+  const activeLineTop = useMemo(() => {
+    if (!wordWrap || lineHeights.length === 0) return 16 + (activeLine - 1) * lineHeightPx;
+    let y = 16;
+    for (let i = 0; i < activeLine - 1; i += 1) {
+      y += lineHeights[i] ?? lineHeightPx;
+    }
+    return y;
+  }, [wordWrap, lineHeights, activeLine, lineHeightPx]);
+
+  const activeLineHeight =
+    wordWrap && lineHeights[activeLine - 1] ? lineHeights[activeLine - 1] : lineHeightPx;
+
+  // Compute subtle vertical indentation guide positions per line (every 2 leading spaces)
+  const indentGuides = useMemo(() => {
+    if (wordWrap) return [];
+    const maxLevels = lines.reduce((acc, ln) => {
+      const lead = ln.match(/^\s*/)?.[0].length ?? 0;
+      return Math.max(acc, Math.floor(lead / 2));
+    }, 0);
+    const levels = Math.min(maxLevels, 8);
+    return Array.from({ length: levels }, (_, i) => i + 1);
+  }, [lines, wordWrap]);
+
+  const wrapClass = wordWrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre';
 
   return (
     <section
       aria-label="SQL Editor"
       className="flex h-full min-h-0 flex-col"
-      style={{ backgroundColor: 'var(--bg-app)' }}
+      style={{ backgroundColor: 'var(--bg-editor)' }}
     >
       {/* Compact IDE Editor Toolbar */}
       <div
-        className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-b px-3 sm:px-4"
+        className="flex h-[44px] md:h-[42px] shrink-0 items-center justify-between gap-2 border-b px-3 sm:px-4"
         style={{
           backgroundColor: 'var(--bg-header)',
           borderColor: 'var(--border)',
         }}
       >
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2">
           <span
             className="truncate font-mono text-[13px] font-medium"
             style={{ color: 'var(--text-primary)' }}
@@ -285,8 +356,8 @@ export default function FocusSqlEditor({
           {matchedPair && (
             <span
               className="hidden font-mono text-[11px] sm:inline"
-              style={{ color: 'var(--text-muted)' }}
-              title="Matching parenthesis detected"
+              style={{ color: 'var(--accent)' }}
+              title="Matching parenthesis highlighted"
             >
               ( )
             </span>
@@ -295,11 +366,24 @@ export default function FocusSqlEditor({
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <span
-            className="hidden font-mono text-[11px] lg:inline mr-1"
+            className="hidden font-mono text-[11px] xl:inline mr-1"
             style={{ color: 'var(--text-muted)' }}
           >
             Ctrl + Enter
           </span>
+
+          {/* Format SQL quick trigger (desktop/tablet toolbar) */}
+          <button
+            type="button"
+            onClick={handleFormat}
+            disabled={!sql.trim()}
+            aria-label="Format SQL"
+            title="Format SQL"
+            className="ide-icon-btn hidden sm:grid h-[30px] w-[30px] place-items-center rounded-[5px] disabled:opacity-35 cursor-pointer"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
 
           <button
             type="button"
@@ -307,7 +391,7 @@ export default function FocusSqlEditor({
             disabled={isRunning || !engineReady}
             aria-label="Check"
             title="Check answer (Ctrl+Shift+Enter)"
-            className="inline-flex h-[30px] items-center gap-1.5 rounded-[5px] border px-2.5 text-[13px] font-medium transition-colors duration-100 disabled:opacity-45 cursor-pointer"
+            className="inline-flex h-[34px] md:h-[30px] items-center gap-1.5 rounded-[5px] border px-2.5 text-[13px] font-medium transition-colors duration-100 disabled:opacity-45 cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               borderColor: 'var(--border)',
@@ -324,7 +408,7 @@ export default function FocusSqlEditor({
             onClick={onRun}
             disabled={isRunning || !engineReady}
             title="Run query (Ctrl+Enter)"
-            className="inline-flex h-[30px] items-center gap-1.5 rounded-[5px] px-3 text-[13px] font-semibold transition-colors duration-100 disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-[34px] md:h-[30px] items-center gap-1.5 rounded-[5px] px-3 text-[13px] font-semibold transition-colors duration-100 disabled:opacity-50 cursor-pointer"
             style={{
               backgroundColor: 'var(--accent)',
               color: 'var(--on-accent)',
@@ -340,7 +424,7 @@ export default function FocusSqlEditor({
             aria-label={isFocusMode ? 'Exit focus mode' : 'Enter focus mode'}
             aria-pressed={isFocusMode}
             title={isFocusMode ? 'Exit focus mode (Esc)' : 'Focus mode'}
-            className="hidden md:grid h-[30px] w-[30px] place-items-center rounded-[5px] transition-colors duration-100 hover:opacity-100 opacity-80 cursor-pointer"
+            className="ide-icon-btn hidden md:grid h-[30px] w-[30px] place-items-center rounded-[5px] cursor-pointer"
             style={{
               color: isFocusMode ? 'var(--accent)' : 'var(--text-secondary)',
               backgroundColor: isFocusMode ? 'var(--accent-soft)' : 'transparent',
@@ -360,7 +444,7 @@ export default function FocusSqlEditor({
               onClick={() => setMenuOpen((o) => !o)}
               aria-label="More editor actions"
               aria-expanded={menuOpen}
-              className="grid h-[30px] w-[30px] place-items-center rounded-[5px] transition-colors duration-100 cursor-pointer"
+              className="ide-icon-btn grid h-[34px] w-[34px] md:h-[30px] md:w-[30px] place-items-center rounded-[5px] cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
               <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -369,22 +453,41 @@ export default function FocusSqlEditor({
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 top-[34px] z-40 w-[180px] rounded-[6px] border py-1 text-[13px]"
+                className="absolute right-0 top-[38px] md:top-[34px] z-40 w-[196px] rounded-[6px] border py-1 text-[13px]"
                 style={{
                   backgroundColor: 'var(--bg-header)',
                   borderColor: 'var(--border)',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.32)',
                 }}
               >
                 <button
                   type="button"
                   role="menuitem"
                   onClick={handleFormat}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors hover:opacity-100 cursor-pointer"
+                  className="ide-icon-btn flex w-full items-center gap-2 px-3 py-1.5 text-left cursor-pointer"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
                   <span>Format SQL</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={wordWrap}
+                  onClick={() => {
+                    onToggleWordWrap();
+                    setMenuOpen(false);
+                  }}
+                  className="ide-icon-btn flex w-full items-center justify-between px-3 py-1.5 text-left cursor-pointer"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  <span className="flex items-center gap-2">
+                    <WrapText className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
+                    <span>Word wrap</span>
+                  </span>
+                  <span className="font-mono text-[11px]" style={{ color: wordWrap ? 'var(--accent)' : 'var(--text-muted)' }}>
+                    {wordWrap ? 'On' : 'Off'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -393,7 +496,7 @@ export default function FocusSqlEditor({
                     onReset();
                     setMenuOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors cursor-pointer"
+                  className="ide-icon-btn flex w-full items-center gap-2 px-3 py-1.5 text-left cursor-pointer"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <RotateCcw className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
@@ -407,7 +510,7 @@ export default function FocusSqlEditor({
                     setMenuOpen(false);
                     taRef.current?.focus();
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors cursor-pointer"
+                  className="ide-icon-btn flex w-full items-center gap-2 px-3 py-1.5 text-left cursor-pointer"
                   style={{ color: 'var(--error)' }}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -425,20 +528,24 @@ export default function FocusSqlEditor({
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-[46px] shrink-0 select-none overflow-hidden py-4 pr-3 text-right"
+          className="w-[44px] shrink-0 select-none overflow-hidden border-r py-4 pr-2.5 text-right"
           style={{
+            backgroundColor: 'var(--bg-gutter)',
+            borderColor: 'var(--border-subtle)',
             fontSize: `${Math.max(12, fontSize - 2)}px`,
             lineHeight: `${lineHeightPx}px`,
             color: 'var(--text-muted)',
           }}
         >
-          {Array.from({ length: lineCount }, (_, i) => {
+          {lines.map((_, i) => {
             const num = i + 1;
             const isCurr = num === activeLine;
+            const h = wordWrap && lineHeights[i] ? lineHeights[i] : lineHeightPx;
             return (
               <div
                 key={num}
                 style={{
+                  height: `${h}px`,
                   color: isCurr ? 'var(--text-primary)' : 'var(--text-muted)',
                 }}
               >
@@ -454,12 +561,46 @@ export default function FocusSqlEditor({
           <div
             aria-hidden="true"
             style={{
-              top: `${16 + (activeLine - 1) * lineHeightPx - editorScrollTop}px`,
-              height: `${lineHeightPx}px`,
+              top: `${activeLineTop - editorScrollTop}px`,
+              height: `${activeLineHeight}px`,
               backgroundColor: 'var(--active-line)',
             }}
             className="pointer-events-none absolute inset-x-0"
           />
+
+          {/* Subtle vertical indentation guides (2-space increments, zero gradients!) */}
+          {!wordWrap && indentGuides.length > 0 && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              {indentGuides.map((lvl) => (
+                <div
+                  key={lvl}
+                  style={{
+                    left: `calc(0.5rem + ${lvl * 2}ch)`,
+                    borderLeft: '1px solid var(--indent-guide)',
+                  }}
+                  className="absolute inset-y-0"
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Hidden per-line height mirror (only active when wordWrap is enabled) */}
+          {wordWrap && (
+            <div
+              ref={mirrorRef}
+              aria-hidden="true"
+              style={{
+                fontSize: `${fontSize}px`,
+                lineHeight: `${lineHeightPx}px`,
+                tabSize: 2,
+              }}
+              className="pointer-events-none invisible absolute inset-x-0 top-0 m-0 py-4 pr-5 pl-2 font-mono whitespace-pre-wrap break-words"
+            >
+              {lines.map((ln, idx) => (
+                <div key={idx}>{ln || '\u200b'}</div>
+              ))}
+            </div>
+          )}
 
           {/* Syntax-highlighted read-only mirror layer */}
           <pre
@@ -470,9 +611,9 @@ export default function FocusSqlEditor({
               lineHeight: `${lineHeightPx}px`,
               tabSize: 2,
             }}
-            className="pointer-events-none absolute inset-0 m-0 overflow-hidden py-4 pr-6 pl-2 font-mono whitespace-pre"
+            className={`pointer-events-none absolute inset-0 m-0 overflow-hidden py-4 pr-5 pl-2 font-mono ${wrapClass}`}
           >
-            <HighlightedSqlTokens code={sql || ''} />
+            <HighlightedSqlTokens code={sql || ''} matchedParens={matchedPair} />
             <br />
           </pre>
 
@@ -491,7 +632,7 @@ export default function FocusSqlEditor({
             autoCapitalize="off"
             autoComplete="off"
             autoCorrect="off"
-            placeholder="-- Write your SQL query here (Ctrl+Enter to run)"
+            placeholder="-- Write SQL (Ctrl+Enter to run)"
             style={{
               fontSize: `${fontSize}px`,
               lineHeight: `${lineHeightPx}px`,
@@ -499,7 +640,7 @@ export default function FocusSqlEditor({
               color: 'transparent',
               caretColor: 'var(--text-primary)',
             }}
-            className="absolute inset-0 m-0 h-full w-full resize-none overflow-auto bg-transparent py-4 pr-6 pl-2 font-mono whitespace-pre focus:outline-none selection:bg-[rgba(137,223,198,0.28)] placeholder:text-[#7c8594]/60"
+            className={`absolute inset-0 m-0 h-full w-full resize-none overflow-auto bg-transparent py-4 pr-5 pl-2 font-mono ${wrapClass} focus:outline-none selection:bg-[rgba(137,223,198,0.28)] placeholder:text-[#7c8594]/70 placeholder:whitespace-normal`}
           />
 
           {/* Subtle schema-aware autocomplete popover */}

@@ -24,6 +24,7 @@ export type SqlTokenType = 'keyword' | 'function' | 'string' | 'number' | 'comme
 export interface SqlToken {
   type: SqlTokenType;
   text: string;
+  start: number;
 }
 
 /**
@@ -42,7 +43,7 @@ export function tokenizeSql(code: string): SqlToken[] {
     if (ch === '-' && next === '-') {
       let j = i + 2;
       while (j < n && code[j] !== '\n') j++;
-      tokens.push({ type: 'comment', text: code.slice(i, j) });
+      tokens.push({ type: 'comment', text: code.slice(i, j), start: i });
       i = j;
       continue;
     }
@@ -52,7 +53,7 @@ export function tokenizeSql(code: string): SqlToken[] {
       let j = i + 2;
       while (j < n && !(code[j] === '*' && code[j + 1] === '/')) j++;
       j = Math.min(n, j + 2);
-      tokens.push({ type: 'comment', text: code.slice(i, j) });
+      tokens.push({ type: 'comment', text: code.slice(i, j), start: i });
       i = j;
       continue;
     }
@@ -71,7 +72,7 @@ export function tokenizeSql(code: string): SqlToken[] {
         }
         j += 1;
       }
-      tokens.push({ type: 'string', text: code.slice(i, j) });
+      tokens.push({ type: 'string', text: code.slice(i, j), start: i });
       i = j;
       continue;
     }
@@ -80,7 +81,7 @@ export function tokenizeSql(code: string): SqlToken[] {
     if (/\d/.test(ch) && (i === 0 || !/[a-zA-Z0-9_]/.test(code[i - 1]))) {
       let j = i;
       while (j < n && /[\d.]/.test(code[j])) j++;
-      tokens.push({ type: 'number', text: code.slice(i, j) });
+      tokens.push({ type: 'number', text: code.slice(i, j), start: i });
       i = j;
       continue;
     }
@@ -95,11 +96,11 @@ export function tokenizeSql(code: string): SqlToken[] {
       let k = j;
       while (k < n && code[k] === ' ') k++;
       if (SQL_FUNCTIONS.has(upper) && code[k] === '(') {
-        tokens.push({ type: 'function', text: word });
+        tokens.push({ type: 'function', text: word, start: i });
       } else if (SQL_KEYWORDS.has(upper)) {
-        tokens.push({ type: 'keyword', text: word });
+        tokens.push({ type: 'keyword', text: word, start: i });
       } else {
-        tokens.push({ type: 'plain', text: word });
+        tokens.push({ type: 'plain', text: word, start: i });
       }
       i = j;
       continue;
@@ -107,19 +108,26 @@ export function tokenizeSql(code: string): SqlToken[] {
 
     // Operators / punctuation
     if (/[(),.;=<>!+\-*/%]/.test(ch)) {
-      tokens.push({ type: 'operator', text: ch });
+      tokens.push({ type: 'operator', text: ch, start: i });
       i += 1;
       continue;
     }
 
-    // Whitespace / other
+    // Whitespace / other (preserve exact character positions)
     let j = i + 1;
     while (j < n && !/[a-zA-Z0-9_'/\-(),.;=<>!+*% ]/.test(code[j]) && code[j] !== '\n') j++;
-    tokens.push({ type: 'plain', text: code.slice(i, j) });
+    tokens.push({ type: 'plain', text: code.slice(i, j), start: i });
     i = j;
   }
 
   return tokens;
+}
+
+/**
+ * Lightweight helper to detect virtual alias columns exposed in schema metadata.
+ */
+export function isVirtualAliasColumn(col: { type: string }): boolean {
+  return /\(\s*alias\s*\)/i.test(col.type);
 }
 
 /**
@@ -230,19 +238,90 @@ export function buildProgressiveHints(question: SqlQuestion): [
   return [hint1, hint2, hint3];
 }
 
+export interface RowDiffEntry {
+  status: 'match' | 'missing' | 'extra' | 'order';
+  values: (string | number | null)[];
+  rowIndex: number;
+}
+
 export interface VerificationDiff {
   state: 'idle' | 'correct' | 'mismatch' | 'error';
   message?: string;
   missingRows?: number;
   extraRows?: number;
+  duplicateRows?: number;
+  emptyResult?: boolean;
+  missingColumns?: string[];
+  extraColumns?: string[];
   columnMismatch?: { expected: string[]; actual: string[] };
   orderingIssue?: boolean;
   valueMismatch?: boolean;
+  rowDiff?: RowDiffEntry[];
+}
+
+function normalizeCellValue(v: string | number | null | undefined): string {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number') return Number(v.toFixed(3)).toString();
+  return String(v).trim().toLowerCase();
+}
+
+function rowKey(row: (string | number | null)[]): string {
+  return row.map(normalizeCellValue).join(' | ');
+}
+
+function buildRowDiff(
+  userRows: (string | number | null)[][],
+  expectedRows: (string | number | null)[][],
+  orderingOnly: boolean
+): RowDiffEntry[] {
+  const entries: RowDiffEntry[] = [];
+  if (orderingOnly) {
+    userRows.forEach((row, idx) => {
+      const samePos = expectedRows[idx] && rowKey(row) === rowKey(expectedRows[idx]);
+      entries.push({
+        status: samePos ? 'match' : 'order',
+        values: row,
+        rowIndex: idx + 1,
+      });
+    });
+    return entries;
+  }
+
+  const remainingExpected = new Map<string, { count: number; rows: (string | number | null)[][] }>();
+  for (const r of expectedRows) {
+    const k = rowKey(r);
+    const cur = remainingExpected.get(k) ?? { count: 0, rows: [] };
+    cur.count += 1;
+    cur.rows.push(r);
+    remainingExpected.set(k, cur);
+  }
+
+  userRows.forEach((r, idx) => {
+    const k = rowKey(r);
+    const entry = remainingExpected.get(k);
+    if (entry && entry.count > 0) {
+      entry.count -= 1;
+      entry.rows.shift();
+      entries.push({ status: 'match', values: r, rowIndex: idx + 1 });
+    } else {
+      entries.push({ status: 'extra', values: r, rowIndex: idx + 1 });
+    }
+  });
+
+  // Append missing expected rows so learners see exactly what was omitted
+  let missingIdx = 1;
+  for (const [, entry] of remainingExpected) {
+    for (const r of entry.rows) {
+      entries.push({ status: 'missing', values: r, rowIndex: missingIdx++ });
+    }
+  }
+
+  return entries;
 }
 
 /**
  * Deterministic result comparator preserving existing SQL Terminal Pro validation semantics
- * while surfacing structured diff details for incorrect answers.
+ * while surfacing rich, concise diff feedback across columns, duplicates, ordering, and empty sets.
  */
 export function compareQueryResults(
   userCols: string[],
@@ -251,50 +330,65 @@ export function compareQueryResults(
   expectedRows: (string | number | null)[][],
   solutionSql: string
 ): VerificationDiff {
-  const normalizeCell = (v: string | number | null | undefined) => {
-    if (v === null || v === undefined) return '';
-    if (typeof v === 'number') return Number(v.toFixed(3)).toString();
-    return String(v).trim().toLowerCase();
-  };
-
-  const stringifyRow = (row: (string | number | null)[]) =>
-    row.map(normalizeCell).join(' | ');
-
   // 0 expected rows check
   if (expectedRows.length === 0) {
     if (userRows.length === 0) {
-      return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
+      return { state: 'correct', message: 'Correct answer · All expected rows matched (0 rows).' };
     }
     return {
       state: 'mismatch',
       extraRows: userRows.length,
-      message: `Expected 0 rows, but returned ${userRows.length} additional row(s).`,
+      rowDiff: userRows.map((r, i) => ({ status: 'extra', values: r, rowIndex: i + 1 })),
+      message: `Expected 0 rows, but returned ${userRows.length} extra row${userRows.length === 1 ? '' : 's'}.`,
     };
   }
 
-  // Column count check
-  if (userCols.length !== expectedCols.length) {
+  // Empty user result when rows are expected
+  if (userRows.length === 0 && expectedRows.length > 0) {
     return {
       state: 'mismatch',
-      columnMismatch: { expected: expectedCols, actual: userCols },
-      message: `Column count mismatch: expected ${expectedCols.length} (${expectedCols.join(', ')}), got ${userCols.length}.`,
+      emptyResult: true,
+      missingRows: expectedRows.length,
+      rowDiff: expectedRows.map((r, i) => ({ status: 'missing', values: r, rowIndex: i + 1 })),
+      message: `Query returned 0 rows (expected ${expectedRows.length}). Check your WHERE, JOIN, or HAVING filters.`,
     };
   }
 
-  const uStr = userRows.map(stringifyRow);
-  const eStr = expectedRows.map(stringifyRow);
+  // Column analysis (case-insensitive)
+  const expLow = expectedCols.map((c) => c.trim().toLowerCase());
+  const usrLow = userCols.map((c) => c.trim().toLowerCase());
+  const missingColumns = expectedCols.filter((_, i) => !usrLow.includes(expLow[i]));
+  const extraColumns = userCols.filter((_, i) => !expLow.includes(usrLow[i]));
+  const colNamesMatch =
+    userCols.length === expectedCols.length &&
+    userCols.every((c, i) => c.trim().toLowerCase() === expLow[i]);
 
-  // Exact row-for-row match
+  // Column count mismatch
+  if (userCols.length !== expectedCols.length) {
+    const parts: string[] = [];
+    if (missingColumns.length > 0) parts.push(`missing: ${missingColumns.join(', ')}`);
+    if (extraColumns.length > 0) parts.push(`extra: ${extraColumns.join(', ')}`);
+    return {
+      state: 'mismatch',
+      missingColumns: missingColumns.length ? missingColumns : undefined,
+      extraColumns: extraColumns.length ? extraColumns : undefined,
+      columnMismatch: { expected: expectedCols, actual: userCols },
+      message:
+        parts.length > 0
+          ? `Column count mismatch (${parts.join(' · ')}).`
+          : `Expected ${expectedCols.length} column${expectedCols.length === 1 ? '' : 's'}, got ${userCols.length}.`,
+    };
+  }
+
+  const uStr = userRows.map(rowKey);
+  const eStr = expectedRows.map(rowKey);
+
+  // Exact row-for-row match (preserve alternative column aliases when values match)
   if (JSON.stringify(uStr) === JSON.stringify(eStr)) {
     return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
   }
 
-  // Check column names difference (case-insensitive)
-  const colNamesMatch = userCols.every(
-    (c, i) => c.trim().toLowerCase() === (expectedCols[i] ?? '').trim().toLowerCase()
-  );
-
-  // Multiset frequency comparison for missing/extra rows
+  // Multiset frequency comparison for missing/extra/duplicate rows
   const countMap = (arr: string[]) => {
     const m = new Map<string, number>();
     for (const k of arr) m.set(k, (m.get(k) ?? 0) + 1);
@@ -305,19 +399,24 @@ export function compareQueryResults(
 
   let missingRows = 0;
   let extraRows = 0;
+  let duplicateRows = 0;
   for (const [k, cnt] of eCounts) {
     const diff = cnt - (uCounts.get(k) ?? 0);
     if (diff > 0) missingRows += diff;
   }
   for (const [k, cnt] of uCounts) {
-    const diff = cnt - (eCounts.get(k) ?? 0);
-    if (diff > 0) extraRows += diff;
+    const expectedCnt = eCounts.get(k) ?? 0;
+    const diff = cnt - expectedCnt;
+    if (diff > 0) {
+      extraRows += diff;
+      if (expectedCnt > 0) duplicateRows += diff;
+    }
   }
 
   const sortedMatch = missingRows === 0 && extraRows === 0;
   const requiresOrder = /\bORDER\s+BY\b/i.test(solutionSql);
 
-  // Preserve original validation behavior: if sorted rows match and ORDER BY isn't violated, treat as match
+  // Preserve legitimate alternative SQL solutions when order isn't required
   if (sortedMatch && !requiresOrder) {
     return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
   }
@@ -327,26 +426,41 @@ export function compareQueryResults(
       state: 'mismatch',
       orderingIssue: true,
       columnMismatch: !colNamesMatch ? { expected: expectedCols, actual: userCols } : undefined,
-      message: 'All rows match, but row ordering differs from the required ORDER BY order.',
+      rowDiff: buildRowDiff(userRows, expectedRows, true),
+      message: 'All rows match, but row order differs from the required ORDER BY clause.',
     };
   }
 
-  const valueMismatch = userRows.length === expectedRows.length && missingRows > 0;
   const parts: string[] = [];
-  if (missingRows > 0) parts.push(`${missingRows} missing row${missingRows === 1 ? '' : 's'}`);
-  if (extraRows > 0) parts.push(`${extraRows} extra row${extraRows === 1 ? '' : 's'}`);
+  if (missingRows > 0) parts.push(`${missingRows} missing`);
+  if (duplicateRows > 0) {
+    parts.push(`${duplicateRows} duplicate row${duplicateRows === 1 ? '' : 's'}`);
+    const nonDupExtra = extraRows - duplicateRows;
+    if (nonDupExtra > 0) parts.push(`${nonDupExtra} extra`);
+  } else if (extraRows > 0) {
+    parts.push(`${extraRows} extra`);
+  }
   if (!colNamesMatch) parts.push('column names differ');
+
+  const valueMismatch = userRows.length === expectedRows.length && missingRows > 0 && duplicateRows === 0;
+  const summaryPrefix =
+    duplicateRows > 0 && missingRows === 0
+      ? 'Duplicate rows detected'
+      : valueMismatch
+        ? 'Values differ from expected output'
+        : 'Output mismatch';
 
   return {
     state: 'mismatch',
     missingRows,
     extraRows,
+    duplicateRows: duplicateRows > 0 ? duplicateRows : undefined,
     valueMismatch,
+    missingColumns: missingColumns.length ? missingColumns : undefined,
+    extraColumns: extraColumns.length ? extraColumns : undefined,
     columnMismatch: !colNamesMatch ? { expected: expectedCols, actual: userCols } : undefined,
-    message:
-      valueMismatch
-        ? `Result values differ from expected output (${parts.join(', ')}).`
-        : `Output mismatch: ${parts.join(', ')}.`,
+    rowDiff: buildRowDiff(userRows, expectedRows, false),
+    message: `${summaryPrefix} (${parts.join(' · ')}).`,
   };
 }
 
@@ -400,6 +514,7 @@ export function buildAutocompleteItems(db: DatabaseDefinition): { label: string;
  */
 export function findMatchingParen(code: string, cursorPos: number): [number, number] | null {
   const checkAt = (idx: number) => {
+    if (idx < 0 || idx >= code.length) return null;
     const ch = code[idx];
     if (ch === '(') {
       let depth = 0;

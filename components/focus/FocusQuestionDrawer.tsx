@@ -81,17 +81,13 @@ export default function FocusQuestionDrawer({
     };
   }, [open, onClose, triggerRef]);
 
-  // Expand the active question's pattern group automatically when opening
-  useEffect(() => {
-    if (!open || practiceMode !== 'patterns' || !activeQuestionId) return;
+  // Derive active question's pattern group so it expands automatically without an effect
+  const activePatternId = useMemo(() => {
+    if (practiceMode !== 'patterns' || !activeQuestionId) return null;
     const q = PATTERN_QUESTIONS.find((item) => item.id === activeQuestionId);
-    if (q) {
-      const pat = SQL_PATTERNS.find((p) => q.category.startsWith(`Pattern ${p.number}:`));
-      if (pat) {
-        setExpandedGroups((prev) => ({ ...prev, [pat.id]: true }));
-      }
-    }
-  }, [open, practiceMode, activeQuestionId]);
+    if (!q) return null;
+    return SQL_PATTERNS.find((p) => q.category.startsWith(`Pattern ${p.number}:`))?.id ?? null;
+  }, [practiceMode, activeQuestionId]);
 
   const filteredWithIndex = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -218,11 +214,10 @@ export default function FocusQuestionDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Question navigator"
-        className="flex h-full w-full flex-col border-r sm:w-[400px]"
+        className="drawer-slide flex h-full w-full flex-col border-r pb-[env(safe-area-inset-bottom)] sm:w-[400px]"
         style={{
           backgroundColor: 'var(--bg-sidebar)',
           borderColor: 'var(--border)',
-          animation: 'focusFadeIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both',
         }}
       >
         {/* Drawer Header */}
@@ -387,7 +382,8 @@ export default function FocusQuestionDrawer({
           ) : patternGroups && selectedPatternId === 'all' ? (
             patternGroups.map(({ pat, items }) => {
               const isSearching = Boolean(search.trim()) || statusFilter !== 'all' || selectedDifficulty !== 'All';
-              const isExp = isSearching || Boolean(expandedGroups[pat.id]);
+              const isExp =
+                isSearching || (expandedGroups[pat.id] ?? (pat.id === activePatternId));
               const patSolved = items.filter(({ q }) => solvedIds.has(q.id)).length;
               return (
                 <div key={pat.id}>

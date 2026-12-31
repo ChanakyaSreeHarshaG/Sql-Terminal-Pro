@@ -11,7 +11,7 @@ import {
   type SqlQuestion,
 } from '@/data/sqlPracticeData';
 import { compareQueryResults, type VerificationDiff } from '@/lib/sqlUtils';
-import FocusProblemPanel from '@/components/focus/FocusProblemPanel';
+import FocusProblemPanel, { FocusProblemSkeleton } from '@/components/focus/FocusProblemPanel';
 import FocusSqlEditor from '@/components/focus/FocusSqlEditor';
 import FocusResultsPanel, { type QueryResult } from '@/components/focus/FocusResultsPanel';
 import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
@@ -29,6 +29,7 @@ export default function SqlTerminalFocusPage() {
   // UI chrome state
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [fontSize, setFontSize] = useState<number>(16);
+  const [wordWrap, setWordWrap] = useState<boolean>(false);
   const [layout, setLayout] = useState(DEFAULT_LAYOUT);
   const [resultsExpanded, setResultsExpanded] = useState(false);
   const [isFocusMode, setIsFocusMode] = useState(false);
@@ -36,15 +37,15 @@ export default function SqlTerminalFocusPage() {
   const [trackMenuOpen, setTrackMenuOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'problem' | 'editor' | 'results'>('problem');
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
+  const [viewportHeight, setViewportHeight] = useState<number | null>(null);
 
   // SQLite engine state
-  const [activeDb, setActiveDb] = useState<DatabaseDefinition>(
-    DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1]
-  );
   const [engineReady, setEngineReady] = useState(false);
   const [engineError, setEngineError] = useState<string | null>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [sqlCode, setSqlCode] = useState('');
+  const [lastExecutedSql, setLastExecutedSql] = useState<string | null>(null);
+  const [isResultPreview, setIsResultPreview] = useState(false);
   const [queryResult, setQueryResult] = useState<QueryResult | null>(null);
   const [expectedResult, setExpectedResult] = useState<QueryResult | null>(null);
   const [verification, setVerification] = useState<VerificationDiff>({ state: 'idle' });
@@ -54,8 +55,16 @@ export default function SqlTerminalFocusPage() {
   const [savedUserCode, setSavedUserCode] = useState<Record<string, string>>({});
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
 
-  const sqlModuleRef = useRef<{ Database: new () => { run: (sql: string) => void; exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[] } } | null>(null);
-  const dbRef = useRef<{ run: (sql: string) => void; exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[] } | null>(null);
+  const sqlModuleRef = useRef<{
+    Database: new () => {
+      run: (sql: string) => void;
+      exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[];
+    };
+  } | null>(null);
+  const dbRef = useRef<{
+    run: (sql: string) => void;
+    exec: (sql: string) => { columns: string[]; values: (string | number | null)[][] }[];
+  } | null>(null);
   const savedCodeRef = useRef<Record<string, string>>({});
   const workspaceRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
@@ -64,41 +73,66 @@ export default function SqlTerminalFocusPage() {
 
   // Hydrate persisted preferences & progress safely after mount (prevents SSR hydration mismatches!)
   useEffect(() => {
-    try {
-      const savedSolved = localStorage.getItem('sql_terminal_solved_ids');
-      if (savedSolved) setSolvedIds(new Set(JSON.parse(savedSolved)));
+    queueMicrotask(() => {
+      try {
+        const savedSolved = localStorage.getItem('sql_terminal_solved_ids');
+        if (savedSolved) setSolvedIds(new Set(JSON.parse(savedSolved)));
 
-      const savedCode = localStorage.getItem('sql_terminal_saved_code');
-      if (savedCode) {
-        const parsed = JSON.parse(savedCode);
-        setSavedUserCode(parsed);
-        savedCodeRef.current = parsed;
-      }
-
-      const savedBookmarks = localStorage.getItem('sql_terminal_bookmarks');
-      if (savedBookmarks) setBookmarkedIds(new Set(JSON.parse(savedBookmarks)));
-
-      const savedTheme = localStorage.getItem('sql_terminal_theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        setTheme(savedTheme);
-      }
-
-      const savedFont = Number(localStorage.getItem('sql_terminal_font_size'));
-      if ([14, 15, 16, 17, 18].includes(savedFont)) setFontSize(savedFont);
-
-      const savedLayout = localStorage.getItem('sql_terminal_layout');
-      if (savedLayout) {
-        const l = JSON.parse(savedLayout);
-        if (typeof l.leftPct === 'number' && typeof l.editorPct === 'number') {
-          setLayout({
-            leftPct: Math.min(48, Math.max(22, l.leftPct)),
-            editorPct: Math.min(78, Math.max(30, l.editorPct)),
-          });
+        const savedCode = localStorage.getItem('sql_terminal_saved_code');
+        if (savedCode) {
+          const parsed = JSON.parse(savedCode);
+          setSavedUserCode(parsed);
+          savedCodeRef.current = parsed;
         }
+
+        const savedBookmarks = localStorage.getItem('sql_terminal_bookmarks');
+        if (savedBookmarks) setBookmarkedIds(new Set(JSON.parse(savedBookmarks)));
+
+        const savedTheme = localStorage.getItem('sql_terminal_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          setTheme(savedTheme);
+        }
+
+        const savedFont = Number(localStorage.getItem('sql_terminal_font_size'));
+        if ([14, 15, 16, 17, 18].includes(savedFont)) setFontSize(savedFont);
+
+        const savedWrap = localStorage.getItem('sql_terminal_word_wrap');
+        if (savedWrap === 'true') setWordWrap(true);
+
+        const savedLayout = localStorage.getItem('sql_terminal_layout');
+        if (savedLayout) {
+          const l = JSON.parse(savedLayout);
+          if (typeof l.leftPct === 'number' && typeof l.editorPct === 'number') {
+            setLayout({
+              leftPct: Math.min(48, Math.max(22, l.leftPct)),
+              editorPct: Math.min(78, Math.max(30, l.editorPct)),
+            });
+          }
+        }
+      } catch {
+        // Ignore corrupt localStorage entries safely
       }
-    } catch {
-      // Ignore corrupt localStorage entries safely
-    }
+    });
+  }, []);
+
+  // Track mobile virtual keyboard resize using visualViewport when available
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.visualViewport) return undefined;
+    const vv = window.visualViewport;
+    const onResize = () => {
+      if (window.innerWidth < 768) {
+        setViewportHeight(Math.round(vv.height));
+      } else {
+        setViewportHeight(null);
+      }
+    };
+    onResize();
+    vv.addEventListener('resize', onResize);
+    window.addEventListener('resize', onResize);
+    return () => {
+      vv.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   // Apply theme attribute cleanly
@@ -112,7 +146,7 @@ export default function SqlTerminalFocusPage() {
     }
   }, [theme]);
 
-  // Persist font size & panel dimensions
+  // Persist font size, word wrap, and panel dimensions
   useEffect(() => {
     try {
       localStorage.setItem('sql_terminal_font_size', String(fontSize));
@@ -120,6 +154,14 @@ export default function SqlTerminalFocusPage() {
       // noop
     }
   }, [fontSize]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('sql_terminal_word_wrap', String(wordWrap));
+    } catch {
+      // noop
+    }
+  }, [wordWrap]);
 
   useEffect(() => {
     try {
@@ -149,6 +191,12 @@ export default function SqlTerminalFocusPage() {
   const currentQuestion: SqlQuestion | undefined =
     filteredQuestions[questionIndex] ?? filteredQuestions[0];
 
+  const activeDb: DatabaseDefinition = useMemo(() => {
+    const dbId =
+      currentQuestion?.database ?? (practiceMode === 'patterns' ? 'enterprise' : 'hospital');
+    return DATABASES.find((d) => d.id === dbId) ?? DATABASES[0];
+  }, [currentQuestion?.database, practiceMode]);
+
   // Init SQLite DB instance helper
   const initDb = useCallback((dbDef: DatabaseDefinition, sqlMod?: typeof sqlModuleRef.current) => {
     const mod = sqlMod ?? sqlModuleRef.current;
@@ -162,7 +210,7 @@ export default function SqlTerminalFocusPage() {
     }
   }, []);
 
-  // Load SQLite WebAssembly once (zero backend, preserves original sql.js engine!)
+  // Load SELF-HOSTED SQLite WebAssembly once (zero CDN, zero backend, 100% local!)
   useEffect(() => {
     let mounted = true;
     const load = async () => {
@@ -172,22 +220,21 @@ export default function SqlTerminalFocusPage() {
         };
         if (!win.initSqlJs) {
           const script = document.createElement('script');
-          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js';
+          script.src = '/vendor/sqljs/sql-wasm.js';
           script.async = true;
           document.body.appendChild(script);
           await new Promise<void>((resolve, reject) => {
             script.onload = () => resolve();
-            script.onerror = () => reject(new Error('Failed to load SQLite WebAssembly runtime.'));
+            script.onerror = () => reject(new Error('Failed to load local SQLite WebAssembly runtime.'));
           });
         }
         const SQL = await win.initSqlJs!({
-          locateFile: (file: string) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/${file}`,
+          locateFile: (file: string) => `/vendor/sqljs/${file}`,
         });
         if (!mounted || !SQL) return;
         sqlModuleRef.current = SQL;
         const target = DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1];
         initDb(target, SQL);
-        setActiveDb(target);
         setEngineReady(true);
       } catch (err) {
         if (!mounted) return;
@@ -200,15 +247,11 @@ export default function SqlTerminalFocusPage() {
     };
   }, [initDb]);
 
-  // Sync active database whenever question changes database
+  // Sync active SQLite DB instance whenever active database ID changes
   useEffect(() => {
-    if (!currentQuestion || !engineReady) return;
-    const targetDb = DATABASES.find((d) => d.id === currentQuestion.database) ?? DATABASES[0];
-    if (activeDb.id !== targetDb.id) {
-      setActiveDb(targetDb);
-      initDb(targetDb);
-    }
-  }, [currentQuestion, activeDb.id, engineReady, initDb]);
+    if (!engineReady) return;
+    initDb(activeDb);
+  }, [activeDb, engineReady, initDb]);
 
   // Restore saved draft for active question
   useEffect(() => {
@@ -225,8 +268,11 @@ export default function SqlTerminalFocusPage() {
       setSqlCode('');
     }
     setQueryResult(null);
+    setLastExecutedSql(null);
+    setIsResultPreview(false);
     setVerification({ state: 'idle' });
-  }, [currentQuestion?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentQuestion?.id]);
 
   // Compute expected output for active question
   useEffect(() => {
@@ -337,6 +383,8 @@ export default function SqlTerminalFocusPage() {
           values: [],
           error: 'Enter an SQL query before running.',
         });
+        setIsResultPreview(false);
+        setLastExecutedSql(null);
         setVerification({ state: 'error' });
         if (window.innerWidth < 768) setMobileTab('results');
         return;
@@ -344,12 +392,14 @@ export default function SqlTerminalFocusPage() {
 
       handleSqlChange(sqlCode);
       setIsRunning(true);
+      setIsResultPreview(false);
+      const executed = sqlCode;
 
       // Keep UI responsive before synchronous WASM execution
       requestAnimationFrame(() => {
         const t0 = performance.now();
         try {
-          const userRes = db.exec(sqlCode);
+          const userRes = db.exec(executed);
           const elapsed = Math.round(performance.now() - t0);
 
           const uCols = userRes?.[0]?.columns ?? [];
@@ -360,6 +410,7 @@ export default function SqlTerminalFocusPage() {
             values: uRows,
             executionTimeMs: elapsed,
           });
+          setLastExecutedSql(executed);
 
           if (shouldVerify && currentQuestion) {
             const expRes = db.exec(currentQuestion.solutionSql);
@@ -384,6 +435,7 @@ export default function SqlTerminalFocusPage() {
         } catch (err) {
           const msg = err instanceof Error ? err.message : 'SQL execution failed.';
           setQueryResult({ columns: [], values: [], error: msg });
+          setLastExecutedSql(executed);
           setVerification({ state: 'error', message: msg });
           if (window.innerWidth < 768) setMobileTab('results');
         } finally {
@@ -407,6 +459,8 @@ export default function SqlTerminalFocusPage() {
         values: res?.[0]?.values ?? [],
         executionTimeMs: elapsed,
       });
+      setIsResultPreview(true);
+      setLastExecutedSql(null);
       setVerification({ state: 'idle' });
       if (window.innerWidth < 768) setMobileTab('results');
     } catch (err) {
@@ -415,6 +469,7 @@ export default function SqlTerminalFocusPage() {
         values: [],
         error: err instanceof Error ? err.message : 'Could not preview table.',
       });
+      setIsResultPreview(true);
     }
   }, []);
 
@@ -423,13 +478,14 @@ export default function SqlTerminalFocusPage() {
     setSelectedPatternId('all');
     setQuestionIndex(0);
     setQueryResult(null);
+    setLastExecutedSql(null);
+    setIsResultPreview(false);
     setVerification({ state: 'idle' });
     setTrackMenuOpen(false);
     const targetDb =
       mode === 'patterns'
         ? DATABASES.find((d) => d.id === 'enterprise') ?? DATABASES[1]
         : DATABASES[0];
-    setActiveDb(targetDb);
     initDb(targetDb);
   };
 
@@ -439,7 +495,6 @@ export default function SqlTerminalFocusPage() {
       setQuestionIndex(inFiltered);
       return;
     }
-    // Fallback if filters hid it: clear filters on current track
     setSelectedPatternId('all');
     setSelectedDifficulty('All');
     const pool = practiceMode === 'patterns' ? PATTERN_QUESTIONS : SQL_PRACTICE_QUESTIONS;
@@ -500,6 +555,9 @@ export default function SqlTerminalFocusPage() {
   const progressPct = trackTotal > 0 ? Math.min(100, (trackSolved / trackTotal) * 100) : 0;
 
   const isLastOfList = questionIndex >= filteredQuestions.length - 1;
+  const isStale = lastExecutedSql !== null && sqlCode !== lastExecutedSql;
+  const isPreviouslySolved = Boolean(currentQuestion && solvedIds.has(currentQuestion.id));
+
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
     else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
@@ -507,22 +565,23 @@ export default function SqlTerminalFocusPage() {
 
   return (
     <div
-      className="flex h-[100dvh] w-full flex-col overflow-hidden"
+      className="flex w-full flex-col overflow-hidden"
       style={{
+        height: viewportHeight ? `${viewportHeight}px` : '100dvh',
         backgroundColor: 'var(--bg-app)',
         color: 'var(--text-primary)',
       }}
     >
       {/* Compact 54px Application Header */}
       <header
-        className="flex h-[54px] shrink-0 items-center justify-between gap-3 border-b px-3 sm:px-4"
+        className="flex min-h-[54px] shrink-0 items-center justify-between gap-2 border-b px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-4"
         style={{
           backgroundColor: 'var(--bg-header)',
           borderColor: 'var(--border)',
         }}
       >
         {/* Left: Logo + Divider + Track Dropdown + Questions */}
-        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="flex shrink-0 items-center gap-2">
             <span
               aria-hidden="true"
@@ -548,7 +607,7 @@ export default function SqlTerminalFocusPage() {
               type="button"
               onClick={() => setTrackMenuOpen((o) => !o)}
               aria-expanded={trackMenuOpen}
-              className="inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium transition-colors cursor-pointer"
+              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
               <span>{practiceMode === 'patterns' ? 'Interview patterns' : 'Standard practice'}</span>
@@ -574,7 +633,7 @@ export default function SqlTerminalFocusPage() {
                     type="button"
                     role="menuitem"
                     onClick={() => handleSwitchMode(opt.id)}
-                    className="flex w-full items-center justify-between px-3 py-2 text-left cursor-pointer"
+                    className="ide-icon-btn flex w-full items-center justify-between px-3 py-2 text-left cursor-pointer"
                     style={{
                       color: practiceMode === opt.id ? 'var(--accent)' : 'var(--text-primary)',
                     }}
@@ -594,7 +653,8 @@ export default function SqlTerminalFocusPage() {
             ref={questionsBtnRef}
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium transition-colors cursor-pointer"
+            aria-label="Open questions"
+            className="ide-icon-btn inline-flex h-[36px] md:h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
             title="Open question navigator (Ctrl+K)"
           >
@@ -620,7 +680,7 @@ export default function SqlTerminalFocusPage() {
         </div>
 
         {/* Right: Single progress counter + thin bar + settings */}
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden items-center gap-2.5 md:flex">
             <span
               className="font-mono text-[12px] tabular-nums"
@@ -634,7 +694,7 @@ export default function SqlTerminalFocusPage() {
               aria-hidden="true"
             >
               <div
-                className="h-full transition-all duration-200"
+                className="h-full transition-all duration-150"
                 style={{
                   width: `${progressPct}%`,
                   backgroundColor: 'var(--accent)',
@@ -660,7 +720,7 @@ export default function SqlTerminalFocusPage() {
         </div>
       </header>
 
-      {/* Mobile Tab Switcher (Problem | Editor | Results) */}
+      {/* Mobile Primary Tab Switcher — Single Clean Row (Problem | Editor | Results) */}
       <nav
         aria-label="Workspace tabs"
         className="grid h-[42px] shrink-0 grid-cols-3 border-b md:hidden"
@@ -677,7 +737,7 @@ export default function SqlTerminalFocusPage() {
               type="button"
               aria-current={active ? 'page' : undefined}
               onClick={() => setMobileTab(t)}
-              className="relative flex items-center justify-center text-[13px] font-medium capitalize cursor-pointer"
+              className="relative flex items-center justify-center text-[13px] font-medium capitalize transition-colors duration-100 cursor-pointer"
               style={{
                 color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
@@ -704,14 +764,15 @@ export default function SqlTerminalFocusPage() {
             <>
               <div
                 style={{ width: `${layout.leftPct}%` }}
-                className="h-full min-h-0 shrink-0 transition-[width] duration-75"
+                className="h-full min-h-0 shrink-0 transition-[width] duration-150"
               >
-                {currentQuestion && (
+                {currentQuestion ? (
                   <FocusProblemPanel
+                    key={currentQuestion.id}
                     question={currentQuestion}
                     questionNumber={questionIndex + 1}
                     totalQuestions={filteredQuestions.length}
-                    isSolved={solvedIds.has(currentQuestion.id)}
+                    isSolved={isPreviouslySolved}
                     activeDb={activeDb}
                     hasUserDraft={Boolean(savedUserCode[currentQuestion.id]?.trim())}
                     onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
@@ -721,6 +782,8 @@ export default function SqlTerminalFocusPage() {
                     onPreviewTable={handlePreviewTable}
                     onLoadSolution={(sol) => handleSqlChange(sol)}
                   />
+                ) : (
+                  <FocusProblemSkeleton />
                 )}
               </div>
 
@@ -746,21 +809,25 @@ export default function SqlTerminalFocusPage() {
               style={{
                 height: resultsExpanded ? '24%' : `${layout.editorPct}%`,
               }}
-              className="min-h-[140px] shrink-0"
+              className="min-h-[140px] shrink-0 transition-[height] duration-150"
             >
               <FocusSqlEditor
                 sql={sqlCode}
                 activeDb={activeDb}
                 fontSize={fontSize}
+                wordWrap={wordWrap}
                 isRunning={isRunning}
                 isFocusMode={isFocusMode}
                 engineReady={engineReady}
                 onChange={handleSqlChange}
+                onToggleWordWrap={() => setWordWrap((w) => !w)}
                 onRun={() => executeQuery(false)}
                 onCheck={() => executeQuery(true)}
                 onReset={() => {
                   handleSqlChange('');
                   setQueryResult(null);
+                  setLastExecutedSql(null);
+                  setIsResultPreview(false);
                   setVerification({ state: 'idle' });
                 }}
                 onToggleFocus={() => setIsFocusMode((f) => !f)}
@@ -788,6 +855,9 @@ export default function SqlTerminalFocusPage() {
                 result={queryResult}
                 expectedResult={expectedResult}
                 verification={verification}
+                isPreviouslySolved={isPreviouslySolved}
+                isStale={isStale}
+                isPreview={isResultPreview}
                 isLoading={isRunning}
                 isExpanded={resultsExpanded}
                 onToggleExpand={() => setResultsExpanded((x) => !x)}
@@ -800,25 +870,31 @@ export default function SqlTerminalFocusPage() {
 
         {/* MOBILE SINGLE-PANE WORKSPACE (< md) */}
         <div className="flex h-full w-full min-h-0 flex-col md:hidden">
-          {mobileTab === 'problem' && currentQuestion && (
+          {mobileTab === 'problem' && (
             <div className="h-full min-h-0 w-full">
-              <FocusProblemPanel
-                question={currentQuestion}
-                questionNumber={questionIndex + 1}
-                totalQuestions={filteredQuestions.length}
-                isSolved={solvedIds.has(currentQuestion.id)}
-                activeDb={activeDb}
-                hasUserDraft={Boolean(savedUserCode[currentQuestion.id]?.trim())}
-                onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
-                onNext={() =>
-                  setQuestionIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
-                }
-                onPreviewTable={handlePreviewTable}
-                onLoadSolution={(sol) => {
-                  handleSqlChange(sol);
-                  setMobileTab('editor');
-                }}
-              />
+              {currentQuestion ? (
+                <FocusProblemPanel
+                  key={currentQuestion.id}
+                  isMobileView
+                  question={currentQuestion}
+                  questionNumber={questionIndex + 1}
+                  totalQuestions={filteredQuestions.length}
+                  isSolved={isPreviouslySolved}
+                  activeDb={activeDb}
+                  hasUserDraft={Boolean(savedUserCode[currentQuestion.id]?.trim())}
+                  onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
+                  onNext={() =>
+                    setQuestionIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
+                  }
+                  onPreviewTable={handlePreviewTable}
+                  onLoadSolution={(sol) => {
+                    handleSqlChange(sol);
+                    setMobileTab('editor');
+                  }}
+                />
+              ) : (
+                <FocusProblemSkeleton />
+              )}
             </div>
           )}
 
@@ -828,15 +904,19 @@ export default function SqlTerminalFocusPage() {
                 sql={sqlCode}
                 activeDb={activeDb}
                 fontSize={Math.max(14, fontSize - 1)}
+                wordWrap={wordWrap}
                 isRunning={isRunning}
                 isFocusMode={false}
                 engineReady={engineReady}
                 onChange={handleSqlChange}
+                onToggleWordWrap={() => setWordWrap((w) => !w)}
                 onRun={() => executeQuery(false)}
                 onCheck={() => executeQuery(true)}
                 onReset={() => {
                   handleSqlChange('');
                   setQueryResult(null);
+                  setLastExecutedSql(null);
+                  setIsResultPreview(false);
                   setVerification({ state: 'idle' });
                 }}
                 onToggleFocus={() => {}}
@@ -848,9 +928,13 @@ export default function SqlTerminalFocusPage() {
           {mobileTab === 'results' && (
             <div className="h-full min-h-0 w-full">
               <FocusResultsPanel
+                isMobileView
                 result={queryResult}
                 expectedResult={expectedResult}
                 verification={verification}
+                isPreviouslySolved={isPreviouslySolved}
+                isStale={isStale}
+                isPreview={isResultPreview}
                 isLoading={isRunning}
                 isExpanded={false}
                 onToggleExpand={() => {}}
@@ -867,7 +951,7 @@ export default function SqlTerminalFocusPage() {
 
       {/* Compact 32px Status Bar */}
       <footer
-        className="flex h-[32px] shrink-0 items-center justify-between gap-3 border-t px-3 font-mono text-[12px] sm:px-4"
+        className="flex min-h-[32px] shrink-0 items-center justify-between gap-3 border-t px-3 pb-[env(safe-area-inset-bottom)] font-mono text-[12px] sm:px-4"
         style={{
           backgroundColor: 'var(--bg-header)',
           borderColor: 'var(--border)',
