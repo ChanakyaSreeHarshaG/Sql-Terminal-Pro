@@ -55,6 +55,7 @@ export default function QuestionLibraryView({
   const sessionKey = `sozo_lib_state_v1:${pathname}`;
   const mainRef = useRef<HTMLElement>(null);
   const restoredScrollRef = useRef<number | null>(null);
+  const lastScrollTopRef = useRef<number>(0);
   const [stateHydrated, setStateHydrated] = useState(false);
 
   const [solved, setSolved] = useState<Set<string>>(new Set());
@@ -103,16 +104,18 @@ export default function QuestionLibraryView({
     if (!stateHydrated || restoredScrollRef.current === null) return;
     const targetY = restoredScrollRef.current;
     restoredScrollRef.current = null;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (mainRef.current) {
-          mainRef.current.scrollTop = targetY;
-        }
-      });
-    });
+    lastScrollTopRef.current = targetY;
+    const apply = () => {
+      if (mainRef.current && targetY > 0) {
+        mainRef.current.scrollTop = targetY;
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(apply));
+    const retryTimer = setTimeout(apply, 120);
+    return () => clearTimeout(retryTimer);
   }, [stateHydrated]);
 
-  // Persist filters & scroll position in sessionStorage (scoped to <main>, no URL history loops!)
+  // Persist filters & scroll position in sessionStorage (never clobber saved scrollY with 0 during mount/unmount!)
   useEffect(() => {
     if (!stateHydrated) return;
     const el = mainRef.current;
@@ -130,16 +133,18 @@ export default function QuestionLibraryView({
         sessionStorage.setItem(sessionKey, JSON.stringify(payload));
       } catch { /* noop */ }
     };
-    persist(el?.scrollTop ?? 0);
     let timer: ReturnType<typeof setTimeout> | null = null;
     const onScroll = () => {
+      if (el) lastScrollTopRef.current = el.scrollTop;
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => persist(el?.scrollTop ?? 0), 100);
+      timer = setTimeout(() => persist(lastScrollTopRef.current), 80);
     };
     el?.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       if (timer) clearTimeout(timer);
-      persist(el?.scrollTop ?? 0);
+      if (restoredScrollRef.current === null) {
+        persist(lastScrollTopRef.current);
+      }
       el?.removeEventListener('scroll', onScroll);
     };
   }, [stateHydrated, sessionKey, search, status, difficulty, groupFilter, topicFilter, sort]);
@@ -198,6 +203,8 @@ export default function QuestionLibraryView({
   };
 
   const saveScrollBeforeNavigate = () => {
+    const cur = mainRef.current?.scrollTop ?? lastScrollTopRef.current;
+    lastScrollTopRef.current = cur;
     try {
       const payload: SavedLibraryState = {
         search,
@@ -206,7 +213,7 @@ export default function QuestionLibraryView({
         groupFilter,
         topicFilter,
         sort,
-        scrollY: mainRef.current?.scrollTop ?? 0,
+        scrollY: cur,
       };
       sessionStorage.setItem(sessionKey, JSON.stringify(payload));
     } catch { /* noop */ }
