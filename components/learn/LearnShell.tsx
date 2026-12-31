@@ -29,6 +29,7 @@ import {
   markLessonOpened,
   saveLearnProgress,
 } from '@/lib/learn/storage';
+import { saveLastActivity } from '@/lib/learn/format';
 import { diagnoseBeginnerPythonError, diagnoseBeginnerSqlError, type BeginnerCoachFeedback } from '@/lib/learn/beginnerCoach';
 import { buildBeginnerSqlVisualization, type BeginnerSqlVizResult } from '@/lib/learn/sqlBeginnerViz';
 import type {
@@ -164,6 +165,7 @@ export default function LearnShell({
       const saved = loadLearnProgress().lastActiveLessonId[initialTech];
       setActiveLessonId(saved && list.some((l) => l.id === saved) ? saved : list[0].id);
       setActiveExIdx(0);
+      setView('roadmap');
       setExampleSandbox({ active: false, code: '', stdin: '' });
     });
   }, [initialTech]);
@@ -269,8 +271,18 @@ export default function LearnShell({
         ...p,
         drafts: { ...p.drafts, [activeExerciseId]: val },
       }));
+      saveLastActivity({
+        tech,
+        kind: 'learn',
+        exerciseId: activeExerciseId,
+        lessonId: activeLesson.id,
+        title: tech === 'python' ? (pyEx?.title ?? activeLesson.title) : (sqlEx?.title ?? activeLesson.title),
+        topic: activeLesson.title,
+        completed: progress.completedIds.includes(activeExerciseId),
+        timestamp: new Date().toISOString(),
+      });
     },
-    [exampleSandbox.active, activeExerciseId, updateProgress]
+    [exampleSandbox.active, activeExerciseId, updateProgress, tech, activeLesson, pyEx, sqlEx, progress.completedIds]
   );
 
   const handleStdinChange = useCallback(
@@ -395,6 +407,16 @@ export default function LearnShell({
         if (mode === 'check') {
           if (pr.passedAll) {
             updateProgress((p) => markLearnExerciseCompleted(p, pyEx!.id));
+            saveLastActivity({
+              tech: 'python',
+              kind: 'learn',
+              exerciseId: pyEx!.id,
+              lessonId: activeLesson.id,
+              title: pyEx!.title,
+              topic: activeLesson.title,
+              completed: true,
+              timestamp: new Date().toISOString(),
+            });
             setEvalMsg({
               ok: true,
               title: 'Correct',
@@ -456,6 +478,16 @@ export default function LearnShell({
           );
           if (cmp.state === 'correct') {
             updateProgress((p) => markLearnExerciseCompleted(p, sqlEx.id));
+            saveLastActivity({
+              tech: 'sql',
+              kind: 'learn',
+              exerciseId: sqlEx.id,
+              lessonId: activeLesson.id,
+              title: sqlEx.title,
+              topic: activeLesson.title,
+              completed: true,
+              timestamp: new Date().toISOString(),
+            });
             setEvalMsg({ ok: true, title: 'Correct', detail: sqlEx.learningSummary });
           } else {
             setEvalMsg({ ok: false, title: 'Result does not match yet', detail: cmp.message ?? 'Open Compare to inspect expected vs actual.' });
