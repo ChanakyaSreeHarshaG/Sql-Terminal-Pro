@@ -101,7 +101,7 @@ ORDER BY o.customer_id;`,
     id: 'pat-2-1-limit-offset',
     questionId: 'pat-2-1',
     approachName: 'DISTINCT + LIMIT / OFFSET',
-    sql: `SELECT DISTINCT salary
+    sql: `SELECT DISTINCT salary AS second_highest_salary
 FROM employees
 ORDER BY salary DESC
 LIMIT 1 OFFSET 1;`,
@@ -116,7 +116,7 @@ LIMIT 1 OFFSET 1;`,
     id: 'pat-4-1-not-exists',
     questionId: 'pat-4-1',
     approachName: 'NOT EXISTS anti-join',
-    sql: `SELECT c.customer_id, c.customer_name
+    sql: `SELECT c.customer_id, c.customer_name, c.country
 FROM customers c
 WHERE NOT EXISTS (
   SELECT 1
@@ -133,17 +133,20 @@ WHERE NOT EXISTS (
   {
     id: 'pat-3-1-window-count',
     questionId: 'pat-3-1',
-    approachName: 'GROUP BY + HAVING COUNT(*) > 1',
-    sql: `SELECT email, COUNT(*) AS cnt
-FROM employees
-GROUP BY email
-HAVING COUNT(*) > 1;`,
+    approachName: 'COUNT(*) OVER + DISTINCT',
+    sql: `WITH counted AS (
+  SELECT dept_id, COUNT(*) OVER (PARTITION BY dept_id) AS emp_count
+  FROM employees
+)
+SELECT DISTINCT dept_id, emp_count
+FROM counted
+WHERE emp_count > 3;`,
     explanation:
-      'Groups identical emails together and retains only values occurring more than once.',
+      'Computes the department headcount on every employee row using a window COUNT(*), then keeps distinct departments with more than 3 employees.',
     differences:
-      'Compact summary form; ideal for counting duplicate occurrences directly.',
+      'Avoids GROUP BY collapse inside the CTE while demonstrating how window counts mirror HAVING thresholds.',
     edgeCases:
-      'SQL groups all NULL emails into a single bucket — add WHERE email IS NOT NULL if NULLs should not be treated as duplicates.',
+      'Uses DISTINCT to collapse repeated department rows back to one row per department.',
   },
 ];
 
