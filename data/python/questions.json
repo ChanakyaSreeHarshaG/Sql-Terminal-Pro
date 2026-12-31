@@ -1468,5 +1468,4862 @@
       "Build a set of observed days and handle empty input first.",
       "Visit the full inclusive range and emit absent days."
     ]
+  },
+  {
+    "id": "py-f-001",
+    "title": "Celsius to Fahrenheit",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Convert a Celsius temperature (int or float) to Fahrenheit rounded to 1 decimal place.",
+    "function": "to_fahrenheit",
+    "starter": "def to_fahrenheit(c):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Arithmetic",
+      "Floats"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 32.0
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 212.0
+      },
+      {
+        "args": [
+          37
+        ],
+        "expected": 98.6
+      }
+    ],
+    "hints": [
+      "Use the linear Fahrenheit formula.",
+      "Multiply by 9/5 before adding 32.",
+      "Wrap the result with round(..., 1)."
+    ]
+  },
+  {
+    "id": "py-f-002",
+    "title": "Boolean string parser",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Given a string, return True if stripped lowercase equals 'true', 'yes', or '1'; False for 'false', 'no', or '0'; None otherwise.",
+    "function": "parse_bool",
+    "starter": "def parse_bool(text):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Booleans",
+      "Type conversion"
+    ],
+    "examples": [
+      {
+        "args": [
+          " YES "
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "0"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "maybe"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Normalize whitespace and case first.",
+      "Map recognized truthy and falsy tokens explicitly.",
+      "Return None for anything else."
+    ]
+  },
+  {
+    "id": "py-f-003",
+    "title": "Format duration clock",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Convert a nonnegative integer number of seconds into 'MM:SS' zero-padded format (minutes may exceed 99).",
+    "function": "format_clock",
+    "starter": "def format_clock(seconds):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Integer division",
+      "Strings"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": "00:00"
+      },
+      {
+        "args": [
+          65
+        ],
+        "expected": "01:05"
+      },
+      {
+        "args": [
+          600
+        ],
+        "expected": "10:00"
+      }
+    ],
+    "hints": [
+      "Split total seconds into minutes and remainder.",
+      "Use divmod or // and %.",
+      "Pad both numbers to at least 2 digits with :02d."
+    ]
+  },
+  {
+    "id": "py-f-004",
+    "title": "Swap pair tuple",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Return a 2-element list with the two input values swapped without mutating any container.",
+    "function": "swap_values",
+    "starter": "def swap_values(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Variables",
+      "Tuple unpacking"
+    ],
+    "examples": [
+      {
+        "args": [
+          1,
+          2
+        ],
+        "expected": [
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          "x",
+          "y"
+        ],
+        "expected": [
+          "y",
+          "x"
+        ]
+      },
+      {
+        "args": [
+          true,
+          0
+        ],
+        "expected": [
+          0,
+          true
+        ]
+      }
+    ],
+    "hints": [
+      "Assigning a=b first loses the original value of a.",
+      "Use tuple unpacking or return directly.",
+      "Keep exact types like bool vs int."
+    ]
+  },
+  {
+    "id": "py-f-005",
+    "title": "Type bucket name",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Return 'bool' for bool, 'int' for int, 'float' for float, 'str' for str, 'none' for None, and 'other' otherwise.",
+    "function": "type_label",
+    "starter": "def type_label(val):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Types",
+      "Booleans"
+    ],
+    "examples": [
+      {
+        "args": [
+          true
+        ],
+        "expected": "bool"
+      },
+      {
+        "args": [
+          42
+        ],
+        "expected": "int"
+      },
+      {
+        "args": [
+          null
+        ],
+        "expected": "none"
+      }
+    ],
+    "hints": [
+      "Remember bool is a subclass of int in Python!",
+      "Check bool before int, or use type(val).",
+      "Check None with is None."
+    ]
+  },
+  {
+    "id": "py-f-006",
+    "title": "Safe percentage string",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Given part and whole numbers, return '0.0%' when whole == 0, else percentage rounded to 1 decimal place with '%'.",
+    "function": "pct_text",
+    "starter": "def pct_text(part, whole):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Floats",
+      "Formatting"
+    ],
+    "examples": [
+      {
+        "args": [
+          1,
+          4
+        ],
+        "expected": "25.0%"
+      },
+      {
+        "args": [
+          0,
+          0
+        ],
+        "expected": "0.0%"
+      },
+      {
+        "args": [
+          3,
+          8
+        ],
+        "expected": "37.5%"
+      }
+    ],
+    "hints": [
+      "Guard against division by zero first.",
+      "Scale the ratio by 100.",
+      "Format with :.1f and append '%'."
+    ]
+  },
+  {
+    "id": "py-f-007",
+    "title": "Predict variable aliasing",
+    "track": "Fundamentals",
+    "topic": "Variables and data types",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "predict",
+    "learningObjective": "Practise variables and data types accurately in Python.",
+    "task": "Predict the value returned by the snippet shown below: assign a=[2,4], b=a, append 6 to b, return [len(a), b[-1]].",
+    "function": "predict_alias",
+    "starter": "def predict_alias():\n    # Return the final [len(a), b[-1]] produced by the snippet\n    pass\n",
+    "snippet": "a = [2, 4]\nb = a\nb.append(6)\nprint([len(a), b[-1]])",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "References",
+      "Mutability"
+    ],
+    "examples": [
+      {
+        "args": [],
+        "expected": [
+          3,
+          6
+        ]
+      }
+    ],
+    "hints": [
+      "Does b = a create a new list or share the same reference?",
+      "Mutating b also changes a.",
+      "Count elements of a after appending 6."
+    ]
+  },
+  {
+    "id": "py-f-008",
+    "title": "Leap year check",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Return True if year is a Gregorian leap year (divisible by 4, except centuries unless divisible by 400).",
+    "function": "is_leap",
+    "starter": "def is_leap(year):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Modulo",
+      "Boolean logic"
+    ],
+    "examples": [
+      {
+        "args": [
+          2000
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          1900
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          2024
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Check the 400-year exception first.",
+      "Regular centuries like 1900 are NOT leap years.",
+      "Combine rules with clear boolean logic."
+    ]
+  },
+  {
+    "id": "py-f-009",
+    "title": "Clamp number to range",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Clamp x into the closed interval [lo, hi]. Return lo if x < lo, hi if x > hi, otherwise x.",
+    "function": "clamp",
+    "starter": "def clamp(x, lo, hi):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Conditions",
+      "Built-ins"
+    ],
+    "examples": [
+      {
+        "args": [
+          5,
+          1,
+          10
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          -2,
+          0,
+          8
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          15,
+          0,
+          10
+        ],
+        "expected": 10
+      }
+    ],
+    "hints": [
+      "Compare x against both lower and upper bounds.",
+      "Nested max(lo, min(x, hi)) handles all cases.",
+      "Verify boundary values equal to lo or hi."
+    ]
+  },
+  {
+    "id": "py-f-010",
+    "title": "Letter grade mapper",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Map score (0-100): >=90 'A', >=80 'B', >=70 'C', >=60 'D', else 'F'.",
+    "function": "letter_grade",
+    "starter": "def letter_grade(score):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "if/elif/else",
+      "Boundaries"
+    ],
+    "examples": [
+      {
+        "args": [
+          92
+        ],
+        "expected": "A"
+      },
+      {
+        "args": [
+          80
+        ],
+        "expected": "B"
+      },
+      {
+        "args": [
+          55
+        ],
+        "expected": "F"
+      }
+    ],
+    "hints": [
+      "Check thresholds from highest to lowest.",
+      "Use >= so exact boundary scores earn the higher grade.",
+      "Fallback to 'F'."
+    ]
+  },
+  {
+    "id": "py-f-011",
+    "title": "Triangle validity check",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Given three positive integers a, b, c, return True if they form a non-degenerate triangle.",
+    "function": "is_triangle",
+    "starter": "def is_triangle(a, b, c):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Conditions",
+      "Comparisons"
+    ],
+    "examples": [
+      {
+        "args": [
+          3,
+          4,
+          5
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          1,
+          2,
+          3
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          5,
+          5,
+          5
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "All sides must be strictly positive.",
+      "Sum of any two sides must be strictly greater than the third.",
+      "Degenerate triangles (1,2,3) return False."
+    ]
+  },
+  {
+    "id": "py-f-012",
+    "title": "Median of three values",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Return the middle value among three numbers without relying on numpy/statistics.",
+    "function": "median3",
+    "starter": "def median3(a, b, c):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Comparisons",
+      "Sorting"
+    ],
+    "examples": [
+      {
+        "args": [
+          1,
+          5,
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          9,
+          2,
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          -5,
+          0,
+          5
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Sorting 3 elements always puts the median at index 1.",
+      "Alternatively subtract min and max from the total.",
+      "Handle duplicates cleanly."
+    ]
+  },
+  {
+    "id": "py-f-013",
+    "title": "Shipping fee tiers",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Calculate shipping: free (0) if order >= 1000 or is_member is True; 50 if order >= 500; else 90.",
+    "function": "shipping_fee",
+    "starter": "def shipping_fee(order, is_member):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Logical operators",
+      "Conditions"
+    ],
+    "examples": [
+      {
+        "args": [
+          1200,
+          false
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          200,
+          true
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          600,
+          false
+        ],
+        "expected": 50
+      }
+    ],
+    "hints": [
+      "Members always get free shipping regardless of order value.",
+      "Use logical OR, not AND.",
+      "Check >= 500 after free shipping."
+    ]
+  },
+  {
+    "id": "py-f-014",
+    "title": "Signum bucket",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Return 1 if n > 0, -1 if n < 0, and 0 if n == 0.",
+    "function": "sign",
+    "starter": "def sign(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Conditions",
+      "Comparisons"
+    ],
+    "examples": [
+      {
+        "args": [
+          7
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          -4
+        ],
+        "expected": -1
+      }
+    ],
+    "hints": [
+      "Check zero explicitly.",
+      "Positive yields 1, negative yields -1.",
+      "Keep exact int return type."
+    ]
+  },
+  {
+    "id": "py-f-015",
+    "title": "Debug boundary check",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "debug",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Debug the code: return True when n is strictly inside (10, 20) \u2014 excluding both endpoints.",
+    "function": "in_open_range",
+    "starter": "def in_open_range(n):\n    return 10 <= n <= 20\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Debugging",
+      "Comparisons"
+    ],
+    "examples": [
+      {
+        "args": [
+          10
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          20
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Read 'strictly inside' carefully.",
+      "Change <= to < on both sides.",
+      "Test both endpoints 10 and 20."
+    ]
+  },
+  {
+    "id": "py-f-016",
+    "title": "Safe divide or None",
+    "track": "Fundamentals",
+    "topic": "Operators and conditions",
+    "level": 2,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise operators and conditions accurately in Python.",
+    "task": "Divide a by b rounded to 2 decimals, or return None if b is 0.",
+    "function": "safe_div",
+    "starter": "def safe_div(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Conditions",
+      "Division"
+    ],
+    "examples": [
+      {
+        "args": [
+          10,
+          4
+        ],
+        "expected": 2.5
+      },
+      {
+        "args": [
+          5,
+          0
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          1,
+          3
+        ],
+        "expected": 0.33
+      }
+    ],
+    "hints": [
+      "Check the denominator b, not numerator a.",
+      "0 divided by 5 is 0.0, not None.",
+      "Round with round(..., 2)."
+    ]
+  },
+  {
+    "id": "py-f-017",
+    "title": "Factorial iteratively",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Return n! for nonnegative integer n using a loop (0! == 1).",
+    "function": "factorial",
+    "starter": "def factorial(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "For loops",
+      "range()"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 120
+      }
+    ],
+    "hints": [
+      "Start accumulator at 1.",
+      "Loop through n inclusive using range(2, n + 1).",
+      "For n=0 and n=1 loop runs zero times and returns 1."
+    ]
+  },
+  {
+    "id": "py-f-018",
+    "title": "Count digits of integer",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Return the number of decimal digits in any integer n (including 0 and negative numbers) using a loop.",
+    "function": "count_digits",
+    "starter": "def count_digits(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "While loops",
+      "Modulo/division"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          42
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          -1005
+        ],
+        "expected": 4
+      }
+    ],
+    "hints": [
+      "Take abs(n) first to handle negative numbers.",
+      "Handle n == 0 returning 1 explicitly.",
+      "Repeatedly floor-divide by 10."
+    ]
+  },
+  {
+    "id": "py-f-019",
+    "title": "Sum until sentinel",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Sum integers in xs from left to right and stop immediately before the first negative value.",
+    "function": "sum_until_neg",
+    "starter": "def sum_until_neg(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "break",
+      "Loops"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            4,
+            -1,
+            10
+          ]
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            -5,
+            2
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 6
+      }
+    ],
+    "hints": [
+      "Stop scanning once you see a negative number.",
+      "Use break inside the loop.",
+      "Zeros are nonnegative and should be included."
+    ]
+  },
+  {
+    "id": "py-f-020",
+    "title": "Skip multiples sum",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Sum all integers from 1 to n inclusive, skipping multiples of 3 using continue.",
+    "function": "sum_skip_3",
+    "starter": "def sum_skip_3(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "continue",
+      "range()"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 12
+      }
+    ],
+    "hints": [
+      "Use continue to skip just the current iteration.",
+      "Do not confuse continue with break.",
+      "Include n with range(1, n + 1)."
+    ]
+  },
+  {
+    "id": "py-f-021",
+    "title": "First index with enumerate",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Return the index of the first element strictly greater than target, or -1 if none exists.",
+    "function": "first_gt",
+    "starter": "def first_gt(xs, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "enumerate()",
+      "Loops"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            5,
+            2
+          ],
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          5
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": -1
+      }
+    ],
+    "hints": [
+      "Pair index and value with enumerate().",
+      "Check strict inequality v > target.",
+      "Return -1 after loop finishes."
+    ]
+  },
+  {
+    "id": "py-f-022",
+    "title": "Dot product with zip",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Compute the dot product of two equal-length integer lists using zip(). Return 0 for empty lists.",
+    "function": "dot_product",
+    "starter": "def dot_product(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "zip()",
+      "Loops"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "expected": 32
+      },
+      {
+        "args": [
+          [],
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "hints": [
+      "Iterate pairs simultaneously using zip(a, b).",
+      "Multiply pair elements, then accumulate.",
+      "Do not multiply the sums together."
+    ]
+  },
+  {
+    "id": "py-f-023",
+    "title": "Fibonacci nth number",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Return the nth Fibonacci number (fib(0)=0, fib(1)=1) using an iterative loop.",
+    "function": "fib",
+    "starter": "def fib(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Loops",
+      "Tuple unpacking"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 8
+      }
+    ],
+    "hints": [
+      "Track just the last two numbers (a, b).",
+      "Update simultaneously with a, b = b, a + b.",
+      "Check n=0 -> 0 and n=1 -> 1."
+    ]
+  },
+  {
+    "id": "py-f-024",
+    "title": "Greatest common divisor",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Compute the greatest common divisor of two nonnegative integers using Euclid's while loop.",
+    "function": "gcd_val",
+    "starter": "def gcd_val(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "While loops",
+      "Modulo"
+    ],
+    "examples": [
+      {
+        "args": [
+          12,
+          18
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          10,
+          0
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          17,
+          13
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "Repeat (a, b) = (b, a % b) while b is nonzero.",
+      "Stop when remainder b becomes 0.",
+      "Return a."
+    ]
+  },
+  {
+    "id": "py-f-025",
+    "title": "Flatten grid sum",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Return the sum of all integers inside a 2D list (list of lists) using nested loops.",
+    "function": "matrix_sum",
+    "starter": "def matrix_sum(grid):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Nested loops",
+      "Lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            [],
+            [
+              5,
+              -2
+            ]
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Use an outer loop over rows and inner loop over values.",
+      "Handle empty grids and empty inner rows.",
+      "Accumulate into a single total."
+    ]
+  },
+  {
+    "id": "py-f-026",
+    "title": "Debug off-by-one loop",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "debug",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Debug the code: return the sum of integers from 1 through n inclusive.",
+    "function": "sum_1_to_n",
+    "starter": "def sum_1_to_n(n):\n    total = 0\n    for i in range(1, n):\n        total += i\n    return total\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Debugging",
+      "range()"
+    ],
+    "examples": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 15
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "range(start, stop) excludes stop!",
+      "Change stop from n to n + 1.",
+      "Check n=0 returns 0."
+    ]
+  },
+  {
+    "id": "py-f-027",
+    "title": "Predict loop accumulator",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "predict",
+    "learningObjective": "Practise loops accurately in Python.",
+    "task": "Predict the output of the snippet below: start total=0, loop i in range(1, 6), skip even i, add i.",
+    "function": "predict_odd_sum",
+    "starter": "def predict_odd_sum():\n    # Return the integer printed by the snippet\n    pass\n",
+    "snippet": "total = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    total += i\nprint(total)",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "continue",
+      "range()"
+    ],
+    "examples": [
+      {
+        "args": [],
+        "expected": 9
+      }
+    ],
+    "hints": [
+      "List values generated by range(1, 6).",
+      "Skip 2 and 4 because i % 2 == 0.",
+      "Sum remaining odd numbers."
+    ]
+  },
+  {
+    "id": "py-f-028",
+    "title": "Count vowels",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Count vowels (a, e, i, o, u) case-insensitively in string s.",
+    "function": "count_vowels",
+    "starter": "def count_vowels(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "Iteration"
+    ],
+    "examples": [
+      {
+        "args": [
+          "Hello"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "AEIOU"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "rhythm"
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Lowercase the string or include uppercase vowels.",
+      "Check membership in 'aeiou'.",
+      "Sum matching characters."
+    ]
+  },
+  {
+    "id": "py-f-029",
+    "title": "Reverse word order",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Reverse the order of whitespace-separated words, collapsing multiple spaces to one.",
+    "function": "reverse_words",
+    "starter": "def reverse_words(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "Slicing"
+    ],
+    "examples": [
+      {
+        "args": [
+          "hello world"
+        ],
+        "expected": "world hello"
+      },
+      {
+        "args": [
+          "  a   b  c "
+        ],
+        "expected": "c b a"
+      },
+      {
+        "args": [
+          "single"
+        ],
+        "expected": "single"
+      }
+    ],
+    "hints": [
+      "Split without a separator to collapse extra whitespace.",
+      "Reverse the list of words, not characters.",
+      "Join with a single space."
+    ]
+  },
+  {
+    "id": "py-f-030",
+    "title": "Title case slug",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Convert text to a lowercase URL slug: strip, collapse whitespace/hyphens to a single '-'.",
+    "function": "slugify",
+    "starter": "def slugify(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "split/join"
+    ],
+    "examples": [
+      {
+        "args": [
+          "Hello World"
+        ],
+        "expected": "hello-world"
+      },
+      {
+        "args": [
+          "  Data--Lab  Rocks "
+        ],
+        "expected": "data-lab-rocks"
+      },
+      {
+        "args": [
+          "One"
+        ],
+        "expected": "one"
+      }
+    ],
+    "hints": [
+      "Treat existing hyphens like whitespace before splitting.",
+      "split() collapses consecutive runs automatically.",
+      "Join tokens with '-'."
+    ]
+  },
+  {
+    "id": "py-f-031",
+    "title": "Mask sensitive digits",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Mask all but the last 4 characters of string s with '*'. If len(s) <= 4 return s unchanged.",
+    "function": "mask_tail",
+    "starter": "def mask_tail(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "Slicing"
+    ],
+    "examples": [
+      {
+        "args": [
+          "1234567890"
+        ],
+        "expected": "******7890"
+      },
+      {
+        "args": [
+          "4321"
+        ],
+        "expected": "4321"
+      },
+      {
+        "args": [
+          "ab"
+        ],
+        "expected": "ab"
+      }
+    ],
+    "hints": [
+      "Short strings of length <= 4 need no masking.",
+      "Compute mask count as len(s) - 4.",
+      "Concatenate with s[-4:]."
+    ]
+  },
+  {
+    "id": "py-f-032",
+    "title": "Extract file extension",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Return the lowercase extension after the last '.' in filename (without dot), or '' if no extension exists.",
+    "function": "file_ext",
+    "starter": "def file_ext(name):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "rsplit()"
+    ],
+    "examples": [
+      {
+        "args": [
+          "report.PDF"
+        ],
+        "expected": "pdf"
+      },
+      {
+        "args": [
+          "archive.tar.gz"
+        ],
+        "expected": "gz"
+      },
+      {
+        "args": [
+          "README"
+        ],
+        "expected": ""
+      }
+    ],
+    "hints": [
+      "Isolate the basename after '/'.",
+      "Watch out for dotfiles like '.env' and trailing dots.",
+      "Use rsplit('.', 1)."
+    ]
+  },
+  {
+    "id": "py-f-033",
+    "title": "Snake to camelCase",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Convert a snake_case identifier (lowercase words separated by '_') into camelCase.",
+    "function": "snake_to_camel",
+    "starter": "def snake_to_camel(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "capitalize()"
+    ],
+    "examples": [
+      {
+        "args": [
+          "user_first_name"
+        ],
+        "expected": "userFirstName"
+      },
+      {
+        "args": [
+          "order"
+        ],
+        "expected": "order"
+      },
+      {
+        "args": [
+          "a_b_c"
+        ],
+        "expected": "aBC"
+      }
+    ],
+    "hints": [
+      "Keep the first word lowercase.",
+      "Capitalize every subsequent nonempty segment.",
+      "Join without underscores."
+    ]
+  },
+  {
+    "id": "py-f-034",
+    "title": "Count substring overlaps",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Count occurrences of nonempty substring sub inside text, INCLUDING overlapping matches.",
+    "function": "count_overlaps",
+    "starter": "def count_overlaps(text, sub):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "Slicing"
+    ],
+    "examples": [
+      {
+        "args": [
+          "aaaa",
+          "aa"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "ababab",
+          "aba"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "hello",
+          "z"
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Python's str.count() skips overlapping matches.",
+      "Advance start index by 1 after each match.",
+      "Stop when i + len(sub) > len(text)."
+    ]
+  },
+  {
+    "id": "py-f-035",
+    "title": "Simple run-length encode",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Compress consecutive identical characters into '<char><count>' (e.g. 'aaab' -> 'a3b1'). Empty string -> ''.",
+    "function": "rle_encode",
+    "starter": "def rle_encode(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "Loops"
+    ],
+    "examples": [
+      {
+        "args": [
+          "aaab"
+        ],
+        "expected": "a3b1"
+      },
+      {
+        "args": [
+          "abcd"
+        ],
+        "expected": "a1b1c1d1"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      }
+    ],
+    "hints": [
+      "Count only consecutive runs, not global frequencies.",
+      "Flush the final run after the loop ends.",
+      "Join chunks at the end."
+    ]
+  },
+  {
+    "id": "py-f-036",
+    "title": "Check digit-only string",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Return True iff s is nonempty and contains exclusively ASCII digits '0'-'9'.",
+    "function": "is_ascii_digits",
+    "starter": "def is_ascii_digits(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "all()"
+    ],
+    "examples": [
+      {
+        "args": [
+          "12345"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "-5"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Empty string should return False.",
+      "Unicode superscripts like '\u00b2' pass str.isdigit() alone.",
+      "Check '0' <= ch <= '9'."
+    ]
+  },
+  {
+    "id": "py-f-037",
+    "title": "Pad string both sides",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Center s within width using spaces; if padding is odd put the extra space on the right. Return s if len(s) >= width.",
+    "function": "center_pad",
+    "starter": "def center_pad(s, width):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "Integer division"
+    ],
+    "examples": [
+      {
+        "args": [
+          "hi",
+          5
+        ],
+        "expected": " hi  "
+      },
+      {
+        "args": [
+          "ok",
+          6
+        ],
+        "expected": "  ok  "
+      },
+      {
+        "args": [
+          "python",
+          3
+        ],
+        "expected": "python"
+      }
+    ],
+    "hints": [
+      "Compute total padding = width - len(s).",
+      "Put pad // 2 spaces on the left.",
+      "Put remaining (pad - left) spaces on the right."
+    ]
+  },
+  {
+    "id": "py-f-038",
+    "title": "Initials extractor",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "level": 3,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise strings accurately in Python.",
+    "task": "Extract uppercase dot-separated initials from a full name (e.g. 'ada lovelace' -> 'A.L'). Return '' if blank.",
+    "function": "initials",
+    "starter": "def initials(name):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Strings",
+      "split/join"
+    ],
+    "examples": [
+      {
+        "args": [
+          "ada lovelace"
+        ],
+        "expected": "A.L"
+      },
+      {
+        "args": [
+          "  grace   hopper "
+        ],
+        "expected": "G.H"
+      },
+      {
+        "args": [
+          "madonna"
+        ],
+        "expected": "M"
+      }
+    ],
+    "hints": [
+      "Split on whitespace to ignore extra spaces.",
+      "Take first character uppercased.",
+      "Join with '.'."
+    ]
+  },
+  {
+    "id": "py-f-039",
+    "title": "Rotate list right",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Return a new list rotated right by k positions (k >= 0). Empty list returns [].",
+    "function": "rotate_right",
+    "starter": "def rotate_right(xs, k):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "Slicing"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          1
+        ],
+        "expected": [
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          3
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [],
+          5
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Reduce k modulo len(xs) first.",
+      "Rotating right moves the last k items to the front.",
+      "Handle k == 0 without slicing xs[-0:]."
+    ]
+  },
+  {
+    "id": "py-f-040",
+    "title": "Remove all occurrences",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Return a new list with all occurrences equal (type-strictly) to target removed without mutating xs.",
+    "function": "remove_all",
+    "starter": "def remove_all(xs, target):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "Types"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            3
+          ],
+          1
+        ],
+        "expected": [
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            true,
+            1,
+            false,
+            0
+          ],
+          1
+        ],
+        "expected": [
+          true,
+          false,
+          0
+        ]
+      },
+      {
+        "args": [
+          [],
+          5
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Do not mutate xs with xs.remove() in a loop.",
+      "Remember True == 1 in Python!",
+      "Compare type(x) is type(target) as well as value."
+    ]
+  },
+  {
+    "id": "py-f-041",
+    "title": "Deep copy nested matrix",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Return a deep copy of a 2D list of ints after setting row r, col c to val, leaving the original matrix unchanged.",
+    "function": "update_cell_copy",
+    "starter": "def update_cell_copy(grid, r, c, val):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Shallow vs deep copy",
+      "Mutability"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          0,
+          1,
+          9
+        ],
+        "expected": [
+          [
+            1,
+            9
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0
+            ]
+          ],
+          0,
+          0,
+          5
+        ],
+        "expected": [
+          [
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          1,
+          0,
+          8
+        ],
+        "expected": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            2
+          ]
+        ]
+      }
+    ],
+    "hints": [
+      "grid.copy() only copies the outer list!",
+      "Copy every inner row (row[:] or copy.deepcopy).",
+      "Verify the original grid is untouched."
+    ]
+  },
+  {
+    "id": "py-f-042",
+    "title": "Pairwise differences",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Return a list of consecutive differences xs[i] - xs[i-1] for i >= 1. Return [] if len(xs) < 2.",
+    "function": "diffs",
+    "starter": "def diffs(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "zip()"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            4,
+            2,
+            10
+          ]
+        ],
+        "expected": [
+          3,
+          -2,
+          8
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Start at index 1 so i - 1 is always valid.",
+      "Subtract previous from current.",
+      "Lists shorter than 2 return []."
+    ]
+  },
+  {
+    "id": "py-f-043",
+    "title": "Interleave two lists",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Interleave elements from a and b alternatingly; append remaining items from the longer list.",
+    "function": "interleave",
+    "starter": "def interleave(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "zip()"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            9,
+            8
+          ]
+        ],
+        "expected": [
+          9,
+          8
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          3,
+          2
+        ]
+      }
+    ],
+    "hints": [
+      "zip() stops at the shorter list.",
+      "Append the tail slice from the longer list afterwards.",
+      "Preserve original list contents."
+    ]
+  },
+  {
+    "id": "py-f-044",
+    "title": "Move zeros to end",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Return a new list with all 0s moved to the end while keeping the relative order of nonzero elements.",
+    "function": "move_zeros",
+    "starter": "def move_zeros(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "Stability"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            0,
+            1,
+            0,
+            3,
+            12
+          ]
+        ],
+        "expected": [
+          1,
+          3,
+          12,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "hints": [
+      "Do not sort values \u2014 preserve relative order!",
+      "Collect nonzero elements first.",
+      "Pad the remaining count with 0s."
+    ]
+  },
+  {
+    "id": "py-f-045",
+    "title": "Chunk into fixed sizes",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Split xs into consecutive sublists of length size (final chunk may be shorter). Empty xs returns [].",
+    "function": "split_chunks",
+    "starter": "def split_chunks(xs, size):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "Slicing"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          5
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Step range() by size.",
+      "Slicing past len(xs) safely returns the shorter tail.",
+      "Avoid subtracting size from the loop bound."
+    ]
+  },
+  {
+    "id": "py-f-046",
+    "title": "List symmetric difference",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Return sorted unique integers appearing in exactly one of lists a or b.",
+    "function": "unique_either",
+    "starter": "def unique_either(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Lists",
+      "Sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          [
+            5,
+            2
+          ]
+        ],
+        "expected": [
+          2,
+          5
+        ]
+      }
+    ],
+    "hints": [
+      "Convert both lists to sets first.",
+      "Use symmetric difference (^).",
+      "Sort the final list."
+    ]
+  },
+  {
+    "id": "py-f-047",
+    "title": "Debug shallow copy bug",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "debug",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Debug the code: append item to a COPY of xs and return the copy without mutating xs.",
+    "function": "safe_push",
+    "starter": "def safe_push(xs, item):\n    copy_xs = xs\n    copy_xs.append(item)\n    return copy_xs\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Debugging",
+      "Mutability"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          3
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [],
+          9
+        ],
+        "expected": [
+          9
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          5
+        ],
+        "expected": [
+          5,
+          5
+        ]
+      }
+    ],
+    "hints": [
+      "copy_xs = xs does NOT create a new list.",
+      "Slice xs[:] or call xs.copy().",
+      "Verify input xs stays unchanged."
+    ]
+  },
+  {
+    "id": "py-f-048",
+    "title": "Predict list slicing",
+    "track": "Fundamentals",
+    "topic": "Lists",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "predict",
+    "learningObjective": "Practise lists accurately in Python.",
+    "task": "Predict the value printed by: nums = [10, 20, 30, 40, 50]; print(nums[1:4][::-1]).",
+    "function": "predict_slice",
+    "starter": "def predict_slice():\n    # Return the list printed by the snippet\n    pass\n",
+    "snippet": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4][::-1])",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Slicing",
+      "Lists"
+    ],
+    "examples": [
+      {
+        "args": [],
+        "expected": [
+          40,
+          30,
+          20
+        ]
+      }
+    ],
+    "hints": [
+      "Evaluate nums[1:4] first (stop index 4 excluded).",
+      "Reverse the 3-element slice.",
+      "Check indices carefully."
+    ]
+  },
+  {
+    "id": "py-f-049",
+    "title": "Set intersection sorted",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Return a sorted list of distinct elements present in both input lists.",
+    "function": "common_sorted",
+    "starter": "def common_sorted(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Sets",
+      "Sorting"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            2,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          [
+            1
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Convert to sets to deduplicate and intersect fast.",
+      "Use & or .intersection().",
+      "Sort result for deterministic output."
+    ]
+  },
+  {
+    "id": "py-f-050",
+    "title": "Check disjoint lists",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Return True if lists a and b share no common elements, False otherwise.",
+    "function": "are_disjoint",
+    "starter": "def are_disjoint(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Sets",
+      "Booleans"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [],
+          [
+            1
+          ]
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Two empty or non-overlapping lists are disjoint (True).",
+      "set(a).isdisjoint(b) exits early on the first match.",
+      "Return a boolean."
+    ]
+  },
+  {
+    "id": "py-f-051",
+    "title": "Unique coordinate pairs",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Given a list of [x, y] integer pairs, return the count of distinct coordinate pairs.",
+    "function": "unique_points",
+    "starter": "def unique_points(points):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Tuples",
+      "Sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "hints": [
+      "Lists are unhashable so cannot be placed directly in a set.",
+      "Convert each [x, y] pair to a tuple (x, y).",
+      "Order matters: (1, 2) != (2, 1)."
+    ]
+  },
+  {
+    "id": "py-f-052",
+    "title": "Check all unique",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Return True if every element in xs appears strictly once.",
+    "function": "all_unique",
+    "starter": "def all_unique(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Sets",
+      "Duplicates"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Compare total length to unique set size.",
+      "Empty list has no duplicates (True).",
+      "Early exit with a seen set also works."
+    ]
+  },
+  {
+    "id": "py-f-053",
+    "title": "Subset check",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Return True if every element in list small also appears in list big.",
+    "function": "is_subset",
+    "starter": "def is_subset(small, big):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Sets",
+      "Operators"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Empty list is a subset of any set.",
+      "Use <= or .issubset() on sets.",
+      "Keep operand order right: small <= big."
+    ]
+  },
+  {
+    "id": "py-f-054",
+    "title": "Missing from universe",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Given full universe list and present list, return sorted missing elements.",
+    "function": "missing_items",
+    "starter": "def missing_items(universe, present):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Sets",
+      "Difference"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          []
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      }
+    ],
+    "hints": [
+      "Subtract present set from universe set.",
+      "Ignore items in present that are not in universe.",
+      "Return sorted list."
+    ]
+  },
+  {
+    "id": "py-f-055",
+    "title": "Swap tuple endpoints",
+    "track": "Fundamentals",
+    "topic": "Tuples and sets",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise tuples and sets accurately in Python.",
+    "task": "Given a list of length >= 2, return a new list with the first and last items swapped using tuple unpacking.",
+    "function": "swap_ends",
+    "starter": "def swap_ends(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Tuples",
+      "Mutability"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          4,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            9
+          ]
+        ],
+        "expected": [
+          9,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "expected": [
+          "c",
+          "b",
+          "a"
+        ]
+      }
+    ],
+    "hints": [
+      "Copy xs before modifying indices.",
+      "Swap out[0] and out[-1] via unpacking.",
+      "Do not mutate caller's list."
+    ]
+  },
+  {
+    "id": "py-f-056",
+    "title": "Invert dictionary to lists",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Invert dict d (keys->values) into a dict mapping each value to a sorted list of original keys.",
+    "function": "invert_dict",
+    "starter": "def invert_dict(d):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Grouping"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 1,
+            "b": 2,
+            "c": 1
+          }
+        ],
+        "expected": {
+          "1": [
+            "a",
+            "c"
+          ],
+          "2": [
+            "b"
+          ]
+        }
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          {
+            "x": "k"
+          }
+        ],
+        "expected": {
+          "k": [
+            "x"
+          ]
+        }
+      }
+    ],
+    "hints": [
+      "Multiple keys can share the same value!",
+      "Collect keys inside a list per value.",
+      "Sort each key list for deterministic output."
+    ]
+  },
+  {
+    "id": "py-f-057",
+    "title": "Merge summing dicts",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Merge two string->int dictionaries summing values for overlapping keys without mutating inputs.",
+    "function": "merge_sum",
+    "starter": "def merge_sum(a, b):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Accumulation"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "y": 4,
+            "z": 1
+          }
+        ],
+        "expected": {
+          "x": 2,
+          "y": 7,
+          "z": 1
+        }
+      },
+      {
+        "args": [
+          {},
+          {
+            "a": 5
+          }
+        ],
+        "expected": {
+          "a": 5
+        }
+      },
+      {
+        "args": [
+          {
+            "a": 1
+          },
+          {}
+        ],
+        "expected": {
+          "a": 1
+        }
+      }
+    ],
+    "hints": [
+      "{**a, **b} overwrites overlapping keys instead of summing!",
+      "Copy a into a new dict first.",
+      "Use out.get(k, 0) + v."
+    ]
+  },
+  {
+    "id": "py-f-058",
+    "title": "Key with max value",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Return the key with the largest numeric value (tie-break: lexicographically smallest key). Empty dict -> None.",
+    "function": "max_key",
+    "starter": "def max_key(d):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "min/max key"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 1,
+            "b": 5,
+            "c": 3
+          }
+        ],
+        "expected": "b"
+      },
+      {
+        "args": [
+          {
+            "b": 5,
+            "a": 5
+          }
+        ],
+        "expected": "a"
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Handle empty dict by returning None.",
+      "Negate value inside min() key tuple (-val, key) for deterministic tie-breaking.",
+      "Works for negative values too."
+    ]
+  },
+  {
+    "id": "py-f-059",
+    "title": "Safe nested lookup",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Given nested dict d and list of keys path, return the value if every key exists in a dict, else None.",
+    "function": "get_path",
+    "starter": "def get_path(d, path):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Nested data"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": {
+              "b": 3
+            }
+          },
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          {
+            "a": 5
+          },
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          {
+            "x": 0
+          },
+          [
+            "x"
+          ]
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Check isinstance(cur, dict) before indexing.",
+      "Return None immediately if any segment is missing.",
+      "Preserve valid falsy values like 0, False, ''."
+    ]
+  },
+  {
+    "id": "py-f-060",
+    "title": "Filter dict by threshold",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Return a new dict containing only entries whose value is >= threshold.",
+    "function": "filter_min",
+    "starter": "def filter_min(d, threshold):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Comprehensions"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 10,
+            "b": 5,
+            "c": 8
+          },
+          8
+        ],
+        "expected": {
+          "a": 10,
+          "c": 8
+        }
+      },
+      {
+        "args": [
+          {},
+          0
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          {
+            "x": -1,
+            "y": 2
+          },
+          0
+        ],
+        "expected": {
+          "y": 2
+        }
+      }
+    ],
+    "hints": [
+      "Use >= so boundary values stay included.",
+      "Build a new dict without mutating d.",
+      "Return {} if nothing matches."
+    ]
+  },
+  {
+    "id": "py-f-061",
+    "title": "Word frequency map",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Count lowercase whitespace-separated word frequencies in string s.",
+    "function": "word_counts",
+    "starter": "def word_counts(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Strings"
+    ],
+    "examples": [
+      {
+        "args": [
+          "Red blue red"
+        ],
+        "expected": {
+          "red": 2,
+          "blue": 1
+        }
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          "a   b  A"
+        ],
+        "expected": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    ],
+    "hints": [
+      "Lowercase and split() on whitespace.",
+      "Use .get(w, 0) + 1 to increment.",
+      "Blank strings yield {}."
+    ]
+  },
+  {
+    "id": "py-f-062",
+    "title": "Index records by key",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Convert a list of dicts (each with 'id') into a dict keyed by record['id']. Last record wins on duplicates.",
+    "function": "index_by_id",
+    "starter": "def index_by_id(records):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Records"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "id": 1,
+              "v": "a"
+            },
+            {
+              "id": 2,
+              "v": "b"
+            }
+          ]
+        ],
+        "expected": {
+          "1": {
+            "id": 1,
+            "v": "a"
+          },
+          "2": {
+            "id": 2,
+            "v": "b"
+          }
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 1,
+              "v": "old"
+            },
+            {
+              "id": 1,
+              "v": "new"
+            }
+          ]
+        ],
+        "expected": {
+          "1": {
+            "id": 1,
+            "v": "new"
+          }
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Assign out[r['id']] = r on every iteration.",
+      "Later records overwrite earlier ones automatically.",
+      "Empty input returns {}."
+    ]
+  },
+  {
+    "id": "py-f-063",
+    "title": "Debug KeyError lookup",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "debug",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Debug the code: return prices[item] if present, otherwise return default_price without raising KeyError.",
+    "function": "lookup_price",
+    "starter": "def lookup_price(prices, item, default_price):\n    return prices[item]\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Debugging",
+      "KeyError"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "pen": 10
+          },
+          "pen",
+          0
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          {
+            "pen": 10
+          },
+          "book",
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          {},
+          "x",
+          9
+        ],
+        "expected": 9
+      }
+    ],
+    "hints": [
+      "Direct subscript prices[item] raises KeyError when missing.",
+      "Use prices.get(item, default_price).",
+      "Valid 0 or None values must still be returned."
+    ]
+  },
+  {
+    "id": "py-f-064",
+    "title": "Missing dict keys",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "level": 4,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise dictionaries accurately in Python.",
+    "task": "Given dict d and list required_keys, return a sorted list of required keys missing from d.",
+    "function": "missing_keys",
+    "starter": "def missing_keys(d, required_keys):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dictionaries",
+      "Validation"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 1,
+            "b": 0
+          },
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "expected": [
+          "c"
+        ]
+      },
+      {
+        "args": [
+          {},
+          [
+            "y",
+            "x"
+          ]
+        ],
+        "expected": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "args": [
+          {
+            "a": 1
+          },
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Check key existence with `not in d`, NOT `not d.get(k)`.",
+      "Deduplicate repeated required keys.",
+      "Sort result."
+    ]
+  },
+  {
+    "id": "py-f-065",
+    "title": "Apply function twice",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Given integer x and positive step k, add k twice using a helper function (or return x + 2*k).",
+    "function": "add_twice",
+    "starter": "def add_twice(x, k=1):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Functions",
+      "Scope"
+    ],
+    "examples": [
+      {
+        "args": [
+          5,
+          3
+        ],
+        "expected": 11
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          -2,
+          4
+        ],
+        "expected": 6
+      }
+    ],
+    "hints": [
+      "Notice the default argument k=1.",
+      "Define or call a helper twice on x.",
+      "Check negative or zero k."
+    ]
+  },
+  {
+    "id": "py-f-066",
+    "title": "Make multiplier value",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Create a closure multiplying by factor, apply it to every item in xs, and return the new list.",
+    "function": "scale_with_closure",
+    "starter": "def scale_with_closure(xs, factor):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Closures",
+      "Functions"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          4
+        ],
+        "expected": [
+          4,
+          8,
+          12
+        ]
+      },
+      {
+        "args": [
+          [],
+          5
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            -2,
+            0
+          ],
+          3
+        ],
+        "expected": [
+          -6,
+          0
+        ]
+      }
+    ],
+    "hints": [
+      "Define an inner function capturing factor.",
+      "Apply it to every element of xs.",
+      "Return a new list."
+    ]
+  },
+  {
+    "id": "py-f-067",
+    "title": "Variadic sum of evens",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Write a function accepting *nums positional integers and returning the sum of only even values.",
+    "function": "sum_evens_var",
+    "starter": "def sum_evens_var(*nums):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "*args",
+      "Functions"
+    ],
+    "examples": [
+      {
+        "args": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          1,
+          3,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "*nums packs all positional args into a tuple.",
+      "Filter with n % 2 == 0.",
+      "Empty call returns 0."
+    ]
+  },
+  {
+    "id": "py-f-068",
+    "title": "Default greeting builder",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Build a greeting: if title is provided (default ''), return 'Hello, <title> <name>!'; else 'Hello, <name>!'.",
+    "function": "greet",
+    "starter": "def greet(name, title=''):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Default arguments",
+      "Functions"
+    ],
+    "examples": [
+      {
+        "args": [
+          "Asha"
+        ],
+        "expected": "Hello, Asha!"
+      },
+      {
+        "args": [
+          "Rao",
+          "Dr."
+        ],
+        "expected": "Hello, Dr. Rao!"
+      },
+      {
+        "args": [
+          "Maya",
+          "  "
+        ],
+        "expected": "Hello, Maya!"
+      }
+    ],
+    "hints": [
+      "Strip whitespace from title and name.",
+      "Avoid double space when title is empty/blank.",
+      "Keep trailing '!'."
+    ]
+  },
+  {
+    "id": "py-f-069",
+    "title": "Debug mutable default arg",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Medium",
+    "format": "debug",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Debug the code: append tag to target list (creating a fresh list when target is not given).",
+    "function": "add_tag",
+    "starter": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Debugging",
+      "Mutable defaults"
+    ],
+    "examples": [
+      {
+        "args": [
+          "sql"
+        ],
+        "expected": [
+          "sql"
+        ]
+      },
+      {
+        "args": [
+          "py",
+          [
+            "sql"
+          ]
+        ],
+        "expected": [
+          "sql",
+          "py"
+        ]
+      },
+      {
+        "args": [
+          "bi"
+        ],
+        "expected": [
+          "bi"
+        ]
+      }
+    ],
+    "hints": [
+      "Never use [] as a default parameter value!",
+      "Use tags=None and create a fresh list inside the body.",
+      "Also avoid mutating a caller-supplied list."
+    ]
+  },
+  {
+    "id": "py-f-070",
+    "title": "Debug missing return",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "debug",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Debug the code: return the square of n (original prints instead of returning!).",
+    "function": "square_val",
+    "starter": "def square_val(n):\n    res = n * n\n    print(res)\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Debugging",
+      "Return values"
+    ],
+    "examples": [
+      {
+        "args": [
+          4
+        ],
+        "expected": 16
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          -3
+        ],
+        "expected": 9
+      }
+    ],
+    "hints": [
+      "print() displays output and returns None!",
+      "Replace print(...) with return.",
+      "Test negative integers."
+    ]
+  },
+  {
+    "id": "py-f-071",
+    "title": "Predict local scope",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "predict",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Predict what prints: x = 5; def f(): x = 12; return x; y = f(); print([x, y]).",
+    "function": "predict_scope",
+    "starter": "def predict_scope():\n    # Return the [x, y] list printed by the snippet\n    pass\n",
+    "snippet": "x = 5\ndef f():\n    x = 12\n    return x\ny = f()\nprint([x, y])",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Scope",
+      "Functions"
+    ],
+    "examples": [
+      {
+        "args": [],
+        "expected": [
+          5,
+          12
+        ]
+      }
+    ],
+    "hints": [
+      "Assigning x inside f() creates a local variable.",
+      "Outer x stays unchanged.",
+      "Return [outer_x, returned_y]."
+    ]
+  },
+  {
+    "id": "py-f-072",
+    "title": "Strict boolean flag filter",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Given a dict of feature flags, return a sorted list of flag names whose value is strictly True (exclude 1 or 'yes').",
+    "function": "enabled_flags",
+    "starter": "def enabled_flags(flags):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Functions",
+      "Booleans"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": true,
+            "b": 1,
+            "c": false
+          }
+        ],
+        "expected": [
+          "a"
+        ]
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          {
+            "z": true,
+            "a": true,
+            "m": "yes"
+          }
+        ],
+        "expected": [
+          "a",
+          "z"
+        ]
+      }
+    ],
+    "hints": [
+      "Check `v is True` strictly so 1 and 'yes' do not qualify.",
+      "Use sorted() on matching keys.",
+      "Empty dict returns []."
+    ]
+  },
+  {
+    "id": "py-f-073",
+    "title": "Clamp list with min/max",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Write a helper clamp_one(v, lo, hi) and apply it to every number in xs returning a new list.",
+    "function": "clamp_all",
+    "starter": "def clamp_all(xs, lo, hi):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Functions",
+      "Helpers"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            -2,
+            5,
+            12
+          ],
+          0,
+          10
+        ],
+        "expected": [
+          0,
+          5,
+          10
+        ]
+      },
+      {
+        "args": [
+          [],
+          0,
+          5
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            3,
+            3
+          ],
+          3,
+          3
+        ],
+        "expected": [
+          3,
+          3
+        ]
+      }
+    ],
+    "hints": [
+      "Clamp each element rather than dropping out-of-range items.",
+      "Preserve input list length.",
+      "Use a helper function inside clamp_all."
+    ]
+  },
+  {
+    "id": "py-f-074",
+    "title": "Compose two transforms",
+    "track": "Fundamentals",
+    "topic": "Functions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise functions accurately in Python.",
+    "task": "Given integer n, double it first, then add 3, then square it, returning the result using clean step functions.",
+    "function": "pipeline_math",
+    "starter": "def pipeline_math(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Functions",
+      "Composition"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 25
+      },
+      {
+        "args": [
+          -2
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "Apply functions strictly in order: double -> add 3 -> square.",
+      "sq(inc(dbl(n))) reads inside-out.",
+      "Check n=-2: dbl=-4, inc=-1, sq=1."
+    ]
+  },
+  {
+    "id": "py-f-075",
+    "title": "Squares of odd numbers",
+    "track": "Fundamentals",
+    "topic": "Comprehensions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise comprehensions accurately in Python.",
+    "task": "Return a list of squares for all odd integers in xs using a list comprehension.",
+    "function": "odd_squares",
+    "starter": "def odd_squares(xs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Comprehensions",
+      "Lists"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          9
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            -3,
+            0,
+            5
+          ]
+        ],
+        "expected": [
+          9,
+          25
+        ]
+      }
+    ],
+    "hints": [
+      "Filter odd numbers with x % 2 != 0.",
+      "Square each matching value.",
+      "Negative odd numbers square to positive values."
+    ]
+  },
+  {
+    "id": "py-f-076",
+    "title": "Lengths dictionary",
+    "track": "Fundamentals",
+    "topic": "Comprehensions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise comprehensions accurately in Python.",
+    "task": "Build a dict mapping each unique stripped word in words to its character length (skipping blank strings).",
+    "function": "word_lengths",
+    "starter": "def word_lengths(words):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Comprehensions",
+      "Dictionaries"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            "hi",
+            " data ",
+            "  "
+          ]
+        ],
+        "expected": {
+          "hi": 2,
+          "data": 4
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          [
+            "a",
+            "bb",
+            "a"
+          ]
+        ],
+        "expected": {
+          "a": 1,
+          "bb": 2
+        }
+      }
+    ],
+    "hints": [
+      "Strip whitespace before checking emptiness and length.",
+      "Skip blank strings.",
+      "Use a dict comprehension."
+    ]
+  },
+  {
+    "id": "py-f-077",
+    "title": "Unique lowercase set",
+    "track": "Fundamentals",
+    "topic": "Comprehensions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise comprehensions accurately in Python.",
+    "task": "Return a sorted list of unique lowercase tokens (length >= 2) using a set comprehension.",
+    "function": "norm_tokens",
+    "starter": "def norm_tokens(words):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Comprehensions",
+      "Sets"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            "Hi",
+            "a",
+            " hi ",
+            "DB"
+          ]
+        ],
+        "expected": [
+          "db",
+          "hi"
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            "x",
+            "  y "
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Filter len(w.strip()) >= 2.",
+      "Deduplicate with a set comprehension.",
+      "Return sorted list."
+    ]
+  },
+  {
+    "id": "py-f-078",
+    "title": "Flatten positive matrix",
+    "track": "Fundamentals",
+    "topic": "Comprehensions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise comprehensions accurately in Python.",
+    "task": "Flatten a 2D list keeping only strictly positive integers in row-major order.",
+    "function": "flat_positives",
+    "starter": "def flat_positives(grid):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Comprehensions",
+      "Nested loops"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              1,
+              -2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            [
+              -1
+            ],
+            [
+              0
+            ]
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Order nested for clauses outer-to-inner.",
+      "Exclude 0 and negative values.",
+      "Return empty list if none qualify."
+    ]
+  },
+  {
+    "id": "py-f-079",
+    "title": "Multiplication table grid",
+    "track": "Fundamentals",
+    "topic": "Comprehensions",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise comprehensions accurately in Python.",
+    "task": "Build an n x n multiplication table (1-indexed: cell [i][j] = (i+1)*(j+1)). n=0 returns [].",
+    "function": "mult_table",
+    "starter": "def mult_table(n):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Comprehensions",
+      "Matrices"
+    ],
+    "examples": [
+      {
+        "args": [
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ]
+      }
+    ],
+    "hints": [
+      "Use 1-based multiplication (range(1, n + 1)).",
+      "Ensure each row is its own fresh list.",
+      "n=0 returns []."
+    ]
+  },
+  {
+    "id": "py-f-080",
+    "title": "Safe float conversion",
+    "track": "Fundamentals",
+    "topic": "Exception handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise exception handling accurately in Python.",
+    "task": "Convert string s to float; return default if conversion fails (or if result is NaN/Inf).",
+    "function": "safe_float",
+    "starter": "def safe_float(s, default):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "try/except",
+      "Floats"
+    ],
+    "examples": [
+      {
+        "args": [
+          "3.14",
+          0.0
+        ],
+        "expected": 3.14
+      },
+      {
+        "args": [
+          "abc",
+          -1.0
+        ],
+        "expected": -1.0
+      },
+      {
+        "args": [
+          "nan",
+          0.0
+        ],
+        "expected": 0.0
+      }
+    ],
+    "hints": [
+      "Wrap float(s) in try/except ValueError.",
+      "float('nan') and float('inf') succeed without raising!",
+      "Use math.isfinite(val)."
+    ]
+  },
+  {
+    "id": "py-f-081",
+    "title": "Safe list access",
+    "track": "Fundamentals",
+    "topic": "Exception handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise exception handling accurately in Python.",
+    "task": "Return xs[idx] handling IndexError and returning None when out of range.",
+    "function": "safe_get",
+    "starter": "def safe_get(xs, idx):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "IndexError",
+      "try/except"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            20
+          ],
+          1
+        ],
+        "expected": 20
+      },
+      {
+        "args": [
+          [
+            10,
+            20
+          ],
+          5
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            10,
+            20
+          ],
+          -1
+        ],
+        "expected": 20
+      }
+    ],
+    "hints": [
+      "Remember Python supports negative indices!",
+      "Catch IndexError explicitly.",
+      "Return None when out of bounds."
+    ]
+  },
+  {
+    "id": "py-f-082",
+    "title": "Parse CSV integers safely",
+    "track": "Fundamentals",
+    "topic": "Exception handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise exception handling accurately in Python.",
+    "task": "Given comma-separated string s, parse valid integers and skip invalid tokens (keeping order).",
+    "function": "parse_valid_ints",
+    "starter": "def parse_valid_ints(s):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "ValueError",
+      "Parsing"
+    ],
+    "examples": [
+      {
+        "args": [
+          "1, x, -4, 7"
+        ],
+        "expected": [
+          1,
+          -4,
+          7
+        ]
+      },
+      {
+        "args": [
+          "bad, data"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Strip whitespace before calling int().",
+      "Catch ValueError per token and continue.",
+      "Keep negative integers."
+    ]
+  },
+  {
+    "id": "py-f-083",
+    "title": "Safe division report",
+    "track": "Fundamentals",
+    "topic": "Exception handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise exception handling accurately in Python.",
+    "task": "For each [a, b] pair in pairs, return a // b, or 'div_zero' when b == 0.",
+    "function": "batch_div",
+    "starter": "def batch_div(pairs):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "ZeroDivisionError",
+      "try/except"
+    ],
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              10,
+              2
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          5,
+          "div_zero",
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          "div_zero"
+        ]
+      }
+    ],
+    "hints": [
+      "Emit 'div_zero' instead of skipping zero denominators.",
+      "Catch ZeroDivisionError specifically.",
+      "Preserve output length."
+    ]
+  },
+  {
+    "id": "py-f-084",
+    "title": "Sum dict key values safely",
+    "track": "Fundamentals",
+    "topic": "Exception handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise exception handling accurately in Python.",
+    "task": "Sum d[k] for each key k in keys, ignoring missing keys (KeyError) and non-integer values.",
+    "function": "sum_existing",
+    "starter": "def sum_existing(d, keys):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "KeyError",
+      "Types"
+    ],
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 3,
+            "b": "x",
+            "c": true
+          },
+          [
+            "a",
+            "b",
+            "c",
+            "z"
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          {},
+          [
+            "a"
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          {
+            "x": 5,
+            "y": -2
+          },
+          [
+            "x",
+            "y"
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "hints": [
+      "Handle KeyError when k is missing.",
+      "Ignore booleans (type(v) is int excludes bool).",
+      "Sum matching integer values."
+    ]
+  },
+  {
+    "id": "py-f-085",
+    "title": "Count CSV employees",
+    "track": "Fundamentals",
+    "topic": "File handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise file handling accurately in Python.",
+    "task": "Read CSV file path from the isolated virtual filesystem (default 'employees.csv') and return count of rows in the given department.",
+    "function": "count_dept_csv",
+    "starter": "def count_dept_csv(path, dept):\n    import csv\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": true,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "File handling",
+      "CSV"
+    ],
+    "examples": [
+      {
+        "args": [
+          "employees.csv",
+          "Engineering"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "employees.csv",
+          "Finance"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "employees.csv",
+          "HR"
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Open the file with `with open(path, ...) as f:`.",
+      "Use csv.DictReader(f) so headers map cleanly.",
+      "Match row['department'] == dept exactly."
+    ]
+  },
+  {
+    "id": "py-f-086",
+    "title": "Sum completed JSON orders",
+    "track": "Fundamentals",
+    "topic": "File handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise file handling accurately in Python.",
+    "task": "Read JSON array from path (e.g. 'orders.json') and return the sum of 'total' for orders with status == 'completed'.",
+    "function": "sum_json_orders",
+    "starter": "def sum_json_orders(path):\n    import json\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": true,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "File handling",
+      "JSON"
+    ],
+    "examples": [
+      {
+        "args": [
+          "orders.json"
+        ],
+        "expected": 1700
+      },
+      {
+        "args": [
+          "orders.json"
+        ],
+        "expected": 1700
+      },
+      {
+        "args": [
+          "orders.json"
+        ],
+        "expected": 1700
+      }
+    ],
+    "hints": [
+      "Use json.load(f) inside a `with open(...)` block.",
+      "Filter strictly to status == 'completed'.",
+      "Sum the 'total' field."
+    ]
+  },
+  {
+    "id": "py-f-087",
+    "title": "Count log level lines",
+    "track": "Fundamentals",
+    "topic": "File handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise file handling accurately in Python.",
+    "task": "Count how many lines in log file path contain the given level token (e.g. 'ERROR', 'WARN', 'INFO').",
+    "function": "count_log_level",
+    "starter": "def count_log_level(path, level):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": true,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "File handling",
+      "Logs"
+    ],
+    "examples": [
+      {
+        "args": [
+          "application.log",
+          "ERROR"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "application.log",
+          "INFO"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "application.log",
+          "DEBUG"
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Read line-by-line with `for ln in f:`.",
+      "Match the log level token cleanly.",
+      "Return 0 if no lines match."
+    ]
+  },
+  {
+    "id": "py-f-088",
+    "title": "Missing file handler",
+    "track": "Fundamentals",
+    "topic": "File handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise file handling accurately in Python.",
+    "task": "Read and return the stripped text of path, or return fallback when FileNotFoundError occurs.",
+    "function": "read_or_fallback",
+    "starter": "def read_or_fallback(path, fallback):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": true,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "File handling",
+      "Exceptions"
+    ],
+    "examples": [
+      {
+        "args": [
+          "missing.txt",
+          "N/A"
+        ],
+        "expected": "N/A"
+      },
+      {
+        "args": [
+          "transactions.txt",
+          "N/A"
+        ],
+        "expected": "deposit:250\nwithdraw:80\ndeposit:120\nbadline\nwithdraw:40\ndeposit:60"
+      },
+      {
+        "args": [
+          "nope.log",
+          "EMPTY"
+        ],
+        "expected": "EMPTY"
+      }
+    ],
+    "hints": [
+      "Wrap open() in try/except FileNotFoundError.",
+      "Strip surrounding whitespace when file exists.",
+      "Return fallback when absent."
+    ]
+  },
+  {
+    "id": "py-f-089",
+    "title": "Parse transaction ledger file",
+    "track": "Fundamentals",
+    "topic": "File handling",
+    "level": 5,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Practise file handling accurately in Python.",
+    "task": "Read transactions.txt ('deposit:N' or 'withdraw:N' per line), skip malformed lines, and return net balance.",
+    "function": "ledger_balance",
+    "starter": "def ledger_balance(path):\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": true,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "File handling",
+      "Parsing"
+    ],
+    "examples": [
+      {
+        "args": [
+          "transactions.txt"
+        ],
+        "expected": 310
+      },
+      {
+        "args": [
+          "transactions.txt"
+        ],
+        "expected": 310
+      },
+      {
+        "args": [
+          "transactions.txt"
+        ],
+        "expected": 310
+      }
+    ],
+    "hints": [
+      "Skip lines without a single ':' separator.",
+      "Add deposits and subtract withdrawals.",
+      "Handle invalid integers with try/except."
+    ]
+  },
+  {
+    "id": "py-f-090",
+    "title": "Max temp from weather CSV",
+    "track": "Fundamentals",
+    "topic": "File handling",
+    "level": 5,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Practise file handling accurately in Python.",
+    "task": "Read weather_readings.csv and return the maximum temp_c (float) for the given city, or None if not found.",
+    "function": "max_city_temp",
+    "starter": "def max_city_temp(path, city):\n    import csv\n    pass\n",
+    "contract": "Return value",
+    "usesVirtualFs": true,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "File handling",
+      "CSV"
+    ],
+    "examples": [
+      {
+        "args": [
+          "weather_readings.csv",
+          "Hyderabad"
+        ],
+        "expected": 30.2
+      },
+      {
+        "args": [
+          "weather_readings.csv",
+          "Delhi"
+        ],
+        "expected": 19.0
+      },
+      {
+        "args": [
+          "weather_readings.csv",
+          "Pune"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Convert CSV string values with float().",
+      "Return None if city has zero readings.",
+      "Compute numeric max."
+    ]
   }
 ]

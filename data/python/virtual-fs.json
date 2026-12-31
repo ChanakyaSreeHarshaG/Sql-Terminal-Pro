@@ -1,0 +1,7 @@
+{
+  "employees.csv": "emp_id,name,department,salary\n101,Asha Rao,Engineering,95000\n102,Rohan Iyer,Finance,78000\n103,Meera Nair,Engineering,112000\n104,Kabir Das,Sales,64000\n105,Diya Sen,Finance,82000\n",
+  "orders.json": "[\n  {\n    \"order_id\": \"O-101\",\n    \"city\": \"Hyderabad\",\n    \"total\": 450,\n    \"status\": \"completed\"\n  },\n  {\n    \"order_id\": \"O-102\",\n    \"city\": \"Mumbai\",\n    \"total\": 1200,\n    \"status\": \"cancelled\"\n  },\n  {\n    \"order_id\": \"O-103\",\n    \"city\": \"Hyderabad\",\n    \"total\": 300,\n    \"status\": \"completed\"\n  },\n  {\n    \"order_id\": \"O-104\",\n    \"city\": \"Bengaluru\",\n    \"total\": 950,\n    \"status\": \"completed\"\n  }\n]",
+  "application.log": "2026-12-01 09:00:01 INFO Service started\n2026-12-01 09:05:12 WARN Slow query detected (420ms)\n2026-12-01 09:06:00 ERROR Database timeout\n2026-12-01 09:07:22 INFO Retried connection\n2026-12-01 09:10:04 ERROR File missing: report.csv\n2026-12-01 09:11:00 INFO Health check OK\n",
+  "transactions.txt": "deposit:250\nwithdraw:80\ndeposit:120\nbadline\nwithdraw:40\ndeposit:60\n",
+  "weather_readings.csv": "date,city,temp_c\n2026-12-01,Hyderabad,28.5\n2026-12-01,Delhi,19.0\n2026-12-02,Hyderabad,30.2\n2026-12-02,Delhi,17.5\n2026-12-03,Hyderabad,27.8\n"
+}

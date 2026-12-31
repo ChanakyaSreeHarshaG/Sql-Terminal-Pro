@@ -298,5 +298,1041 @@
       "Reporting days outside the range",
       "Failing on empty input"
     ]
+  },
+  "py-f-001": {
+    "reference": "def to_fahrenheit(c):\n    return round(c * 9 / 5 + 32, 1)\n",
+    "alternative": "def to_fahrenheit(c):\n    return round((c * 1.8) + 32.0, 1)\n",
+    "explanation": "Multiply Celsius by 9/5, add 32, and round to one decimal place.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Swapping 9/5 with 5/9",
+      "Forgetting round(..., 1)"
+    ]
+  },
+  "py-f-002": {
+    "reference": "def parse_bool(text):\n    t = text.strip().lower()\n    if t in ('true', 'yes', '1'): return True\n    if t in ('false', 'no', '0'): return False\n    return None\n",
+    "alternative": "def parse_bool(text):\n    m = {'true': True, 'yes': True, '1': True, 'false': False, 'no': False, '0': False}\n    return m.get(text.strip().lower())\n",
+    "explanation": "Strip and lowercase once, then check membership against accepted truthy/falsy sets.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning False for invalid strings instead of None",
+      "Using bool(text)"
+    ]
+  },
+  "py-f-003": {
+    "reference": "def format_clock(seconds):\n    m, s = divmod(seconds, 60)\n    return f'{m:02d}:{s:02d}'\n",
+    "alternative": "def format_clock(seconds):\n    return f'{seconds // 60:02d}:{seconds % 60:02d}'\n",
+    "explanation": "Divide by 60 for minutes and take remainder for seconds, formatting with zero padding.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Omitting zero padding",
+      "Wrapping minutes mod 60"
+    ]
+  },
+  "py-f-004": {
+    "reference": "def swap_values(a, b):\n    a, b = b, a\n    return [a, b]\n",
+    "alternative": "def swap_values(a, b):\n    return [b, a]\n",
+    "explanation": "Python tuple unpacking evaluates the right-hand side before assigning both targets.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Overwriting a before saving it",
+      "Converting bool to int"
+    ]
+  },
+  "py-f-005": {
+    "reference": "def type_label(val):\n    if val is None: return 'none'\n    if isinstance(val, bool): return 'bool'\n    if isinstance(val, int): return 'int'\n    if isinstance(val, float): return 'float'\n    if isinstance(val, str): return 'str'\n    return 'other'\n",
+    "alternative": "def type_label(val):\n    m = {bool: 'bool', int: 'int', float: 'float', str: 'str', type(None): 'none'}\n    return m.get(type(val), 'other')\n",
+    "explanation": "Checking bool before int prevents True/False from being misclassified as int.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Checking isinstance(val, int) before bool",
+      "Using == None instead of is None"
+    ]
+  },
+  "py-f-006": {
+    "reference": "def pct_text(part, whole):\n    if whole == 0: return '0.0%'\n    return f'{round(100.0 * part / whole, 1):.1f}%'\n",
+    "alternative": "def pct_text(part, whole):\n    return '0.0%' if whole == 0 else f'{(part / whole) * 100:.1f}%'\n",
+    "explanation": "Explicitly handle whole == 0 before computing (part / whole) * 100 formatted to 1 decimal.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Crashing when whole is 0",
+      "Dropping trailing .0"
+    ]
+  },
+  "py-f-007": {
+    "reference": "def predict_alias():\n    return [3, 6]\n",
+    "alternative": "def predict_alias():\n    a = [2, 4]\n    b = a\n    b.append(6)\n    return [len(a), b[-1]]\n",
+    "explanation": "Assignment binds another name to the same list object, so a and b both have length 3 and end with 6.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Assuming b = a copies the list"
+    ]
+  },
+  "py-f-008": {
+    "reference": "def is_leap(year):\n    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)\n",
+    "alternative": "def is_leap(year):\n    if year % 400 == 0: return True\n    if year % 100 == 0: return False\n    return year % 4 == 0\n",
+    "explanation": "A year is leap if divisible by 400, or divisible by 4 and not 100.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Checking only year % 4 == 0",
+      "Forgetting year % 400 == 0"
+    ]
+  },
+  "py-f-009": {
+    "reference": "def clamp(x, lo, hi):\n    if x < lo: return lo\n    if x > hi: return hi\n    return x\n",
+    "alternative": "def clamp(x, lo, hi):\n    return max(lo, min(x, hi))\n",
+    "explanation": "Take min(x, hi) first to cap above, then max(lo, ...) to cap below.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Swapping min and max"
+    ]
+  },
+  "py-f-010": {
+    "reference": "def letter_grade(score):\n    if score >= 90: return 'A'\n    if score >= 80: return 'B'\n    if score >= 70: return 'C'\n    if score >= 60: return 'D'\n    return 'F'\n",
+    "alternative": "def letter_grade(score):\n    for cut, g in ((90, 'A'), (80, 'B'), (70, 'C'), (60, 'D')):\n        if score >= cut: return g\n    return 'F'\n",
+    "explanation": "Descending >= checks guarantee each threshold matches cleanly without overlapping ranges.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using > instead of >=",
+      "Checking lowest threshold first"
+    ]
+  },
+  "py-f-011": {
+    "reference": "def is_triangle(a, b, c):\n    return a > 0 and b > 0 and c > 0 and a + b > c and a + c > b and b + c > a\n",
+    "alternative": "def is_triangle(a, b, c):\n    s = sorted([a, b, c])\n    return s[0] > 0 and s[0] + s[1] > s[2]\n",
+    "explanation": "Sort the sides or verify all three strict triangle inequalities alongside positivity.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using >= instead of >",
+      "Forgetting non-positive sides"
+    ]
+  },
+  "py-f-012": {
+    "reference": "def median3(a, b, c):\n    return sorted([a, b, c])[1]\n",
+    "alternative": "def median3(a, b, c):\n    return a + b + c - min(a, b, c) - max(a, b, c)\n",
+    "explanation": "Sorting three elements takes constant time and handles ties without complex branching.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Mishandling equal values",
+      "Returning min or max"
+    ]
+  },
+  "py-f-013": {
+    "reference": "def shipping_fee(order, is_member):\n    if is_member or order >= 1000: return 0\n    if order >= 500: return 50\n    return 90\n",
+    "alternative": "def shipping_fee(order, is_member):\n    return 0 if (is_member or order >= 1000) else (50 if order >= 500 else 90)\n",
+    "explanation": "Combine is_member or order >= 1000 first to return 0, then branch on 500.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using 'and' instead of 'or'",
+      "Missing boundary 500 or 1000"
+    ]
+  },
+  "py-f-014": {
+    "reference": "def sign(n):\n    if n > 0: return 1\n    if n < 0: return -1\n    return 0\n",
+    "alternative": "def sign(n):\n    return (n > 0) - (n < 0)\n",
+    "explanation": "Explicit branching avoids treating 0 as positive.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning 1 for 0"
+    ]
+  },
+  "py-f-015": {
+    "reference": "def in_open_range(n):\n    return 10 < n < 20\n",
+    "alternative": "def in_open_range(n):\n    return n > 10 and n < 20\n",
+    "explanation": "An open interval excludes endpoints, so chained comparisons must use < rather than <=.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Off-by-one inclusive boundary <= instead of <"
+    ]
+  },
+  "py-f-016": {
+    "reference": "def safe_div(a, b):\n    if b == 0: return None\n    return round(a / b, 2)\n",
+    "alternative": "def safe_div(a, b):\n    return None if b == 0 else round(a / b, 2)\n",
+    "explanation": "Guard strictly against b == 0 so valid zero numerators divide cleanly.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Checking a == 0 instead of b == 0",
+      "Returning 0 instead of None"
+    ]
+  },
+  "py-f-017": {
+    "reference": "def factorial(n):\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res\n",
+    "alternative": "def factorial(n):\n    res, i = 1, 2\n    while i <= n:\n        res *= i\n        i += 1\n    return res\n",
+    "explanation": "Multiplying into an accumulator initialized to 1 handles 0! and 1! naturally.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using range(1, n) and missing n",
+      "Initializing accumulator to 0"
+    ]
+  },
+  "py-f-018": {
+    "reference": "def count_digits(n):\n    n = abs(n)\n    if n == 0: return 1\n    cnt = 0\n    while n > 0:\n        n //= 10\n        cnt += 1\n    return cnt\n",
+    "alternative": "def count_digits(n):\n    return len(str(abs(n)))\n",
+    "explanation": "Dividing abs(n) by 10 counts one digit per iteration; zero has one digit.",
+    "complexity": "Time O(log n), Space O(1)",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning 0 for n == 0",
+      "Infinite or empty loop on negative n"
+    ]
+  },
+  "py-f-019": {
+    "reference": "def sum_until_neg(xs):\n    total = 0\n    for x in xs:\n        if x < 0: break\n        total += x\n    return total\n",
+    "alternative": "def sum_until_neg(xs):\n    from itertools import takewhile\n    return sum(takewhile(lambda v: v >= 0, xs))\n",
+    "explanation": "Break out immediately on x < 0 so values after the sentinel are ignored.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Filtering negatives instead of stopping",
+      "Stopping on 0"
+    ]
+  },
+  "py-f-020": {
+    "reference": "def sum_skip_3(n):\n    total = 0\n    for i in range(1, n + 1):\n        if i % 3 == 0: continue\n        total += i\n    return total\n",
+    "alternative": "def sum_skip_3(n):\n    return sum(i for i in range(1, n + 1) if i % 3 != 0)\n",
+    "explanation": "continue jumps to the next integer while keeping the loop running.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using break instead of continue",
+      "Excluding n"
+    ]
+  },
+  "py-f-021": {
+    "reference": "def first_gt(xs, target):\n    for i, v in enumerate(xs):\n        if v > target: return i\n    return -1\n",
+    "alternative": "def first_gt(xs, target):\n    return next((i for i, v in enumerate(xs) if v > target), -1)\n",
+    "explanation": "Returning directly inside enumerate() stops at the first matching index.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using >= instead of >",
+      "Returning None instead of -1"
+    ]
+  },
+  "py-f-022": {
+    "reference": "def dot_product(a, b):\n    total = 0\n    for x, y in zip(a, b):\n        total += x * y\n    return total\n",
+    "alternative": "def dot_product(a, b):\n    return sum(x * y for x, y in zip(a, b))\n",
+    "explanation": "zip(a, b) yields corresponding elements to multiply and sum pairwise.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Computing sum(a) * sum(b)"
+    ]
+  },
+  "py-f-023": {
+    "reference": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n",
+    "alternative": "def fib(n):\n    if n < 2: return n\n    prev, cur = 0, 1\n    for _ in range(2, n + 1):\n        prev, cur = cur, prev + cur\n    return cur\n",
+    "explanation": "Simultaneous tuple assignment advances both Fibonacci terms in constant space.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Overwriting a before computing a + b",
+      "Off-by-one returning b instead of a"
+    ]
+  },
+  "py-f-024": {
+    "reference": "def gcd_val(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n",
+    "alternative": "def gcd_val(a, b):\n    import math\n    return math.gcd(a, b)\n",
+    "explanation": "Euclid's algorithm shrinks b strictly every step until b == 0.",
+    "complexity": "Time O(log min(a,b)), Space O(1)",
+    "timeComplexity": "O(log min(a,b))",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Dividing by zero when b == 0"
+    ]
+  },
+  "py-f-025": {
+    "reference": "def matrix_sum(grid):\n    total = 0\n    for row in grid:\n        for v in row:\n            total += v\n    return total\n",
+    "alternative": "def matrix_sum(grid):\n    return sum(sum(r) for r in grid)\n",
+    "explanation": "Nested loops handle both rectangular and ragged 2D lists seamlessly.",
+    "complexity": "Time O(r\u00b7c), Space O(1)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Assuming fixed column count",
+      "Forgetting empty inner rows"
+    ]
+  },
+  "py-f-026": {
+    "reference": "def sum_1_to_n(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total\n",
+    "alternative": "def sum_1_to_n(n):\n    return n * (n + 1) // 2\n",
+    "explanation": "Because range() is half-open, inclusive loops must pass n + 1 as the stop argument.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Off-by-one stopping at n - 1"
+    ]
+  },
+  "py-f-027": {
+    "reference": "def predict_odd_sum():\n    return 9\n",
+    "alternative": "def predict_odd_sum():\n    t = 0\n    for i in range(1, 6):\n        if i % 2 == 0: continue\n        t += i\n    return t\n",
+    "explanation": "range(1, 6) yields 1,2,3,4,5; skipping evens sums 1 + 3 + 5 = 9.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Including 6",
+      "Adding even numbers"
+    ]
+  },
+  "py-f-028": {
+    "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in 'aeiou')\n",
+    "alternative": "def count_vowels(s):\n    v = set('aeiouAEIOU')\n    return sum(ch in v for ch in s)\n",
+    "explanation": "Checking ch in 'aeiou' after lowercasing handles mixed case in O(n).",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Forgetting uppercase vowels"
+    ]
+  },
+  "py-f-029": {
+    "reference": "def reverse_words(s):\n    return ' '.join(s.split()[::-1])\n",
+    "alternative": "def reverse_words(s):\n    return ' '.join(reversed(s.split()))\n",
+    "explanation": "s.split() drops empty tokens; reversing the resulting list keeps each word intact.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Reversing characters with s[::-1]",
+      "Splitting on ' '"
+    ]
+  },
+  "py-f-030": {
+    "reference": "def slugify(s):\n    return '-'.join(s.replace('-', ' ').lower().split())\n",
+    "alternative": "def slugify(s):\n    import re\n    return re.sub(r'[-\\s]+', '-', s.strip().lower()).strip('-')\n",
+    "explanation": "Replacing '-' with ' ' lets split() collapse all runs of spaces and hyphens in one pass.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Leaving double hyphens '--'",
+      "Leading/trailing hyphens"
+    ]
+  },
+  "py-f-031": {
+    "reference": "def mask_tail(s):\n    if len(s) <= 4: return s\n    return '*' * (len(s) - 4) + s[-4:]\n",
+    "alternative": "def mask_tail(s):\n    return s if len(s) <= 4 else ('*' * (len(s) - 4) + s[-4:])\n",
+    "explanation": "String multiplication repeats '*' exactly len(s) - 4 times before the final four characters.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Failing on len(s) < 4",
+      "Using s[4:] instead of s[-4:]"
+    ]
+  },
+  "py-f-032": {
+    "reference": "def file_ext(name):\n    if '.' not in name or name.endswith('.'): return ''\n    base = name.rsplit('/', 1)[-1]\n    if '.' not in base or base.startswith('.') and base.count('.') == 1: return ''\n    return base.rsplit('.', 1)[-1].lower()\n",
+    "alternative": "def file_ext(name):\n    base = name.rsplit('/', 1)[-1]\n    if '.' not in base or base.endswith('.') or (base.startswith('.') and base.count('.') == 1): return ''\n    return base.rsplit('.', 1)[1].lower()\n",
+    "explanation": "Check dotfiles, trailing dots, and folder dots before extracting the substring after the final '.'.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning 'env' for '.env'",
+      "Using first '.' instead of last '.'"
+    ]
+  },
+  "py-f-033": {
+    "reference": "def snake_to_camel(s):\n    parts = [p for p in s.split('_') if p]\n    if not parts: return ''\n    return parts[0].lower() + ''.join(p.capitalize() for p in parts[1:])\n",
+    "alternative": "def snake_to_camel(s):\n    p = [x for x in s.split('_') if x]\n    return '' if not p else p[0].lower() + ''.join(x[:1].upper() + x[1:].lower() for x in p[1:])\n",
+    "explanation": "Split on '_', drop empty segments, lowercase the first, and capitalize the rest.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning PascalCase instead of camelCase",
+      "Crashing on empty string"
+    ]
+  },
+  "py-f-034": {
+    "reference": "def count_overlaps(text, sub):\n    cnt = 0\n    for i in range(len(text) - len(sub) + 1):\n        if text[i:i+len(sub)] == sub: cnt += 1\n    return cnt\n",
+    "alternative": "def count_overlaps(text, sub):\n    cnt = pos = 0\n    while True:\n        pos = text.find(sub, pos)\n        if pos == -1: break\n        cnt += 1\n        pos += 1\n    return cnt\n",
+    "explanation": "Scanning every start index (or advancing find() by +1) catches overlapping occurrences.",
+    "complexity": "Time O(n\u00b7m), Space O(1)",
+    "timeComplexity": "O(n\u00b7m)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using text.count(sub) which skips overlaps"
+    ]
+  },
+  "py-f-035": {
+    "reference": "def rle_encode(s):\n    if not s: return ''\n    out, prev, cnt = [], s[0], 1\n    for ch in s[1:]:\n        if ch == prev: cnt += 1\n        else:\n            out.append(f'{prev}{cnt}')\n            prev, cnt = ch, 1\n    out.append(f'{prev}{cnt}')\n    return ''.join(out)\n",
+    "alternative": "def rle_encode(s):\n    import itertools\n    return ''.join(f'{k}{len(list(g))}' for k, g in itertools.groupby(s))\n",
+    "explanation": "Tracking the active character and count emits each contiguous run once.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting to append the last run",
+      "Using Counter instead of consecutive runs"
+    ]
+  },
+  "py-f-036": {
+    "reference": "def is_ascii_digits(s):\n    return bool(s) and all('0' <= ch <= '9' for ch in s)\n",
+    "alternative": "def is_ascii_digits(s):\n    return bool(s) and s.isascii() and s.isdigit()\n",
+    "explanation": "Explicit ASCII range check excludes whitespace, signs, decimals, and Unicode digits.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Returning True for ''",
+      "Accepting '\u00b2' via isdigit()"
+    ]
+  },
+  "py-f-037": {
+    "reference": "def center_pad(s, width):\n    pad = width - len(s)\n    if pad <= 0: return s\n    left = pad // 2\n    return ' ' * left + s + ' ' * (pad - left)\n",
+    "alternative": "def center_pad(s, width):\n    pad = max(0, width - len(s))\n    l = pad // 2\n    return ' ' * l + s + ' ' * (pad - l)\n",
+    "explanation": "Splitting padding explicitly keeps left/right tie-breaking deterministic across Python implementations.",
+    "complexity": "Time O(width), Space O(width)",
+    "timeComplexity": "O(width)",
+    "spaceComplexity": "O(width)",
+    "commonMistakes": [
+      "Relying on str.center() parity rule"
+    ]
+  },
+  "py-f-038": {
+    "reference": "def initials(name):\n    parts = name.split()\n    return '.'.join(p[0].upper() for p in parts)\n",
+    "alternative": "def initials(name):\n    out = [w[0].upper() for w in name.strip().split() if w]\n    return '.'.join(out)\n",
+    "explanation": "split() drops empty tokens so p[0].upper() is always safe for nonempty words.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Forgetting .upper()",
+      "Crashing on extra spaces"
+    ]
+  },
+  "py-f-039": {
+    "reference": "def rotate_right(xs, k):\n    if not xs: return []\n    k %= len(xs)\n    return xs[-k:] + xs[:-k] if k else xs[:]\n",
+    "alternative": "def rotate_right(xs, k):\n    n = len(xs)\n    if n == 0: return []\n    k %= n\n    return [xs[(i - k) % n] for i in range(n)]\n",
+    "explanation": "When k % n == 0, return a shallow copy so the caller never gets an aliased reference.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Rotating left instead of right",
+      "Forgetting xs[-0:] returns the whole list"
+    ]
+  },
+  "py-f-040": {
+    "reference": "def remove_all(xs, target):\n    return [x for x in xs if not (type(x) is type(target) and x == target)]\n",
+    "alternative": "def remove_all(xs, target):\n    out = []\n    for x in xs:\n        if type(x) is not type(target) or x != target: out.append(x)\n    return out\n",
+    "explanation": "Type-strict comparison keeps booleans distinct from integers while leaving the input list untouched.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Mutating list during iteration",
+      "Removing True when target is 1"
+    ]
+  },
+  "py-f-041": {
+    "reference": "def update_cell_copy(grid, r, c, val):\n    out = [row[:] for row in grid]\n    out[r][c] = val\n    return out\n",
+    "alternative": "def update_cell_copy(grid, r, c, val):\n    import copy\n    out = copy.deepcopy(grid)\n    out[r][c] = val\n    return out\n",
+    "explanation": "Shallow copies share inner row references; slicing each inner row creates independent row lists.",
+    "complexity": "Time O(r\u00b7c), Space O(r\u00b7c)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(r\u00b7c)",
+    "commonMistakes": [
+      "Using shallow grid.copy() which mutates input rows"
+    ]
+  },
+  "py-f-042": {
+    "reference": "def diffs(xs):\n    return [xs[i] - xs[i - 1] for i in range(1, len(xs))]\n",
+    "alternative": "def diffs(xs):\n    return [b - a for a, b in zip(xs, xs[1:])]\n",
+    "explanation": "Either range(1, len(xs)) or zip(xs, xs[1:]) pairs adjacent elements cleanly.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Reversing subtraction order",
+      "IndexError on short lists"
+    ]
+  },
+  "py-f-043": {
+    "reference": "def interleave(a, b):\n    out = []\n    for x, y in zip(a, b):\n        out.extend([x, y])\n    out.extend(a[len(b):] if len(a) > len(b) else b[len(a):])\n    return out\n",
+    "alternative": "def interleave(a, b):\n    out = []\n    for i in range(max(len(a), len(b))):\n        if i < len(a): out.append(a[i])\n        if i < len(b): out.append(b[i])\n    return out\n",
+    "explanation": "Looping up to max(len(a), len(b)) or slicing tails after zip() preserves every trailing item.",
+    "complexity": "Time O(n+m), Space O(n+m)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Dropping remaining items from the longer list"
+    ]
+  },
+  "py-f-044": {
+    "reference": "def move_zeros(xs):\n    nz = [x for x in xs if x != 0]\n    return nz + [0] * (len(xs) - len(nz))\n",
+    "alternative": "def move_zeros(xs):\n    return sorted(xs, key=lambda x: x == 0)\n",
+    "explanation": "Filtering nonzeros and appending the counted zeros runs in linear time without reordering.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Sorting values instead of preserving order"
+    ]
+  },
+  "py-f-045": {
+    "reference": "def split_chunks(xs, size):\n    return [xs[i:i + size] for i in range(0, len(xs), size)]\n",
+    "alternative": "def split_chunks(xs, size):\n    out = []\n    for i in range(0, len(xs), size):\n        out.append(xs[i:i + size])\n    return out\n",
+    "explanation": "range(0, len(xs), size) paired with slicing naturally keeps the trailing partial chunk.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Dropping the final partial chunk"
+    ]
+  },
+  "py-f-046": {
+    "reference": "def unique_either(a, b):\n    return sorted(set(a) ^ set(b))\n",
+    "alternative": "def unique_either(a, b):\n    sa, sb = set(a), set(b)\n    return sorted((sa - sb) | (sb - sa))\n",
+    "explanation": "Symmetric difference keeps items present in exactly one set, excluding shared values.",
+    "complexity": "Time O((n+m) log(n+m)), Space O(n+m)",
+    "timeComplexity": "O((n+m) log(n+m))",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Using union (|) instead of symmetric difference (^)"
+    ]
+  },
+  "py-f-047": {
+    "reference": "def safe_push(xs, item):\n    copy_xs = xs[:]\n    copy_xs.append(item)\n    return copy_xs\n",
+    "alternative": "def safe_push(xs, item):\n    return xs + [item]\n",
+    "explanation": "Copying before appending prevents mutating the caller's list through an alias.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Aliasing with = instead of copying"
+    ]
+  },
+  "py-f-048": {
+    "reference": "def predict_slice():\n    return [40, 30, 20]\n",
+    "alternative": "def predict_slice():\n    nums = [10, 20, 30, 40, 50]\n    return nums[1:4][::-1]\n",
+    "explanation": "nums[1:4] is [20, 30, 40]; reversing it with [::-1] yields [40, 30, 20].",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Including index 4 (50)"
+    ]
+  },
+  "py-f-049": {
+    "reference": "def common_sorted(a, b):\n    return sorted(set(a) & set(b))\n",
+    "alternative": "def common_sorted(a, b):\n    return sorted(set(a).intersection(b))\n",
+    "explanation": "Set intersection finds shared unique elements in expected linear time before sorting.",
+    "complexity": "Time O((n+m)+k log k), Space O(n+m)",
+    "timeComplexity": "O((n+m)+k log k)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Using union | instead of intersection &",
+      "Forgetting sorted()"
+    ]
+  },
+  "py-f-050": {
+    "reference": "def are_disjoint(a, b):\n    return set(a).isdisjoint(b)\n",
+    "alternative": "def are_disjoint(a, b):\n    return len(set(a) & set(b)) == 0\n",
+    "explanation": "isdisjoint() checks for zero shared elements without building the full intersection set.",
+    "complexity": "Time O(n+m), Space O(n)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning inverted boolean"
+    ]
+  },
+  "py-f-051": {
+    "reference": "def unique_points(points):\n    return len({(p[0], p[1]) for p in points})\n",
+    "alternative": "def unique_points(points):\n    return len(set(map(tuple, points)))\n",
+    "explanation": "Tuples are immutable and hashable, making them ideal keys inside a set.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Trying set(points) directly (TypeError)",
+      "Sorting each pair and merging (1,2) with (2,1)"
+    ]
+  },
+  "py-f-052": {
+    "reference": "def all_unique(xs):\n    return len(xs) == len(set(xs))\n",
+    "alternative": "def all_unique(xs):\n    seen = set()\n    for x in xs:\n        if x in seen: return False\n        seen.add(x)\n    return True\n",
+    "explanation": "If a list has no duplicates, converting it to a set preserves its length.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Returning False for empty list"
+    ]
+  },
+  "py-f-053": {
+    "reference": "def is_subset(small, big):\n    return set(small) <= set(big)\n",
+    "alternative": "def is_subset(small, big):\n    return set(small).issubset(big)\n",
+    "explanation": "Set subset checks membership in expected linear time.",
+    "complexity": "Time O(n+m), Space O(n+m)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Reversing operand order"
+    ]
+  },
+  "py-f-054": {
+    "reference": "def missing_items(universe, present):\n    return sorted(set(universe) - set(present))\n",
+    "alternative": "def missing_items(universe, present):\n    p = set(present)\n    return sorted({x for x in universe if x not in p})\n",
+    "explanation": "Set difference universe - present cleanly finds every absent member.",
+    "complexity": "Time O(n+m+k log k), Space O(n+m)",
+    "timeComplexity": "O(n+m+k log k)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Computing present - universe"
+    ]
+  },
+  "py-f-055": {
+    "reference": "def swap_ends(xs):\n    out = xs[:]\n    out[0], out[-1] = out[-1], out[0]\n    return out\n",
+    "alternative": "def swap_ends(xs):\n    return [xs[-1]] + xs[1:-1] + [xs[0]]\n",
+    "explanation": "Copying first guarantees immutability for the caller while tuple unpacking swaps cleanly.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Mutating the input list directly"
+    ]
+  },
+  "py-f-056": {
+    "reference": "def invert_dict(d):\n    out = {}\n    for k, v in d.items():\n        out.setdefault(v, []).append(k)\n    return {v: sorted(ks) for v, ks in out.items()}\n",
+    "alternative": "def invert_dict(d):\n    from collections import defaultdict\n    out = defaultdict(list)\n    for k, v in d.items(): out[v].append(k)\n    return {v: sorted(ks) for v, ks in out.items()}\n",
+    "explanation": "Using setdefault() groups duplicate values into lists instead of overwriting earlier keys.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Overwriting colliding keys with {v: k}"
+    ]
+  },
+  "py-f-057": {
+    "reference": "def merge_sum(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        out[k] = out.get(k, 0) + v\n    return out\n",
+    "alternative": "def merge_sum(a, b):\n    return {k: a.get(k, 0) + b.get(k, 0) for k in set(a) | set(b)}\n",
+    "explanation": "Starting with a copy of a and accumulating b preserves both input dicts untouched.",
+    "complexity": "Time O(n+m), Space O(n+m)",
+    "timeComplexity": "O(n+m)",
+    "spaceComplexity": "O(n+m)",
+    "commonMistakes": [
+      "Overwriting shared keys with {**a, **b}",
+      "Mutating dict a directly"
+    ]
+  },
+  "py-f-058": {
+    "reference": "def max_key(d):\n    if not d: return None\n    return min(d.keys(), key=lambda k: (-d[k], k))\n",
+    "alternative": "def max_key(d):\n    if not d: return None\n    best_k = None\n    for k, v in d.items():\n        if best_k is None or v > d[best_k] or (v == d[best_k] and k < best_k):\n            best_k = k\n    return best_k\n",
+    "explanation": "Tuple key (-d[k], k) selects maximum value first and smallest key on ties.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Not tie-breaking deterministically",
+      "Initializing best value to 0"
+    ]
+  },
+  "py-f-059": {
+    "reference": "def get_path(d, path):\n    cur = d\n    for k in path:\n        if not isinstance(cur, dict) or k not in cur: return None\n        cur = cur[k]\n    return cur\n",
+    "alternative": "def get_path(d, path):\n    cur = d\n    for k in path:\n        if isinstance(cur, dict) and k in cur: cur = cur[k]\n        else: return None\n    return cur\n",
+    "explanation": "Checking dict type and key membership at each step prevents AttributeError and KeyError.",
+    "complexity": "Time O(d), Space O(1)",
+    "timeComplexity": "O(d)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Crashing when intermediate value is None or non-dict"
+    ]
+  },
+  "py-f-060": {
+    "reference": "def filter_min(d, threshold):\n    return {k: v for k, v in d.items() if v >= threshold}\n",
+    "alternative": "def filter_min(d, threshold):\n    out = {}\n    for k, v in d.items():\n        if v >= threshold: out[k] = v\n    return out\n",
+    "explanation": "A dict comprehension filters entries cleanly without changing the input dictionary.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using > instead of >=",
+      "Deleting keys while iterating"
+    ]
+  },
+  "py-f-061": {
+    "reference": "def word_counts(s):\n    out = {}\n    for w in s.lower().split():\n        out[w] = out.get(w, 0) + 1\n    return out\n",
+    "alternative": "def word_counts(s):\n    from collections import Counter\n    return dict(Counter(s.lower().split()))\n",
+    "explanation": "dict.get(w, 0) + 1 builds word frequencies in a single linear pass.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Forgetting .lower()",
+      "Overwriting counts with 1"
+    ]
+  },
+  "py-f-062": {
+    "reference": "def index_by_id(records):\n    return {r['id']: r for r in records}\n",
+    "alternative": "def index_by_id(records):\n    out = {}\n    for r in records:\n        out[r['id']] = r\n    return out\n",
+    "explanation": "A dict comprehension naturally implements last-write-wins indexing by ID.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Keeping first record instead of last"
+    ]
+  },
+  "py-f-063": {
+    "reference": "def lookup_price(prices, item, default_price):\n    return prices.get(item, default_price)\n",
+    "alternative": "def lookup_price(prices, item, default_price):\n    return prices[item] if item in prices else default_price\n",
+    "explanation": "dict.get() safely returns the fallback only when the key is genuinely absent.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Raising KeyError on missing keys",
+      "Using prices.get(item) or default_price (breaks 0)"
+    ]
+  },
+  "py-f-064": {
+    "reference": "def missing_keys(d, required_keys):\n    return sorted({k for k in required_keys if k not in d})\n",
+    "alternative": "def missing_keys(d, required_keys):\n    return sorted(set(required_keys) - set(d.keys()))\n",
+    "explanation": "Membership checks distinguish keys with falsy values (0, None, '') from missing keys.",
+    "complexity": "Time O(n+m log m), Space O(m)",
+    "timeComplexity": "O(n+m log m)",
+    "spaceComplexity": "O(m)",
+    "commonMistakes": [
+      "Using `not d.get(k)` which treats 0/None/'' as missing"
+    ]
+  },
+  "py-f-065": {
+    "reference": "def add_twice(x, k=1):\n    def step(v):\n        return v + k\n    return step(step(x))\n",
+    "alternative": "def add_twice(x, k=1):\n    return x + 2 * k\n",
+    "explanation": "A nested helper function captures k from the enclosing scope cleanly.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Forgetting default k=1",
+      "Adding k only once"
+    ]
+  },
+  "py-f-066": {
+    "reference": "def scale_with_closure(xs, factor):\n    def mult(v):\n        return v * factor\n    return [mult(x) for x in xs]\n",
+    "alternative": "def scale_with_closure(xs, factor):\n    fn = lambda v: v * factor\n    return list(map(fn, xs))\n",
+    "explanation": "Closures retain access to enclosing parameters like factor even inside comprehensions or map().",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Adding instead of multiplying"
+    ]
+  },
+  "py-f-067": {
+    "reference": "def sum_evens_var(*nums):\n    return sum(n for n in nums if n % 2 == 0)\n",
+    "alternative": "def sum_evens_var(*nums):\n    total = 0\n    for n in nums:\n        if n % 2 == 0: total += n\n    return total\n",
+    "explanation": "Using *nums handles zero or many integer arguments seamlessly.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Defining a single list parameter instead of *nums"
+    ]
+  },
+  "py-f-068": {
+    "reference": "def greet(name, title=''):\n    t = title.strip()\n    return f'Hello, {t} {name.strip()}!' if t else f'Hello, {name.strip()}!'\n",
+    "alternative": "def greet(name, title=''):\n    parts = [p for p in (title.strip(), name.strip()) if p]\n    return f'Hello, {\" \".join(parts)}!'\n",
+    "explanation": "Checking the stripped title prevents stray spaces when the default empty title is used.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Leaving 'Hello,  Asha!' double space"
+    ]
+  },
+  "py-f-069": {
+    "reference": "def add_tag(tag, tags=None):\n    out = [] if tags is None else tags[:]\n    out.append(tag)\n    return out\n",
+    "alternative": "def add_tag(tag, tags=None):\n    return [tag] if tags is None else [*tags, tag]\n",
+    "explanation": "Default list arguments are created once at definition time and shared across every call.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Keeping tags=[] mutable default"
+    ]
+  },
+  "py-f-070": {
+    "reference": "def square_val(n):\n    return n * n\n",
+    "alternative": "def square_val(n):\n    res = n * n\n    return res\n",
+    "explanation": "A function without a return statement implicitly returns None.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Using print() instead of return"
+    ]
+  },
+  "py-f-071": {
+    "reference": "def predict_scope():\n    return [5, 12]\n",
+    "alternative": "def predict_scope():\n    x = 5\n    def f():\n        x = 12\n        return x\n    return [x, f()]\n",
+    "explanation": "Without nonlocal/global, assigning to x inside a function shadows the outer name locally.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Assuming function assignment overwrites outer x"
+    ]
+  },
+  "py-f-072": {
+    "reference": "def enabled_flags(flags):\n    return sorted(k for k, v in flags.items() if v is True)\n",
+    "alternative": "def enabled_flags(flags):\n    out = []\n    for k, v in flags.items():\n        if type(v) is bool and v: out.append(k)\n    return sorted(out)\n",
+    "explanation": "Using `v is True` excludes non-boolean truthy values like 1 or nonempty strings.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using `if v` which matches 1 or strings"
+    ]
+  },
+  "py-f-073": {
+    "reference": "def clamp_all(xs, lo, hi):\n    def clamp_one(v):\n        return max(lo, min(v, hi))\n    return [clamp_one(x) for x in xs]\n",
+    "alternative": "def clamp_all(xs, lo, hi):\n    return [lo if x < lo else (hi if x > hi else x) for x in xs]\n",
+    "explanation": "Clamping maps out-of-range values to the nearest boundary while keeping list length identical.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Filtering out values instead of clamping them"
+    ]
+  },
+  "py-f-074": {
+    "reference": "def pipeline_math(n):\n    def dbl(x): return x * 2\n    def inc(x): return x + 3\n    def sq(x): return x * x\n    return sq(inc(dbl(n)))\n",
+    "alternative": "def pipeline_math(n):\n    return (2 * n + 3) ** 2\n",
+    "explanation": "Function composition executes the innermost call first and passes its return value outward.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Applying operations in reverse order"
+    ]
+  },
+  "py-f-075": {
+    "reference": "def odd_squares(xs):\n    return [x * x for x in xs if x % 2 != 0]\n",
+    "alternative": "def odd_squares(xs):\n    return [x ** 2 for x in xs if abs(x) % 2 == 1]\n",
+    "explanation": "Combining mapping and filtering inside one comprehension keeps code concise and clear.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Filtering even numbers instead"
+    ]
+  },
+  "py-f-076": {
+    "reference": "def word_lengths(words):\n    return {w.strip(): len(w.strip()) for w in words if w.strip()}\n",
+    "alternative": "def word_lengths(words):\n    out = {}\n    for w in words:\n        s = w.strip()\n        if s: out[s] = len(s)\n    return out\n",
+    "explanation": "Dict comprehensions map transformed keys and values while filtering blanks in one expression.",
+    "complexity": "Time O(n), Space O(k)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Measuring unstripped length",
+      "Including empty string ''"
+    ]
+  },
+  "py-f-077": {
+    "reference": "def norm_tokens(words):\n    return sorted({w.strip().lower() for w in words if len(w.strip()) >= 2})\n",
+    "alternative": "def norm_tokens(words):\n    s = set()\n    for w in words:\n        t = w.strip().lower()\n        if len(t) >= 2: s.add(t)\n    return sorted(s)\n",
+    "explanation": "Set comprehensions remove duplicates naturally before sorting.",
+    "complexity": "Time O(n log n), Space O(n)",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Including 1-character tokens"
+    ]
+  },
+  "py-f-078": {
+    "reference": "def flat_positives(grid):\n    return [v for row in grid for v in row if v > 0]\n",
+    "alternative": "def flat_positives(grid):\n    out = []\n    for row in grid:\n        for v in row:\n            if v > 0: out.append(v)\n    return out\n",
+    "explanation": "Nested list comprehension clauses mirror standard outer-then-inner loop ordering.",
+    "complexity": "Time O(r\u00b7c), Space O(k)",
+    "timeComplexity": "O(r\u00b7c)",
+    "spaceComplexity": "O(k)",
+    "commonMistakes": [
+      "Including 0 with >= 0",
+      "Reversing for clause order"
+    ]
+  },
+  "py-f-079": {
+    "reference": "def mult_table(n):\n    return [[(i + 1) * (j + 1) for j in range(n)] for i in range(n)]\n",
+    "alternative": "def mult_table(n):\n    return [[r * c for c in range(1, n + 1)] for r in range(1, n + 1)]\n",
+    "explanation": "Nested comprehension builds distinct rows without aliasing.",
+    "complexity": "Time O(n\u00b2), Space O(n\u00b2)",
+    "timeComplexity": "O(n\u00b2)",
+    "spaceComplexity": "O(n\u00b2)",
+    "commonMistakes": [
+      "Using 0-based i*j instead of (i+1)*(j+1)"
+    ]
+  },
+  "py-f-080": {
+    "reference": "def safe_float(s, default):\n    import math\n    try:\n        v = float(s)\n        return default if (math.isnan(v) or math.isinf(v)) else v\n    except (ValueError, TypeError):\n        return default\n",
+    "alternative": "def safe_float(s, default):\n    import math\n    try:\n        val = float(s)\n        return val if math.isfinite(val) else default\n    except Exception:\n        return default\n",
+    "explanation": "Checking math.isfinite() rejects NaN and Inf alongside caught ValueError cases.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Allowing NaN or Inf through"
+    ]
+  },
+  "py-f-081": {
+    "reference": "def safe_get(xs, idx):\n    try:\n        return xs[idx]\n    except IndexError:\n        return None\n",
+    "alternative": "def safe_get(xs, idx):\n    if -len(xs) <= idx < len(xs): return xs[idx]\n    return None\n",
+    "explanation": "try/except IndexError handles both positive and negative out-of-range indices cleanly.",
+    "complexity": "Time O(1), Space O(1)",
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Forgetting negative out-of-bounds indices"
+    ]
+  },
+  "py-f-082": {
+    "reference": "def parse_valid_ints(s):\n    out = []\n    for tok in s.split(','):\n        try:\n            out.append(int(tok.strip()))\n        except ValueError:\n            continue\n    return out\n",
+    "alternative": "def parse_valid_ints(s):\n    res = []\n    for t in s.split(','):\n        t = t.strip()\n        try:\n            res.append(int(t))\n        except Exception:\n            pass\n    return res\n",
+    "explanation": "Per-token try/except preserves negative numbers while safely skipping malformed values and floats.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Using .isdigit() which drops negative numbers"
+    ]
+  },
+  "py-f-083": {
+    "reference": "def batch_div(pairs):\n    out = []\n    for a, b in pairs:\n        try:\n            out.append(a // b)\n        except ZeroDivisionError:\n            out.append('div_zero')\n    return out\n",
+    "alternative": "def batch_div(pairs):\n    return ['div_zero' if b == 0 else a // b for a, b in pairs]\n",
+    "explanation": "Handling ZeroDivisionError per pair keeps the report aligned 1-to-1 with inputs.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Skipping zero denominators instead of reporting 'div_zero'"
+    ]
+  },
+  "py-f-084": {
+    "reference": "def sum_existing(d, keys):\n    total = 0\n    for k in keys:\n        try:\n            v = d[k]\n            if type(v) is int: total += v\n        except KeyError:\n            continue\n    return total\n",
+    "alternative": "def sum_existing(d, keys):\n    return sum(d[k] for k in keys if k in d and type(d[k]) is int)\n",
+    "explanation": "Catching KeyError and checking strict `type(v) is int` prevents crashes and bool coercion.",
+    "complexity": "Time O(k), Space O(1)",
+    "timeComplexity": "O(k)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Crashing on missing keys",
+      "Counting True as 1"
+    ]
+  },
+  "py-f-085": {
+    "reference": "def count_dept_csv(path, dept):\n    import csv\n    with open(path, 'r', encoding='utf-8') as f:\n        return sum(1 for row in csv.DictReader(f) if row['department'] == dept)\n",
+    "alternative": "def count_dept_csv(path, dept):\n    import csv\n    cnt = 0\n    with open(path, 'r', encoding='utf-8') as f:\n        for r in csv.DictReader(f):\n            if r['department'] == dept: cnt += 1\n    return cnt\n",
+    "explanation": "csv.DictReader skips the header row automatically and lets you look up fields by column name.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Counting the header line",
+      "Forgetting to close file without `with`"
+    ]
+  },
+  "py-f-086": {
+    "reference": "def sum_json_orders(path):\n    import json\n    with open(path, 'r', encoding='utf-8') as f:\n        data = json.load(f)\n    return sum(r['total'] for r in data if r.get('status') == 'completed')\n",
+    "alternative": "def sum_json_orders(path):\n    import json\n    with open(path, 'r', encoding='utf-8') as f:\n        rows = json.loads(f.read())\n    t = 0\n    for r in rows:\n        if r.get('status') == 'completed': t += r['total']\n    return t\n",
+    "explanation": "json.load() parses directly from the open file stream into Python dicts and lists.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Including cancelled orders",
+      "Forgetting json.load()"
+    ]
+  },
+  "py-f-087": {
+    "reference": "def count_log_level(path, level):\n    with open(path, 'r', encoding='utf-8') as f:\n        return sum(1 for ln in f if f' {level} ' in ln)\n",
+    "alternative": "def count_log_level(path, level):\n    cnt = 0\n    with open(path, 'r', encoding='utf-8') as f:\n        for ln in f:\n            parts = ln.split()\n            if len(parts) >= 3 and parts[2] == level: cnt += 1\n    return cnt\n",
+    "explanation": "Checking token equality on the level column avoids accidental substring matches inside messages.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Counting every line instead of filtering by level"
+    ]
+  },
+  "py-f-088": {
+    "reference": "def read_or_fallback(path, fallback):\n    try:\n        with open(path, 'r', encoding='utf-8') as f:\n            return f.read().strip()\n    except FileNotFoundError:\n        return fallback\n",
+    "alternative": "def read_or_fallback(path, fallback):\n    import os\n    if not os.path.exists(path): return fallback\n    with open(path, 'r', encoding='utf-8') as f:\n        return f.read().strip()\n",
+    "explanation": "EAFP (try/except FileNotFoundError) avoids race conditions between checking existence and opening.",
+    "complexity": "Time O(n), Space O(n)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "commonMistakes": [
+      "Not catching FileNotFoundError"
+    ]
+  },
+  "py-f-089": {
+    "reference": "def ledger_balance(path):\n    bal = 0\n    with open(path, 'r', encoding='utf-8') as f:\n        for ln in f:\n            parts = ln.strip().split(':')\n            if len(parts) != 2: continue\n            kind, amt = parts[0], parts[1]\n            try:\n                val = int(amt)\n            except ValueError:\n                continue\n            if kind == 'deposit': bal += val\n            elif kind == 'withdraw': bal -= val\n    return bal\n",
+    "alternative": "def ledger_balance(path):\n    bal = 0\n    with open(path, 'r', encoding='utf-8') as f:\n        for ln in f:\n            if ':' not in ln: continue\n            k, v = ln.strip().split(':', 1)\n            if k in ('deposit', 'withdraw') and v.isdigit():\n                bal += int(v) if k == 'deposit' else -int(v)\n    return bal\n",
+    "explanation": "Defensive line parsing skips malformed entries like 'badline' without aborting the entire file.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Crashing on 'badline'",
+      "Adding withdrawals instead of subtracting"
+    ]
+  },
+  "py-f-090": {
+    "reference": "def max_city_temp(path, city):\n    import csv\n    temps = []\n    with open(path, 'r', encoding='utf-8') as f:\n        for row in csv.DictReader(f):\n            if row['city'] == city:\n                temps.append(float(row['temp_c']))\n    return max(temps) if temps else None\n",
+    "alternative": "def max_city_temp(path, city):\n    import csv\n    best = None\n    with open(path, 'r', encoding='utf-8') as f:\n        for r in csv.DictReader(f):\n            if r['city'] == city:\n                t = float(r['temp_c'])\n                if best is None or t > best: best = t\n    return best\n",
+    "explanation": "Converting strings to float avoids lexicographic comparison errors and empty-list crashes.",
+    "complexity": "Time O(n), Space O(1)",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "commonMistakes": [
+      "Comparing temperature strings instead of floats",
+      "Crashing with ValueError on missing city"
+    ]
   }
 }
