@@ -31,6 +31,7 @@ interface FocusResultsPanelProps {
   isMobileView?: boolean;
   onToggleExpand: () => void;
   onOpenVisualize?: () => void;
+  onUnderstandMistake?: () => void;
   visualizeBtnRef?: React.RefObject<HTMLButtonElement | null>;
   onNextQuestion: () => void;
   nextLabel: string;
@@ -147,6 +148,7 @@ export default function FocusResultsPanel({
   isMobileView = false,
   onToggleExpand,
   onOpenVisualize,
+  onUnderstandMistake,
   visualizeBtnRef,
   onNextQuestion,
   nextLabel,
@@ -534,20 +536,36 @@ export default function FocusResultsPanel({
               </p>
             )}
           </div>
-          {expectedResult && (
-            <button
-              type="button"
-              onClick={openExpectedCompare}
-              className="shrink-0 rounded-[5px] border px-2.5 py-1 text-[12px] font-medium cursor-pointer"
-              style={{
-                borderColor: 'var(--border)',
-                color: 'var(--text-primary)',
-                backgroundColor: 'var(--bg-elevated)',
-              }}
-            >
-              Compare expected
-            </button>
-          )}
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+            {onUnderstandMistake && (
+              <button
+                type="button"
+                onClick={onUnderstandMistake}
+                className="rounded-[5px] border px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+                style={{
+                  borderColor: 'var(--warn-border)',
+                  color: 'var(--warn)',
+                  backgroundColor: 'var(--bg-header)',
+                }}
+              >
+                Understand mistake →
+              </button>
+            )}
+            {expectedResult && (
+              <button
+                type="button"
+                onClick={openExpectedCompare}
+                className="shrink-0 rounded-[5px] border px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+                style={{
+                  borderColor: 'var(--border)',
+                  color: 'var(--text-primary)',
+                  backgroundColor: 'var(--bg-elevated)',
+                }}
+              >
+                Compare expected
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -561,20 +579,36 @@ export default function FocusResultsPanel({
             color: 'var(--error)',
           }}
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="font-mono text-[12px] break-words">{result.error}</p>
-            {isPreviouslySolved && (
-              <span
-                className="inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] font-medium"
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-mono text-[12px] break-words">{result.error}</p>
+              {isPreviouslySolved && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] font-medium"
+                  style={{
+                    backgroundColor: 'var(--accent-soft)',
+                    borderColor: 'var(--accent-border)',
+                    color: 'var(--accent)',
+                  }}
+                >
+                  <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                  Previously solved
+                </span>
+              )}
+            </div>
+            {onUnderstandMistake && (
+              <button
+                type="button"
+                onClick={onUnderstandMistake}
+                className="shrink-0 rounded-[4px] border px-2 py-0.5 text-[11px] font-medium cursor-pointer"
                 style={{
-                  backgroundColor: 'var(--accent-soft)',
-                  borderColor: 'var(--accent-border)',
-                  color: 'var(--accent)',
+                  borderColor: 'var(--error-border)',
+                  color: 'var(--error)',
+                  backgroundColor: 'var(--bg-header)',
                 }}
               >
-                <Check className="h-2.5 w-2.5" aria-hidden="true" />
-                Previously solved
-              </span>
+                Understand mistake →
+              </button>
             )}
           </div>
           {explainSqliteError(result.error) && (

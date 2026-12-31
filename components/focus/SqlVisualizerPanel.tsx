@@ -41,6 +41,8 @@ interface SqlVisualizerPanelProps {
   isMobileView?: boolean;
   /** Optional initial mode (defaults to 'query' if editor has SQL, else 'examples') */
   initialMode?: VisualizerMode;
+  /** Optional guided example ID to pre-select (e.g., from SQL Coach "Visualize example") */
+  initialExampleId?: string;
 }
 
 const TONE_COLOR: Record<RowTone, string> = {
@@ -97,11 +99,16 @@ export default function SqlVisualizerPanel({
   onClose,
   isMobileView = false,
   initialMode,
+  initialExampleId,
 }: SqlVisualizerPanelProps) {
   const [mode, setMode] = useState<VisualizerMode>(
     initialMode ?? (userSql.trim() ? 'query' : 'examples')
   );
-  const [exampleIdx, setExampleIdx] = useState(0);
+  const [exampleIdx, setExampleIdx] = useState(() => {
+    if (!initialExampleId) return 0;
+    const found = GUIDED_EXAMPLES.findIndex((ex) => ex.id === initialExampleId);
+    return found >= 0 ? found : 0;
+  });
   const [expanded, setExpanded] = useState(false);
   const [showMobileSql, setShowMobileSql] = useState(false);
 

@@ -2,6 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import {
+  AlertCircle,
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -12,12 +14,17 @@ import {
   KeyRound,
   Lightbulb,
   Link2,
+  PlayCircle,
 } from 'lucide-react';
 import type { DatabaseDefinition, SqlQuestion, SqlTableSchema } from '@/data/sqlPracticeData';
-import { buildProgressiveHints, isVirtualAliasColumn } from '@/lib/sqlUtils';
+import { isVirtualAliasColumn } from '@/lib/sqlUtils';
+import { getProgressiveHintsForQuestion } from '@/lib/sqlCoach/hints';
+import { getRelatedConcepts } from '@/lib/sqlCoach/concepts';
+import { getAlternativesForQuestion } from '@/lib/sqlCoach/alternatives';
+import type { SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import { SqlCodeView } from './SqlCodeView';
 
-type LeftTab = 'problem' | 'hints' | 'solution';
+export type ProblemLeftTab = 'problem' | 'hints' | 'solution';
 
 interface FocusProblemPanelProps {
   question: SqlQuestion;
@@ -27,6 +34,17 @@ interface FocusProblemPanelProps {
   activeDb: DatabaseDefinition;
   hasUserDraft: boolean;
   isMobileView?: boolean;
+  /** Controlled optional tab trigger (e.g. from "Understand mistake →") */
+  requestedTab?: { tab: ProblemLeftTab; nonce: number } | null;
+  /** Current diagnostic feedback for the latest Check / Run attempt */
+  diagnoses?: SqlDiagnosis[];
+  /** Whether the editor has been edited since the diagnosed attempt */
+  isDiagnosisStale?: boolean;
+  /** Track hint/solution usage for Phase 4 analytics without marking solved */
+  onHintRevealed?: (level: 1 | 2 | 3) => void;
+  onSolutionViewed?: () => void;
+  onOpenGuidedExample?: (exampleId: string) => void;
+  onFocusEditorLine?: (line: number) => void;
   onPrev: () => void;
   onNext: () => void;
   onPreviewTable: (tableName: string) => void;
@@ -62,10 +80,6 @@ export function FocusProblemSkeleton() {
           <div className="h-3.5 w-11/12 rounded-[3px]" style={{ backgroundColor: 'var(--bg-elevated)' }} />
           <div className="h-3.5 w-2/3 rounded-[3px]" style={{ backgroundColor: 'var(--bg-elevated)' }} />
         </div>
-        <hr className="my-5 border-0 border-t" style={{ borderColor: 'var(--border)' }} />
-        <div className="h-3 w-28 rounded-[3px]" style={{ backgroundColor: 'var(--bg-elevated)' }} />
-        <div className="h-24 w-full rounded-[6px]" style={{ backgroundColor: 'var(--bg-elevated)' }} />
-        <div className="h-20 w-full rounded-[6px]" style={{ backgroundColor: 'var(--bg-elevated)' }} />
       </div>
     </aside>
   );
@@ -79,16 +93,39 @@ export default function FocusProblemPanel({
   activeDb,
   hasUserDraft,
   isMobileView = false,
+  requestedTab,
+  diagnoses = [],
+  isDiagnosisStale = false,
+  onHintRevealed,
+  onSolutionViewed,
+  onOpenGuidedExample,
+  onFocusEditorLine,
   onPrev,
   onNext,
   onPreviewTable,
   onLoadSolution,
 }: FocusProblemPanelProps) {
-  const [tab, setTab] = useState<LeftTab>('problem');
+  const [localTab, setLocalTab] = useState<{ tab: ProblemLeftTab; seenNonce: number }>({
+    tab: requestedTab?.tab ?? 'problem',
+    seenNonce: requestedTab?.nonce ?? 0,
+  });
+
+  // React 19 safe derived override when parent explicitly requests a tab (e.g. "Understand mistake →")
+  const tab: ProblemLeftTab =
+    requestedTab && requestedTab.nonce !== localTab.seenNonce
+      ? requestedTab.tab
+      : localTab.tab;
+
+  const setTab = (next: ProblemLeftTab) => {
+    setLocalTab({ tab: next, seenNonce: requestedTab?.nonce ?? 0 });
+  };
+
   const [revealedHints, setRevealedHints] = useState(1);
   const [solutionRevealed, setSolutionRevealed] = useState(false);
+  const [activeSolutionKey, setActiveSolutionKey] = useState<string>('reference');
   const [copiedSolution, setCopiedSolution] = useState(false);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
+  const [expandedConceptId, setExpandedConceptId] = useState<string | null>(null);
 
   // Schema state
   const [schemaScope, setSchemaScope] = useState<'relevant' | 'all'>('relevant');
@@ -104,13 +141,11 @@ export default function FocusProblemPanel({
       .map((t) => t.tableName);
   }, [question, activeDb.tables]);
 
-  // Default expanded tables: relevant tables (up to 3), or first table fallback
   const defaultExpandedSet = useMemo(() => {
     if (relevantTableNames.length > 0) return new Set(relevantTableNames.slice(0, 3));
     return new Set(activeDb.tables[0] ? [activeDb.tables[0].tableName] : []);
   }, [relevantTableNames, activeDb.tables]);
 
-  // Prioritize relevant question tables first, even when viewing full database schema
   const displayedTables: SqlTableSchema[] = useMemo(() => {
     const relevantSet = new Set(relevantTableNames);
     if (schemaScope === 'all' || relevantTableNames.length === 0) {
@@ -123,7 +158,15 @@ export default function FocusProblemPanel({
     return activeDb.tables.filter((t) => relevantSet.has(t.tableName));
   }, [activeDb.tables, schemaScope, relevantTableNames]);
 
-  const hints = useMemo(() => buildProgressiveHints(question), [question]);
+  const progressiveHints = useMemo(() => getProgressiveHintsForQuestion(question), [question]);
+  const relatedConcepts = useMemo(
+    () => getRelatedConcepts(question.category, question.solutionSql),
+    [question.category, question.solutionSql]
+  );
+  const alternatives = useMemo(() => getAlternativesForQuestion(question.id), [question.id]);
+
+  const activeAlt = alternatives.find((a) => a.id === activeSolutionKey) ?? null;
+  const activeSolutionSql = activeAlt ? activeAlt.sql : question.solutionSql;
 
   const diffColor =
     question.difficulty === 'Easy'
@@ -135,7 +178,7 @@ export default function FocusProblemPanel({
   const cleanCategory = question.category.replace(/^Pattern \d+:\s*/, '');
 
   const handleCopySolution = () => {
-    navigator.clipboard.writeText(question.solutionSql);
+    navigator.clipboard.writeText(activeSolutionSql);
     setCopiedSolution(true);
     setTimeout(() => setCopiedSolution(false), 1800);
   };
@@ -145,9 +188,27 @@ export default function FocusProblemPanel({
       setConfirmOverwrite(true);
       return;
     }
-    onLoadSolution(question.solutionSql);
+    onLoadSolution(activeSolutionSql);
     setConfirmOverwrite(false);
   };
+
+  const handleRevealHint = (level: 1 | 2 | 3) => {
+    setRevealedHints((prev) => Math.max(prev, level));
+    onHintRevealed?.(level);
+  };
+
+  const handleRevealSolution = () => {
+    setSolutionRevealed(true);
+    onSolutionViewed?.();
+  };
+
+  const hintCards: { level: 1 | 2 | 3; label: string; text: string; isCode?: boolean }[] = [
+    { level: 1, label: 'Level 1 · Think', text: progressiveHints.think },
+    { level: 2, label: 'Level 2 · Approach', text: progressiveHints.approach },
+    { level: 3, label: 'Level 3 · Structure', text: progressiveHints.structure, isCode: true },
+  ];
+
+  const hasFreshDiagnoses = diagnoses.length > 0 && !isDiagnosisStale;
 
   return (
     <aside
@@ -158,7 +219,7 @@ export default function FocusProblemPanel({
         borderColor: 'var(--border)',
       }}
     >
-      {/* Desktop/Tablet Tab Bar (Hidden on mobile to avoid redundant tab rows!) */}
+      {/* Desktop/Tablet Tab Bar (Hidden on mobile to avoid redundant tab rows) */}
       {!isMobileView && (
         <div
           className="flex h-[42px] shrink-0 items-center justify-between border-b px-3 sm:px-4"
@@ -177,12 +238,19 @@ export default function FocusProblemPanel({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setTab(t)}
-                  className="relative flex h-full items-center text-[13px] font-medium capitalize transition-colors duration-100 cursor-pointer"
+                  className="relative flex h-full items-center gap-1.5 text-[13px] font-medium capitalize transition-colors duration-100 cursor-pointer"
                   style={{
                     color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                   }}
                 >
-                  {t}
+                  <span>{t}</span>
+                  {t === 'hints' && hasFreshDiagnoses && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: 'var(--warn)' }}
+                    />
+                  )}
                   {active && (
                     <span
                       aria-hidden="true"
@@ -226,7 +294,6 @@ export default function FocusProblemPanel({
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {tab === 'problem' && (
           <div key={question.id} className="focus-fade flex flex-1 flex-col px-4 py-4 sm:px-5 sm:py-5">
-            {/* Compact metadata line + mobile prev/next */}
             <div className="flex items-center justify-between gap-2">
               <p
                 className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[12px]"
@@ -277,7 +344,6 @@ export default function FocusProblemPanel({
               )}
             </div>
 
-            {/* Question Heading */}
             <h1
               className="mt-2 text-[22px] leading-[1.22] font-semibold tracking-[-0.02em] sm:text-[24px]"
               style={{ color: 'var(--text-primary)' }}
@@ -285,7 +351,6 @@ export default function FocusProblemPanel({
               {question.title}
             </h1>
 
-            {/* Description */}
             <p
               className="mt-2.5 text-[14px] leading-[1.6] sm:text-[15px]"
               style={{ color: 'var(--text-secondary)' }}
@@ -311,11 +376,11 @@ export default function FocusProblemPanel({
                   className="inline-flex h-9 items-center gap-1.5 rounded-[5px] border px-3 text-[12px] font-medium transition-colors cursor-pointer"
                   style={{
                     backgroundColor: 'var(--bg-header)',
-                    borderColor: 'var(--border)',
+                    borderColor: hasFreshDiagnoses ? 'var(--warn-border)' : 'var(--border)',
                     color: 'var(--text-primary)',
                   }}
                 >
-                  <Lightbulb className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} aria-hidden="true" />
+                  <Lightbulb className="h-3.5 w-3.5" style={{ color: hasFreshDiagnoses ? 'var(--warn)' : 'var(--text-secondary)' }} aria-hidden="true" />
                   <span>Hints</span>
                 </button>
                 <button
@@ -334,11 +399,7 @@ export default function FocusProblemPanel({
               </div>
             )}
 
-            {/* Divider */}
-            <hr
-              className="my-4 border-0 border-t"
-              style={{ borderColor: 'var(--border)' }}
-            />
+            <hr className="my-4 border-0 border-t" style={{ borderColor: 'var(--border)' }} />
 
             {/* Database Schema Section */}
             <div className="flex items-center justify-between gap-2">
@@ -409,26 +470,12 @@ export default function FocusProblemPanel({
                         style={{ color: 'var(--text-primary)' }}
                       >
                         {isExpanded ? (
-                          <ChevronDown
-                            className="h-3.5 w-3.5 shrink-0"
-                            style={{ color: 'var(--text-muted)' }}
-                          />
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
                         ) : (
-                          <ChevronRight
-                            className="h-3.5 w-3.5 shrink-0"
-                            style={{ color: 'var(--text-muted)' }}
-                          />
+                          <ChevronRight className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
                         )}
                         <span className="truncate">{table.tableName}</span>
-                        <span
-                          className="shrink-0 text-[11px] font-normal tabular-nums"
-                          style={{ color: 'var(--text-muted)' }}
-                          title={
-                            aliasCols.length > 0
-                              ? `${realCols.length} columns + ${aliasCols.length} virtual alias${aliasCols.length === 1 ? '' : 'es'}`
-                              : `${realCols.length} columns`
-                          }
-                        >
+                        <span className="shrink-0 text-[11px] font-normal tabular-nums" style={{ color: 'var(--text-muted)' }}>
                           {realCols.length}
                         </span>
                       </button>
@@ -448,34 +495,21 @@ export default function FocusProblemPanel({
                     {isExpanded && (
                       <div className="px-2.5 py-1.5 font-mono text-[12px]">
                         {visibleRealCols.map((col) => (
-                          <div
-                            key={col.name}
-                            className="flex items-center justify-between gap-3 py-[3px]"
-                          >
-                            <span
-                              className="flex min-w-0 items-center gap-1.5 truncate"
-                              style={{ color: 'var(--text-primary)' }}
-                            >
+                          <div key={col.name} className="flex items-center justify-between gap-3 py-[3px]">
+                            <span className="flex min-w-0 items-center gap-1.5 truncate" style={{ color: 'var(--text-primary)' }}>
                               {col.isPk && (
                                 <span title="Primary key" className="shrink-0" style={{ color: 'var(--sql-number)' }}>
                                   <KeyRound className="h-3 w-3" aria-hidden="true" />
                                 </span>
                               )}
                               {!col.isPk && col.isFk && (
-                                <span
-                                  title={`Foreign key → ${col.references ?? ''}`}
-                                  className="shrink-0"
-                                  style={{ color: 'var(--sql-keyword)' }}
-                                >
+                                <span title={`Foreign key → ${col.references ?? ''}`} className="shrink-0" style={{ color: 'var(--sql-keyword)' }}>
                                   <Link2 className="h-3 w-3" aria-hidden="true" />
                                 </span>
                               )}
                               <span className="truncate">{col.name}</span>
                             </span>
-                            <span
-                              className="shrink-0 text-[11px] uppercase"
-                              style={{ color: 'var(--text-muted)' }}
-                            >
+                            <span className="shrink-0 text-[11px] uppercase" style={{ color: 'var(--text-muted)' }}>
                               {col.type}
                             </span>
                           </div>
@@ -483,23 +517,9 @@ export default function FocusProblemPanel({
 
                         {showAliases &&
                           aliasCols.map((col) => (
-                            <div
-                              key={col.name}
-                              className="flex items-center justify-between gap-3 py-[3px]"
-                              style={{ opacity: 0.82 }}
-                            >
-                              <span
-                                className="flex min-w-0 items-center gap-1.5 truncate"
-                                style={{ color: 'var(--text-secondary)' }}
-                              >
-                                <span className="truncate">{col.name}</span>
-                              </span>
-                              <span
-                                className="shrink-0 text-[10px] uppercase"
-                                style={{ color: 'var(--text-muted)' }}
-                              >
-                                alias
-                              </span>
+                            <div key={col.name} className="flex items-center justify-between gap-3 py-[3px]" style={{ opacity: 0.82 }}>
+                              <span className="truncate" style={{ color: 'var(--text-secondary)' }}>{col.name}</span>
+                              <span className="shrink-0 text-[10px] uppercase" style={{ color: 'var(--text-muted)' }}>alias</span>
                             </div>
                           ))}
 
@@ -509,34 +529,24 @@ export default function FocusProblemPanel({
                               <button
                                 type="button"
                                 onClick={() =>
-                                  setExpandedCols((prev) => ({
-                                    ...prev,
-                                    [table.tableName]: !prev[table.tableName],
-                                  }))
+                                  setExpandedCols((prev) => ({ ...prev, [table.tableName]: !prev[table.tableName] }))
                                 }
                                 className="py-0.5 font-sans text-[11px] hover:underline cursor-pointer"
                                 style={{ color: 'var(--text-secondary)' }}
                               >
-                                {showAllReal
-                                  ? 'Show fewer'
-                                  : `+${hiddenRealCount} more column${hiddenRealCount === 1 ? '' : 's'}`}
+                                {showAllReal ? 'Show fewer' : `+${hiddenRealCount} more column${hiddenRealCount === 1 ? '' : 's'}`}
                               </button>
                             )}
                             {aliasCols.length > 0 && (
                               <button
                                 type="button"
                                 onClick={() =>
-                                  setExpandedAliases((prev) => ({
-                                    ...prev,
-                                    [table.tableName]: !prev[table.tableName],
-                                  }))
+                                  setExpandedAliases((prev) => ({ ...prev, [table.tableName]: !prev[table.tableName] }))
                                 }
                                 className="py-0.5 font-sans text-[11px] hover:underline cursor-pointer"
                                 style={{ color: 'var(--text-muted)' }}
                               >
-                                {showAliases
-                                  ? 'Hide aliases'
-                                  : `${aliasCols.length} alias${aliasCols.length === 1 ? '' : 'es'}`}
+                                {showAliases ? 'Hide aliases' : `${aliasCols.length} alias${aliasCols.length === 1 ? '' : 'es'}`}
                               </button>
                             )}
                           </div>
@@ -548,19 +558,14 @@ export default function FocusProblemPanel({
               })}
             </div>
 
-            {/* Subtle database footer label */}
-            <p
-              className="mt-auto pt-4 text-[12px]"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              {activeDb.id === 'hospital' ? 'Hospital database' : 'Enterprise database'} ·{' '}
-              {activeDb.tables.length} tables
+            <p className="mt-auto pt-4 text-[12px]" style={{ color: 'var(--text-muted)' }}>
+              {activeDb.id === 'hospital' ? 'Hospital database' : 'Enterprise database'} · {activeDb.tables.length} tables
             </p>
           </div>
         )}
 
         {tab === 'hints' && (
-          <div className="focus-fade space-y-3 px-4 py-4 sm:px-5 sm:py-5">
+          <div className="focus-fade space-y-4 px-4 py-4 sm:px-5 sm:py-5">
             {isMobileView && (
               <button
                 type="button"
@@ -573,50 +578,236 @@ export default function FocusProblemPanel({
               </button>
             )}
 
-            <p className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-              Reveal hints step by step when you need a nudge.
-            </p>
-
-            {hints.map((h, idx) => {
-              const shown = idx < revealedHints;
-              return (
-                <div
-                  key={h.label}
-                  className="rounded-[6px] border p-3.5"
-                  style={{
-                    backgroundColor: 'var(--bg-header)',
-                    borderColor: 'var(--border)',
-                  }}
-                >
-                  <p
-                    className="font-mono text-[12px] font-medium"
-                    style={{ color: shown ? 'var(--accent)' : 'var(--text-muted)' }}
-                  >
-                    {h.label}
+            {/* Attempt Feedback — Rule-based local SQL Coach */}
+            {hasFreshDiagnoses && (
+              <section aria-label="Understand your result" className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-medium tracking-wider uppercase" style={{ color: 'var(--warn)' }}>
+                    Understand your result
                   </p>
-                  {shown ? (
-                    <p
-                      className="mt-2 text-[14px] leading-[1.6]"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {h.text}
-                    </p>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setRevealedHints(idx + 1)}
-                      className="mt-2 rounded-[5px] border px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+                  <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                    Rule-based analysis
+                  </span>
+                </div>
+
+                {diagnoses.slice(0, 2).map((d) => {
+                  const isConfirmed = d.confidence === 'confirmed';
+                  return (
+                    <div
+                      key={d.id}
+                      className="rounded-[6px] border p-3.5 space-y-2"
                       style={{
-                        borderColor: 'var(--border)',
-                        color: 'var(--text-secondary)',
+                        backgroundColor: isConfirmed ? 'var(--error-soft)' : 'var(--warn-soft)',
+                        borderColor: isConfirmed ? 'var(--error-border)' : 'var(--warn-border)',
                       }}
                     >
-                      Reveal hint {idx + 1}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
+                      <div className="flex items-start gap-2">
+                        <AlertCircle
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                          style={{ color: isConfirmed ? 'var(--error)' : 'var(--warn)' }}
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[11px] font-mono uppercase tracking-wide" style={{ color: isConfirmed ? 'var(--error)' : 'var(--warn)' }}>
+                            {d.confidence === 'confirmed' ? 'Confirmed issue' : d.confidence === 'likely' ? 'Possible issue' : 'Suggestion'}
+                          </p>
+                          <p className="mt-0.5 text-[13px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                            {d.title}
+                          </p>
+                        </div>
+                      </div>
+
+                      {d.actualRowCount !== undefined && d.expectedRowCount !== undefined && (
+                        <div className="flex items-center gap-4 font-mono text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                          <span>Your result: <strong style={{ color: 'var(--text-primary)' }}>{d.actualRowCount}</strong></span>
+                          <span>Expected: <strong style={{ color: 'var(--text-primary)' }}>{d.expectedRowCount}</strong></span>
+                        </div>
+                      )}
+
+                      <p className="text-[12px] leading-[1.55]" style={{ color: 'var(--text-secondary)' }}>
+                        <strong style={{ color: 'var(--text-primary)' }}>Why this matters: </strong>
+                        {d.whyItMatters}
+                      </p>
+                      <p className="text-[12px] leading-[1.55]" style={{ color: 'var(--text-secondary)' }}>
+                        <strong style={{ color: 'var(--text-primary)' }}>Try this: </strong>
+                        {d.tryThis}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {d.errorLine && onFocusEditorLine && (
+                          <button
+                            type="button"
+                            onClick={() => onFocusEditorLine(d.errorLine!)}
+                            className="rounded-[4px] border px-2 py-1 font-mono text-[11px] cursor-pointer"
+                            style={{
+                              backgroundColor: 'var(--bg-header)',
+                              borderColor: 'var(--border)',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            Focus line {d.errorLine}
+                          </button>
+                        )}
+                        {revealedHints < 3 && (
+                          <button
+                            type="button"
+                            onClick={() => handleRevealHint(Math.min(3, revealedHints + 1) as 1 | 2 | 3)}
+                            className="rounded-[4px] border px-2 py-1 text-[11px] font-medium cursor-pointer"
+                            style={{
+                              backgroundColor: 'var(--bg-header)',
+                              borderColor: 'var(--border)',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            Reveal next hint
+                          </button>
+                        )}
+                        {d.visualizeExampleId && onOpenGuidedExample && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenGuidedExample(d.visualizeExampleId!)}
+                            className="inline-flex items-center gap-1 rounded-[4px] border px-2 py-1 text-[11px] font-medium cursor-pointer"
+                            style={{
+                              backgroundColor: 'var(--accent-soft)',
+                              borderColor: 'var(--accent-border)',
+                              color: 'var(--accent)',
+                            }}
+                          >
+                            <PlayCircle className="h-3 w-3" aria-hidden="true" />
+                            <span>Visualize example</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </section>
+            )}
+
+            {/* 3-Level Progressive Guided Hints */}
+            <section aria-label="Guided hints" className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[11px] font-medium tracking-wider uppercase" style={{ color: 'var(--text-secondary)' }}>
+                  Guided hints
+                </p>
+                <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                  Does not mark solved
+                </span>
+              </div>
+
+              {hintCards.map((h) => {
+                const shown = h.level <= revealedHints;
+                return (
+                  <div
+                    key={h.level}
+                    className="rounded-[6px] border p-3.5"
+                    style={{
+                      backgroundColor: 'var(--bg-header)',
+                      borderColor: 'var(--border)',
+                    }}
+                  >
+                    <p
+                      className="font-mono text-[11px] font-medium uppercase tracking-wide"
+                      style={{ color: shown ? 'var(--accent)' : 'var(--text-muted)' }}
+                    >
+                      {h.label}
+                    </p>
+                    {shown ? (
+                      h.isCode ? (
+                        <div className="mt-2.5">
+                          <SqlCodeView code={h.text} />
+                          <p className="mt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                            Fill in the ___ blanks with the appropriate columns and conditions.
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="mt-2 text-[13px] leading-[1.6]" style={{ color: 'var(--text-primary)' }}>
+                          {h.text}
+                        </p>
+                      )
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleRevealHint(h.level)}
+                        className="mt-2 rounded-[5px] border px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+                        style={{
+                          borderColor: 'var(--border)',
+                          color: 'var(--text-secondary)',
+                          backgroundColor: 'var(--bg-elevated)',
+                        }}
+                      >
+                        Reveal level {h.level}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+
+              {revealedHints >= 3 && (
+                <button
+                  type="button"
+                  onClick={() => setTab('solution')}
+                  className="text-[12px] font-medium hover:underline cursor-pointer"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  Open Solution tab →
+                </button>
+              )}
+            </section>
+
+            {/* Related Concepts (collapsed by default) */}
+            {relatedConcepts.length > 0 && (
+              <section aria-label="Related concepts" className="space-y-2 pt-1">
+                <p className="font-mono text-[11px] font-medium tracking-wider uppercase" style={{ color: 'var(--text-secondary)' }}>
+                  Related concepts
+                </p>
+                {relatedConcepts.map((c) => {
+                  const open = expandedConceptId === c.id;
+                  return (
+                    <div
+                      key={c.id}
+                      className="overflow-hidden rounded-[6px] border"
+                      style={{
+                        backgroundColor: 'var(--bg-header)',
+                        borderColor: 'var(--border)',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={open}
+                        onClick={() => setExpandedConceptId(open ? null : c.id)}
+                        className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[12px] font-medium cursor-pointer"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        <span className="flex items-center gap-2">
+                          <BookOpen className="h-3.5 w-3.5" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                          <span>{c.title}</span>
+                        </span>
+                        {open ? (
+                          <ChevronDown className="h-3.5 w-3.5" style={{ color: 'var(--text-muted)' }} />
+                        ) : (
+                          <ChevronRight className="h-3.5 w-3.5" style={{ color: 'var(--text-muted)' }} />
+                        )}
+                      </button>
+                      {open && (
+                        <div className="space-y-2 border-t px-3 py-2.5 text-[12px] leading-[1.55]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                          <p>{c.definition}</p>
+                          <p>
+                            <strong style={{ color: 'var(--text-primary)' }}>When to use: </strong>
+                            {c.whenToUse}
+                          </p>
+                          <SqlCodeView code={c.example} />
+                          <p>
+                            <strong style={{ color: 'var(--warn)' }}>Common mistake: </strong>
+                            {c.commonMistake}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </section>
+            )}
           </div>
         )}
 
@@ -643,11 +834,11 @@ export default function FocusProblemPanel({
                 }}
               >
                 <p className="text-[14px] leading-[1.6]" style={{ color: 'var(--text-secondary)' }}>
-                  Try solving the query before inspecting the reference solution.
+                  Try solving the query before inspecting the reference solution. Viewing the solution does not mark the question solved.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSolutionRevealed(true)}
+                  onClick={handleRevealSolution}
                   className="mt-3 rounded-[5px] border px-3 py-1.5 text-[13px] font-medium cursor-pointer"
                   style={{
                     backgroundColor: 'var(--bg-elevated)',
@@ -660,12 +851,48 @@ export default function FocusProblemPanel({
               </div>
             ) : (
               <>
+                {/* Approach switcher when verified alternatives exist */}
+                {alternatives.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveSolutionKey('reference');
+                        setConfirmOverwrite(false);
+                      }}
+                      className="rounded-[4px] border px-2 py-1 text-[11px] font-medium cursor-pointer"
+                      style={{
+                        backgroundColor: activeSolutionKey === 'reference' ? 'var(--accent-soft)' : 'transparent',
+                        borderColor: activeSolutionKey === 'reference' ? 'var(--accent-border)' : 'var(--border)',
+                        color: activeSolutionKey === 'reference' ? 'var(--accent)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      Reference SQL
+                    </button>
+                    {alternatives.map((alt) => (
+                      <button
+                        key={alt.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveSolutionKey(alt.id);
+                          setConfirmOverwrite(false);
+                        }}
+                        className="rounded-[4px] border px-2 py-1 text-[11px] font-medium cursor-pointer"
+                        style={{
+                          backgroundColor: activeSolutionKey === alt.id ? 'var(--accent-soft)' : 'transparent',
+                          borderColor: activeSolutionKey === alt.id ? 'var(--accent-border)' : 'var(--border)',
+                          color: activeSolutionKey === alt.id ? 'var(--accent)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {alt.approachName}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className="font-mono text-[12px] font-medium"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    Reference SQL
+                  <span className="font-mono text-[12px] font-medium" style={{ color: 'var(--text-secondary)' }}>
+                    {activeAlt ? activeAlt.approachName : 'Reference SQL'}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
@@ -705,19 +932,43 @@ export default function FocusProblemPanel({
                   </p>
                 )}
 
-                <SqlCodeView code={question.solutionSql} />
+                <SqlCodeView code={activeSolutionSql} />
 
-                <div
-                  className="rounded-[6px] border p-3 text-[13px] leading-[1.55]"
-                  style={{
-                    backgroundColor: 'var(--bg-header)',
-                    borderColor: 'var(--border)',
-                    color: 'var(--text-secondary)',
-                  }}
-                >
-                  <strong style={{ color: 'var(--text-primary)' }}>Approach: </strong>
-                  {question.hint}
-                </div>
+                {activeAlt ? (
+                  <div
+                    className="space-y-2 rounded-[6px] border p-3 text-[12px] leading-[1.55]"
+                    style={{
+                      backgroundColor: 'var(--bg-header)',
+                      borderColor: 'var(--border)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    <p>
+                      <strong style={{ color: 'var(--text-primary)' }}>How it works: </strong>
+                      {activeAlt.explanation}
+                    </p>
+                    <p>
+                      <strong style={{ color: 'var(--text-primary)' }}>Key difference: </strong>
+                      {activeAlt.differences}
+                    </p>
+                    <p>
+                      <strong style={{ color: 'var(--warn)' }}>Edge cases: </strong>
+                      {activeAlt.edgeCases}
+                    </p>
+                  </div>
+                ) : (
+                  <div
+                    className="rounded-[6px] border p-3 text-[13px] leading-[1.55]"
+                    style={{
+                      backgroundColor: 'var(--bg-header)',
+                      borderColor: 'var(--border)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    <strong style={{ color: 'var(--text-primary)' }}>Approach: </strong>
+                    {question.hint}
+                  </div>
+                )}
               </>
             )}
           </div>

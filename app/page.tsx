@@ -16,8 +16,10 @@ import FocusSqlEditor from '@/components/focus/FocusSqlEditor';
 import FocusResultsPanel, { type QueryResult } from '@/components/focus/FocusResultsPanel';
 import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
 import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
-import SqlVisualizerPanel from '@/components/focus/SqlVisualizerPanel';
+import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlVisualizerPanel';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
+import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
+import type { ProblemLeftTab } from '@/components/focus/FocusProblemPanel';
 
 const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
 
@@ -39,6 +41,17 @@ export default function SqlTerminalFocusPage() {
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [visualizeOpen, setVisualizeOpen] = useState(false);
+  const [visLaunchConfig, setVisLaunchConfig] = useState<{
+    mode?: VisualizerMode;
+    exampleId?: string;
+    nonce: number;
+  }>({ nonce: 0 });
+  const [requestedProblemTab, setRequestedProblemTab] = useState<{
+    tab: ProblemLeftTab;
+    nonce: number;
+  } | null>(null);
+  const [focusLineReq, setFocusLineReq] = useState<{ line: number; nonce: number } | null>(null);
+  const [diagnoses, setDiagnoses] = useState<SqlDiagnosis[]>([]);
   const [trackMenuOpen, setTrackMenuOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'problem' | 'editor' | 'results'>('problem');
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
@@ -285,6 +298,7 @@ export default function SqlTerminalFocusPage() {
     setLastExecutedSql(null);
     setIsResultPreview(false);
     setVerification({ state: 'idle' });
+    setDiagnoses([]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentQuestion?.id]);
 
@@ -439,10 +453,23 @@ export default function SqlTerminalFocusPage() {
             );
             setVerification(diff);
             if (diff.state === 'correct') {
+              setDiagnoses([]);
               markSolved(currentQuestion.id);
+            } else if (diff.state === 'mismatch') {
+              setDiagnoses(
+                diagnoseSqlAttempt({
+                  userSql: executed,
+                  question: currentQuestion,
+                  activeDb,
+                  verification: diff,
+                  actualRows: uRows.length,
+                  expectedRows: eRows.length,
+                })
+              );
             }
           } else {
             setVerification({ state: 'idle' });
+            setDiagnoses([]);
           }
 
           if (window.innerWidth < 768) setMobileTab('results');
@@ -451,13 +478,23 @@ export default function SqlTerminalFocusPage() {
           setQueryResult({ columns: [], values: [], error: msg });
           setLastExecutedSql(executed);
           setVerification({ state: 'error', message: msg });
+          if (currentQuestion) {
+            setDiagnoses(
+              diagnoseSqlAttempt({
+                userSql: executed,
+                question: currentQuestion,
+                activeDb,
+                sqliteError: msg,
+              })
+            );
+          }
           if (window.innerWidth < 768) setMobileTab('results');
         } finally {
           setIsRunning(false);
         }
       });
     },
-    [sqlCode, currentQuestion, handleSqlChange, markSolved]
+    [sqlCode, currentQuestion, activeDb, handleSqlChange, markSolved]
   );
 
   // Preview top rows of any table without overwriting user draft or failing question check
@@ -583,6 +620,7 @@ export default function SqlTerminalFocusPage() {
   }, []);
 
   const handleOpenVisualizeDesktop = useCallback(() => {
+    setVisLaunchConfig((c) => ({ mode: undefined, exampleId: undefined, nonce: c.nonce + 1 }));
     setVisualizeOpen(true);
     setResultsExpanded(false);
     // Temporarily give the inline visualizer enough vertical room (show header + >= 3 rows)
@@ -596,6 +634,33 @@ export default function SqlTerminalFocusPage() {
       setVisTempEditorPct(null);
     }
   }, [layout.editorPct]);
+
+  const handleOpenGuidedExample = useCallback(
+    (exampleId: string) => {
+      setVisLaunchConfig((c) => ({ mode: 'examples', exampleId, nonce: c.nonce + 1 }));
+      setVisualizeOpen(true);
+      setResultsExpanded(false);
+      if (window.innerWidth < 768) setMobileTab('results');
+      else {
+        const rightH = rightPaneRef.current?.getBoundingClientRect().height ?? 760;
+        const minVisPx = 410;
+        const maxEditorPct = Math.max(24, Math.min(layout.editorPct, Math.round(((rightH - minVisPx) / rightH) * 100)));
+        if (rightH > 560 && maxEditorPct < layout.editorPct) setVisTempEditorPct(maxEditorPct);
+      }
+    },
+    [layout.editorPct]
+  );
+
+  const handleUnderstandMistake = useCallback(() => {
+    setRequestedProblemTab((p) => ({ tab: 'hints', nonce: (p?.nonce ?? 0) + 1 }));
+    setIsFocusMode(false);
+    if (window.innerWidth < 768) setMobileTab('problem');
+  }, []);
+
+  const handleFocusEditorLine = useCallback((line: number) => {
+    setFocusLineReq((p) => ({ line, nonce: (p?.nonce ?? 0) + 1 }));
+    if (window.innerWidth < 768) setMobileTab('editor');
+  }, []);
 
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
@@ -814,6 +879,11 @@ export default function SqlTerminalFocusPage() {
                     isSolved={isPreviouslySolved}
                     activeDb={activeDb}
                     hasUserDraft={Boolean(savedUserCode[currentQuestion.id]?.trim())}
+                    requestedTab={requestedProblemTab}
+                    diagnoses={diagnoses}
+                    isDiagnosisStale={isStale}
+                    onOpenGuidedExample={handleOpenGuidedExample}
+                    onFocusEditorLine={handleFocusEditorLine}
                     onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
                     onNext={() =>
                       setQuestionIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
@@ -860,6 +930,8 @@ export default function SqlTerminalFocusPage() {
                 isRunning={isRunning}
                 isFocusMode={isFocusMode}
                 engineReady={engineReady}
+                diagnosticLine={!isStale ? (diagnoses[0]?.errorLine ?? null) : null}
+                focusLineRequest={focusLineReq}
                 onChange={handleSqlChange}
                 onToggleWordWrap={handleToggleWordWrap}
                 onRun={() => {
@@ -902,10 +974,13 @@ export default function SqlTerminalFocusPage() {
             <div className="min-h-[120px] flex-1 overflow-hidden">
               {visualizeOpen ? (
                 <SqlVisualizerPanel
+                  key={visLaunchConfig.nonce}
                   userSql={sqlCode}
                   practiceDb={practiceDbState}
                   sqlModule={sqlModuleState}
                   questionId={currentQuestion?.id ?? 'none'}
+                  initialMode={visLaunchConfig.mode}
+                  initialExampleId={visLaunchConfig.exampleId}
                   onBackToResults={handleCloseVisualize}
                   onClose={handleCloseVisualize}
                 />
@@ -920,6 +995,7 @@ export default function SqlTerminalFocusPage() {
                   isLoading={isRunning}
                   isExpanded={resultsExpanded}
                   onToggleExpand={() => setResultsExpanded((x) => !x)}
+                  onUnderstandMistake={diagnoses.length > 0 && !isStale ? handleUnderstandMistake : undefined}
                   onNextQuestion={handleNextQuestion}
                   nextLabel={isLastOfList ? 'Switch track' : 'Next question'}
                 />
@@ -968,6 +1044,8 @@ export default function SqlTerminalFocusPage() {
                 isRunning={isRunning}
                 isFocusMode={false}
                 engineReady={engineReady}
+                diagnosticLine={!isStale ? (diagnoses[0]?.errorLine ?? null) : null}
+                focusLineRequest={focusLineReq}
                 onChange={handleSqlChange}
                 onToggleWordWrap={handleToggleWordWrap}
                 onRun={() => {
@@ -997,11 +1075,14 @@ export default function SqlTerminalFocusPage() {
             <div className="h-full min-h-0 w-full">
               {visualizeOpen ? (
                 <SqlVisualizerPanel
+                  key={visLaunchConfig.nonce}
                   isMobileView
                   userSql={sqlCode}
                   practiceDb={practiceDbState}
                   sqlModule={sqlModuleState}
                   questionId={currentQuestion?.id ?? 'none'}
+                  initialMode={visLaunchConfig.mode}
+                  initialExampleId={visLaunchConfig.exampleId}
                   onBackToResults={handleCloseVisualize}
                   onClose={handleCloseVisualize}
                 />
@@ -1017,7 +1098,11 @@ export default function SqlTerminalFocusPage() {
                   isLoading={isRunning}
                   isExpanded={false}
                   onToggleExpand={() => {}}
-                  onOpenVisualize={() => setVisualizeOpen(true)}
+                  onOpenVisualize={() => {
+                    setVisLaunchConfig((c) => ({ mode: undefined, exampleId: undefined, nonce: c.nonce + 1 }));
+                    setVisualizeOpen(true);
+                  }}
+                  onUnderstandMistake={diagnoses.length > 0 && !isStale ? handleUnderstandMistake : undefined}
                   visualizeBtnRef={visualizeBtnMobRef}
                   onNextQuestion={() => {
                     handleNextQuestion();

@@ -25,6 +25,9 @@ interface FocusSqlEditorProps {
   isRunning: boolean;
   isFocusMode: boolean;
   engineReady: boolean;
+  /** Optional subtle highlight on a confirmed/likely diagnostic line (cleared on edit) */
+  diagnosticLine?: number | null;
+  focusLineRequest?: { line: number; nonce: number } | null;
   onChange: (sql: string) => void;
   onToggleWordWrap: () => void;
   onRun: () => void;
@@ -44,6 +47,8 @@ export default function FocusSqlEditor({
   isRunning,
   isFocusMode,
   engineReady,
+  diagnosticLine,
+  focusLineRequest,
   onChange,
   onToggleWordWrap,
   onRun,
@@ -121,6 +126,25 @@ export default function FocusSqlEditor({
       ta.setSelectionRange(Math.min(start, max), Math.min(end, max));
     }
   }, [isFocusMode, wordWrap]);
+
+  // Jump cursor smoothly to a requested diagnostic line (from "Focus line X" button)
+  useEffect(() => {
+    if (!focusLineRequest || !taRef.current) return;
+    const ta = taRef.current;
+    const targetLine = Math.max(1, Math.min(focusLineRequest.line, lines.length));
+    let offset = 0;
+    for (let i = 0; i < targetLine - 1; i += 1) {
+      offset += (lines[i]?.length ?? 0) + 1;
+    }
+    ta.focus();
+    ta.setSelectionRange(offset, offset);
+    const approxTop = Math.max(0, (targetLine - 2) * lineHeightPx);
+    ta.scrollTop = approxTop;
+    queueMicrotask(() => {
+      setEditorScrollTop(approxTop);
+      setActiveLine(targetLine);
+    });
+  }, [focusLineRequest, lines, lineHeightPx]);
 
   // Close overflow menu on outside click / Escape
   useEffect(() => {
@@ -595,6 +619,28 @@ export default function FocusSqlEditor({
             }}
             className="pointer-events-none absolute inset-x-0"
           />
+
+          {/* Subtle diagnostic line wash (never aggressive red underlines!) */}
+          {diagnosticLine && diagnosticLine >= 1 && diagnosticLine <= lines.length && (
+            <div
+              aria-hidden="true"
+              style={{
+                top: `${
+                  (wordWrap && lineHeights.length > 0
+                    ? 16 + lineHeights.slice(0, diagnosticLine - 1).reduce((a, b) => a + b, 0)
+                    : 16 + (diagnosticLine - 1) * lineHeightPx) - editorScrollTop
+                }px`,
+                height: `${
+                  wordWrap && lineHeights[diagnosticLine - 1]
+                    ? lineHeights[diagnosticLine - 1]
+                    : lineHeightPx
+                }px`,
+                backgroundColor: 'var(--warn-soft)',
+                borderLeft: '2px solid var(--warn)',
+              }}
+              className="pointer-events-none absolute inset-x-0"
+            />
+          )}
 
           {/* Subtle vertical indentation guides (2-space increments, zero gradients!) */}
           {!wordWrap && indentGuides.length > 0 && (
