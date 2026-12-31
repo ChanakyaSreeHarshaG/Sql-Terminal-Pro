@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Menu, PanelLeftOpen } from 'lucide-react';
+import dynamic from 'next/dynamic';
+import { BarChart3, ChevronDown, Menu, PanelLeftOpen } from 'lucide-react';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -11,7 +12,7 @@ import {
   type SqlQuestion,
 } from '@/data/sqlPracticeData';
 import { compareQueryResults, type VerificationDiff } from '@/lib/sqlUtils';
-import FocusProblemPanel, { FocusProblemSkeleton } from '@/components/focus/FocusProblemPanel';
+import FocusProblemPanel, { FocusProblemSkeleton, type ProblemLeftTab } from '@/components/focus/FocusProblemPanel';
 import FocusSqlEditor from '@/components/focus/FocusSqlEditor';
 import FocusResultsPanel, { type QueryResult } from '@/components/focus/FocusResultsPanel';
 import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
@@ -19,7 +20,24 @@ import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
 import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlVisualizerPanel';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
-import type { ProblemLeftTab } from '@/components/focus/FocusProblemPanel';
+import {
+  createEmptyLearningStore,
+  loadLearningStore,
+  saveLearningStore,
+  toLocalDateKey,
+  type ExportBackupPayload,
+  type LearningStoreV1,
+} from '@/lib/storage/learningStore';
+import { computeNextRevision, postponeRevisionEntry } from '@/lib/revision/scheduler';
+
+const ProgressDashboard = dynamic(() => import('@/components/progress/ProgressDashboard'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading progress dashboard…
+    </div>
+  ),
+});
 
 const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
 
@@ -40,6 +58,8 @@ export default function SqlTerminalFocusPage() {
   const [visTempEditorPct, setVisTempEditorPct] = useState<number | null>(null);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [progressOpen, setProgressOpen] = useState(false);
+  const [blankRetryQId, setBlankRetryQId] = useState<string | null>(null);
   const [visualizeOpen, setVisualizeOpen] = useState(false);
   const [visLaunchConfig, setVisLaunchConfig] = useState<{
     mode?: VisualizerMode;
@@ -72,6 +92,12 @@ export default function SqlTerminalFocusPage() {
   const [solvedIds, setSolvedIds] = useState<Set<string>>(new Set());
   const [savedUserCode, setSavedUserCode] = useState<Record<string, string>>({});
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
+  const [learningStore, setLearningStore] = useState<LearningStoreV1>(() => createEmptyLearningStore());
+  const [storageError, setStorageError] = useState<string | null>(null);
+  const [corruptedWarning, setCorruptedWarning] = useState(false);
+  // Session-only hint/solution tracking per question (never counts as solved!)
+  const sessionHintRef = useRef<Record<string, 0 | 1 | 2 | 3>>({});
+  const sessionSolutionRef = useRef<Record<string, boolean>>({});
 
   type SqlCtorModule = {
     Database: new () => SqliteLikeDb & { run: (sql: string) => void; close?: () => void };
@@ -129,6 +155,10 @@ export default function SqlTerminalFocusPage() {
             });
           }
         }
+
+        const { store, corrupted } = loadLearningStore();
+        setLearningStore(store);
+        if (corrupted) setCorruptedWarning(true);
       } catch {
         // Ignore corrupt localStorage entries safely
       }
@@ -289,16 +319,20 @@ export default function SqlTerminalFocusPage() {
       Boolean(currentQuestion.starterSql) &&
       saved === currentQuestion.starterSql;
 
-    if (saved && saved.trim() !== '' && !isOldHospitalStarter) {
-      setSqlCode(saved);
-    } else {
-      setSqlCode('');
-    }
-    setQueryResult(null);
-    setLastExecutedSql(null);
-    setIsResultPreview(false);
-    setVerification({ state: 'idle' });
-    setDiagnoses([]);
+    queueMicrotask(() => {
+      if (blankRetryQId === currentQuestion.id) {
+        setSqlCode('');
+      } else if (saved && saved.trim() !== '' && !isOldHospitalStarter) {
+        setSqlCode(saved);
+      } else {
+        setSqlCode('');
+      }
+      setQueryResult(null);
+      setLastExecutedSql(null);
+      setIsResultPreview(false);
+      setVerification({ state: 'idle' });
+      setDiagnoses([]);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentQuestion?.id]);
 
@@ -386,6 +420,140 @@ export default function SqlTerminalFocusPage() {
     });
   }, []);
 
+  const persistLearning = useCallback((updater: (prev: LearningStoreV1) => LearningStoreV1) => {
+    setLearningStore((prev) => {
+      const next = updater(prev);
+      const res = saveLearningStore(next);
+      if (!res.ok) setStorageError(res.error ?? 'Storage quota error.');
+      else setStorageError(null);
+      return next;
+    });
+  }, []);
+
+  const recordLearningAttempt = useCallback(
+    (
+      questionId: string,
+      passed: boolean,
+      diagnosis?: SqlDiagnosis
+    ) => {
+      const now = new Date();
+      const dateKey = toLocalDateKey(now);
+      const nowIso = now.toISOString();
+      const usedHints = (sessionHintRef.current[questionId] ?? 0) > 1;
+      const viewedSolution = Boolean(sessionSolutionRef.current[questionId]);
+
+      persistLearning((prev) => {
+        const oldMeta = prev.questionMeta[questionId];
+        const isRevisionAttempt = Boolean(prev.revisionQueue[questionId]);
+        const nextMeta = {
+          questionId,
+          attemptCount: (oldMeta?.attemptCount ?? 0) + 1,
+          correctCount: (oldMeta?.correctCount ?? 0) + (passed ? 1 : 0),
+          firstAttemptPassed:
+            oldMeta && oldMeta.firstAttemptPassed !== null
+              ? oldMeta.firstAttemptPassed
+              : passed,
+          maxHintLevelUsed: Math.max(
+            oldMeta?.maxHintLevelUsed ?? 0,
+            sessionHintRef.current[questionId] ?? 0
+          ) as 0 | 1 | 2 | 3,
+          viewedSolutionBeforeSolve:
+            Boolean(oldMeta?.viewedSolutionBeforeSolve) || (viewedSolution && !passed),
+          lastAttemptDate: dateKey,
+          lastAttemptIso: nowIso,
+          lastMistakeCategory: passed ? oldMeta?.lastMistakeCategory : diagnosis?.category,
+          lastMistakeTitle: passed ? oldMeta?.lastMistakeTitle : diagnosis?.title,
+          lastConceptId: passed ? oldMeta?.lastConceptId : diagnosis?.conceptId,
+          mistakeResolved: passed ? true : false,
+        };
+
+        const nextRev = computeNextRevision(prev.revisionQueue[questionId], {
+          questionId,
+          passed,
+          usedHints,
+          viewedSolution,
+          mistakeTitle: diagnosis?.title,
+          now,
+        });
+
+        const attempt = {
+          id: `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`,
+          questionId,
+          timestamp: nowIso,
+          localDate: dateKey,
+          passed,
+          usedHints,
+          viewedSolution,
+          mistakeCategory: passed ? undefined : diagnosis?.category,
+          mistakeTitle: passed ? undefined : diagnosis?.title,
+          conceptId: passed ? undefined : diagnosis?.conceptId,
+        };
+
+        return {
+          ...prev,
+          lastActiveQuestionId: questionId,
+          attempts: [...prev.attempts, attempt].slice(-1000),
+          questionMeta: { ...prev.questionMeta, [questionId]: nextMeta },
+          revisionQueue: { ...prev.revisionQueue, [questionId]: nextRev },
+          activeDays: {
+            ...prev.activeDays,
+            [dateKey]: (prev.activeDays[dateKey] ?? 0) + 1,
+          },
+          revisionsCompleted:
+            prev.revisionsCompleted + (isRevisionAttempt && passed ? 1 : 0),
+        };
+      });
+    },
+    [persistLearning]
+  );
+
+  const handleHintRevealed = useCallback(
+    (level: 1 | 2 | 3) => {
+      if (!currentQuestion) return;
+      const qid = currentQuestion.id;
+      sessionHintRef.current[qid] = Math.max(sessionHintRef.current[qid] ?? 0, level) as 0 | 1 | 2 | 3;
+      persistLearning((prev) => {
+        const oldMeta = prev.questionMeta[qid];
+        if (!oldMeta) return { ...prev, lastActiveQuestionId: qid };
+        return {
+          ...prev,
+          lastActiveQuestionId: qid,
+          questionMeta: {
+            ...prev.questionMeta,
+            [qid]: {
+              ...oldMeta,
+              maxHintLevelUsed: Math.max(oldMeta.maxHintLevelUsed, level) as 0 | 1 | 2 | 3,
+            },
+          },
+        };
+      });
+    },
+    [currentQuestion, persistLearning]
+  );
+
+  const handleSolutionViewed = useCallback(() => {
+    if (!currentQuestion) return;
+    const qid = currentQuestion.id;
+    sessionSolutionRef.current[qid] = true;
+    const alreadySolved = solvedIds.has(qid);
+    persistLearning((prev) => {
+      const oldMeta = prev.questionMeta[qid];
+      return {
+        ...prev,
+        lastActiveQuestionId: qid,
+        questionMeta: oldMeta
+          ? {
+              ...prev.questionMeta,
+              [qid]: {
+                ...oldMeta,
+                viewedSolutionBeforeSolve: oldMeta.viewedSolutionBeforeSolve || !alreadySolved,
+              },
+            }
+          : prev.questionMeta,
+      };
+    });
+  }, [currentQuestion, solvedIds, persistLearning]);
+
   const handleToggleBookmark = useCallback((id: string) => {
     setBookmarkedIds((prev) => {
       const next = new Set(prev);
@@ -455,17 +623,18 @@ export default function SqlTerminalFocusPage() {
             if (diff.state === 'correct') {
               setDiagnoses([]);
               markSolved(currentQuestion.id);
+              recordLearningAttempt(currentQuestion.id, true);
             } else if (diff.state === 'mismatch') {
-              setDiagnoses(
-                diagnoseSqlAttempt({
-                  userSql: executed,
-                  question: currentQuestion,
-                  activeDb,
-                  verification: diff,
-                  actualRows: uRows.length,
-                  expectedRows: eRows.length,
-                })
-              );
+              const diagList = diagnoseSqlAttempt({
+                userSql: executed,
+                question: currentQuestion,
+                activeDb,
+                verification: diff,
+                actualRows: uRows.length,
+                expectedRows: eRows.length,
+              });
+              setDiagnoses(diagList);
+              recordLearningAttempt(currentQuestion.id, false, diagList[0]);
             }
           } else {
             setVerification({ state: 'idle' });
@@ -479,14 +648,14 @@ export default function SqlTerminalFocusPage() {
           setLastExecutedSql(executed);
           setVerification({ state: 'error', message: msg });
           if (currentQuestion) {
-            setDiagnoses(
-              diagnoseSqlAttempt({
-                userSql: executed,
-                question: currentQuestion,
-                activeDb,
-                sqliteError: msg,
-              })
-            );
+            const diagList = diagnoseSqlAttempt({
+              userSql: executed,
+              question: currentQuestion,
+              activeDb,
+              sqliteError: msg,
+            });
+            setDiagnoses(diagList);
+            if (shouldVerify) recordLearningAttempt(currentQuestion.id, false, diagList[0]);
           }
           if (window.innerWidth < 768) setMobileTab('results');
         } finally {
@@ -494,7 +663,7 @@ export default function SqlTerminalFocusPage() {
         }
       });
     },
-    [sqlCode, currentQuestion, activeDb, handleSqlChange, markSolved]
+    [sqlCode, currentQuestion, activeDb, handleSqlChange, markSolved, recordLearningAttempt]
   );
 
   // Preview top rows of any table without overwriting user draft or failing question check
@@ -540,7 +709,89 @@ export default function SqlTerminalFocusPage() {
     initDb(targetDb);
   };
 
+  const handleOpenQuestionFromProgress = useCallback(
+    (questionId: string, opts?: { blankRetry?: boolean }) => {
+      const inPat = PATTERN_QUESTIONS.findIndex((q) => q.id === questionId);
+      if (inPat !== -1) {
+        setPracticeMode('patterns');
+        setSelectedPatternId('all');
+        setSelectedDifficulty('All');
+        setQuestionIndex(inPat);
+      } else {
+        const inStd = SQL_PRACTICE_QUESTIONS.findIndex((q) => q.id === questionId);
+        if (inStd !== -1) {
+          setPracticeMode('standard');
+          setSelectedPatternId('all');
+          setSelectedDifficulty('All');
+          setQuestionIndex(inStd);
+        }
+      }
+      persistLearning((prev) => ({ ...prev, lastActiveQuestionId: questionId }));
+      if (opts?.blankRetry) {
+        setBlankRetryQId(questionId);
+        setSqlCode('');
+        setQueryResult(null);
+        setVerification({ state: 'idle' });
+      } else {
+        setBlankRetryQId(null);
+      }
+      setProgressOpen(false);
+      if (window.innerWidth < 768) setMobileTab('problem');
+    },
+    [persistLearning]
+  );
+
+  const handleApplyImport = useCallback(
+    (payload: ExportBackupPayload, mode: 'merge' | 'replace') => {
+      if (mode === 'replace') {
+        const nextSolved = new Set(payload.legacy.solvedIds);
+        const nextBm = new Set(payload.legacy.bookmarks);
+        setSolvedIds(nextSolved);
+        setSavedUserCode(payload.legacy.savedCode);
+        savedCodeRef.current = payload.legacy.savedCode;
+        setBookmarkedIds(nextBm);
+        setLearningStore(payload.learning);
+        saveLearningStore(payload.learning);
+        try {
+          localStorage.setItem('sql_terminal_solved_ids', JSON.stringify(Array.from(nextSolved)));
+          localStorage.setItem('sql_terminal_saved_code', JSON.stringify(payload.legacy.savedCode));
+          localStorage.setItem('sql_terminal_bookmarks', JSON.stringify(Array.from(nextBm)));
+        } catch {
+          // noop
+        }
+      } else {
+        setSolvedIds((prev) => {
+          const next = new Set([...prev, ...payload.legacy.solvedIds]);
+          try { localStorage.setItem('sql_terminal_solved_ids', JSON.stringify(Array.from(next))); } catch { /* noop */ }
+          return next;
+        });
+        setBookmarkedIds((prev) => {
+          const next = new Set([...prev, ...payload.legacy.bookmarks]);
+          try { localStorage.setItem('sql_terminal_bookmarks', JSON.stringify(Array.from(next))); } catch { /* noop */ }
+          return next;
+        });
+        setSavedUserCode((prev) => {
+          const next = { ...payload.legacy.savedCode, ...prev };
+          savedCodeRef.current = next;
+          try { localStorage.setItem('sql_terminal_saved_code', JSON.stringify(next)); } catch { /* noop */ }
+          return next;
+        });
+        persistLearning((prev) => ({
+          ...prev,
+          attempts: [...prev.attempts, ...payload.learning.attempts].slice(-1000),
+          questionMeta: { ...payload.learning.questionMeta, ...prev.questionMeta },
+          revisionQueue: { ...payload.learning.revisionQueue, ...prev.revisionQueue },
+          activeDays: { ...payload.learning.activeDays, ...prev.activeDays },
+          revisionsCompleted: Math.max(prev.revisionsCompleted, payload.learning.revisionsCompleted),
+        }));
+      }
+    },
+    [persistLearning]
+  );
+
   const handleSelectQuestionById = (id: string) => {
+    setBlankRetryQId(null);
+    persistLearning((prev) => ({ ...prev, lastActiveQuestionId: id }));
     const inFiltered = filteredQuestions.findIndex((q) => q.id === id);
     if (inFiltered !== -1) {
       setQuestionIndex(inFiltered);
@@ -766,6 +1017,22 @@ export default function SqlTerminalFocusPage() {
             <span className="hidden sm:inline">Questions</span>
           </button>
 
+          {/* Compact Progress Dashboard Entry */}
+          <button
+            type="button"
+            onClick={() => setProgressOpen((o) => !o)}
+            aria-pressed={progressOpen}
+            className="ide-icon-btn hidden sm:inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
+            style={{
+              color: progressOpen ? 'var(--accent)' : 'var(--text-secondary)',
+              backgroundColor: progressOpen ? 'var(--accent-soft)' : 'transparent',
+            }}
+            title="Progress & Smart Revision"
+          >
+            <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Progress</span>
+          </button>
+
           {isFocusMode && (
             <button
               type="button"
@@ -819,12 +1086,15 @@ export default function SqlTerminalFocusPage() {
               setLayout(DEFAULT_LAYOUT);
               setResultsExpanded(false);
               setIsFocusMode(false);
+              setProgressOpen(false);
             }}
+            onOpenProgress={() => setProgressOpen(true)}
           />
         </div>
       </header>
 
       {/* Mobile Primary Tab Switcher — Single Clean Row (Problem | Editor | Results) */}
+      {!progressOpen && (
       <nav
         aria-label="Workspace tabs"
         className="grid h-[42px] shrink-0 grid-cols-3 border-b md:hidden"
@@ -858,8 +1128,129 @@ export default function SqlTerminalFocusPage() {
           );
         })}
       </nav>
+      )}
 
-      {/* Main Workspace */}
+      {/* Optional blank-retry restore strip */}
+      {!progressOpen && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
+        <div
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-1.5 text-[12px]"
+          style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+        >
+          <span>Blank retry mode — your previous saved draft is safe.</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSqlCode(savedUserCode[currentQuestion.id]);
+                setBlankRetryQId(null);
+              }}
+              className="rounded-[4px] border px-2 py-0.5 text-[11px] font-medium cursor-pointer"
+              style={{ borderColor: 'var(--accent-border)', color: 'var(--accent)' }}
+            >
+              Restore saved query
+            </button>
+            <button
+              type="button"
+              onClick={() => setBlankRetryQId(null)}
+              className="text-[11px] hover:underline cursor-pointer"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Full-Width Lazy-Loaded Progress Dashboard OR Main IDE Workspace */}
+      {progressOpen ? (
+        <ProgressDashboard
+          learningStore={learningStore}
+          solvedIds={solvedIds}
+          savedCode={savedUserCode}
+          bookmarkedIds={bookmarkedIds}
+          theme={theme}
+          wordWrapPref={userWordWrapPref}
+          storageError={storageError}
+          corruptedWarning={corruptedWarning}
+          onBack={() => setProgressOpen(false)}
+          onOpenQuestion={handleOpenQuestionFromProgress}
+          onPostponeRevision={(qid, days) => {
+            persistLearning((prev) => {
+              const entry = prev.revisionQueue[qid];
+              if (!entry) return prev;
+              return {
+                ...prev,
+                revisionQueue: { ...prev.revisionQueue, [qid]: postponeRevisionEntry(entry, days) },
+              };
+            });
+          }}
+          onAddManualRevision={(qid) => {
+            persistLearning((prev) => ({
+              ...prev,
+              revisionQueue: {
+                ...prev.revisionQueue,
+                [qid]: {
+                  questionId: qid,
+                  dueDate: toLocalDateKey(),
+                  intervalStep: 0,
+                  reason: 'Added manually to your revision queue.',
+                  lastUpdated: new Date().toISOString(),
+                  manual: true,
+                },
+              },
+            }));
+          }}
+          onRemoveRevision={(qid) => {
+            persistLearning((prev) => {
+              const nextQ = { ...prev.revisionQueue };
+              delete nextQ[qid];
+              return { ...prev, revisionQueue: nextQ };
+            });
+          }}
+          onUpdateDailyGoal={(enabled, target) => {
+            persistLearning((prev) => ({ ...prev, dailyGoal: { enabled, target } }));
+          }}
+          onRemoveMistake={(qid) => {
+            persistLearning((prev) => {
+              const old = prev.questionMeta[qid];
+              if (!old) return prev;
+              return {
+                ...prev,
+                questionMeta: {
+                  ...prev.questionMeta,
+                  [qid]: { ...old, lastMistakeTitle: undefined, lastMistakeCategory: undefined, mistakeResolved: true },
+                },
+              };
+            });
+          }}
+          onApplyImport={handleApplyImport}
+          onClearLearningHistory={() => {
+            const empty = createEmptyLearningStore();
+            setLearningStore(empty);
+            saveLearningStore(empty);
+          }}
+          onResetAllProgress={() => {
+            const empty = createEmptyLearningStore();
+            setSolvedIds(new Set());
+            setSavedUserCode({});
+            savedCodeRef.current = {};
+            setBookmarkedIds(new Set());
+            setLearningStore(empty);
+            setSqlCode('');
+            setQueryResult(null);
+            setVerification({ state: 'idle' });
+            setDiagnoses([]);
+            saveLearningStore(empty);
+            try {
+              localStorage.removeItem('sql_terminal_solved_ids');
+              localStorage.removeItem('sql_terminal_saved_code');
+              localStorage.removeItem('sql_terminal_bookmarks');
+            } catch {
+              // noop
+            }
+          }}
+        />
+      ) : (
       <main ref={workspaceRef} className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* DESKTOP & TABLET SPLIT VIEW (md+) */}
         <div className="hidden h-full w-full min-h-0 md:flex">
@@ -884,6 +1275,8 @@ export default function SqlTerminalFocusPage() {
                     isDiagnosisStale={isStale}
                     onOpenGuidedExample={handleOpenGuidedExample}
                     onFocusEditorLine={handleFocusEditorLine}
+                    onHintRevealed={handleHintRevealed}
+                    onSolutionViewed={handleSolutionViewed}
                     onPrev={() => setQuestionIndex((i) => Math.max(0, i - 1))}
                     onNext={() =>
                       setQuestionIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
@@ -1115,6 +1508,7 @@ export default function SqlTerminalFocusPage() {
           )}
         </div>
       </main>
+      )}
 
       {/* Compact 32px Status Bar */}
       <footer

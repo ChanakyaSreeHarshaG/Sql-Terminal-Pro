@@ -23,6 +23,7 @@ interface FocusSettingsMenuProps {
   onFontSizeChange: (size: number) => void;
   onToggleFocus: () => void;
   onResetLayout: () => void;
+  onOpenProgress?: () => void;
 }
 
 type ModalKind = null | 'shortcuts' | 'progress' | 'about';
@@ -36,6 +37,7 @@ export default function FocusSettingsMenu({
   onFontSizeChange,
   onToggleFocus,
   onResetLayout,
+  onOpenProgress,
 }: FocusSettingsMenuProps) {
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState<ModalKind>(null);
@@ -187,6 +189,22 @@ export default function FocusSettingsMenu({
             <Keyboard className="h-3.5 w-3.5" style={{ color: 'var(--text-secondary)' }} />
             <span>Keyboard shortcuts</span>
           </button>
+
+          {onOpenProgress && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                onOpenProgress();
+                setOpen(false);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left cursor-pointer"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+              <span>Progress &amp; revision</span>
+            </button>
+          )}
 
           <button
             type="button"
