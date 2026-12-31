@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, BarChart3, BookOpen, Bookmark, ChevronDown, Code2, Home, Menu, Moon, PanelLeftOpen, Sun, Timer } from 'lucide-react';
+import { ArrowLeft, BarChart3, Bookmark, ChevronDown, Home, Menu, Moon, PanelLeftOpen, Sun } from 'lucide-react';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -23,6 +23,7 @@ import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixture
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
 import { loadActiveModule, loadPythonStringSet, PY_BOOKMARKS_KEY, PY_SOLVED_KEY, saveActiveModule, savePythonActiveQId, type LabModule } from '@/lib/python/storage';
 import { loadLearnProgress } from '@/lib/learn/storage';
+import { CURRICULUM_COUNTS, loadLastActivity, type MeaningfulActivity } from '@/lib/learn/format';
 import { loadLastPrimaryNav, saveLastPrimaryNav } from '@/lib/learn/storage';
 import type { AppPrimaryNav } from '@/lib/learn/types';
 import { SozoLogoMark } from '@/components/shell/SozoBrandMarks';
@@ -144,7 +145,7 @@ export default function SqlTerminalFocusPage() {
   const [pdSolvedReal, setPdSolvedReal] = useState<number>(0);
   const [savedItemsList, setSavedItemsList] = useState<SavedBookmarkItem[]>([]);
   const [lastHashOrigin, setLastHashOrigin] = useState<'home' | 'hub'>('home');
-  const [showFreshChoice, setShowFreshChoice] = useState(false);
+  const [lastActivity, setLastActivity] = useState<MeaningfulActivity | null>(null);
   const setActiveNav = useCallback((v: AppPrimaryNav | ((cur: AppPrimaryNav) => AppPrimaryNav)) => {
     setActiveNavState((cur) => {
       const next = typeof v === 'function' ? v(cur) : v;
@@ -274,6 +275,7 @@ export default function SqlTerminalFocusPage() {
 
         // Read real completed counts & bookmarks for Home / Hub / Saved (ZERO demo data!)
         const refreshShellCounts = () => {
+          setLastActivity(loadLastActivity());
           const learnStore = loadLearnProgress();
           setLearnSolvedIds(new Set(learnStore.completedIds));
           const pySolvedSet = loadPythonStringSet(PY_SOLVED_KEY);
@@ -1273,9 +1275,10 @@ export default function SqlTerminalFocusPage() {
         name: 'SQL',
         description: 'Query databases, join tables and explore business metrics.',
         solved: solvedIds.size + learnSqlDone,
-        total: 272 + 100,
-        practiceTotal: 272,
-        learnTotal: 100,
+        total: CURRICULUM_COUNTS.sql.totalExercises,
+        learnLessons: CURRICULUM_COUNTS.sql.lessons,
+        learnTotal: CURRICULUM_COUNTS.sql.learnExercises,
+        practiceTotal: CURRICULUM_COUNTS.sql.practiceExercises,
         tint: '#77b8ff',
       },
       {
@@ -1283,9 +1286,10 @@ export default function SqlTerminalFocusPage() {
         name: 'Python',
         description: 'Build programming skills from your first line to data pipelines.',
         solved: pySolvedReal + learnPyDone,
-        total: 300 + 150,
-        practiceTotal: 300,
-        learnTotal: 150,
+        total: CURRICULUM_COUNTS.python.totalExercises,
+        learnLessons: CURRICULUM_COUNTS.python.lessons,
+        learnTotal: CURRICULUM_COUNTS.python.learnExercises,
+        practiceTotal: CURRICULUM_COUNTS.python.practiceExercises,
         tint: '#ffcf64',
       },
       {
@@ -1293,17 +1297,70 @@ export default function SqlTerminalFocusPage() {
         name: 'Pandas',
         description: 'Clean, combine and analyze data with DataFrames.',
         solved: pdSolvedReal,
-        total: 100,
-        practiceTotal: 100,
+        total: CURRICULUM_COUNTS.pandas.totalExercises,
+        learnLessons: 0,
         learnTotal: 0,
+        practiceTotal: CURRICULUM_COUNTS.pandas.practiceExercises,
         tint: '#b99afa',
       },
     ],
     [solvedIds.size, learnSqlDone, pySolvedReal, learnPyDone, pdSolvedReal]
   );
 
-  const isReturningUser = solvedIds.size > 0 || pySolvedReal > 0 || pdSolvedReal > 0 || learnSolvedIds.size > 0;
+  const isReturningUser = solvedIds.size > 0 || pySolvedReal > 0 || pdSolvedReal > 0 || learnSolvedIds.size > 0 || Boolean(lastActivity);
+  const recentActivityList = useMemo(() => {
+    const out: MeaningfulActivity[] = [];
+    if (lastActivity) out.push(lastActivity);
+    // Append genuine latest attempts from learningStore without duplicating
+    for (const a of [...learningStore.attempts].reverse()) {
+      if (out.length >= 4) break;
+      if (out.some((x) => x.tech === 'sql' && x.exerciseId === a.questionId)) continue;
+      const q = [...PATTERN_QUESTIONS, ...SQL_PRACTICE_QUESTIONS].find((item) => item.id === a.questionId);
+      if (q) {
+        out.push({
+          tech: 'sql',
+          kind: 'practice',
+          exerciseId: q.id,
+          title: q.title,
+          topic: q.category.replace(/^Pattern \d+:\s*/, ''),
+          completed: solvedIds.has(q.id) || a.passed,
+          timestamp: a.timestamp,
+        });
+      }
+    }
+    return out;
+  }, [lastActivity, learningStore.attempts, solvedIds]);
+
+  const openActivityTarget = useCallback(
+    (act: MeaningfulActivity) => {
+      setLastHashOrigin('home');
+      setActiveModule(act.tech);
+      saveActiveModule(act.tech);
+      if (act.kind === 'learn' && act.tech !== 'pandas') {
+        setActiveNav('learn');
+        setShellView('workspace');
+        navigateHash(`learn/${act.tech}`);
+      } else {
+        if (act.tech === 'sql') handleOpenQuestionFromProgress(act.exerciseId);
+        else if (act.tech === 'python') savePythonActiveQId(act.exerciseId);
+        setActiveNav('practice');
+        setShellView('workspace');
+        navigateHash(`practice/${act.tech}`);
+      }
+    },
+    [setActiveNav, handleOpenQuestionFromProgress, navigateHash]
+  );
+
   const resumeTarget = useMemo(() => {
+    if (lastActivity) {
+      return {
+        label: lastActivity.completed ? 'Continue learning' : 'Resume unfinished exercise',
+        title: lastActivity.title,
+        meta: `${lastActivity.tech.toUpperCase()} / ${lastActivity.topic || lastActivity.kind}${lastActivity.completed ? ' · Completed' : ' · Draft saved'}`,
+        ctaLabel: lastActivity.completed ? 'Continue' : 'Resume exercise',
+        onClick: () => openActivityTarget(lastActivity),
+      };
+    }
     if (learningStore.lastActiveQuestionId) {
       const hit = [...PATTERN_QUESTIONS, ...SQL_PRACTICE_QUESTIONS].find(
         (q) => q.id === learningStore.lastActiveQuestionId
@@ -1340,7 +1397,7 @@ export default function SqlTerminalFocusPage() {
         navigateHash('learn/python');
       },
     };
-  }, [learningStore.lastActiveQuestionId, isReturningUser, setActiveNav, handleOpenQuestionFromProgress, navigateHash]);
+  }, [lastActivity, learningStore.lastActiveQuestionId, isReturningUser, setActiveNav, handleOpenQuestionFromProgress, navigateHash, openActivityTarget]);
 
   return (
     <div
@@ -1480,48 +1537,13 @@ export default function SqlTerminalFocusPage() {
             </span>
           </div>
 
-          {/* Compact SQL / Python module selector */}
-          <div
-            role="group"
-            aria-label="Technology module"
-            className="flex shrink-0 items-center rounded-[5px] border p-0.5"
-            style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
-          >
-            {(['sql', 'python', 'pandas'] as const).map((mod) => {
-              const active = activeModule === mod;
-              return (
-                <button
-                  key={mod}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => handleSwitchModule(mod)}
-                  className="h-[24px] rounded-[3px] px-2 text-[11.5px] font-semibold uppercase tracking-[0.02em] transition-colors cursor-pointer"
-                  style={{
-                    backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  {mod === 'sql' ? 'SQL' : mod === 'python' ? (
-                    <>
-                      <span className="hidden sm:inline">Python</span>
-                      <span className="sm:hidden">PY</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="hidden sm:inline">Pandas</span>
-                      <span className="sm:hidden">PD</span>
-                    </>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
+          {/* Compact Context Pill (Level 3 focused workspace — no redundant global selectors!) */}
           <span
-            aria-hidden="true"
-            className="hidden h-5 w-px sm:inline-block"
-            style={{ backgroundColor: 'var(--border)' }}
-          />
+            className="rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase"
+            style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)', color: 'var(--accent)' }}
+          >
+            {activeModule} · {activeNav}
+          </span>
 
           {/* Track Dropdown (SQL Practice only) */}
           {activeModule === 'sql' && activeNav === 'practice' && (
@@ -1588,65 +1610,6 @@ export default function SqlTerminalFocusPage() {
             </button>
           )}
 
-          {/* Primary Navigation: Learn | Practice | Interview | Progress */}
-          <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-0.5">
-            <button
-              type="button"
-              onClick={() => { setShowFreshChoice(false); setActiveNav('learn'); }}
-              aria-current={activeNav === 'learn' ? 'page' : undefined}
-              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-              style={{
-                color: activeNav === 'learn' ? 'var(--accent)' : 'var(--text-secondary)',
-                backgroundColor: activeNav === 'learn' ? 'var(--accent-soft)' : 'transparent',
-              }}
-              title="Learn Python & SQL from zero"
-            >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Learn</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => { setShowFreshChoice(false); setActiveNav('practice'); }}
-              aria-current={activeNav === 'practice' ? 'page' : undefined}
-              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-              style={{
-                color: activeNav === 'practice' ? 'var(--accent)' : 'var(--text-secondary)',
-                backgroundColor: activeNav === 'practice' ? 'var(--accent-soft)' : 'transparent',
-              }}
-            >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Practice</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveNav('interview')}
-              aria-current={activeNav === 'interview' ? 'page' : undefined}
-              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-              style={{
-                color: activeNav === 'interview' ? 'var(--accent)' : 'var(--text-secondary)',
-                backgroundColor: activeNav === 'interview' ? 'var(--accent-soft)' : 'transparent',
-              }}
-              title="Timed Mock Interviews & Snapshot Replay"
-            >
-              <Timer className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Interview</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveNav('progress')}
-              aria-current={activeNav === 'progress' ? 'page' : undefined}
-              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-              style={{
-                color: activeNav === 'progress' ? 'var(--accent)' : 'var(--text-secondary)',
-                backgroundColor: activeNav === 'progress' ? 'var(--accent-soft)' : 'transparent',
-              }}
-              title="Progress & Smart Revision across SQL and Python"
-            >
-              <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Progress</span>
-            </button>
-          </nav>
-
           {isFocusMode && (
             <button
               type="button"
@@ -1664,9 +1627,9 @@ export default function SqlTerminalFocusPage() {
           )}
         </div>
 
-        {/* Right: Single progress counter + thin bar + settings */}
+        {/* Right: Single progress counter (Practice only) + settings */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {!interviewLocked && (
+          {!interviewLocked && activeNav === 'practice' && (
           <div className="hidden items-center gap-2.5 xl:flex">
             <span
               className="font-mono text-[12px] tabular-nums"
@@ -1714,10 +1677,10 @@ export default function SqlTerminalFocusPage() {
               setIsFocusMode(false);
               setActiveNav('practice');
             }}
-            onOpenLearn={() => { setShowFreshChoice(false); setActiveNav('learn'); }}
-            onOpenPractice={() => { setShowFreshChoice(false); setActiveNav('practice'); }}
-            onOpenInterview={() => { setShowFreshChoice(false); setActiveNav('interview'); }}
-            onOpenProgress={() => { setShowFreshChoice(false); setActiveNav('progress'); }}
+            onOpenLearn={() => { setActiveNav('learn'); navigateHash(`learn/${activeModule === 'sql' ? 'sql' : 'python'}`); }}
+            onOpenPractice={() => { setActiveNav('practice'); navigateHash(`practice/${activeModule}`); }}
+            onOpenInterview={() => { setActiveNav('interview'); navigateHash(`interview/${activeModule}`); }}
+            onOpenProgress={() => { setActiveNav('progress'); navigateHash('progress'); }}
           />
         </div>
       </header>
@@ -1791,50 +1754,14 @@ export default function SqlTerminalFocusPage() {
         </div>
       )}
 
-      {/* Compact Optional Fresh-User Choice Strip (never forces experienced users) */}
-      {showFreshChoice && (
-        <div
-          role="region"
-          aria-label="Getting started choice"
-          className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-2 text-[12px]"
-          style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-        >
-          <span>New here? Choose how you would like to begin:</span>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => { setShowFreshChoice(false); handleSwitchModule('python'); setActiveNav('learn'); }}
-              className="rounded-[4px] px-2.5 py-1 text-[11.5px] font-semibold cursor-pointer"
-              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-            >
-              Start learning
-            </button>
-            <button
-              type="button"
-              onClick={() => { setShowFreshChoice(false); setActiveNav('practice'); }}
-              className="rounded-[4px] border px-2.5 py-1 text-[11.5px] font-medium cursor-pointer"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-            >
-              Continue to practice
-            </button>
-            <button
-              type="button"
-              onClick={() => { setShowFreshChoice(false); setActiveNav('interview'); }}
-              className="rounded-[4px] border px-2.5 py-1 text-[11.5px] font-medium cursor-pointer"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-            >
-              Take an assessment
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* HOME / HUB / SAVED / WORKSPACE VIEWS */}
       {shellView === 'home' ? (
         <SozoHomeView
           isReturningUser={isReturningUser}
           resumeTarget={resumeTarget}
           cards={homeCards}
+          recentActivity={recentActivityList}
+          onResumeActivity={openActivityTarget}
           onOpenHub={(mod) => {
             setActiveModule(mod);
             saveActiveModule(mod);
@@ -1847,12 +1774,59 @@ export default function SqlTerminalFocusPage() {
         <SozoHubView
           tech={activeModule}
           counts={{
-            learnTotal: activeModule === 'python' ? 150 : activeModule === 'sql' ? 100 : 0,
+            learnLessons: CURRICULUM_COUNTS[activeModule].lessons,
+            learnTotal: CURRICULUM_COUNTS[activeModule].learnExercises,
             learnSolved: activeModule === 'python' ? learnPyDone : activeModule === 'sql' ? learnSqlDone : 0,
-            practiceTotal: activeModule === 'python' ? 300 : activeModule === 'sql' ? 272 : 100,
+            practiceTotal: CURRICULUM_COUNTS[activeModule].practiceExercises,
             practiceSolved: activeModule === 'python' ? pySolvedReal : activeModule === 'sql' ? solvedIds.size : pdSolvedReal,
+            savedCount: savedItemsList.filter((i) => i.tech === activeModule).length,
+            revisionDueCount: activeModule === 'sql' ? Object.keys(learningStore.revisionQueue).length : 0,
           }}
+          continueInfo={
+            lastActivity && lastActivity.tech === activeModule
+              ? {
+                  label: lastActivity.completed ? 'Last completed' : 'Continue unfinished',
+                  title: lastActivity.title,
+                  meta: `${lastActivity.kind === 'learn' ? 'Learn' : 'Practice'} · ${lastActivity.topic}`,
+                  completed: lastActivity.completed,
+                  cta: lastActivity.completed ? 'Open again' : 'Resume',
+                  onClick: () => openActivityTarget(lastActivity),
+                }
+              : activeModule === 'pandas'
+                ? {
+                    label: 'Recommended start',
+                    title: 'Return DataFrame row count',
+                    meta: 'Pandas / DataFrame fundamentals',
+                    completed: false,
+                    cta: 'Start Practice',
+                    onClick: () => { setLastHashOrigin('hub'); setActiveNav('practice'); setShellView('workspace'); navigateHash('practice/pandas'); },
+                  }
+                : {
+                    label: 'Recommended start',
+                    title: activeModule === 'python' ? 'Your First Python Program' : 'Databases, Tables and Rows',
+                    meta: activeModule === 'python' ? 'Python / Lesson 01' : 'SQL / Lesson 01',
+                    completed: false,
+                    cta: 'Start learning',
+                    onClick: () => { setLastHashOrigin('hub'); setActiveNav('learn'); setShellView('workspace'); navigateHash(`learn/${activeModule}`); },
+                  }
+          }
+          recentItems={recentActivityList.filter((a) => a.tech === activeModule)}
+          recommendedNextLesson={(() => {
+            if (activeModule === 'pandas') return null;
+            const list = (activeModule === 'python' ? pyLearnLessonsRaw : sqlLearnLessonsRaw) as Array<{ id: string; order: number; title: string; exerciseIds: string[] }>;
+            const next = list.find((l) => l.exerciseIds.some((id) => !learnSolvedIds.has(id)));
+            if (!next) return null;
+            return {
+              id: next.id,
+              order: next.order,
+              title: next.title,
+              onClick: () => { setLastHashOrigin('hub'); setActiveNav('learn'); setShellView('workspace'); navigateHash(`learn/${activeModule}`); },
+            };
+          })()}
           onGoHome={() => { setShellView('home'); navigateHash('home'); }}
+          onGoSaved={() => { setShellView('saved'); navigateHash('saved'); }}
+          onGoProgress={() => { setActiveNav('progress'); setShellView('workspace'); navigateHash('progress'); }}
+          onResumeActivity={openActivityTarget}
           onChangeTech={(t) => {
             setActiveModule(t);
             saveActiveModule(t);
