@@ -26,25 +26,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sql-terminal-pro.vercel.app'),
-  title: 'SQL Terminal Pro — Practice SQL & Mock Interviews',
+  title: 'SOZO Data Lab — Practice SQL & Python',
   description:
-    'A distraction-free, browser-local SQL practice IDE with 272 challenges, 20 interview patterns, timed mock interviews, replay, visual execution, and SQLite WebAssembly running in a Web Worker.',
+    'A distraction-free, browser-local SQL and Python practice IDE with 272 SQL challenges, 30 Python exercises, timed SQL mock interviews, replay, visual execution, and sandboxed WebAssembly runtimes.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
     url: 'https://sql-terminal-pro.vercel.app/',
-    siteName: 'SQL Terminal Pro',
-    title: 'SQL Terminal Pro — Practice SQL & Mock Interviews',
+    siteName: 'SOZO Data Lab',
+    title: 'SOZO Data Lab — Practice SQL & Python',
     description:
-      'Practise 272 SQL problems, run timed mock interviews with replay, and explore visual execution locally in your browser via SQLite WebAssembly.',
+      'Practise 272 SQL problems, 30 Python exercises, run timed SQL mock interviews with replay, and explore visual execution locally in your browser.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SQL Terminal Pro — Practice SQL & Mock Interviews',
+    title: 'SOZO Data Lab — Practice SQL & Python',
     description:
-      'Distraction-free SQL practice IDE with 272 challenges, timed mock interviews, replay, and local SQLite WebAssembly execution.',
+      'Distraction-free SQL & Python practice lab running locally in your browser via WebAssembly.',
   },
 };
 

@@ -21,6 +21,7 @@ import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlV
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixtures';
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
+import { loadActiveModule, saveActiveModule, type LabModule } from '@/lib/python/storage';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import {
   createEmptyLearningStore,
@@ -50,6 +51,15 @@ const InterviewShell = dynamic(() => import('@/components/interview/InterviewShe
   ),
 });
 
+const PythonWorkspace = dynamic(() => import('@/components/python/PythonWorkspace'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading Python lab…
+    </div>
+  ),
+});
+
 const DEFAULT_LAYOUT = { leftPct: 31, editorPct: 60 };
 
 export default function SqlTerminalFocusPage() {
@@ -69,6 +79,8 @@ export default function SqlTerminalFocusPage() {
   const [visTempEditorPct, setVisTempEditorPct] = useState<number | null>(null);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeModule, setActiveModule] = useState<LabModule>('sql');
+  const [pyProgress, setPyProgress] = useState<{ solved: number; total: number }>({ solved: 0, total: 30 });
   const [activeNav, setActiveNav] = useState<'practice' | 'interview' | 'progress'>('practice');
   const [interviewLocked, setInterviewLocked] = useState(false);
   const progressOpen = activeNav === 'progress';
@@ -184,6 +196,9 @@ export default function SqlTerminalFocusPage() {
         const { store, corrupted } = loadLearningStore();
         setLearningStore(store);
         if (corrupted) setCorruptedWarning(true);
+
+        // Restore last active SOZO Data Lab module (existing SQL users always default to 'sql')
+        setActiveModule(loadActiveModule());
       } catch {
         // Ignore corrupt localStorage entries safely
       }
@@ -1021,6 +1036,17 @@ export default function SqlTerminalFocusPage() {
     if (window.innerWidth < 768) setMobileTab('editor');
   }, []);
 
+  const handleSwitchModule = useCallback((next: LabModule) => {
+    setActiveModule(next);
+    saveActiveModule(next);
+    setActiveNav('practice');
+    setIsFocusMode(false);
+  }, []);
+
+  const handlePySolvedChange = useCallback((solved: number, total: number) => {
+    setPyProgress({ solved, total });
+  }, []);
+
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
     else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
@@ -1053,9 +1079,36 @@ export default function SqlTerminalFocusPage() {
             >
               &gt;_
             </span>
-            <span className="truncate text-[15px] font-semibold tracking-[-0.02em] sm:text-[16px]">
-              SQL Terminal Pro
+            <span className="truncate text-[14.5px] font-semibold tracking-[-0.02em] sm:text-[15.5px]">
+              SOZO Data Lab
             </span>
+          </div>
+
+          {/* Compact SQL / Python module selector */}
+          <div
+            role="group"
+            aria-label="Technology module"
+            className="flex shrink-0 items-center rounded-[5px] border p-0.5"
+            style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
+          >
+            {(['sql', 'python'] as const).map((mod) => {
+              const active = activeModule === mod;
+              return (
+                <button
+                  key={mod}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleSwitchModule(mod)}
+                  className="h-[24px] rounded-[3px] px-2 text-[11.5px] font-semibold uppercase tracking-[0.02em] transition-colors cursor-pointer"
+                  style={{
+                    backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
+                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {mod === 'sql' ? 'SQL' : 'Py'}
+                </button>
+              );
+            })}
           </div>
 
           <span
@@ -1064,8 +1117,8 @@ export default function SqlTerminalFocusPage() {
             style={{ backgroundColor: 'var(--border)' }}
           />
 
-          {/* Track Dropdown (Practice view only so Interviews stay distraction-free) */}
-          {activeNav === 'practice' && (
+          {/* Track Dropdown (SQL Practice only) */}
+          {activeModule === 'sql' && activeNav === 'practice' && (
           <div ref={trackMenuRef} className="relative hidden sm:block">
             <button
               type="button"
@@ -1113,8 +1166,8 @@ export default function SqlTerminalFocusPage() {
           </div>
           )}
 
-          {/* Questions Drawer Button (hidden while locked in active interview) */}
-          {!interviewOpen && !progressOpen && (
+          {/* Questions Drawer Button (SQL Practice only; Python uses its own exercise drawer) */}
+          {activeModule === 'sql' && !interviewOpen && !progressOpen && (
             <button
               ref={questionsBtnRef}
               type="button"
@@ -1129,7 +1182,7 @@ export default function SqlTerminalFocusPage() {
             </button>
           )}
 
-          {/* Primary Navigation: Practice | Interview | Progress */}
+          {/* Primary Navigation: Practice | Interview (SQL) | Progress (SQL) */}
           <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-0.5">
             <button
               type="button"
@@ -1146,31 +1199,41 @@ export default function SqlTerminalFocusPage() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveNav('interview')}
+              onClick={() => {
+                setActiveModule('sql');
+                saveActiveModule('sql');
+                setActiveNav('interview');
+              }}
               aria-current={activeNav === 'interview' ? 'page' : undefined}
               className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{
                 color: activeNav === 'interview' ? 'var(--accent)' : 'var(--text-secondary)',
                 backgroundColor: activeNav === 'interview' ? 'var(--accent-soft)' : 'transparent',
               }}
-              title="Timed Mock SQL Interviews & Replay"
+              title="Timed SQL Mock Interviews & Replay (SQL only)"
             >
               <Timer className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Interview</span>
+              <span className="hidden lg:inline font-mono text-[10px] opacity-65">SQL</span>
             </button>
             <button
               type="button"
-              onClick={() => setActiveNav('progress')}
+              onClick={() => {
+                setActiveModule('sql');
+                saveActiveModule('sql');
+                setActiveNav('progress');
+              }}
               aria-current={activeNav === 'progress' ? 'page' : undefined}
               className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
               style={{
                 color: activeNav === 'progress' ? 'var(--accent)' : 'var(--text-secondary)',
                 backgroundColor: activeNav === 'progress' ? 'var(--accent-soft)' : 'transparent',
               }}
-              title="Progress & Smart Revision"
+              title="SQL Progress & Smart Revision (SQL only)"
             >
               <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Progress</span>
+              <span className="hidden lg:inline font-mono text-[10px] opacity-65">SQL</span>
             </button>
           </nav>
 
@@ -1199,7 +1262,9 @@ export default function SqlTerminalFocusPage() {
               className="font-mono text-[12px] tabular-nums"
               style={{ color: 'var(--text-secondary)' }}
             >
-              {trackSolved} / {trackTotal} solved
+              {activeModule === 'python'
+                ? `${pyProgress.solved} / ${pyProgress.total} solved`
+                : `${trackSolved} / ${trackTotal} solved`}
             </span>
             <div
               className="h-[3px] w-[72px] overflow-hidden rounded-full"
@@ -1209,7 +1274,11 @@ export default function SqlTerminalFocusPage() {
               <div
                 className="h-full transition-all duration-150"
                 style={{
-                  width: `${progressPct}%`,
+                  width: `${
+                    activeModule === 'python'
+                      ? Math.min(100, (pyProgress.solved / Math.max(1, pyProgress.total)) * 100)
+                      : progressPct
+                  }%`,
                   backgroundColor: 'var(--accent)',
                 }}
               />
@@ -1238,8 +1307,8 @@ export default function SqlTerminalFocusPage() {
         </div>
       </header>
 
-      {/* Mobile Primary Tab Switcher — Single Clean Row (Problem | Editor | Results) */}
-      {activeNav === 'practice' && (
+      {/* Mobile Primary Tab Switcher — Single Clean Row (SQL Practice only) */}
+      {activeModule === 'sql' && activeNav === 'practice' && (
       <nav
         aria-label="Workspace tabs"
         className="grid h-[42px] shrink-0 grid-cols-3 border-b md:hidden"
@@ -1275,8 +1344,8 @@ export default function SqlTerminalFocusPage() {
       </nav>
       )}
 
-      {/* Optional blank-retry restore strip */}
-      {activeNav === 'practice' && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
+      {/* Optional blank-retry restore strip (SQL only) */}
+      {activeModule === 'sql' && activeNav === 'practice' && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
         <div
           className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-1.5 text-[12px]"
           style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
@@ -1306,8 +1375,15 @@ export default function SqlTerminalFocusPage() {
         </div>
       )}
 
-      {/* Full-Width Lazy-Loaded Interview Simulator, Progress Dashboard, OR Main IDE Workspace */}
-      {interviewOpen ? (
+      {/* Full-Width Lazy-Loaded Python Lab, Interview Simulator, Progress Dashboard, OR Main SQL IDE */}
+      {activeModule === 'python' && activeNav === 'practice' ? (
+        <PythonWorkspace
+          fontSize={fontSize}
+          isFocusMode={isFocusMode}
+          onExitFocus={() => setIsFocusMode(false)}
+          onSolvedCountChange={handlePySolvedChange}
+        />
+      ) : interviewOpen ? (
         <InterviewShell
           sqlModule={sqlModuleState}
           engineReady={engineReady}
@@ -1706,11 +1782,13 @@ export default function SqlTerminalFocusPage() {
             }}
           />
           <span className="truncate">
-            {engineError
-              ? `SQLite error · ${engineError}`
-              : engineReady
-                ? 'SQLite · Runs locally'
-                : 'Loading SQLite…'}
+            {activeModule === 'python' && activeNav === 'practice'
+              ? 'Python 3.12 · Sandboxed locally (Pyodide)'
+              : engineError
+                ? `SQLite error · ${engineError}`
+                : engineReady
+                  ? 'SQLite · Runs locally'
+                  : 'Loading SQLite…'}
           </span>
         </div>
 
