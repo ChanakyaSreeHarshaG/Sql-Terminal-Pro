@@ -121,6 +121,96 @@ export class PythonSandboxClient {
     return { ok: false, error: typeof res.error === 'string' ? res.error : 'Failed to load Pandas.' };
   }
 
+  async evaluateProgram(params: {
+    code: string;
+    tests: Array<{ stdin: string; expectedOutput: string; hidden?: boolean }>;
+    mode: PythonRunMode;
+    compareMode?: 'exact' | 'normalized' | 'rstrip' | 'numeric' | 'whitespace_sensitive';
+    allowTrailingNewline?: boolean;
+    numericTolerance?: number;
+    requiredVars?: Record<string, string | number | boolean>;
+    vfs?: Record<string, string>;
+    customStdin?: string;
+    timeoutMs?: number;
+  }): Promise<Record<string, unknown>> {
+    if (!this.initialized) {
+      const initRes = await this.init({ lockImmediately: true });
+      if (!initRes.ok) {
+        return { ok: false, error: initRes.error ?? 'Python runtime failed to start.' };
+      }
+    }
+    if (!this.iframe?.contentWindow) {
+      return { ok: false, error: 'Python sandbox is unavailable.' };
+    }
+    const id = this.seq++;
+    const res = await new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage(
+        {
+          protocol: PROTOCOL,
+          type: 'program_eval',
+          id,
+          timeoutMs: params.timeoutMs ?? 5000,
+          payload: {
+            code: params.code,
+            tests: params.tests,
+            mode: params.mode,
+            compareMode: params.compareMode ?? 'normalized',
+            allowTrailingNewline: params.allowTrailingNewline ?? true,
+            numericTolerance: params.numericTolerance ?? 1e-6,
+            requiredVars: params.requiredVars,
+            vfs: params.vfs,
+            customStdin: params.customStdin,
+          },
+        },
+        '*'
+      );
+    });
+    if (res.timedOut || res.cancelled || (res.ok === false && res.type === 'error')) {
+      this.initialized = false;
+    }
+    return res;
+  }
+
+  async traceProgram(params: {
+    code: string;
+    stdin?: string;
+    vfs?: Record<string, string>;
+    timeoutMs?: number;
+  }): Promise<Record<string, unknown>> {
+    if (!this.initialized) {
+      const initRes = await this.init({ lockImmediately: true });
+      if (!initRes.ok) {
+        return { ok: false, error: initRes.error ?? 'Python runtime failed to start.' };
+      }
+    }
+    if (!this.iframe?.contentWindow) {
+      return { ok: false, error: 'Python sandbox is unavailable.' };
+    }
+    const id = this.seq++;
+    const res = await new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage(
+        {
+          protocol: PROTOCOL,
+          type: 'program_trace',
+          id,
+          timeoutMs: params.timeoutMs ?? 5000,
+          payload: {
+            code: params.code,
+            stdin: params.stdin ?? '',
+            vfs: params.vfs,
+          },
+        },
+        '*'
+      );
+    });
+    if (res.timedOut || res.cancelled || (res.ok === false && res.type === 'error')) {
+      this.initialized = false;
+    }
+    return res;
+  }
+
   async evaluatePandas(params: {
     code: string;
     refCode?: string;

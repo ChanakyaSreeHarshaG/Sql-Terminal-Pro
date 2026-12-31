@@ -775,6 +775,388 @@ def _viz_pandas_steps(payload_json):
         except Exception as ex:
             return json.dumps({"ok": False, "error": str(ex)})
     return json.dumps({"ok": True, "steps": out_steps})
+
+class _ProgramStdin(io.StringIO):
+    def __init__(self, text):
+        super().__init__(text)
+    def readline(self, size=-1):
+        line = super().readline(size)
+        if line == "":
+            raise EOFError("EOF when reading a line")
+        return line
+
+def _normalize_program_output(text, compare_mode, allow_trailing_newline):
+    s = str(text).replace("\\r\\n", "\\n").replace("\\r", "\\n")
+    if compare_mode == "exact":
+        return s
+    if allow_trailing_newline and s.endswith("\\n"):
+        s = s[:-1]
+    if compare_mode == "whitespace_sensitive":
+        # Preserve indentation and internal spacing; tolerate only trailing newline if configured
+        return s
+    if compare_mode == "rstrip":
+        return "\\n".join(ln.rstrip() for ln in s.split("\\n"))
+    if compare_mode == "normalized" or compare_mode == "numeric":
+        return "\\n".join(ln.rstrip() for ln in s.split("\\n")).strip("\\n")
+    return s
+
+def _compare_program_output(actual, expected, compare_mode, allow_trailing_newline, tol=1e-6):
+    a = _normalize_program_output(actual, compare_mode, allow_trailing_newline)
+    b = _normalize_program_output(expected, compare_mode, allow_trailing_newline)
+    if a == b:
+        return True
+    if compare_mode == "numeric":
+        alines = [x.strip() for x in a.split("\\n") if x.strip() != ""]
+        blines = [x.strip() for x in b.split("\\n") if x.strip() != ""]
+        if len(alines) != len(blines):
+            return False
+        for al, bl in zip(alines, blines):
+            if al == bl:
+                continue
+            try:
+                af, bf = float(al), float(bl)
+                if math.isnan(af) or math.isnan(bf) or not math.isclose(af, bf, rel_tol=tol, abs_tol=tol):
+                    return False
+            except ValueError:
+                return False
+        return True
+    return False
+
+def _run_program_suite(payload_json):
+    payload = json.loads(payload_json)
+    user_code = payload["code"]
+    tests = payload.get("tests") or []
+    mode = payload.get("mode") or "run"
+    compare_mode = payload.get("compareMode") or "normalized"
+    allow_nl = bool(payload.get("allowTrailingNewline", True))
+    tol = float(payload.get("numericTolerance") or 1e-6)
+    required_vars = payload.get("requiredVars") or {}
+    vfs_map = payload.get("vfs") or {}
+    custom_stdin = payload.get("customStdin")
+
+    try:
+        compiled = compile(user_code, "program.py", "exec")
+    except SyntaxError as se:
+        return json.dumps({
+            "ok": False,
+            "errorType": "SyntaxError",
+            "line": se.lineno,
+            "error": f"SyntaxError on line {se.lineno}: {se.msg}",
+        })
+
+    def _exec_program_one(stdin_text):
+        _reset_vfs(vfs_map)
+        out_buf = _CappedStream(_MAX_STDOUT)
+        old_in, old_out = sys.stdin, sys.stdout
+        sys.stdin = _ProgramStdin(str(stdin_text or ""))
+        sys.stdout = out_buf
+        ns = {"__name__": "__main__"}
+        try:
+            exec(compiled, ns)
+            return {"ok": True, "stdout": out_buf.getvalue(), "truncated": out_buf.truncated, "ns": ns}
+        except EOFError as eof:
+            return {"ok": False, "errorType": "EOFError", "error": f"EOFError: {eof}", "stdout": out_buf.getvalue(), "line": _extract_user_lineno()}
+        except Exception as ex:
+            etype = type(ex).__name__
+            msg = "".join(traceback.format_exception_only(type(ex), ex)).strip()
+            return {"ok": False, "errorType": etype, "error": msg, "stdout": out_buf.getvalue(), "line": _extract_user_lineno()}
+        finally:
+            sys.stdin = old_in
+            sys.stdout = old_out
+
+    def _extract_user_lineno():
+        tb = sys.exc_info()[2]
+        last = None
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == "program.py":
+                last = tb.tb_lineno
+            tb = tb.tb_next
+        return last
+
+    # Custom Run mode with user-edited stdin (does NOT mark solved)
+    if mode == "run" and custom_stdin is not None:
+        r = _exec_program_one(custom_stdin)
+        if not r["ok"]:
+            return json.dumps({
+                "ok": False,
+                "errorType": r["errorType"],
+                "error": r["error"],
+                "line": r.get("line"),
+                "stdout": r.get("stdout", ""),
+            })
+        pub0 = tests[0] if tests else None
+        matched0 = _compare_program_output(r["stdout"], pub0["expectedOutput"], compare_mode, allow_nl, tol) if pub0 and str(custom_stdin) == str(pub0["stdin"]) else False
+        return json.dumps({
+            "ok": True,
+            "mode": "run",
+            "passedAll": False,
+            "publicPassed": 1 if matched0 else 0,
+            "publicTotal": len([t for t in tests if not t.get("hidden")]),
+            "hiddenPassed": 0,
+            "hiddenTotal": 0,
+            "stdout": r["stdout"],
+            "stdoutTruncated": r["truncated"],
+            "actualByCase": [{
+                "stdin": str(custom_stdin),
+                "actual": r["stdout"],
+                "expected": pub0["expectedOutput"] if pub0 else "",
+                "passed": matched0,
+                "hidden": False,
+            }],
+            "firstFailure": None,
+        })
+
+    # Standard test execution (Run runs public only; Check runs public + hidden)
+    selected = tests if mode == "check" else [t for t in tests if not t.get("hidden")]
+    if not selected and tests:
+        selected = [tests[0]]
+
+    pub_passed = 0
+    pub_total = 0
+    hid_passed = 0
+    hid_total = 0
+    first_failure = None
+    first_stdout = ""
+    first_trunc = False
+    actual_by_case = []
+    var_checks_failed = []
+
+    for idx, tcase in enumerate(selected):
+        is_hidden = bool(tcase.get("hidden"))
+        if is_hidden:
+            hid_total += 1
+        else:
+            pub_total += 1
+        r = _exec_program_one(tcase.get("stdin", ""))
+        if idx == 0:
+            first_stdout = r.get("stdout", "")
+            first_trunc = bool(r.get("truncated", False))
+        if not r["ok"]:
+            if not is_hidden:
+                actual_by_case.append({
+                    "stdin": tcase.get("stdin", ""),
+                    "actual": r.get("stdout", ""),
+                    "expected": tcase.get("expectedOutput", ""),
+                    "passed": False,
+                    "hidden": False,
+                })
+            if first_failure is None:
+                first_failure = {
+                    "index": idx + 1,
+                    "stdin": "" if is_hidden else tcase.get("stdin", ""),
+                    "expectedOutput": "" if is_hidden else tcase.get("expectedOutput", ""),
+                    "actualOutput": r.get("stdout", ""),
+                    "error": r["error"],
+                    "errorType": r["errorType"],
+                    "hidden": is_hidden,
+                }
+            continue
+
+        out_match = _compare_program_output(r["stdout"], tcase.get("expectedOutput", ""), compare_mode, allow_nl, tol)
+        vars_ok = True
+        if idx == 0 and required_vars:
+            for vk, vexp in required_vars.items():
+                if vk not in r["ns"]:
+                    vars_ok = False
+                    var_checks_failed.append(f"Variable '{vk}' was not created.")
+                elif r["ns"][vk] != vexp or (isinstance(vexp, bool) and type(r["ns"][vk]) is not bool):
+                    vars_ok = False
+                    var_checks_failed.append(f"Variable '{vk}' is {r['ns'][vk]!r}, expected {vexp!r}.")
+        passed = out_match and vars_ok
+        if passed:
+            if is_hidden:
+                hid_passed += 1
+            else:
+                pub_passed += 1
+        elif first_failure is None:
+            first_failure = {
+                "index": idx + 1,
+                "stdin": "" if is_hidden else tcase.get("stdin", ""),
+                "expectedOutput": "" if is_hidden else tcase.get("expectedOutput", ""),
+                "actualOutput": "" if is_hidden else r["stdout"],
+                "hidden": is_hidden,
+            }
+        if not is_hidden:
+            actual_by_case.append({
+                "stdin": tcase.get("stdin", ""),
+                "actual": r["stdout"],
+                "expected": tcase.get("expectedOutput", ""),
+                "passed": passed,
+                "hidden": False,
+            })
+
+    passed_all = (pub_passed == pub_total) and (mode != "check" or hid_passed == hid_total) and len(var_checks_failed) == 0
+    return json.dumps({
+        "ok": True,
+        "mode": mode,
+        "passedAll": passed_all,
+        "publicPassed": pub_passed,
+        "publicTotal": pub_total,
+        "hiddenPassed": hid_passed,
+        "hiddenTotal": hid_total,
+        "stdout": first_stdout,
+        "stdoutTruncated": first_trunc,
+        "actualByCase": actual_by_case,
+        "firstFailure": first_failure,
+        "varChecksFailed": var_checks_failed,
+    })
+
+def _trace_program(payload_json):
+    payload = json.loads(payload_json)
+    user_code = payload["code"]
+    stdin_text = str(payload.get("stdin") or "")
+    vfs_map = payload.get("vfs") or {}
+    _reset_vfs(vfs_map)
+
+    try:
+        compiled = compile(user_code, "program.py", "exec")
+    except SyntaxError as se:
+        return json.dumps({"ok": False, "errorType": "SyntaxError", "line": se.lineno, "error": f"SyntaxError on line {se.lineno}: {se.msg}"})
+
+    lines = user_code.splitlines()
+    steps = []
+    truncated = False
+    out_buf = _CappedStream(_MAX_STDOUT)
+    prev_vars = {}
+    loop_counts = {}
+    pending = [None]
+
+    def _fmt_val(v):
+        if isinstance(v, str):
+            return repr(v)[:60]
+        if isinstance(v, (int, float, bool)) or v is None:
+            return repr(v)
+        return repr(v)[:60]
+
+    def _snapshot(loc):
+        out = {}
+        for k, v in loc.items():
+            if k.startswith("__") or callable(v) or type(v).__name__ == "module":
+                continue
+            out[k] = (type(v).__name__, _fmt_val(v))
+        return out
+
+    def _explain(code_line, old_s, new_s, stdout_added, event, exc_text=None):
+        stripped = code_line.strip()
+        if event == "exception":
+            return f"Error occurred: {exc_text}", "error", None
+        created = [k for k in new_s if k not in old_s]
+        updated = [k for k in new_s if k in old_s and new_s[k][1] != old_s[k][1]]
+        if stdout_added:
+            clean = stdout_added.strip().replace("\\n", " | ")
+            return f"Displayed output: {clean[:80]}", "output", None
+        if stripped.startswith("for "):
+            ln = pending[0]["line"] if pending[0] else 0
+            cnt = loop_counts.get(ln, 0) + 1
+            loop_counts[ln] = cnt
+            if created:
+                k = created[0]
+                return f"Loop iteration {cnt}: {k} becomes {new_s[k][1]}.", "loop_iter", cnt
+            if updated:
+                k = updated[0]
+                return f"Loop iteration {cnt}: {k} changes from {old_s[k][1]} to {new_s[k][1]}.", "loop_iter", cnt
+            return f"Loop iteration {cnt}: executing '{stripped}'.", "loop_iter", cnt
+        if stripped.startswith("while "):
+            return f"Checked loop condition: {stripped[6:].rstrip(':')}", "loop_iter", None
+        if stripped.startswith("if "):
+            return f"Checked condition: {stripped[3:].rstrip(':')}", "if", None
+        if stripped.startswith("elif "):
+            return f"Checked elif condition: {stripped[5:].rstrip(':')}", "elif", None
+        if stripped.startswith("else:"):
+            return "Entered the else branch because earlier conditions were False.", "else", None
+        if stripped.startswith("def "):
+            return f"Defined function '{stripped[4:].split('(')[0]}'.", "func", None
+        if created:
+            parts = [f"created {k} = {new_s[k][1]}" for k in created[:2]]
+            return "Variable " + ", ".join(parts) + ".", "assign", None
+        if updated:
+            parts = [f"{k}: {old_s[k][1]} -> {new_s[k][1]}" for k in updated[:2]]
+            return "Updated " + ", ".join(parts) + ".", "assign", None
+        if "print(" in stripped:
+            return f"Prepared to display output with {stripped}.", "output", None
+        return f"Executed: {stripped[:80]}", "assign", None
+
+    def _flush(loc, event="line", exc_text=None):
+        nonlocal truncated, prev_vars
+        p = pending[0]
+        if p is None:
+            return
+        if len(steps) >= 250:
+            truncated = True
+            return
+        cur_s = _snapshot(loc)
+        cur_out = out_buf.getvalue()
+        added = cur_out[len(p["out"]):]
+        note, branch, it = _explain(p["code"], p["vars"], cur_s, added, event, exc_text)
+        var_list = []
+        for k, (t, val) in list(cur_s.items())[:25]:
+            prev_pair = p["vars"].get(k)
+            changed = (prev_pair is None) or (prev_pair[1] != val)
+            var_list.append({
+                "name": k,
+                "type": t,
+                "value": val,
+                "previousValue": prev_pair[1] if prev_pair and changed else None,
+                "changed": changed,
+            })
+        steps.append({
+            "step": len(steps) + 1,
+            "line": p["line"],
+            "event": event,
+            "codeLine": p["code"],
+            "vars": var_list,
+            "stdout": cur_out,
+            "explanation": note,
+            "branch": branch,
+            "iteration": it,
+        })
+        prev_vars = cur_s
+        pending[0] = None
+
+    def _tracer(frame, event, arg):
+        if frame.f_code.co_filename != "program.py":
+            return _tracer
+        if event == "line":
+            _flush(frame.f_locals, "line")
+            ln = frame.f_lineno
+            cl = lines[ln - 1] if 1 <= ln <= len(lines) else ""
+            pending[0] = {"line": ln, "code": cl, "vars": _snapshot(frame.f_locals), "out": out_buf.getvalue()}
+        elif event == "return":
+            _flush(frame.f_locals, "return")
+        elif event == "exception":
+            exc_type, exc_val, _ = arg
+            _flush(frame.f_locals, "exception", f"{exc_type.__name__}: {exc_val}")
+        return _tracer
+
+    old_in, old_out = sys.stdin, sys.stdout
+    sys.stdin = _ProgramStdin(stdin_text)
+    sys.stdout = out_buf
+    ns = {"__name__": "__main__"}
+    try:
+        sys.settrace(_tracer)
+        exec(compiled, ns)
+        sys.settrace(None)
+        _flush(ns, "line")
+        return json.dumps({
+            "ok": True,
+            "steps": steps,
+            "truncated": truncated,
+            "stdout": out_buf.getvalue(),
+        })
+    except Exception as ex:
+        sys.settrace(None)
+        etype = type(ex).__name__
+        msg = "".join(traceback.format_exception_only(type(ex), ex)).strip()
+        return json.dumps({
+            "ok": False,
+            "errorType": etype,
+            "error": msg,
+            "stdout": out_buf.getvalue(),
+        })
+    finally:
+        sys.settrace(None)
+        sys.stdin = old_in
+        sys.stdout = old_out
 `;
 
 self.onmessage = async function (event) {
@@ -886,7 +1268,7 @@ self.onmessage = async function (event) {
     return;
   }
 
-  if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz') {
+  if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz' || msg.type === 'program_eval' || msg.type === 'program_trace') {
     if (!pyodide) {
       self.postMessage({ id: msg.id, type: msg.type, ok: false, error: 'Pyodide runtime not initialized.' });
       return;
@@ -903,6 +1285,8 @@ self.onmessage = async function (event) {
         trace: '_trace_code(_sozo_payload_json)',
         pandas_eval: '_run_pandas_suite(_sozo_payload_json)',
         pandas_viz: '_viz_pandas_steps(_sozo_payload_json)',
+        program_eval: '_run_program_suite(_sozo_payload_json)',
+        program_trace: '_trace_program(_sozo_payload_json)',
       };
       const rawJson = await pyodide.runPythonAsync(fnMap[msg.type]);
       pyodide.globals.delete('_sozo_payload_json');
