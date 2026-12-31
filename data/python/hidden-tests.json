@@ -1075,7 +1075,7 @@
     },
     {
       "args": [
-        "Abcdef@\uff19"
+        "Abcdef@９"
       ],
       "expected": false
     },
@@ -4146,7 +4146,10 @@
     },
     {
       "args": [
-        0.5
+        {
+          "$type": "float",
+          "v": 0
+        }
       ],
       "expected": "float"
     }
@@ -5937,7 +5940,7 @@
     },
     {
       "args": [
-        "\u00b2"
+        "²"
       ],
       "expected": false
     },
@@ -6253,13 +6256,25 @@
     {
       "args": [
         [
-          1,
-          1.5
+          {
+            "$type": "int",
+            "v": 1
+          },
+          {
+            "$type": "float",
+            "v": 1
+          }
         ],
-        1
+        {
+          "$type": "int",
+          "v": 1
+        }
       ],
       "expected": [
-        1.5
+        {
+          "$type": "float",
+          "v": 1
+        }
       ]
     },
     {

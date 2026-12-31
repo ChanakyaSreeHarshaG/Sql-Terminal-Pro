@@ -44,7 +44,11 @@
       "Separate complete groups from the remainder.",
       "Use floor division for full batches.",
       "Use modulo for the items left over."
-    ]
+    ],
+    "learningObjective": "Practise integer division reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-002",
@@ -79,7 +83,11 @@
       "Check both endpoints.",
       "Return early for readings below 10.",
       "Then test above 30 and use normal as the fallback."
-    ]
+    ],
+    "learningObjective": "Practise conditions reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-003",
@@ -122,7 +130,11 @@
       "Start from zero.",
       "Visit each amount once.",
       "Add an amount only if it is positive."
-    ]
+    ],
+    "learningObjective": "Practise loops reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-004",
@@ -157,7 +169,11 @@
       "A token may follow several spaces.",
       "Split without a separator to drop empty tokens.",
       "Join with one space and lowercase."
-    ]
+    ],
+    "learningObjective": "Practise strings reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-005",
@@ -206,7 +222,11 @@
       "Position and value are different.",
       "Start at index zero.",
       "Advance two positions each time."
-    ]
+    ],
+    "learningObjective": "Practise slicing reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-006",
@@ -264,7 +284,11 @@
       "Assignment shares a list.",
       "Copy the original list first.",
       "Append the extra value to the copy and return it."
-    ]
+    ],
+    "learningObjective": "Practise list references reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-007",
@@ -307,7 +331,11 @@
       "Repeated values count once.",
       "Build a set from the input.",
       "Return its size, including zero for an empty set."
-    ]
+    ],
+    "learningObjective": "Practise sets reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-008",
@@ -356,7 +384,11 @@
       "Each character is a key.",
       "Start unseen keys at zero.",
       "Increment the current key on every visit."
-    ]
+    ],
+    "learningObjective": "Practise dictionaries reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-009",
@@ -391,7 +423,11 @@
       "Conversion can fail.",
       "Try the conversion once.",
       "Catch ValueError and return None."
-    ]
+    ],
+    "learningObjective": "Practise exceptions reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-010",
@@ -441,7 +477,11 @@
       "A zero factor still gives one output per qualifying entry.",
       "Test the original value.",
       "Multiply only after the test succeeds."
-    ]
+    ],
+    "learningObjective": "Practise comprehensions reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-011",
@@ -476,7 +516,11 @@
       "Length alone cannot confirm the four categories.",
       "Track which categories appear while scanning.",
       "Use character ranges for letters and digits and membership for the symbols."
-    ]
+    ],
+    "learningObjective": "Practise string scan reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-012",
@@ -511,7 +555,11 @@
       "The earliest unique character can be found after counting.",
       "Count all characters before deciding.",
       "Scan the original order and return the first count of one."
-    ]
+    ],
+    "learningObjective": "Practise frequency map reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-013",
@@ -554,7 +602,11 @@
       "Ties at the top share one position.",
       "Remove duplicates before sorting.",
       "Take the second value in descending order if available."
-    ]
+    ],
+    "learningObjective": "Practise ranking reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-014",
@@ -600,7 +652,11 @@
       "Each current number needs a complement.",
       "Look for the complement among earlier values.",
       "Insert the current value after the lookup to avoid self-pairing."
-    ]
+    ],
+    "learningObjective": "Practise hash lookup reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-015",
@@ -635,7 +691,11 @@
       "Check the outside pair first.",
       "Move both ends inward after each match.",
       "A mismatch ends the check immediately."
-    ]
+    ],
+    "learningObjective": "Practise two pointers reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-016",
@@ -681,7 +741,11 @@
       "A fixed window gains and loses one item.",
       "Start with the first complete window, even when negative.",
       "Subtract the outgoing item and add the incoming item before comparing."
-    ]
+    ],
+    "learningObjective": "Practise sliding window reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-017",
@@ -724,7 +788,11 @@
       "Empty sides sum to zero.",
       "Keep a running left sum and a fixed total.",
       "Subtract the current value and left sum from the total to get the right sum."
-    ]
+    ],
+    "learningObjective": "Practise prefix sums reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-018",
@@ -770,7 +838,11 @@
       "Consider the insertion point before duplicates.",
       "Maintain a half-open search interval.",
       "When the middle qualifies, keep that index as a possible boundary."
-    ]
+    ],
+    "learningObjective": "Practise binary search reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-019",
@@ -805,7 +877,11 @@
       "The last opening bracket must close first.",
       "Push expected closing symbols on a stack.",
       "Reject mismatches and check the stack is empty at the end."
-    ]
+    ],
+    "learningObjective": "Practise stack reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-020",
@@ -848,7 +924,11 @@
       "A streak starts where the preceding day is missing.",
       "Store distinct days for fast lookups.",
       "Walk forward only from starts and keep the longest length."
-    ]
+    ],
+    "learningObjective": "Practise gaps and islands reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-021",
@@ -892,7 +972,11 @@
       "Zero is a valid reading.",
       "Test identity against None.",
       "Append each present value without sorting."
-    ]
+    ],
+    "learningObjective": "Practise missing data reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-022",
@@ -948,7 +1032,11 @@
       "A whitespace-only name disappears.",
       "Strip the ends before checking emptiness.",
       "Lowercase each surviving name."
-    ]
+    ],
+    "learningObjective": "Practise cleaning reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-023",
@@ -1012,7 +1100,11 @@
       "An empty page can precede more data.",
       "Visit each page in sequence.",
       "Extend the result by all IDs in that page."
-    ]
+    ],
+    "learningObjective": "Practise pagination reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-024",
@@ -1124,7 +1216,11 @@
       "The parent can be absent.",
       "Use an empty dictionary when user is missing or null.",
       "Read id safely and skip only None."
-    ]
+    ],
+    "learningObjective": "Practise nested json reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-025",
@@ -1174,7 +1270,11 @@
       "Keep the earliest copy.",
       "Use a set to track IDs already emitted.",
       "Append an ID only on its first visit."
-    ]
+    ],
+    "learningObjective": "Practise deduplication reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-026",
@@ -1241,7 +1341,11 @@
       "Each city needs an accumulator.",
       "Initialize each new city at zero.",
       "Add the signed value to that city only."
-    ]
+    ],
+    "learningObjective": "Practise group by reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-027",
@@ -1308,7 +1412,11 @@
       "Timestamps are implicit in input order.",
       "Process records from oldest to newest.",
       "Assign each new value to its city even if it decreases."
-    ]
+    ],
+    "learningObjective": "Practise upsert reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-028",
@@ -1374,7 +1482,11 @@
       "Start each chunk at a multiple of k.",
       "Advance the start index by k.",
       "Slice up to start plus k, retaining the short final slice."
-    ]
+    ],
+    "learningObjective": "Practise batching reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-029",
@@ -1420,7 +1532,11 @@
       "Commas inside quotes are data.",
       "Use the standard csv reader on a one-line iterable.",
       "Read one record and leave the fields as strings."
-    ]
+    ],
+    "learningObjective": "Practise csv reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-030",
@@ -1467,7 +1583,11 @@
       "Only internal gaps matter.",
       "Build a set of observed days and handle empty input first.",
       "Visit the full inclusive range and emit absent days."
-    ]
+    ],
+    "learningObjective": "Practise data quality reliably in Python.",
+    "contract": "Return value (do not mutate inputs)",
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-001",
@@ -1512,7 +1632,8 @@
       "Use the linear Fahrenheit formula.",
       "Multiply by 9/5 before adding 32.",
       "Wrap the result with round(..., 1)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-002",
@@ -1557,7 +1678,8 @@
       "Normalize whitespace and case first.",
       "Map recognized truthy and falsy tokens explicitly.",
       "Return None for anything else."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-003",
@@ -1602,7 +1724,8 @@
       "Split total seconds into minutes and remainder.",
       "Use divmod or // and %.",
       "Pad both numbers to at least 2 digits with :02d."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-004",
@@ -1659,7 +1782,8 @@
       "Assigning a=b first loses the original value of a.",
       "Use tuple unpacking or return directly.",
       "Keep exact types like bool vs int."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-005",
@@ -1704,7 +1828,8 @@
       "Remember bool is a subclass of int in Python!",
       "Check bool before int, or use type(val).",
       "Check None with is None."
-    ]
+    ],
+    "comparePolicy": "strict"
   },
   {
     "id": "py-f-006",
@@ -1752,7 +1877,8 @@
       "Guard against division by zero first.",
       "Scale the ratio by 100.",
       "Format with :.1f and append '%'."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-007",
@@ -1787,7 +1913,8 @@
       "Does b = a create a new list or share the same reference?",
       "Mutating b also changes a.",
       "Count elements of a after appending 6."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-008",
@@ -1832,7 +1959,8 @@
       "Check the 400-year exception first.",
       "Regular centuries like 1900 are NOT leap years.",
       "Combine rules with clear boolean logic."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-009",
@@ -1883,7 +2011,8 @@
       "Compare x against both lower and upper bounds.",
       "Nested max(lo, min(x, hi)) handles all cases.",
       "Verify boundary values equal to lo or hi."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-010",
@@ -1928,7 +2057,8 @@
       "Check thresholds from highest to lowest.",
       "Use >= so exact boundary scores earn the higher grade.",
       "Fallback to 'F'."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-011",
@@ -1979,7 +2109,8 @@
       "All sides must be strictly positive.",
       "Sum of any two sides must be strictly greater than the third.",
       "Degenerate triangles (1,2,3) return False."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-012",
@@ -2030,7 +2161,8 @@
       "Sorting 3 elements always puts the median at index 1.",
       "Alternatively subtract min and max from the total.",
       "Handle duplicates cleanly."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-013",
@@ -2078,7 +2210,8 @@
       "Members always get free shipping regardless of order value.",
       "Use logical OR, not AND.",
       "Check >= 500 after free shipping."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-014",
@@ -2123,7 +2256,8 @@
       "Check zero explicitly.",
       "Positive yields 1, negative yields -1.",
       "Keep exact int return type."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-015",
@@ -2134,7 +2268,7 @@
     "difficulty": "Easy",
     "format": "debug",
     "learningObjective": "Practise operators and conditions accurately in Python.",
-    "task": "Debug the code: return True when n is strictly inside (10, 20) \u2014 excluding both endpoints.",
+    "task": "Debug the code: return True when n is strictly inside (10, 20) — excluding both endpoints.",
     "function": "in_open_range",
     "starter": "def in_open_range(n):\n    return 10 <= n <= 20\n",
     "contract": "Return value",
@@ -2168,7 +2302,8 @@
       "Read 'strictly inside' carefully.",
       "Change <= to < on both sides.",
       "Test both endpoints 10 and 20."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-016",
@@ -2216,7 +2351,8 @@
       "Check the denominator b, not numerator a.",
       "0 divided by 5 is 0.0, not None.",
       "Round with round(..., 2)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-017",
@@ -2261,7 +2397,8 @@
       "Start accumulator at 1.",
       "Loop through n inclusive using range(2, n + 1).",
       "For n=0 and n=1 loop runs zero times and returns 1."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-018",
@@ -2306,7 +2443,8 @@
       "Take abs(n) first to handle negative numbers.",
       "Handle n == 0 returning 1 explicitly.",
       "Repeatedly floor-divide by 10."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-019",
@@ -2363,7 +2501,8 @@
       "Stop scanning once you see a negative number.",
       "Use break inside the loop.",
       "Zeros are nonnegative and should be included."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-020",
@@ -2408,7 +2547,8 @@
       "Use continue to skip just the current iteration.",
       "Do not confuse continue with break.",
       "Include n with range(1, n + 1)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-021",
@@ -2464,7 +2604,8 @@
       "Pair index and value with enumerate().",
       "Check strict inequality v > target.",
       "Return -1 after loop finishes."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-022",
@@ -2526,7 +2667,8 @@
       "Iterate pairs simultaneously using zip(a, b).",
       "Multiply pair elements, then accumulate.",
       "Do not multiply the sums together."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-023",
@@ -2571,7 +2713,8 @@
       "Track just the last two numbers (a, b).",
       "Update simultaneously with a, b = b, a + b.",
       "Check n=0 -> 0 and n=1 -> 1."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-024",
@@ -2619,7 +2762,8 @@
       "Repeat (a, b) = (b, a % b) while b is nonzero.",
       "Stop when remainder b becomes 0.",
       "Return a."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-025",
@@ -2679,7 +2823,8 @@
       "Use an outer loop over rows and inner loop over values.",
       "Handle empty grids and empty inner rows.",
       "Accumulate into a single total."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-026",
@@ -2724,7 +2869,8 @@
       "range(start, stop) excludes stop!",
       "Change stop from n to n + 1.",
       "Check n=0 returns 0."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-027",
@@ -2756,7 +2902,8 @@
       "List values generated by range(1, 6).",
       "Skip 2 and 4 because i % 2 == 0.",
       "Sum remaining odd numbers."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-028",
@@ -2801,7 +2948,8 @@
       "Lowercase the string or include uppercase vowels.",
       "Check membership in 'aeiou'.",
       "Sum matching characters."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-029",
@@ -2846,7 +2994,8 @@
       "Split without a separator to collapse extra whitespace.",
       "Reverse the list of words, not characters.",
       "Join with a single space."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-030",
@@ -2891,7 +3040,8 @@
       "Treat existing hyphens like whitespace before splitting.",
       "split() collapses consecutive runs automatically.",
       "Join tokens with '-'."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-031",
@@ -2936,7 +3086,8 @@
       "Short strings of length <= 4 need no masking.",
       "Compute mask count as len(s) - 4.",
       "Concatenate with s[-4:]."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-032",
@@ -2981,7 +3132,8 @@
       "Isolate the basename after '/'.",
       "Watch out for dotfiles like '.env' and trailing dots.",
       "Use rsplit('.', 1)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-033",
@@ -3026,7 +3178,8 @@
       "Keep the first word lowercase.",
       "Capitalize every subsequent nonempty segment.",
       "Join without underscores."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-034",
@@ -3074,7 +3227,8 @@
       "Python's str.count() skips overlapping matches.",
       "Advance start index by 1 after each match.",
       "Stop when i + len(sub) > len(text)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-035",
@@ -3119,7 +3273,8 @@
       "Count only consecutive runs, not global frequencies.",
       "Flush the final run after the loop ends.",
       "Join chunks at the end."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-036",
@@ -3162,9 +3317,10 @@
     ],
     "hints": [
       "Empty string should return False.",
-      "Unicode superscripts like '\u00b2' pass str.isdigit() alone.",
+      "Unicode superscripts like '²' pass str.isdigit() alone.",
       "Check '0' <= ch <= '9'."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-037",
@@ -3212,7 +3368,8 @@
       "Compute total padding = width - len(s).",
       "Put pad // 2 spaces on the left.",
       "Put remaining (pad - left) spaces on the right."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-038",
@@ -3257,7 +3414,8 @@
       "Split on whitespace to ignore extra spaces.",
       "Take first character uppercased.",
       "Join with '.'."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-039",
@@ -3323,7 +3481,8 @@
       "Reduce k modulo len(xs) first.",
       "Rotating right moves the last k items to the front.",
       "Handle k == 0 without slicing xs[-0:]."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-040",
@@ -3388,7 +3547,8 @@
       "Do not mutate xs with xs.remove() in a loop.",
       "Remember True == 1 in Python!",
       "Compare type(x) is type(target) as well as value."
-    ]
+    ],
+    "comparePolicy": "strict"
   },
   {
     "id": "py-f-041",
@@ -3486,7 +3646,8 @@
       "grid.copy() only copies the outer list!",
       "Copy every inner row (row[:] or copy.deepcopy).",
       "Verify the original grid is untouched."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-042",
@@ -3542,7 +3703,8 @@
       "Start at index 1 so i - 1 is always valid.",
       "Subtract previous from current.",
       "Lists shorter than 2 return []."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-043",
@@ -3618,7 +3780,8 @@
       "zip() stops at the shorter list.",
       "Append the tail slice from the longer list afterwards.",
       "Preserve original list contents."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-044",
@@ -3686,10 +3849,11 @@
       }
     ],
     "hints": [
-      "Do not sort values \u2014 preserve relative order!",
+      "Do not sort values — preserve relative order!",
       "Collect nonzero elements first.",
       "Pad the remaining count with 0s."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-045",
@@ -3763,7 +3927,8 @@
       "Step range() by size.",
       "Slicing past len(xs) safely returns the shorter tail.",
       "Avoid subtracting size from the loop bound."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-046",
@@ -3833,7 +3998,8 @@
       "Convert both lists to sets first.",
       "Use symmetric difference (^).",
       "Sort the final list."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-047",
@@ -3895,7 +4061,8 @@
       "copy_xs = xs does NOT create a new list.",
       "Slice xs[:] or call xs.copy().",
       "Verify input xs stays unchanged."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-048",
@@ -3931,7 +4098,8 @@
       "Evaluate nums[1:4] first (stop index 4 excluded).",
       "Reverse the 3-element slice.",
       "Check indices carefully."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-049",
@@ -3998,7 +4166,8 @@
       "Convert to sets to deduplicate and intersect fast.",
       "Use & or .intersection().",
       "Sort result for deterministic output."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-050",
@@ -4060,7 +4229,8 @@
       "Two empty or non-overlapping lists are disjoint (True).",
       "set(a).isdisjoint(b) exits early on the first match.",
       "Return a boolean."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-051",
@@ -4127,7 +4297,8 @@
       "Lists are unhashable so cannot be placed directly in a set.",
       "Convert each [x, y] pair to a tuple (x, y).",
       "Order matters: (1, 2) != (2, 1)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-052",
@@ -4180,7 +4351,8 @@
       "Compare total length to unique set size.",
       "Empty list has no duplicates (True).",
       "Early exit with a seen set also works."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-053",
@@ -4245,7 +4417,8 @@
       "Empty list is a subset of any set.",
       "Use <= or .issubset() on sets.",
       "Keep operand order right: small <= big."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-054",
@@ -4316,7 +4489,8 @@
       "Subtract present set from universe set.",
       "Ignore items in present that are not in universe.",
       "Return sorted list."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-055",
@@ -4385,7 +4559,8 @@
       "Copy xs before modifying indices.",
       "Swap out[0] and out[-1] via unpacking.",
       "Do not mutate caller's list."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-056",
@@ -4448,7 +4623,8 @@
       "Multiple keys can share the same value!",
       "Collect keys inside a list per value.",
       "Sort each key list for deterministic output."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-057",
@@ -4514,7 +4690,8 @@
       "{**a, **b} overwrites overlapping keys instead of summing!",
       "Copy a into a new dict first.",
       "Use out.get(k, 0) + v."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-058",
@@ -4566,7 +4743,8 @@
       "Handle empty dict by returning None.",
       "Negate value inside min() key tuple (-val, key) for deterministic tie-breaking.",
       "Works for negative values too."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-059",
@@ -4630,7 +4808,8 @@
       "Check isinstance(cur, dict) before indexing.",
       "Return None immediately if any segment is missing.",
       "Preserve valid falsy values like 0, False, ''."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-060",
@@ -4690,7 +4869,8 @@
       "Use >= so boundary values stay included.",
       "Build a new dict without mutating d.",
       "Return {} if nothing matches."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-061",
@@ -4741,7 +4921,8 @@
       "Lowercase and split() on whitespace.",
       "Use .get(w, 0) + 1 to increment.",
       "Blank strings yield {}."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-062",
@@ -4818,7 +4999,8 @@
       "Assign out[r['id']] = r on every iteration.",
       "Later records overwrite earlier ones automatically.",
       "Empty input returns {}."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-063",
@@ -4873,7 +5055,8 @@
       "Direct subscript prices[item] raises KeyError when missing.",
       "Use prices.get(item, default_price).",
       "Valid 0 or None values must still be returned."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-064",
@@ -4938,7 +5121,8 @@
       "Check key existence with `not in d`, NOT `not d.get(k)`.",
       "Deduplicate repeated required keys.",
       "Sort result."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-065",
@@ -4986,7 +5170,8 @@
       "Notice the default argument k=1.",
       "Define or call a helper twice on x.",
       "Check negative or zero k."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-066",
@@ -5048,7 +5233,8 @@
       "Define an inner function capturing factor.",
       "Apply it to every element of xs.",
       "Return a new list."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-067",
@@ -5096,7 +5282,8 @@
       "*nums packs all positional args into a tuple.",
       "Filter with n % 2 == 0.",
       "Empty call returns 0."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-068",
@@ -5143,7 +5330,8 @@
       "Strip whitespace from title and name.",
       "Avoid double space when title is empty/blank.",
       "Keep trailing '!'."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-069",
@@ -5198,7 +5386,8 @@
       "Never use [] as a default parameter value!",
       "Use tags=None and create a fresh list inside the body.",
       "Also avoid mutating a caller-supplied list."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-070",
@@ -5243,7 +5432,8 @@
       "print() displays output and returns None!",
       "Replace print(...) with return.",
       "Test negative integers."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-071",
@@ -5278,7 +5468,8 @@
       "Assigning x inside f() creates a local variable.",
       "Outer x stays unchanged.",
       "Return [outer_x, returned_y]."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-072",
@@ -5336,7 +5527,8 @@
       "Check `v is True` strictly so 1 and 'yes' do not qualify.",
       "Use sorted() on matching keys.",
       "Empty dict returns []."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-073",
@@ -5401,7 +5593,8 @@
       "Clamp each element rather than dropping out-of-range items.",
       "Preserve input list length.",
       "Use a helper function inside clamp_all."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-074",
@@ -5446,7 +5639,8 @@
       "Apply functions strictly in order: double -> add 3 -> square.",
       "sq(inc(dbl(n))) reads inside-out.",
       "Check n=-2: dbl=-4, inc=-1, sq=1."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-075",
@@ -5510,7 +5704,8 @@
       "Filter odd numbers with x % 2 != 0.",
       "Square each matching value.",
       "Negative odd numbers square to positive values."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-076",
@@ -5569,7 +5764,8 @@
       "Strip whitespace before checking emptiness and length.",
       "Skip blank strings.",
       "Use a dict comprehension."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-077",
@@ -5625,7 +5821,8 @@
       "Filter len(w.strip()) >= 2.",
       "Deduplicate with a set comprehension.",
       "Return sorted list."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-078",
@@ -5689,7 +5886,8 @@
       "Order nested for clauses outer-to-inner.",
       "Exclude 0 and negative values.",
       "Return empty list if none qualify."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-079",
@@ -5754,7 +5952,8 @@
       "Use 1-based multiplication (range(1, n + 1)).",
       "Ensure each row is its own fresh list.",
       "n=0 returns []."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-080",
@@ -5802,7 +6001,8 @@
       "Wrap float(s) in try/except ValueError.",
       "float('nan') and float('inf') succeed without raising!",
       "Use math.isfinite(val)."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-081",
@@ -5859,7 +6059,8 @@
       "Remember Python supports negative indices!",
       "Catch IndexError explicitly.",
       "Return None when out of bounds."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-082",
@@ -5908,7 +6109,8 @@
       "Strip whitespace before calling int().",
       "Catch ValueError per token and continue.",
       "Keep negative integers."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-083",
@@ -5977,7 +6179,8 @@
       "Emit 'div_zero' instead of skipping zero denominators.",
       "Catch ZeroDivisionError specifically.",
       "Preserve output length."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-084",
@@ -6042,7 +6245,8 @@
       "Handle KeyError when k is missing.",
       "Ignore booleans (type(v) is int excludes bool).",
       "Sum matching integer values."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-085",
@@ -6090,7 +6294,8 @@
       "Open the file with `with open(path, ...) as f:`.",
       "Use csv.DictReader(f) so headers map cleanly.",
       "Match row['department'] == dept exactly."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-086",
@@ -6135,7 +6340,8 @@
       "Use json.load(f) inside a `with open(...)` block.",
       "Filter strictly to status == 'completed'.",
       "Sum the 'total' field."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-087",
@@ -6183,7 +6389,8 @@
       "Read line-by-line with `for ln in f:`.",
       "Match the log level token cleanly.",
       "Return 0 if no lines match."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-088",
@@ -6231,7 +6438,8 @@
       "Wrap open() in try/except FileNotFoundError.",
       "Strip surrounding whitespace when file exists.",
       "Return fallback when absent."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-089",
@@ -6276,7 +6484,8 @@
       "Skip lines without a single ':' separator.",
       "Add deposits and subtract withdrawals.",
       "Handle invalid integers with try/except."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-f-090",
@@ -6324,7 +6533,8 @@
       "Convert CSV string values with float().",
       "Return None if city has zero readings.",
       "Compute numeric max."
-    ]
+    ],
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-001",
@@ -6374,7 +6584,9 @@
       "Compare characters at each index across all words.",
       "Shrink the candidate prefix until all words start with it.",
       "Stop immediately when prefix becomes empty."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-002",
@@ -6420,7 +6632,9 @@
       "Check mapping in BOTH directions (s->t and t->s).",
       "Two different chars cannot map to the same char.",
       "Unequal lengths return False."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-003",
@@ -6466,7 +6680,9 @@
       "Equal lengths are mandatory before checking substrings.",
       "Every rotation of a appears inside a + a.",
       "Empty strings rotate to ''."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-004",
@@ -6509,7 +6725,9 @@
       "Build the run-length encoded string first.",
       "Compare len(comp) < len(s) strictly.",
       "Return original s on ties like 'aabb' -> 'a2b2'."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-005",
@@ -6552,7 +6770,9 @@
       "Split on '/'.",
       "Ignore '' and '.'.",
       "Pop from stack on '..' when nonempty."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-006",
@@ -6598,7 +6818,9 @@
       "Convert each segment to int so '10' > '2'.",
       "Treat missing trailing segments as 0.",
       "Compare segment by segment."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-007",
@@ -6641,7 +6863,9 @@
       "Record which indices in each original word were uppercase.",
       "Reverse lowercase characters.",
       "Reapply uppercase mask per position."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-008",
@@ -6687,7 +6911,9 @@
       "Check equal lengths first.",
       "Count every character with Counter or a dict.",
       "Compare exact counts, not just sets."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-009",
@@ -6742,7 +6968,9 @@
       "Use a frequency map OR Boyer-Moore voting.",
       "In voting, cancel different pairs out.",
       "Survivor must be the majority element."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-010",
@@ -6788,7 +7016,9 @@
       "Count available characters in magazine.",
       "Ensure magazine has >= required count for EVERY char in note.",
       "Membership alone ignores multiplicities."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-011",
@@ -6863,7 +7093,9 @@
       "Use sorted(w) joined as the canonical group key.",
       "Append original words under their key.",
       "Sort inner lists and outer list by first word."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-012",
@@ -6932,7 +7164,9 @@
       "Count frequencies first.",
       "Sort unique values by (-frequency, value).",
       "Slice the first k items."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-013",
@@ -6975,7 +7209,9 @@
       "Count characters first.",
       "Sort items by (-count, char).",
       "Repeat each char by its frequency."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-014",
@@ -7028,7 +7264,9 @@
       "Keep the most frequent value unchanged.",
       "Change every other element.",
       "Answer is len(nums) - max_freq."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-015",
@@ -7091,7 +7329,9 @@
       "Store each visited value's index in a dict.",
       "Look up target - x BEFORE inserting x.",
       "Avoid pairing an element with itself."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-016",
@@ -7150,7 +7390,9 @@
       "Track each value's most recent index.",
       "Check i - last[x] <= k before updating.",
       "Watch out for k == 0 (never True)."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-017",
@@ -7205,7 +7447,9 @@
       "XOR cancels identical pairs (x ^ x == 0).",
       "x ^ 0 == x.",
       "Or count frequencies with Counter."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-018",
@@ -7260,7 +7504,9 @@
       "Put all values in a set.",
       "Only start counting from sequence starts (x - 1 not in set).",
       "Each number is visited at most twice."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-019",
@@ -7318,7 +7564,9 @@
       "Initialize prefix count map with {0: 1}.",
       "At each prefix sum, add counts[pref - k].",
       "Works even with negative numbers and zeros."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-020",
@@ -7364,7 +7612,9 @@
       "Compare len(pattern) == len(words) first.",
       "Check bijection in both directions.",
       "Reject two pattern letters mapping to one word."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-021",
@@ -7417,7 +7667,9 @@
       "Return immediately when x is already in seen.",
       "Do NOT return the first element whose total count > 1 (e.g. [2,1,3,3,2] -> 3!).",
       "Use a set."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-022",
@@ -7474,7 +7726,9 @@
       "Copy xs first so the input stays untouched.",
       "Swap out[l] and out[r] while l < r.",
       "Move l inward and r inward."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-023",
@@ -7537,7 +7791,9 @@
       "The largest square is always at one of the two ends.",
       "Fill output from right to left.",
       "Move whichever end has larger abs value."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-024",
@@ -7608,7 +7864,9 @@
       "Advance the pointer pointing to the smaller value.",
       "Append leftovers once either pointer reaches the end.",
       "Preserve duplicates."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-025",
@@ -7670,7 +7928,9 @@
       "Start pointers at both ends.",
       "Always move the SHORTER wall inward.",
       "Moving the taller wall can only decrease width without raising the height bound."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-026",
@@ -7733,7 +7993,9 @@
       "Compare each element only with the last appended item.",
       "Handle empty list explicitly.",
       "Avoid mutating input."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-027",
@@ -7808,7 +8070,9 @@
       "Sort nums first.",
       "Fix index i and run two pointers on (i+1 .. n-1).",
       "Skip duplicate anchors and pointer values."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-028",
@@ -7851,7 +8115,9 @@
       "Advance l and r while chars match.",
       "On the first mismatch, try skipping either s[l] OR s[r].",
       "Check both branches with a palindrome helper."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-029",
@@ -7910,7 +8176,9 @@
       "Initialize window sum with sum(nums[:k]).",
       "Slide by adding nums[i] and subtracting nums[i - k].",
       "Divide best sum by k at the end."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-030",
@@ -7974,7 +8242,9 @@
       "Guard k > len(nums).",
       "Use strict > threshold.",
       "Slide sum with +nums[i] - nums[i-k]."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-031",
@@ -8017,7 +8287,9 @@
       "Maintain a duplicate-free window [l, r].",
       "Jump l forward to last[ch] + 1 only if last[ch] >= l.",
       "Never move l backward!"
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-032",
@@ -8076,7 +8348,9 @@
       "Because all ints are positive, expanding right increases sum and shrinking left decreases it.",
       "Shrink while cur >= target and update min length.",
       "Return 0 if never reached."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-033",
@@ -8140,7 +8414,9 @@
       "Track count of zeros inside window [l, r].",
       "Shrink left while zeros > k.",
       "Track maximum window width."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-034",
@@ -8193,7 +8469,9 @@
       "Slide a window of fixed length len(p).",
       "Delete zero-count keys so Counter equality matches.",
       "Record i - len(p) + 1 on match."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-035",
@@ -8261,7 +8539,9 @@
       "Maintain a frequency dict for the current window.",
       "Delete a key when its count hits 0.",
       "Append len(freq) at every full window."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-036",
@@ -8322,7 +8602,9 @@
       "Maintain accumulator s starting at 0.",
       "Add each element and append s.",
       "Do not mutate nums."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-037",
@@ -8398,7 +8680,9 @@
       "Build prefix array of length n + 1 starting with 0.",
       "Inclusive range [l, r] equals pref[r + 1] - pref[l].",
       "Handle single-element queries [i, i]."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-038",
@@ -8451,7 +8735,9 @@
       "You always start at altitude 0, so best starts at 0.",
       "Accumulate step gains.",
       "Track the running max."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-039",
@@ -8522,7 +8808,9 @@
       "Pass 1 stores prefix product strictly to the left of i.",
       "Pass 2 multiplies suffix product strictly to the right of i.",
       "Handles zeros cleanly with zero division."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-040",
@@ -8580,7 +8868,9 @@
       "Two prefixes with equal sum mod k define a divisible subarray.",
       "Python's % always returns a nonnegative remainder for k > 0.",
       "Seed remainder map with {0: 1}."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-041",
@@ -8640,7 +8930,9 @@
       "Store ONLY the FIRST index where each prefix sum appears.",
       "Seed map with {0: -1}.",
       "If pref reappears, subarray length is i - first[pref]."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-042",
@@ -8696,7 +8988,9 @@
       "Right sum equals total - left.",
       "Stop at len(nums) - 1 so both sides remain nonempty.",
       "Use >= comparison."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-043",
@@ -8783,7 +9077,9 @@
       "Sort intervals by start time.",
       "Overlap occurs when s <= prev_end.",
       "Take max(prev_end, e) for nested intervals."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-044",
@@ -8857,7 +9153,9 @@
       "Sort meetings by start time.",
       "Adjacent meetings overlap only if next_start < prev_end.",
       "Equal endpoints [1,2] and [2,3] do NOT overlap."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-045",
@@ -8925,7 +9223,9 @@
       "Use sort key (abs(x), -x).",
       "Tie between -2 and +2 picks +2 first because -2 < 2.",
       "Slice first k."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-046",
@@ -8984,7 +9284,9 @@
       "Python's sorted() is Timsort (stable!).",
       "Key `x % 2` maps evens->0, odds->1.",
       "Or partition into two lists and concatenate."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-047",
@@ -9051,7 +9353,9 @@
       "Negate numeric score for descending order.",
       "Keep name positive for ascending alphabetical tie-break.",
       "Return only names."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-048",
@@ -9116,7 +9420,9 @@
       "Duplicates are NOT collapsed.",
       "Use heapq.nlargest(k, nums)[-1] or sorted(..., reverse=True)[k - 1].",
       "Watch 1-based k index."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-049",
@@ -9173,7 +9479,9 @@
       "Count inversions during merge sort merge step.",
       "When r[j] < l[i], all remaining len(l) - i items form inversions.",
       "Equal elements (l[i] == r[j]) are NOT inversions."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-050",
@@ -9233,7 +9541,9 @@
       "Use loop condition `l <= r` so single-element ranges are checked.",
       "Update l = m + 1 or r = m - 1.",
       "Return -1 if loop finishes."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-051",
@@ -9294,7 +9604,9 @@
       "Use half-open interval [l, r) with r = len(nums).",
       "Advance l = m + 1 strictly when nums[m] < target.",
       "Otherwise narrow r = m."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-052",
@@ -9337,7 +9649,9 @@
       "Save m whenever m * m <= n.",
       "Keep searching right to maximize m.",
       "Return ans (or r after loop)."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-053",
@@ -9406,7 +9720,9 @@
       "Run lower-bound binary search for first occurrence.",
       "Run upper-bound search (minus 1) for last occurrence.",
       "Return [-1, -1] if missing."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-054",
@@ -9470,7 +9786,9 @@
       "At every mid, at least ONE half (left or right) is strictly sorted.",
       "Check if target falls inside the sorted half.",
       "Discard the half that cannot contain target."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-055",
@@ -9532,7 +9850,9 @@
       "Compare nums[m] against nums[r].",
       "If nums[m] > nums[r], the pivot lies strictly to the right.",
       "Otherwise keep m by setting r = m."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-056",
@@ -9590,7 +9910,9 @@
       "If nums[m] < nums[m + 1], a peak is guaranteed on the right.",
       "Otherwise a peak exists at m or to the left (r = m).",
       "Stops when l == r."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-057",
@@ -9649,7 +9971,9 @@
       "Pop b FIRST, then a (order matters for - and /!).",
       "Use int(a / b) to truncate negative division toward zero.",
       "Push operands as integers."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-058",
@@ -9695,7 +10019,9 @@
       "Use a stack list per string.",
       "Pop only if stack is nonempty when seeing '#'.",
       "Compare resulting strings."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-059",
@@ -9738,7 +10064,9 @@
       "Compare current char to stack top.",
       "Pop on match; otherwise push.",
       "Cascading removals happen automatically."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-060",
@@ -9815,7 +10143,9 @@
       "Maintain a monotonic decreasing stack of indices.",
       "Pop indices cooler than current temp and record i - j.",
       "Remaining indices stay 0."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-061",
@@ -9878,7 +10208,9 @@
       "Store unresolved indices on a stack.",
       "When a larger value arrives, resolve all smaller tops.",
       "Default unresolved outputs to -1."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-062",
@@ -9937,7 +10269,9 @@
       "Collision occurs ONLY when stack top > 0 AND incoming < 0.",
       "Two asteroids moving apart ([-5, 5]) never collide.",
       "Use a while loop for chained explosions."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-063",
@@ -10010,7 +10344,9 @@
       "Maintain indices in decreasing order of value inside a deque.",
       "Drop expired front index (<= i - k).",
       "Pop smaller/equal rear indices before appending i."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-064",
@@ -10061,7 +10397,9 @@
       "Always define base case for empty list.",
       "Combine head + recursive sum of tail.",
       "Or pass an index pointer to avoid slicing copies."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-065",
@@ -10104,7 +10442,9 @@
       "Base case: length <= 1 returns s.",
       "Put first char AFTER reversing the rest.",
       "Concatenate strings."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-066",
@@ -10150,7 +10490,9 @@
       "Base case: exp == 0 returns 1.",
       "Compute half = fast_pow(base, exp // 2) ONCE.",
       "Square half, multiplying by base if exp is odd."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-067",
@@ -10193,7 +10535,9 @@
       "Take abs(n) first.",
       "Base case: n < 10 returns n.",
       "Add last digit (n % 10) to recursive call on n // 10."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-068",
@@ -10255,7 +10599,9 @@
       "Check isinstance(x, list).",
       "Recurse into nested lists and extend result.",
       "Handle empty nested lists gracefully."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-069",
@@ -10309,7 +10655,9 @@
       "Add '(' while open count < n.",
       "Add ')' strictly while close count < open count.",
       "Stop when length reaches 2 * n."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-070",
@@ -10376,7 +10724,9 @@
       "At each index choose exclude or include.",
       "Copy cur[:] when appending to res.",
       "Backtrack by calling cur.pop()."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-071",
@@ -10439,7 +10789,9 @@
       "Sort input first to emit lexicographical order.",
       "Track used indices with a boolean array.",
       "Unmark used[i] and pop on backtrack."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-072",
@@ -10514,7 +10866,9 @@
       "Swap row and column loop indices.",
       "zip(*grid) groups column tuples cleanly.",
       "Convert tuples to lists."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-073",
@@ -10586,7 +10940,9 @@
       "Primary diagonal is mat[i][i]; secondary is mat[i][n - 1 - i].",
       "When n is odd, skip double-counting center cell (i == n-1-i).",
       "Empty matrix returns 0."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-074",
@@ -10650,11 +11006,13 @@
       "Sum each row individually.",
       "Preserve empty rows as 0.",
       "Return list matching len(grid)."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-075",
-    "title": "Rotate square 90\u00b0 clockwise",
+    "title": "Rotate square 90° clockwise",
     "track": "Interview patterns",
     "topic": "11. Matrix manipulation",
     "difficulty": "Medium",
@@ -10748,10 +11106,12 @@
       }
     ],
     "hints": [
-      "Rotating 90\u00b0 clockwise equals transpose followed by reversing each row.",
+      "Rotating 90° clockwise equals transpose followed by reversing each row.",
       "Do NOT mutate mat.",
       "Check [[1,2],[3,4]] -> [[3,1],[4,2]]."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-076",
@@ -10834,7 +11194,9 @@
       "Maintain four shrinking boundaries: top, bottom, left, right.",
       "Re-check `t <= b` and `l <= r` before bottom and left sweeps.",
       "Handles single-row and single-column matrices."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-077",
@@ -10927,7 +11289,9 @@
       "Record zero rows and columns FIRST before overwriting cells.",
       "Never zero immediately during the detection pass.",
       "Return a new matrix."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-078",
@@ -10995,7 +11359,9 @@
       "Use a visited set so the input grid stays untouched.",
       "Explore all 4 orthogonal neighbors (not diagonals).",
       "Increment count once per new component."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-079",
@@ -11066,7 +11432,9 @@
       "Start at top-right corner (r=0, c=cols-1).",
       "Go left if value > target; go down if value < target.",
       "Eliminates an entire row or column every step."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-080",
@@ -11123,7 +11491,9 @@
       "Practice three-pointer reversal (prev, cur, nxt).",
       "Save cur.nxt before overwriting.",
       "Return serialized node values as a list."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-081",
@@ -11184,7 +11554,9 @@
       "Fast pointer advances 2 steps while slow advances 1.",
       "When fast finishes, slow sits at len//2.",
       "Return tail from slow onward."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-082",
@@ -11244,7 +11616,9 @@
       "Remove ALL matching nodes, not only the first.",
       "Handle matches at head and tail cleanly.",
       "Use a sentinel dummy node when manipulating pointers."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-083",
@@ -11309,7 +11683,9 @@
       "Compare heads of l1 and l2.",
       "Append smaller value and advance that list.",
       "Attach remaining tail."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-084",
@@ -11369,7 +11745,9 @@
       "Compare each node with the previous kept node.",
       "Skip equal neighbors.",
       "Return empty list if input is empty."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-085",
@@ -11420,7 +11798,9 @@
       "Find middle, reverse second half, and compare.",
       "Compare every mirror pair, not just ends.",
       "Empty and 1-node lists are palindromes."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-086",
@@ -11486,7 +11866,9 @@
       "Reduce k modulo list length.",
       "Rotating right moves last k nodes to front.",
       "Handle k % n == 0 safely."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-087",
@@ -11550,7 +11932,9 @@
       "Use two pointers separated by gap n.",
       "When removing the head (n == len), return head[1:].",
       "Do not confuse from-end with from-start."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-088",
@@ -11603,7 +11987,9 @@
       "Children of index i sit at 2*i+1 and 2*i+2 in complete level-order encoding.",
       "Base case: out-of-bounds or None returns 0.",
       "Return 1 + max(left, right)."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-089",
@@ -11670,7 +12056,9 @@
       "Visit left child (2*i+1), record root, then right child (2*i+2).",
       "Skip None entries.",
       "For a BST, inorder produces sorted output."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-090",
@@ -11729,7 +12117,9 @@
       "Append root BEFORE recursing into children.",
       "Recurse left before right.",
       "Iterative stack pushes right child first so left pops first."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-091",
@@ -11798,7 +12188,9 @@
       "Use a queue processing len(q) items per level.",
       "Enqueue non-None left and right children.",
       "Return [] for empty tree."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-092",
@@ -11857,7 +12249,9 @@
       "Compare left.left with right.right AND left.right with right.left.",
       "Two None nodes are symmetric.",
       "Mismatched structure returns False."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-093",
@@ -11915,7 +12309,9 @@
       "Only accept target match at a LEAF node (both children absent/None).",
       "Subtract node value on the way down.",
       "Empty tree returns False even when target is 0."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-094",
@@ -11974,7 +12370,9 @@
       "Pass strict (lo, hi) ancestor bounds down the tree.",
       "Checking only direct parent-child misses global violations like 6 in root 5's left subtree!",
       "Or confirm strict increasing inorder traversal."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-095",
@@ -12027,7 +12425,9 @@
       "Pass boolean `is_left` down during DFS.",
       "Root itself is NOT a left leaf.",
       "Return node value only if leaf AND is_left is True."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-096",
@@ -12090,7 +12490,9 @@
       "Sort both greed factors and cookie sizes.",
       "Always give the smallest sufficient cookie to the least greedy child.",
       "Advance cookie pointer every step."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-097",
@@ -12146,7 +12548,9 @@
       "Track the lowest price seen SO FAR.",
       "Profit selling today is p - low.",
       "Never sell before you buy."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-098",
@@ -12204,7 +12608,9 @@
       "Track counts of $5 and $10 bills only.",
       "For $20 change, prefer giving ($10 + $5) BEFORE (3 x $5).",
       "$5 bills are more versatile."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-099",
@@ -12261,7 +12667,9 @@
       "Track farthest reachable index `reach`.",
       "If current i > reach, you are stuck (False).",
       "0s can be jumped over!"
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-100",
@@ -12334,7 +12742,9 @@
       "Sort by END time, not start time.",
       "Always keep the interval finishing earliest.",
       "Answer is total - kept."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-101",
@@ -12404,7 +12814,9 @@
       "If total gas < total cost, answer is guaranteed -1.",
       "When running tank dips below 0, restart at i + 1.",
       "Reset tank to 0."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-102",
@@ -12461,7 +12873,9 @@
       "Treat each jump as a BFS level covering [0 .. cur_end].",
       "Track farthest reachable index `far` inside the level.",
       "Increment jumps when i hits cur_end."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-103",
@@ -12504,7 +12918,9 @@
       "ways(n) = ways(n-1) + ways(n-2).",
       "Base cases: ways(0)=1, ways(1)=1.",
       "Track only the previous two values."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-104",
@@ -12565,7 +12981,9 @@
       "Top sits at index len(cost).",
       "dp[i] = min(dp[i-1]+cost[i-1], dp[i-2]+cost[i-2]).",
       "Start dp[0]=dp[1]=0."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-105",
@@ -12619,7 +13037,9 @@
       "At each house choose max(skip, rob + best_two_ago).",
       "Alternating even/odd sums fails on [2, 1, 1, 2]!",
       "Use two rolling variables."
-    ]
+    ],
+    "level": 1,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-106",
@@ -12678,7 +13098,9 @@
       "Initialize cur and best to nums[0], NOT 0.",
       "At each x either restart at x or extend cur + x.",
       "Track maximum."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-107",
@@ -12732,7 +13154,9 @@
       "Greedy largest-coin fails on coins=[1,3,4], amount=6!",
       "Build dp[0..amount] bottom-up.",
       "Return -1 if dp[amount] remains unreachable."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-108",
@@ -12778,7 +13202,9 @@
       "First row and column each have exactly 1 path.",
       "Each cell receives paths from above and left.",
       "Compress 2D DP to 1 row."
-    ]
+    ],
+    "level": 2,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-109",
@@ -12834,7 +13260,9 @@
       "Subsequence need NOT be contiguous.",
       "Use bisect_left for STRICT increasing sequences.",
       "Maintain minimum tail for each length."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   },
   {
     "id": "py-i-110",
@@ -12880,6 +13308,8 @@
       "Matching chars inherit diagonal cost dp[i-1][j-1].",
       "Mismatch takes 1 + min(replace, delete, insert).",
       "Base row/col represent converting from/to ''."
-    ]
+    ],
+    "level": 3,
+    "comparePolicy": "numeric"
   }
 ]

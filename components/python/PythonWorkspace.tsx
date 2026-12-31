@@ -78,6 +78,16 @@ function fmtPyValue(val: unknown): string {
   if (typeof val === 'boolean') return val ? 'True' : 'False';
   if (val === null) return 'None';
   if (typeof val === 'string') return JSON.stringify(val);
+  if (val && typeof val === 'object' && !Array.isArray(val) && '$type' in val && 'v' in val) {
+    const typed = val as { $type: string; v: unknown };
+    if (typed.$type === 'float' && typeof typed.v === 'number') {
+      return Number.isInteger(typed.v) ? `${typed.v}.0` : String(typed.v);
+    }
+    if (typed.$type === 'int') return String(typed.v);
+    if (typed.$type === 'tuple' && Array.isArray(typed.v)) {
+      return `(${typed.v.map(fmtPyValue).join(', ')})`;
+    }
+  }
   try {
     return JSON.stringify(val);
   } catch {
@@ -168,7 +178,7 @@ export default function PythonWorkspace({
       clientRef.current = new PythonSandboxClient();
     }
     const t0 = performance.now();
-    const res = await clientRef.current.init();
+    const res = await clientRef.current.init({ lockImmediately: true });
     const elapsed = Math.round(performance.now() - t0);
     if (res.ok) {
       notifyRuntime('ready', elapsed);
@@ -185,7 +195,7 @@ export default function PythonWorkspace({
       if (!disposed) notifyRuntime('loading');
     });
     const t0 = performance.now();
-    void client.init().then((res) => {
+    void client.init({ lockImmediately: true }).then((res) => {
       if (disposed) return;
       const elapsed = Math.round(performance.now() - t0);
       if (res.ok) notifyRuntime('ready', elapsed);
@@ -270,6 +280,7 @@ export default function PythonWorkspace({
         examples: question.examples,
         hidden: PYTHON_HIDDEN[question.id] ?? [],
         vfs: question.usesVirtualFs ? PYTHON_VFS : undefined,
+        comparePolicy: question.comparePolicy,
         mode,
         timeoutMs: 5000,
       });

@@ -10,10 +10,12 @@
 (function () {
   var PROTOCOL = 'sozo-py-sandbox-v1';
   var DEFAULT_TIMEOUT_MS = 5000;
-  var INIT_TIMEOUT_MS = 45000;
+  var INIT_TIMEOUT_MS = 90000;
   var worker = null;
   var workerBlobUrl = null;
   var workerReady = false;
+  var pandasReady = false;
+  var cachedWasmModule = null;
   var hostOrigin = '';
   var activeReqId = null;
   var activeTimer = null;
@@ -32,17 +34,51 @@
       worker = null;
     }
     workerReady = false;
+    pandasReady = false;
     activeReqId = null;
+  }
+
+  async function ensureWasmCompiled(baseUrl) {
+    if (cachedWasmModule) return cachedWasmModule;
+    try {
+      var res = await fetch(baseUrl + '/vendor/pyodide/pyodide.asm.wasm', { mode: 'cors', credentials: 'omit' });
+      if (!res.ok) return null;
+      if (typeof WebAssembly.compileStreaming === 'function') {
+        try {
+          cachedWasmModule = await WebAssembly.compileStreaming(res.clone());
+          return cachedWasmModule;
+        } catch (_streamErr) {
+          // Fall back to arrayBuffer compile
+        }
+      }
+      var buf = await res.arrayBuffer();
+      cachedWasmModule = await WebAssembly.compile(buf);
+      return cachedWasmModule;
+    } catch (_err) {
+      return null;
+    }
   }
 
   async function spawnWorker(baseUrl) {
     terminateWorker();
+    var t0 = performance.now();
+    var fetches = [];
     if (!workerBlobUrl) {
-      var res = await fetch(baseUrl + '/sandbox/python-worker.js', { mode: 'cors', credentials: 'omit' });
-      if (!res.ok) throw new Error('Unable to load Python worker script (HTTP ' + res.status + ').');
-      var code = await res.text();
-      workerBlobUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+      fetches.push(
+        fetch(baseUrl + '/sandbox/python-worker.js', { mode: 'cors', credentials: 'omit' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('Unable to load Python worker script (HTTP ' + r.status + ').');
+            return r.text();
+          })
+          .then(function (code) {
+            workerBlobUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+          })
+      );
     }
+    var wasmPromise = ensureWasmCompiled(baseUrl);
+    fetches.push(wasmPromise);
+    await Promise.all(fetches);
+
     worker = new Worker(workerBlobUrl);
     worker.onerror = function (ev) {
       var rid = activeReqId;
@@ -62,13 +98,19 @@
       activeReqId = null;
       if (data.type === 'init') {
         workerReady = Boolean(data.ok);
-        reply({ id: data.id, type: 'init', ok: Boolean(data.ok), error: data.error });
+        reply({ id: data.id, type: 'init', ok: Boolean(data.ok), error: data.error, metrics: data.metrics });
         return;
       }
-      if ((data.type === 'eval' || data.type === 'trace') && data.id === rid) {
+      if (data.type === 'load_pandas') {
+        pandasReady = Boolean(data.ok);
+        reply(data);
+        return;
+      }
+      if (data.id === rid || data.type === 'lock') {
         reply(data);
       }
     };
+    return { workerSpawnMs: Math.round(performance.now() - t0), wasmModule: cachedWasmModule };
   }
 
   window.addEventListener('message', async function (event) {
@@ -92,17 +134,15 @@
     if (msg.type === 'init') {
       try {
         var base = String(msg.baseUrl || hostOrigin || '');
-        if (!/^https?:\/\/[^/]+$/.test(base)) {
-          throw new Error('Invalid sandbox base URL.');
-        }
-        await spawnWorker(base);
+        if (!/^https?:\/\/[^/]+$/.test(base)) throw new Error('Invalid sandbox base URL.');
+        var spawned = await spawnWorker(base);
         activeReqId = msg.id;
         activeTimer = setTimeout(function () {
           var rid = activeReqId;
           terminateWorker();
           reply({ id: rid, type: 'init', ok: false, timedOut: true, error: 'Pyodide initialization timed out.' });
         }, INIT_TIMEOUT_MS);
-        worker.postMessage({ id: msg.id, type: 'init', baseUrl: base });
+        worker.postMessage({ id: msg.id, type: 'init', baseUrl: base, wasmModule: spawned.wasmModule || null });
       } catch (err) {
         terminateWorker();
         reply({ id: msg.id, type: 'init', ok: false, error: err && err.message ? String(err.message) : 'Sandbox init failed.' });
@@ -110,16 +150,47 @@
       return;
     }
 
-    if (msg.type === 'eval' || msg.type === 'trace') {
-      if (!msg.payload || typeof msg.payload.code !== 'string' || msg.payload.code.length > 50000) {
-        reply({ id: msg.id, type: msg.type, ok: false, error: 'Invalid or oversized Python submission.' });
+    if (msg.type === 'load_pandas') {
+      try {
+        if (!worker || !workerReady) throw new Error('Python runtime is not ready.');
+        if (pandasReady) {
+          reply({ id: msg.id, type: 'load_pandas', ok: true, cached: true });
+          return;
+        }
+        activeReqId = msg.id;
+        activeTimer = setTimeout(function () {
+          var rid = activeReqId;
+          terminateWorker();
+          reply({ id: rid, type: 'load_pandas', ok: false, timedOut: true, error: 'Pandas initialization timed out.' });
+        }, INIT_TIMEOUT_MS);
+        worker.postMessage({ id: msg.id, type: 'load_pandas' });
+      } catch (err) {
+        reply({ id: msg.id, type: 'load_pandas', ok: false, error: String(err && err.message ? err.message : err) });
+      }
+      return;
+    }
+
+    if (msg.type === 'lock') {
+      if (worker && workerReady) {
+        worker.postMessage({ id: msg.id, type: 'lock' });
+      } else {
+        reply({ id: msg.id, type: 'lock', ok: true });
+      }
+      return;
+    }
+
+    if (msg.type === 'eval' || msg.type === 'trace' || msg.type === 'pandas_eval' || msg.type === 'pandas_viz') {
+      if (!msg.payload || typeof msg.payload.code !== 'string' && msg.type !== 'pandas_viz') {
+        reply({ id: msg.id, type: msg.type, ok: false, error: 'Invalid submission payload.' });
+        return;
+      }
+      if (typeof msg.payload.code === 'string' && msg.payload.code.length > 50000) {
+        reply({ id: msg.id, type: msg.type, ok: false, error: 'Submission exceeds 50 KB limit.' });
         return;
       }
       try {
-        if (!worker || !workerReady) {
-          throw new Error('Python runtime is not ready.');
-        }
-        var timeoutMs = typeof msg.timeoutMs === 'number' ? Math.min(10000, Math.max(500, msg.timeoutMs)) : DEFAULT_TIMEOUT_MS;
+        if (!worker || !workerReady) throw new Error('Python runtime is not ready.');
+        var timeoutMs = typeof msg.timeoutMs === 'number' ? Math.min(15000, Math.max(500, msg.timeoutMs)) : DEFAULT_TIMEOUT_MS;
         activeReqId = msg.id;
         activeTimer = setTimeout(function () {
           var rid = activeReqId;

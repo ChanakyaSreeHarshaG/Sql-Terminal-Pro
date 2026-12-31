@@ -253,6 +253,7 @@ export default function PythonInterviewShell({
       examples: activeQuestion.examples,
       hidden,
       vfs: activeQuestion.usesVirtualFs ? PYTHON_VFS : undefined,
+      comparePolicy: activeQuestion.comparePolicy,
       mode: 'check',
       timeoutMs: 5000,
     });

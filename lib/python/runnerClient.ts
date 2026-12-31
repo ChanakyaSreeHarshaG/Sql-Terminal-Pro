@@ -1,6 +1,9 @@
 import type {
+  PandasVersions,
+  PythonComparePolicy,
   PythonEvalError,
   PythonEvalResult,
+  PythonInitMetrics,
   PythonRunMode,
   PythonTestCase,
   PythonTraceError,
@@ -71,7 +74,7 @@ export class PythonSandboxClient {
     return this.readyPromise;
   }
 
-  async init(): Promise<{ ok: boolean; error?: string }> {
+  async init(opts?: { lockImmediately?: boolean }): Promise<{ ok: boolean; error?: string; metrics?: PythonInitMetrics }> {
     if (this.initialized) return { ok: true };
     const loaded = await this.ensureIframe();
     if (!loaded || !this.iframe?.contentWindow) {
@@ -85,12 +88,98 @@ export class PythonSandboxClient {
     });
     if (res.ok === true) {
       this.initialized = true;
-      return { ok: true };
+      if (opts?.lockImmediately) {
+        const lid = this.seq++;
+        this.iframe!.contentWindow!.postMessage({ protocol: PROTOCOL, type: 'lock', id: lid }, '*');
+      }
+      return { ok: true, metrics: res.metrics as PythonInitMetrics | undefined };
     }
     return {
       ok: false,
       error: typeof res.error === 'string' ? res.error : 'Pyodide initialization failed.',
     };
+  }
+
+  async loadPandas(): Promise<{ ok: boolean; versions?: PandasVersions; loadMs?: number; error?: string }> {
+    if (!this.initialized) {
+      const initRes = await this.init();
+      if (!initRes.ok) return { ok: false, error: initRes.error };
+    }
+    if (!this.iframe?.contentWindow) return { ok: false, error: 'Python sandbox is unavailable.' };
+    const id = this.seq++;
+    const res = await new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage({ protocol: PROTOCOL, type: 'load_pandas', id }, '*');
+    });
+    if (res.ok === true) {
+      return {
+        ok: true,
+        versions: res.versions as PandasVersions | undefined,
+        loadMs: typeof res.loadMs === 'number' ? res.loadMs : undefined,
+      };
+    }
+    return { ok: false, error: typeof res.error === 'string' ? res.error : 'Failed to load Pandas.' };
+  }
+
+  async evaluatePandas(params: {
+    code: string;
+    refCode?: string;
+    functionName: string;
+    inputs: Record<string, unknown>;
+    altInputs?: Record<string, unknown>[];
+    compareOptions?: Record<string, unknown>;
+    mode: PythonRunMode;
+    timeoutMs?: number;
+  }): Promise<Record<string, unknown>> {
+    if (!this.iframe?.contentWindow) return { ok: false, error: 'Pandas sandbox is unavailable.' };
+    const id = this.seq++;
+    const res = await new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage(
+        {
+          protocol: PROTOCOL,
+          type: 'pandas_eval',
+          id,
+          timeoutMs: params.timeoutMs ?? 8000,
+          payload: {
+            code: params.code,
+            refCode: params.refCode,
+            functionName: params.functionName,
+            inputs: params.inputs,
+            altInputs: params.altInputs ?? [],
+            compareOptions: params.compareOptions ?? {},
+            mode: params.mode,
+          },
+        },
+        '*'
+      );
+    });
+    if (res.timedOut || res.cancelled || (res.ok === false && res.type === 'error')) {
+      this.initialized = false;
+    }
+    return res;
+  }
+
+  async visualizePandas(params: {
+    stages: Array<{ title: string; explanation: string; kind: 'expr' | 'exec'; expr?: string; code?: string; target?: string; highlightCols?: string[] }>;
+    inputs: Record<string, unknown>;
+    timeoutMs?: number;
+  }): Promise<Record<string, unknown>> {
+    if (!this.iframe?.contentWindow) return { ok: false, error: 'Pandas sandbox is unavailable.' };
+    const id = this.seq++;
+    return new Promise<Record<string, unknown>>((resolve) => {
+      this.pending.set(id, resolve);
+      this.iframe!.contentWindow!.postMessage(
+        {
+          protocol: PROTOCOL,
+          type: 'pandas_viz',
+          id,
+          timeoutMs: params.timeoutMs ?? 8000,
+          payload: { stages: params.stages, inputs: params.inputs },
+        },
+        '*'
+      );
+    });
   }
 
   async evaluate(params: {
@@ -99,11 +188,12 @@ export class PythonSandboxClient {
     examples: PythonTestCase[];
     hidden: PythonTestCase[];
     vfs?: Record<string, string>;
+    comparePolicy?: PythonComparePolicy;
     mode: PythonRunMode;
     timeoutMs?: number;
   }): Promise<PythonEvalResult | PythonEvalError> {
     if (!this.initialized) {
-      const initRes = await this.init();
+      const initRes = await this.init({ lockImmediately: true });
       if (!initRes.ok) {
         return { ok: false, error: initRes.error ?? 'Python runtime failed to start.' };
       }
@@ -127,6 +217,7 @@ export class PythonSandboxClient {
             examples: params.examples,
             hidden: params.mode === 'check' ? params.hidden : [],
             vfs: params.vfs,
+            comparePolicy: params.comparePolicy ?? 'numeric',
             mode: params.mode,
           },
         },

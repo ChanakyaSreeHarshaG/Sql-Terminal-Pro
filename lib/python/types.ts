@@ -3,6 +3,14 @@ export interface PythonTestCase {
   expected: unknown;
 }
 
+export type PythonComparePolicy =
+  | 'strict'
+  | 'numeric'
+  | 'float_tol'
+  | 'ordered'
+  | 'unordered'
+  | 'dict_strict';
+
 export interface PythonQuestion {
   id: string;
   title: string;
@@ -13,6 +21,10 @@ export interface PythonQuestion {
   format?: 'code' | 'predict' | 'debug';
   learningObjective?: string;
   contract?: string;
+  inputContract?: string;
+  outputContract?: string;
+  constraints?: string;
+  comparePolicy?: PythonComparePolicy;
   usesVirtualFs?: boolean;
   vizSupported?: boolean;
   relatedConcepts?: string[];
@@ -22,6 +34,22 @@ export interface PythonQuestion {
   starter: string;
   examples: PythonTestCase[];
   hints: [string, string, string] | string[];
+}
+
+export interface PythonInitMetrics {
+  workerSpawnMs: number;
+  scriptLoadMs: number;
+  pyodideInitMs: number;
+  harnessInitMs: number;
+  totalInitMs: number;
+  wasmReused: boolean;
+}
+
+export interface PandasVersions {
+  python: string;
+  pyodide: string;
+  pandas: string;
+  numpy: string;
 }
 
 export interface PythonSolutionEntry {
