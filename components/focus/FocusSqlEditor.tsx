@@ -81,10 +81,14 @@ export default function FocusSqlEditor({
 
   // Measure per-line visual heights when wordWrap is enabled so line numbers & active line stay 100% synced
   const measureLineHeights = useCallback(() => {
-    if (!wordWrap || !mirrorRef.current) {
+    if (!wordWrap || !mirrorRef.current || !taRef.current) {
+      if (preRef.current) preRef.current.style.width = '';
       setLineHeights([]);
       return;
     }
+    const innerW = `${taRef.current.clientWidth}px`;
+    mirrorRef.current.style.width = innerW;
+    if (preRef.current) preRef.current.style.width = innerW;
     const children = mirrorRef.current.children;
     const heights: number[] = [];
     for (let i = 0; i < children.length; i += 1) {
@@ -330,7 +334,7 @@ export default function FocusSqlEditor({
     return Array.from({ length: levels }, (_, i) => i + 1);
   }, [lines, wordWrap]);
 
-  const wrapClass = wordWrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre';
+  const wrapClass = wordWrap ? 'whitespace-pre-wrap break-words [overflow-wrap:anywhere]' : 'whitespace-pre';
 
   return (
     <section
@@ -594,7 +598,7 @@ export default function FocusSqlEditor({
                 lineHeight: `${lineHeightPx}px`,
                 tabSize: 2,
               }}
-              className="pointer-events-none invisible absolute inset-x-0 top-0 m-0 py-4 pr-5 pl-2 font-mono whitespace-pre-wrap break-words"
+              className="pointer-events-none invisible absolute inset-x-0 top-0 m-0 py-4 pr-5 pl-2 font-mono whitespace-pre-wrap break-words [overflow-wrap:anywhere]"
             >
               {lines.map((ln, idx) => (
                 <div key={idx}>{ln || '\u200b'}</div>

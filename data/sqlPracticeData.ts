@@ -1,7 +1,7 @@
 import { HOSPITAL_QUESTIONS } from './sqlPractice/hospitalQuestions';
 import { NORTHWIND_QUESTIONS } from './sqlPractice/northwindQuestions';
 import { SQL_PATTERNS, PATTERN_QUESTIONS, SqlPatternDefinition } from './sqlPractice/patternQuestions';
-import { PATTERNS_DATABASE_DEFINITION, PATTERNS_INIT_SQL } from './sqlPractice/patternsData';
+import { PATTERNS_DATABASE_DEFINITION } from './sqlPractice/patternsData';
 
 export interface SqlColumn {
   name: string;

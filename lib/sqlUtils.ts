@@ -244,6 +244,15 @@ export interface RowDiffEntry {
   rowIndex: number;
 }
 
+export interface ColumnMismatchInfo {
+  expected: string[];
+  actual: string[];
+  missing?: string[];
+  extra?: string[];
+  reordered?: boolean;
+  renamed?: { expected: string; actual: string }[];
+}
+
 export interface VerificationDiff {
   state: 'idle' | 'correct' | 'mismatch' | 'error';
   message?: string;
@@ -251,9 +260,11 @@ export interface VerificationDiff {
   extraRows?: number;
   duplicateRows?: number;
   emptyResult?: boolean;
+  columnCompatible?: boolean;
   missingColumns?: string[];
   extraColumns?: string[];
-  columnMismatch?: { expected: string[]; actual: string[] };
+  reorderedColumns?: boolean;
+  columnMismatch?: ColumnMismatchInfo;
   orderingIssue?: boolean;
   valueMismatch?: boolean;
   rowDiff?: RowDiffEntry[];
@@ -359,23 +370,52 @@ export function compareQueryResults(
   const usrLow = userCols.map((c) => c.trim().toLowerCase());
   const missingColumns = expectedCols.filter((_, i) => !usrLow.includes(expLow[i]));
   const extraColumns = userCols.filter((_, i) => !expLow.includes(usrLow[i]));
+  const exactColCount = userCols.length === expectedCols.length;
   const colNamesMatch =
-    userCols.length === expectedCols.length &&
+    exactColCount &&
     userCols.every((c, i) => c.trim().toLowerCase() === expLow[i]);
+  const reorderedColumns =
+    exactColCount &&
+    !colNamesMatch &&
+    missingColumns.length === 0 &&
+    extraColumns.length === 0;
 
-  // Column count mismatch
-  if (userCols.length !== expectedCols.length) {
+  // Identify likely renamed/substituted positions when counts match
+  const renamedColumns: { expected: string; actual: string }[] = [];
+  if (exactColCount && !colNamesMatch && !reorderedColumns) {
+    expectedCols.forEach((ec, i) => {
+      const ac = userCols[i];
+      if (ac !== undefined && ec.trim().toLowerCase() !== ac.trim().toLowerCase()) {
+        renamedColumns.push({ expected: ec, actual: ac });
+      }
+    });
+  }
+
+  const colMismatchInfo: ColumnMismatchInfo | undefined = colNamesMatch
+    ? undefined
+    : {
+        expected: expectedCols,
+        actual: userCols,
+        missing: missingColumns.length ? missingColumns : undefined,
+        extra: extraColumns.length ? extraColumns : undefined,
+        reordered: reorderedColumns || undefined,
+        renamed: renamedColumns.length ? renamedColumns : undefined,
+      };
+
+  // Column count mismatch — NEVER emit unified rowDiff for incompatible schemas!
+  if (!exactColCount) {
     const parts: string[] = [];
     if (missingColumns.length > 0) parts.push(`missing: ${missingColumns.join(', ')}`);
     if (extraColumns.length > 0) parts.push(`extra: ${extraColumns.join(', ')}`);
     return {
       state: 'mismatch',
+      columnCompatible: false,
       missingColumns: missingColumns.length ? missingColumns : undefined,
       extraColumns: extraColumns.length ? extraColumns : undefined,
-      columnMismatch: { expected: expectedCols, actual: userCols },
+      columnMismatch: colMismatchInfo,
       message:
         parts.length > 0
-          ? `Column count mismatch (${parts.join(' · ')}).`
+          ? `Column structure mismatch (${parts.join(' · ')}).`
           : `Expected ${expectedCols.length} column${expectedCols.length === 1 ? '' : 's'}, got ${userCols.length}.`,
     };
   }
@@ -383,9 +423,9 @@ export function compareQueryResults(
   const uStr = userRows.map(rowKey);
   const eStr = expectedRows.map(rowKey);
 
-  // Exact row-for-row match (preserve alternative column aliases when values match)
+  // Exact row-for-row match (preserve alternative column aliases when all values match!)
   if (JSON.stringify(uStr) === JSON.stringify(eStr)) {
-    return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
+    return { state: 'correct', columnCompatible: true, message: 'Correct answer · All expected rows matched.' };
   }
 
   // Multiset frequency comparison for missing/extra/duplicate rows
@@ -416,16 +456,40 @@ export function compareQueryResults(
   const sortedMatch = missingRows === 0 && extraRows === 0;
   const requiresOrder = /\bORDER\s+BY\b/i.test(solutionSql);
 
-  // Preserve legitimate alternative SQL solutions when order isn't required
+  // Preserve legitimate alternative SQL solutions when order isn't required and values match
   if (sortedMatch && !requiresOrder) {
-    return { state: 'correct', message: 'Correct answer · All expected rows matched.' };
+    return { state: 'correct', columnCompatible: true, message: 'Correct answer · All expected rows matched.' };
+  }
+
+  // If column names/order are incompatible AND values differ, return structured column mismatch
+  // WITHOUT creating a unified rowDiff (so actual values are never shown under expected headers!).
+  if (!colNamesMatch) {
+    const parts: string[] = [];
+    if (reorderedColumns) parts.push('columns reordered');
+    else {
+      if (missingColumns.length > 0) parts.push(`missing: ${missingColumns.join(', ')}`);
+      if (extraColumns.length > 0) parts.push(`extra: ${extraColumns.join(', ')}`);
+    }
+    if (missingRows > 0) parts.push(`${missingRows} missing row${missingRows === 1 ? '' : 's'}`);
+    if (extraRows > 0) parts.push(`${extraRows} extra row${extraRows === 1 ? '' : 's'}`);
+    return {
+      state: 'mismatch',
+      columnCompatible: false,
+      reorderedColumns: reorderedColumns || undefined,
+      missingColumns: missingColumns.length ? missingColumns : undefined,
+      extraColumns: extraColumns.length ? extraColumns : undefined,
+      missingRows: missingRows || undefined,
+      extraRows: extraRows || undefined,
+      columnMismatch: colMismatchInfo,
+      message: `Incompatible columns (${parts.join(' · ')}).`,
+    };
   }
 
   if (sortedMatch && requiresOrder) {
     return {
       state: 'mismatch',
+      columnCompatible: true,
       orderingIssue: true,
-      columnMismatch: !colNamesMatch ? { expected: expectedCols, actual: userCols } : undefined,
       rowDiff: buildRowDiff(userRows, expectedRows, true),
       message: 'All rows match, but row order differs from the required ORDER BY clause.',
     };
@@ -440,7 +504,6 @@ export function compareQueryResults(
   } else if (extraRows > 0) {
     parts.push(`${extraRows} extra`);
   }
-  if (!colNamesMatch) parts.push('column names differ');
 
   const valueMismatch = userRows.length === expectedRows.length && missingRows > 0 && duplicateRows === 0;
   const summaryPrefix =
@@ -452,13 +515,11 @@ export function compareQueryResults(
 
   return {
     state: 'mismatch',
+    columnCompatible: true,
     missingRows,
     extraRows,
     duplicateRows: duplicateRows > 0 ? duplicateRows : undefined,
     valueMismatch,
-    missingColumns: missingColumns.length ? missingColumns : undefined,
-    extraColumns: extraColumns.length ? extraColumns : undefined,
-    columnMismatch: !colNamesMatch ? { expected: expectedCols, actual: userCols } : undefined,
     rowDiff: buildRowDiff(userRows, expectedRows, false),
     message: `${summaryPrefix} (${parts.join(' · ')}).`,
   };

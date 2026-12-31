@@ -29,7 +29,8 @@ export default function SqlTerminalFocusPage() {
   // UI chrome state
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [fontSize, setFontSize] = useState<number>(16);
-  const [wordWrap, setWordWrap] = useState<boolean>(false);
+  const [userWordWrapPref, setUserWordWrapPref] = useState<boolean | null>(null);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(false);
   const [layout, setLayout] = useState(DEFAULT_LAYOUT);
   const [resultsExpanded, setResultsExpanded] = useState(false);
   const [isFocusMode, setIsFocusMode] = useState(false);
@@ -97,7 +98,10 @@ export default function SqlTerminalFocusPage() {
         if ([14, 15, 16, 17, 18].includes(savedFont)) setFontSize(savedFont);
 
         const savedWrap = localStorage.getItem('sql_terminal_word_wrap');
-        if (savedWrap === 'true') setWordWrap(true);
+        if (savedWrap === 'true') setUserWordWrapPref(true);
+        else if (savedWrap === 'false') setUserWordWrapPref(false);
+
+        setIsMobileViewport(window.innerWidth < 768);
 
         const savedLayout = localStorage.getItem('sql_terminal_layout');
         if (savedLayout) {
@@ -115,23 +119,23 @@ export default function SqlTerminalFocusPage() {
     });
   }, []);
 
-  // Track mobile virtual keyboard resize using visualViewport when available
+  // Track mobile viewport + virtual keyboard resize using visualViewport when available
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.visualViewport) return undefined;
-    const vv = window.visualViewport;
-    const onResize = () => {
-      if (window.innerWidth < 768) {
-        setViewportHeight(Math.round(vv.height));
+    const onViewportChange = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobileViewport(mobile);
+      if (mobile && window.visualViewport) {
+        setViewportHeight(Math.round(window.visualViewport.height));
       } else {
         setViewportHeight(null);
       }
     };
-    onResize();
-    vv.addEventListener('resize', onResize);
-    window.addEventListener('resize', onResize);
+    onViewportChange();
+    window.addEventListener('resize', onViewportChange);
+    window.visualViewport?.addEventListener('resize', onViewportChange);
     return () => {
-      vv.removeEventListener('resize', onResize);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', onViewportChange);
+      window.visualViewport?.removeEventListener('resize', onViewportChange);
     };
   }, []);
 
@@ -155,13 +159,18 @@ export default function SqlTerminalFocusPage() {
     }
   }, [fontSize]);
 
-  useEffect(() => {
+  // Effective word wrap: explicit saved preference overrides responsive default (mobile ON, desktop OFF)
+  const wordWrap = userWordWrapPref ?? isMobileViewport;
+
+  const handleToggleWordWrap = useCallback(() => {
+    const next = !(userWordWrapPref ?? isMobileViewport);
+    setUserWordWrapPref(next);
     try {
-      localStorage.setItem('sql_terminal_word_wrap', String(wordWrap));
+      localStorage.setItem('sql_terminal_word_wrap', String(next));
     } catch {
       // noop
     }
-  }, [wordWrap]);
+  }, [userWordWrapPref, isMobileViewport]);
 
   useEffect(() => {
     try {
@@ -820,7 +829,7 @@ export default function SqlTerminalFocusPage() {
                 isFocusMode={isFocusMode}
                 engineReady={engineReady}
                 onChange={handleSqlChange}
-                onToggleWordWrap={() => setWordWrap((w) => !w)}
+                onToggleWordWrap={handleToggleWordWrap}
                 onRun={() => executeQuery(false)}
                 onCheck={() => executeQuery(true)}
                 onReset={() => {
@@ -909,7 +918,7 @@ export default function SqlTerminalFocusPage() {
                 isFocusMode={false}
                 engineReady={engineReady}
                 onChange={handleSqlChange}
-                onToggleWordWrap={() => setWordWrap((w) => !w)}
+                onToggleWordWrap={handleToggleWordWrap}
                 onRun={() => executeQuery(false)}
                 onCheck={() => executeQuery(true)}
                 onReset={() => {
