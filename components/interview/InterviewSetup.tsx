@@ -82,12 +82,13 @@ export default function InterviewSetup({
 
   const eligibleIds = useMemo(() => {
     const entries = (verifiedManifestRaw as { entries?: Record<string, { interviewEligible?: boolean }> }).entries ?? {};
+    const sqlIds = new Set(allQuestions.map((q) => q.id));
     return new Set(
       Object.entries(entries)
-        .filter(([, e]) => Boolean(e.interviewEligible))
+        .filter(([id, e]) => sqlIds.has(id) && Boolean(e.interviewEligible))
         .map(([id]) => id)
     );
-  }, []);
+  }, [allQuestions]);
 
   // Live eligibility preview so users see insufficient-pool warnings before clicking Start
   const preview = useMemo(() => {
