@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { BarChart3, BookOpen, ChevronDown, Code2, Menu, PanelLeftOpen, Timer } from 'lucide-react';
+import { ArrowLeft, BarChart3, BookOpen, Bookmark, ChevronDown, Code2, Home, Menu, Moon, PanelLeftOpen, Sun, Timer } from 'lucide-react';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -21,9 +21,17 @@ import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlV
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import { verifyAgainstSecondaryFixture } from '@/lib/validation/secondaryFixtures';
 import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
-import { loadActiveModule, saveActiveModule, savePythonActiveQId, type LabModule } from '@/lib/python/storage';
+import { loadActiveModule, loadPythonStringSet, PY_BOOKMARKS_KEY, PY_SOLVED_KEY, saveActiveModule, savePythonActiveQId, type LabModule } from '@/lib/python/storage';
+import { loadLearnProgress } from '@/lib/learn/storage';
 import { loadLastPrimaryNav, saveLastPrimaryNav } from '@/lib/learn/storage';
 import type { AppPrimaryNav } from '@/lib/learn/types';
+import { SozoLogoMark } from '@/components/shell/SozoBrandMarks';
+import SozoHomeView from '@/components/shell/SozoHomeView';
+import { SozoHubView, SozoSavedView, type SavedBookmarkItem } from '@/components/shell/SozoHubView';
+import pyQuestionsListRaw from '@/data/python/questions.json';
+import pdQuestionsListRaw from '@/data/pandas/questions.json';
+import pyLearnLessonsRaw from '@/data/learn/python/lessons.json';
+import sqlLearnLessonsRaw from '@/data/learn/sql/lessons.json';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import {
   createEmptyLearningStore,
@@ -129,6 +137,13 @@ export default function SqlTerminalFocusPage() {
     label: 'Preparing Pandas runtime…',
   });
   const [activeNav, setActiveNavState] = useState<AppPrimaryNav>('practice');
+  const [shellView, setShellView] = useState<'home' | 'hub' | 'saved' | 'workspace'>('home');
+  const [mobileBrowseMenu, setMobileBrowseMenu] = useState(false);
+  const [learnSolvedIds, setLearnSolvedIds] = useState<Set<string>>(new Set());
+  const [pySolvedReal, setPySolvedReal] = useState<number>(0);
+  const [pdSolvedReal, setPdSolvedReal] = useState<number>(0);
+  const [savedItemsList, setSavedItemsList] = useState<SavedBookmarkItem[]>([]);
+  const [lastHashOrigin, setLastHashOrigin] = useState<'home' | 'hub'>('home');
   const [showFreshChoice, setShowFreshChoice] = useState(false);
   const setActiveNav = useCallback((v: AppPrimaryNav | ((cur: AppPrimaryNav) => AppPrimaryNav)) => {
     setActiveNavState((cur) => {
@@ -255,13 +270,74 @@ export default function SqlTerminalFocusPage() {
         // Restore last active SOZO Data Lab module (existing SQL users always default to 'sql')
         setActiveModule(loadActiveModule());
         const savedNav = loadLastPrimaryNav();
-        if (savedNav) {
-          setActiveNavState(savedNav);
-        } else {
-          const hasAnySolved = Boolean(savedSolved && JSON.parse(savedSolved).length > 0);
-          const hasLearn = Boolean(localStorage.getItem('sozo_learn_progress_v1'));
-          if (!hasAnySolved && !hasLearn) setShowFreshChoice(true);
-        }
+        if (savedNav) setActiveNavState(savedNav);
+
+        // Read real completed counts & bookmarks for Home / Hub / Saved (ZERO demo data!)
+        const refreshShellCounts = () => {
+          const learnStore = loadLearnProgress();
+          setLearnSolvedIds(new Set(learnStore.completedIds));
+          const pySolvedSet = loadPythonStringSet(PY_SOLVED_KEY);
+          setPySolvedReal(pySolvedSet.size);
+          let pdSolvedSet = new Set<string>();
+          let pdBmSet = new Set<string>();
+          try {
+            const rawPdS = localStorage.getItem('sozo_pandas_solved_v1');
+            if (rawPdS) pdSolvedSet = new Set(JSON.parse(rawPdS));
+            const rawPdB = localStorage.getItem('sozo_pandas_bookmarks_v1');
+            if (rawPdB) pdBmSet = new Set(JSON.parse(rawPdB));
+          } catch { /* noop */ }
+          setPdSolvedReal(pdSolvedSet.size);
+
+          const pyBmSet = loadPythonStringSet(PY_BOOKMARKS_KEY);
+          const sqlBmSet = savedBookmarks ? new Set<string>(JSON.parse(savedBookmarks)) : new Set<string>();
+          const items: SavedBookmarkItem[] = [];
+          for (const q of [...PATTERN_QUESTIONS, ...SQL_PRACTICE_QUESTIONS]) {
+            if (sqlBmSet.has(q.id)) items.push({ id: q.id, tech: 'sql', title: q.title, subtitle: q.category.replace(/^Pattern \d+:\s*/, '') });
+          }
+          for (const q of pyQuestionsListRaw as Array<{ id: string; title: string; topic: string }>) {
+            if (pyBmSet.has(q.id)) items.push({ id: q.id, tech: 'python', title: q.title, subtitle: q.topic });
+          }
+          for (const q of pdQuestionsListRaw as Array<{ id: string; title: string; topic: string }>) {
+            if (pdBmSet.has(q.id)) items.push({ id: q.id, tech: 'pandas', title: q.title, subtitle: q.topic });
+          }
+          setSavedItemsList(items);
+        };
+        refreshShellCounts();
+
+        // Sync initial hash route directly (supports direct links, reload, and Back/Forward!)
+        const applyHash = (rawHash: string) => {
+          const h = rawHash.replace(/^#/, '').trim().toLowerCase();
+          if (!h || h === 'home') {
+            refreshShellCounts();
+            setShellView('home');
+            return;
+          }
+          if (h === 'saved') {
+            refreshShellCounts();
+            setShellView('saved');
+            return;
+          }
+          if (h === 'progress') {
+            setActiveNavState('progress');
+            setShellView('workspace');
+            return;
+          }
+          const m = h.match(/^(hub|learn|practice|interview)\/(sql|python|pandas)$/);
+          if (m) {
+            const [, kind, mod] = m;
+            setActiveModule(mod as LabModule);
+            saveActiveModule(mod as LabModule);
+            if (kind === 'hub') {
+              refreshShellCounts();
+              setShellView('hub');
+            } else {
+              setActiveNavState(kind as AppPrimaryNav);
+              setShellView('workspace');
+            }
+          }
+        };
+        applyHash(window.location.hash);
+        window.addEventListener('hashchange', () => applyHash(window.location.hash));
       } catch {
         // Ignore corrupt localStorage entries safely
       }
@@ -372,8 +448,14 @@ export default function SqlTerminalFocusPage() {
     }
   }, []);
 
-  // Load SELF-HOSTED SQLite WebAssembly once (zero CDN, zero backend, 100% local!)
+  // Load SELF-HOSTED SQLite WebAssembly lazily ONLY when entering a SQL coding/interview workspace!
+  const needsSqlEngine =
+    shellView === 'workspace' &&
+    activeModule === 'sql' &&
+    (activeNav === 'practice' || activeNav === 'interview');
+
   useEffect(() => {
+    if (!needsSqlEngine || engineReady) return;
     let mounted = true;
     const workerClient = SqlWorkerClient.isSupported() ? new SqlWorkerClient() : null;
     workerClientRef.current = workerClient;
@@ -410,10 +492,15 @@ export default function SqlTerminalFocusPage() {
     load();
     return () => {
       mounted = false;
-      workerClient?.dispose();
+    };
+  }, [needsSqlEngine, engineReady, initDb]);
+
+  useEffect(() => {
+    return () => {
+      workerClientRef.current?.dispose();
       workerClientRef.current = null;
     };
-  }, [initDb]);
+  }, []);
 
   // Sync active SQLite DB instance whenever active database ID changes
   useEffect(() => {
@@ -1160,6 +1247,101 @@ export default function SqlTerminalFocusPage() {
     else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
   };
 
+  const navigateHash = useCallback((hash: string) => {
+    if (typeof window !== 'undefined' && window.location.hash !== `#${hash}`) {
+      window.location.hash = hash;
+    }
+  }, []);
+
+  const isBrowseShell = shellView === 'home' || shellView === 'hub' || shellView === 'saved' || (shellView === 'workspace' && activeNav === 'progress');
+
+  const learnPyIds = useMemo(
+    () => (pyLearnLessonsRaw as Array<{ exerciseIds: string[] }>).flatMap((l) => l.exerciseIds),
+    []
+  );
+  const learnSqlIds = useMemo(
+    () => (sqlLearnLessonsRaw as Array<{ exerciseIds: string[] }>).flatMap((l) => l.exerciseIds),
+    []
+  );
+  const learnPyDone = useMemo(() => learnPyIds.filter((id) => learnSolvedIds.has(id)).length, [learnPyIds, learnSolvedIds]);
+  const learnSqlDone = useMemo(() => learnSqlIds.filter((id) => learnSolvedIds.has(id)).length, [learnSqlIds, learnSolvedIds]);
+
+  const homeCards = useMemo(
+    () => [
+      {
+        id: 'sql' as const,
+        name: 'SQL',
+        description: 'Query databases, join tables and explore business metrics.',
+        solved: solvedIds.size + learnSqlDone,
+        total: 272 + 100,
+        practiceTotal: 272,
+        learnTotal: 100,
+        tint: '#77b8ff',
+      },
+      {
+        id: 'python' as const,
+        name: 'Python',
+        description: 'Build programming skills from your first line to data pipelines.',
+        solved: pySolvedReal + learnPyDone,
+        total: 300 + 150,
+        practiceTotal: 300,
+        learnTotal: 150,
+        tint: '#ffcf64',
+      },
+      {
+        id: 'pandas' as const,
+        name: 'Pandas',
+        description: 'Clean, combine and analyze data with DataFrames.',
+        solved: pdSolvedReal,
+        total: 100,
+        practiceTotal: 100,
+        learnTotal: 0,
+        tint: '#b99afa',
+      },
+    ],
+    [solvedIds.size, learnSqlDone, pySolvedReal, learnPyDone, pdSolvedReal]
+  );
+
+  const isReturningUser = solvedIds.size > 0 || pySolvedReal > 0 || pdSolvedReal > 0 || learnSolvedIds.size > 0;
+  const resumeTarget = useMemo(() => {
+    if (learningStore.lastActiveQuestionId) {
+      const hit = [...PATTERN_QUESTIONS, ...SQL_PRACTICE_QUESTIONS].find(
+        (q) => q.id === learningStore.lastActiveQuestionId
+      );
+      if (hit) {
+        return {
+          label: 'Continue practice',
+          title: hit.title,
+          meta: `SQL / ${hit.category.replace(/^Pattern \d+:\s*/, '')}`,
+          ctaLabel: 'Resume exercise',
+          onClick: () => {
+            setLastHashOrigin('home');
+            setActiveModule('sql');
+            saveActiveModule('sql');
+            setActiveNav('practice');
+            setShellView('workspace');
+            handleOpenQuestionFromProgress(hit.id);
+            navigateHash('practice/sql');
+          },
+        };
+      }
+    }
+    return {
+      label: isReturningUser ? 'Continue learning' : 'Start from zero',
+      title: isReturningUser ? 'Pick up your Python journey' : 'Your First Python Program',
+      meta: 'Python / Print statements · Lesson 01',
+      ctaLabel: isReturningUser ? 'Resume lesson' : 'Start learning',
+      onClick: () => {
+        setLastHashOrigin('home');
+        setActiveModule('python');
+        saveActiveModule('python');
+        setActiveNav('learn');
+        setShellView('workspace');
+        navigateHash('learn/python');
+      },
+    };
+  }, [learningStore.lastActiveQuestionId, isReturningUser, setActiveNav, handleOpenQuestionFromProgress, navigateHash]);
+
   return (
     <div
       className="flex w-full flex-col overflow-hidden"
@@ -1169,7 +1351,101 @@ export default function SqlTerminalFocusPage() {
         color: 'var(--text-primary)',
       }}
     >
-      {/* Compact 54px Application Header */}
+      {/* GLOBAL CLEAN BROWSE HEADER (Home | Progress | Saved) — matches SOZO-Home.png! */}
+      {isBrowseShell ? (
+        <header
+          className="relative flex h-[64px] shrink-0 items-center justify-between border-b px-4 sm:px-7"
+          style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
+        >
+          <button
+            type="button"
+            onClick={() => { setShellView('home'); navigateHash('home'); setMobileBrowseMenu(false); }}
+            className="flex shrink-0 items-center gap-2.5 text-[16px] font-semibold tracking-[-0.02em] cursor-pointer"
+          >
+            <SozoLogoMark size={26} />
+            <span>
+              <strong className="font-bold">SOZO</strong>{' '}
+              <span className="font-normal" style={{ color: 'var(--text-secondary)' }}>Data Lab</span>
+            </span>
+          </button>
+
+          <nav aria-label="Global navigation" className="hidden md:flex items-center gap-1 h-full">
+            {[
+              { id: 'home', label: 'Home', icon: Home, active: shellView === 'home' || shellView === 'hub', onClick: () => { setShellView('home'); navigateHash('home'); } },
+              { id: 'progress', label: 'Progress', icon: BarChart3, active: shellView === 'workspace' && activeNav === 'progress', onClick: () => { setActiveNav('progress'); setShellView('workspace'); navigateHash('progress'); } },
+              { id: 'saved', label: 'Saved', icon: Bookmark, active: shellView === 'saved', onClick: () => { setShellView('saved'); navigateHash('saved'); } },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={item.active ? 'page' : undefined}
+                  onClick={item.onClick}
+                  className="relative flex h-full items-center gap-1.5 px-4 text-[13.5px] font-medium transition-colors cursor-pointer"
+                  style={{ color: item.active ? 'var(--text-primary)' : 'var(--text-secondary)' }}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{item.label}</span>
+                  {item.active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 bottom-0 h-[2px]"
+                      style={{ backgroundColor: 'var(--accent)' }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="ide-icon-btn grid h-9 w-9 place-items-center rounded-[6px] cursor-pointer"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileBrowseMenu}
+              onClick={() => setMobileBrowseMenu((v) => !v)}
+              className="ide-icon-btn grid h-9 w-9 place-items-center rounded-[6px] md:hidden cursor-pointer"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <Menu className="h-4.5 w-4.5" />
+            </button>
+          </div>
+
+          {mobileBrowseMenu && (
+            <div
+              className="absolute left-0 right-0 top-[64px] z-50 flex flex-wrap justify-center gap-2 border-b p-3 md:hidden"
+              style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}
+            >
+              {[
+                { label: 'Home', onClick: () => { setShellView('home'); navigateHash('home'); setMobileBrowseMenu(false); } },
+                { label: 'Progress', onClick: () => { setActiveNav('progress'); setShellView('workspace'); navigateHash('progress'); setMobileBrowseMenu(false); } },
+                { label: 'Saved', onClick: () => { setShellView('saved'); navigateHash('saved'); setMobileBrowseMenu(false); } },
+              ].map((it) => (
+                <button
+                  key={it.label}
+                  type="button"
+                  onClick={it.onClick}
+                  className="rounded-[5px] border px-3 py-1.5 text-[13px] font-medium cursor-pointer"
+                  style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
+                >
+                  {it.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </header>
+      ) : (
+      /* Compact 54px Distraction-Free Workspace Header */
       <header
         className="flex min-h-[54px] shrink-0 items-center justify-between gap-2 border-b px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-4"
         style={{
@@ -1177,17 +1453,29 @@ export default function SqlTerminalFocusPage() {
           borderColor: 'var(--border)',
         }}
       >
-        {/* Left: Logo + Divider + Track Dropdown + Questions */}
+        {/* Left: Back to Hub/Home + Logo + Module selector */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              if (lastHashOrigin === 'hub') {
+                setShellView('hub');
+                navigateHash(`hub/${activeModule}`);
+              } else {
+                setShellView('home');
+                navigateHash('home');
+              }
+            }}
+            aria-label="Back to overview"
+            className="ide-icon-btn inline-flex h-8 items-center gap-1 rounded-[5px] border px-2 text-[12px] font-medium cursor-pointer"
+            style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Back</span>
+          </button>
           <div className="flex shrink-0 items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="font-mono text-[14px] font-semibold tracking-tight"
-              style={{ color: 'var(--accent)' }}
-            >
-              &gt;_
-            </span>
-            <span className="truncate text-[14.5px] font-semibold tracking-[-0.02em] sm:text-[15.5px]">
+            <SozoLogoMark size={20} />
+            <span className="hidden truncate text-[14.5px] font-semibold tracking-[-0.02em] sm:inline sm:text-[15px]">
               SOZO Data Lab
             </span>
           </div>
@@ -1284,8 +1572,8 @@ export default function SqlTerminalFocusPage() {
           </div>
           )}
 
-          {/* Questions Drawer Button (SQL Practice only; Python uses its own exercise drawer) */}
-          {activeModule === 'sql' && !interviewOpen && !progressOpen && (
+          {/* Questions Drawer Button (SQL Practice only; Learn & Python use their own drawers) */}
+          {activeModule === 'sql' && activeNav === 'practice' && (
             <button
               ref={questionsBtnRef}
               type="button"
@@ -1433,9 +1721,10 @@ export default function SqlTerminalFocusPage() {
           />
         </div>
       </header>
+      )}
 
       {/* Mobile Primary Tab Switcher — Single Clean Row (SQL Practice only) */}
-      {activeModule === 'sql' && activeNav === 'practice' && (
+      {shellView === 'workspace' && activeModule === 'sql' && activeNav === 'practice' && (
       <nav
         aria-label="Workspace tabs"
         className="grid h-[42px] shrink-0 grid-cols-3 border-b md:hidden"
@@ -1472,7 +1761,7 @@ export default function SqlTerminalFocusPage() {
       )}
 
       {/* Optional blank-retry restore strip (SQL only) */}
-      {activeModule === 'sql' && activeNav === 'practice' && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
+      {shellView === 'workspace' && activeModule === 'sql' && activeNav === 'practice' && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
         <div
           className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-1.5 text-[12px]"
           style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
@@ -1540,8 +1829,73 @@ export default function SqlTerminalFocusPage() {
         </div>
       )}
 
-      {/* Full-Width Lazy-Loaded Learn, Python Lab, Interview Simulator, Progress Dashboard, OR Main SQL IDE */}
-      {activeNav === 'learn' ? (
+      {/* HOME / HUB / SAVED / WORKSPACE VIEWS */}
+      {shellView === 'home' ? (
+        <SozoHomeView
+          isReturningUser={isReturningUser}
+          resumeTarget={resumeTarget}
+          cards={homeCards}
+          onOpenHub={(mod) => {
+            setActiveModule(mod);
+            saveActiveModule(mod);
+            setLastHashOrigin('hub');
+            setShellView('hub');
+            navigateHash(`hub/${mod}`);
+          }}
+        />
+      ) : shellView === 'hub' ? (
+        <SozoHubView
+          tech={activeModule}
+          counts={{
+            learnTotal: activeModule === 'python' ? 150 : activeModule === 'sql' ? 100 : 0,
+            learnSolved: activeModule === 'python' ? learnPyDone : activeModule === 'sql' ? learnSqlDone : 0,
+            practiceTotal: activeModule === 'python' ? 300 : activeModule === 'sql' ? 272 : 100,
+            practiceSolved: activeModule === 'python' ? pySolvedReal : activeModule === 'sql' ? solvedIds.size : pdSolvedReal,
+          }}
+          onGoHome={() => { setShellView('home'); navigateHash('home'); }}
+          onChangeTech={(t) => {
+            setActiveModule(t);
+            saveActiveModule(t);
+            navigateHash(`hub/${t}`);
+          }}
+          onOpenLearn={() => {
+            setLastHashOrigin('hub');
+            setActiveNav('learn');
+            setShellView('workspace');
+            navigateHash(`learn/${activeModule === 'sql' ? 'sql' : 'python'}`);
+          }}
+          onOpenPractice={() => {
+            setLastHashOrigin('hub');
+            setActiveNav('practice');
+            setShellView('workspace');
+            navigateHash(`practice/${activeModule}`);
+          }}
+          onOpenInterview={() => {
+            setLastHashOrigin('hub');
+            setActiveNav('interview');
+            setShellView('workspace');
+            navigateHash(`interview/${activeModule}`);
+          }}
+        />
+      ) : shellView === 'saved' ? (
+        <SozoSavedView
+          items={savedItemsList}
+          onGoHome={() => { setShellView('home'); navigateHash('home'); }}
+          onOpen={(it) => {
+            setActiveModule(it.tech);
+            saveActiveModule(it.tech);
+            setLastHashOrigin('home');
+            if (it.tech === 'sql') {
+              handleOpenQuestionFromProgress(it.id);
+            } else if (it.tech === 'python') {
+              savePythonActiveQId(it.id);
+            }
+            setActiveNav('practice');
+            setShellView('workspace');
+            navigateHash(`practice/${it.tech}`);
+          }}
+        />
+      ) : activeNav === 'learn' ? (
         <LearnShell
           initialTech={activeModule === 'sql' ? 'sql' : 'python'}
           theme={theme}
@@ -1963,7 +2317,8 @@ export default function SqlTerminalFocusPage() {
       </main>
       )}
 
-      {/* Compact 32px Status Bar */}
+      {/* Compact 32px Status Bar (Practice / Interview only — hidden on Home/Hub/Saved/Progress/Learn) */}
+      {!isBrowseShell && activeNav !== 'learn' && (
       <footer
         className="flex min-h-[32px] shrink-0 items-center justify-between gap-3 border-t px-3 pb-[env(safe-area-inset-bottom)] font-mono text-[12px] sm:px-4"
         style={{
@@ -2018,6 +2373,7 @@ export default function SqlTerminalFocusPage() {
           Ln {cursorPos.line}, Col {cursorPos.col}
         </span>
       </footer>
+      )}
 
       {/* Slide-In Question Navigator Drawer */}
       <FocusQuestionDrawer
