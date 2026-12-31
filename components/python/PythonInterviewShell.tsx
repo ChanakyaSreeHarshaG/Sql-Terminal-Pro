@@ -15,6 +15,7 @@ import {
 import questionsRaw from '@/data/python/questions.json';
 import hiddenRaw from '@/data/python/hidden-tests.json';
 import virtualFsRaw from '@/data/python/virtual-fs.json';
+import verifiedManifestRaw from '@/lib/validation/verifiedManifest.json';
 import { PythonSandboxClient } from '@/lib/python/runnerClient';
 import { diagnosePythonAttempt } from '@/lib/python/coach';
 import {
@@ -29,6 +30,7 @@ import type { PythonQuestion, PythonTestCase } from '@/lib/python/types';
 import PythonCodeEditor from './PythonCodeEditor';
 
 const PYTHON_QUESTIONS = questionsRaw as PythonQuestion[];
+const VERIFIED_ENTRIES = (verifiedManifestRaw as { entries?: Record<string, { interviewEligible?: boolean }> }).entries ?? {};
 const PYTHON_HIDDEN = hiddenRaw as Record<string, PythonTestCase[]>;
 const PYTHON_VFS = virtualFsRaw as Record<string, string>;
 
@@ -180,7 +182,7 @@ export default function PythonInterviewShell({
 
   const startInterview = useCallback(
     (modeId: PythonInterviewModeId, modeName: string, count: number, minutes: number) => {
-      let pool = PYTHON_QUESTIONS.filter((q) => !q.usesVirtualFs);
+      let pool = PYTHON_QUESTIONS.filter((q) => !q.usesVirtualFs && (VERIFIED_ENTRIES[q.id]?.interviewEligible ?? true));
       if (modeId === 'py-fundamentals') pool = pool.filter((q) => q.track === 'Fundamentals');
       else if (modeId === 'py-coding') pool = pool.filter((q) => q.track === 'Interview patterns' && q.difficulty !== 'Hard');
       else if (modeId === 'py-advanced') pool = pool.filter((q) => q.track === 'Interview patterns' && q.difficulty !== 'Easy');

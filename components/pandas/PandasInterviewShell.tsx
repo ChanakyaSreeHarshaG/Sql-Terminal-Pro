@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Clock, History, Play, RotateCcw, Trash2 } from 'lucide-react';
 import questionsRaw from '@/data/pandas/questions.json';
 import solutionsRaw from '@/data/pandas/solutions.json';
+import verifiedManifestRaw from '@/lib/validation/verifiedManifest.json';
 import { PythonSandboxClient } from '@/lib/python/runnerClient';
 import { diagnosePandasAttempt } from '@/lib/pandas/coach';
 import {
@@ -18,6 +19,7 @@ import type { PandasEvalError, PandasEvalResult, PandasQuestion, PandasSolutionE
 import PythonCodeEditor from '@/components/python/PythonCodeEditor';
 
 const PANDAS_QUESTIONS = questionsRaw as unknown as PandasQuestion[];
+const VERIFIED_ENTRIES = (verifiedManifestRaw as { entries?: Record<string, { interviewEligible?: boolean }> }).entries ?? {};
 const PANDAS_SOLUTIONS = solutionsRaw as Record<string, PandasSolutionEntry>;
 
 const MODES: Array<{ id: PandasInterviewModeId; name: string; count: number; minutes: number; desc: string }> = [
@@ -141,10 +143,10 @@ export default function PandasInterviewShell({
   }, [view, active, runtimeReady, finalize]);
 
   const start = useCallback((modeId: PandasInterviewModeId, modeName: string, count: number, minutes: number) => {
-    let pool = PANDAS_QUESTIONS;
-    if (modeId === 'pd-cleaning') pool = PANDAS_QUESTIONS.filter((q) => ['Data cleaning', 'Missing value handling'].includes(q.topic));
-    else if (modeId === 'pd-analyst') pool = PANDAS_QUESTIONS.filter((q) => ['Grouping and aggregation', 'Merge and joins', 'Business case studies'].includes(q.topic));
-    else if (modeId === 'pd-advanced') pool = PANDAS_QUESTIONS.filter((q) => q.difficulty !== 'Easy');
+    let pool = PANDAS_QUESTIONS.filter((q) => VERIFIED_ENTRIES[q.id]?.interviewEligible ?? true);
+    if (modeId === 'pd-cleaning') pool = pool.filter((q) => ['Data cleaning', 'Missing value handling'].includes(q.topic));
+    else if (modeId === 'pd-analyst') pool = pool.filter((q) => ['Grouping and aggregation', 'Merge and joins', 'Business case studies'].includes(q.topic));
+    else if (modeId === 'pd-advanced') pool = pool.filter((q) => q.difficulty !== 'Easy');
     const qIds = pick(pool, count);
     const now = Date.now();
     const drafts: Record<string, string> = {};

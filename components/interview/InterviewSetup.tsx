@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PATTERN_QUESTIONS, SQL_PATTERNS, SQL_PRACTICE_QUESTIONS } from '@/data/sqlPracticeData';
 import { selectInterviewQuestions } from '@/lib/interview/selection';
+import verifiedManifestRaw from '@/lib/validation/verifiedManifest.json';
 import {
   INTERVIEW_PRESETS,
   type CustomInterviewConfig,
@@ -79,6 +80,15 @@ export default function InterviewSetup({
     []
   );
 
+  const eligibleIds = useMemo(() => {
+    const entries = (verifiedManifestRaw as { entries?: Record<string, { interviewEligible?: boolean }> }).entries ?? {};
+    return new Set(
+      Object.entries(entries)
+        .filter(([, e]) => Boolean(e.interviewEligible))
+        .map(([id]) => id)
+    );
+  }, []);
+
   // Live eligibility preview so users see insufficient-pool warnings before clicking Start
   const preview = useMemo(() => {
     return selectInterviewQuestions({
@@ -87,10 +97,11 @@ export default function InterviewSetup({
       solvedIds,
       recentInterviewQuestionIds,
       weakQuestionIds,
+      eligibleIds,
       custom: selectedMode === 'custom' ? custom : undefined,
       seed: 42,
     });
-  }, [selectedMode, allQuestions, solvedIds, recentInterviewQuestionIds, weakQuestionIds, custom]);
+  }, [selectedMode, allQuestions, solvedIds, recentInterviewQuestionIds, weakQuestionIds, eligibleIds, custom]);
 
   const handleToggleDifficulty = (diff: 'Easy' | 'Medium' | 'Hard') => {
     setErrorMsg(null);
@@ -124,6 +135,7 @@ export default function InterviewSetup({
       solvedIds,
       recentInterviewQuestionIds,
       weakQuestionIds,
+      eligibleIds,
       custom: selectedMode === 'custom' ? custom : undefined,
       seed: Date.now(),
     });

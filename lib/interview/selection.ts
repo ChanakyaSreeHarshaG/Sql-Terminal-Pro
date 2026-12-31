@@ -8,6 +8,8 @@ export interface SelectionInput {
   solvedIds: Set<string>;
   recentInterviewQuestionIds: Set<string>;
   weakQuestionIds?: Set<string>;
+  /** Optional manifest-backed set of VERIFIED interview-eligible question IDs */
+  eligibleIds?: Set<string>;
   custom?: CustomInterviewConfig;
   /** Deterministic seed (defaults to current time) for repeatable tests */
   seed?: number;
@@ -48,6 +50,7 @@ export function selectInterviewQuestions(input: SelectionInput): SelectionResult
     solvedIds,
     recentInterviewQuestionIds,
     weakQuestionIds = new Set(),
+    eligibleIds,
     custom,
     seed = Date.now(),
   } = input;
@@ -57,8 +60,9 @@ export function selectInterviewQuestions(input: SelectionInput): SelectionResult
   const durationMinutes =
     modeId === 'custom' && custom ? custom.durationMinutes : preset.durationMinutes;
 
-  // Build eligible pool strictly respecting mode/custom filters
+  // Build eligible pool strictly respecting mode/custom filters AND optional verified manifest
   let pool = allQuestions.filter((q) => {
+    if (eligibleIds && !eligibleIds.has(q.id)) return false;
     const pNum = getPatternNumber(q.category);
     if (modeId === 'custom' && custom) {
       if (!custom.difficulties.includes(q.difficulty)) return false;
