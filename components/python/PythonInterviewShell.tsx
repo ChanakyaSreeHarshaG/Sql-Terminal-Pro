@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   Check,
@@ -64,16 +65,19 @@ function fmtClock(secs: number): string {
 }
 
 interface PythonInterviewShellProps {
+  initialView?: 'setup' | 'history';
   fontSize: number;
   onActiveLockChange?: (locked: boolean) => void;
   onPracticeQuestion?: (qid: string) => void;
 }
 
 export default function PythonInterviewShell({
+  initialView,
   fontSize,
   onActiveLockChange,
 }: PythonInterviewShellProps) {
-  const [view, setView] = useState<'setup' | 'active' | 'history' | 'replay'>('setup');
+  const router = useRouter();
+  const [view, setView] = useState<'setup' | 'active' | 'history' | 'replay'>(initialView ?? 'setup');
   const [sessions, setSessions] = useState<PythonInterviewSession[]>([]);
   const [active, setActive] = useState<PythonInterviewSession | null>(null);
   const [replaySession, setReplaySession] = useState<PythonInterviewSession | null>(null);
@@ -91,17 +95,31 @@ export default function PythonInterviewShell({
   const clientRef = useRef<PythonSandboxClient | null>(null);
   const qMap = useMemo(() => new Map(PYTHON_QUESTIONS.map((q) => [q.id, q])), []);
 
+  const navigateInterview = useCallback(
+    (target: 'setup' | 'history') => {
+      setView(target);
+      router.push(target === 'history' ? '/python/interview/history' : '/python/interview');
+    },
+    [router]
+  );
+
+  useEffect(() => {
+    if (initialView) {
+      queueMicrotask(() => setView(initialView));
+    }
+  }, [initialView]);
+
   useEffect(() => {
     queueMicrotask(() => {
       const loaded = loadPythonInterviews();
       setSessions(loaded);
       const running = loaded.find((s) => s.status === 'active') ?? null;
-      if (running) {
+      if (running && initialView !== 'history') {
         setActive(running);
         setView('active');
       }
     });
-  }, []);
+  }, [initialView]);
 
   useEffect(() => {
     onActiveLockChange?.(view === 'active' && Boolean(active));
@@ -328,7 +346,7 @@ export default function PythonInterviewShell({
             </div>
             <button
               type="button"
-              onClick={() => setView('history')}
+              onClick={() => navigateInterview('history')}
               className="inline-flex h-[36px] items-center gap-1.5 rounded-[5px] border px-3 text-[13px] font-medium cursor-pointer"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-header)', color: 'var(--text-primary)' }}
             >
@@ -453,7 +471,7 @@ export default function PythonInterviewShell({
         <div className="mx-auto max-w-[820px] space-y-5">
           <button
             type="button"
-            onClick={() => setView('setup')}
+            onClick={() => navigateInterview('setup')}
             className="inline-flex items-center gap-1.5 text-[13px] font-medium cursor-pointer"
             style={{ color: 'var(--accent)' }}
           >
@@ -529,7 +547,7 @@ export default function PythonInterviewShell({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setView('history')}
+              onClick={() => navigateInterview('history')}
               className="inline-flex items-center gap-1 text-[12.5px] font-medium cursor-pointer"
               style={{ color: 'var(--accent)' }}
             >

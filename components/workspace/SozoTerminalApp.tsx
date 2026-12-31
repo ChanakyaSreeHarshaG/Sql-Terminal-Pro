@@ -123,6 +123,7 @@ export interface WorkspaceRouteOverride {
   shellView: 'home' | 'hub' | 'saved' | 'workspace';
   module?: LabModule;
   nav?: AppPrimaryNav;
+  interviewView?: 'setup' | 'history';
   sqlTrack?: 'standard' | 'patterns';
   patternId?: string;
   questionId?: string;
@@ -1851,16 +1852,19 @@ export default function SqlTerminalFocusPage({
         />
       ) : activeModule === 'python' && interviewOpen ? (
         <PythonInterviewShell
+          initialView={routeOverride?.interviewView}
           fontSize={fontSize}
           onActiveLockChange={setInterviewLocked}
         />
       ) : activeModule === 'pandas' && interviewOpen ? (
         <PandasInterviewShell
+          initialView={routeOverride?.interviewView}
           fontSize={fontSize}
           onActiveLockChange={setInterviewLocked}
         />
       ) : interviewOpen ? (
         <InterviewShell
+          initialView={routeOverride?.interviewView}
           sqlModule={sqlModuleState}
           engineReady={engineReady}
           solvedIds={solvedIds}

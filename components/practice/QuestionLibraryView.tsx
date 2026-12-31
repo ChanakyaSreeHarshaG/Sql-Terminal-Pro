@@ -53,6 +53,7 @@ export default function QuestionLibraryView({
 }: QuestionLibraryViewProps) {
   const pathname = usePathname() || 'library';
   const sessionKey = `sozo_lib_state_v1:${pathname}`;
+  const mainRef = useRef<HTMLElement>(null);
   const restoredScrollRef = useRef<number | null>(null);
   const [stateHydrated, setStateHydrated] = useState(false);
 
@@ -97,19 +98,24 @@ export default function QuestionLibraryView({
     });
   }, [solvedStorageKey, bookmarkStorageKey, sessionKey, initialTopicSlug]);
 
-  // Restore scroll once after hydration renders filtered rows
+  // Restore scroll once after hydration renders filtered rows inside <main>
   useEffect(() => {
     if (!stateHydrated || restoredScrollRef.current === null) return;
     const targetY = restoredScrollRef.current;
     restoredScrollRef.current = null;
     requestAnimationFrame(() => {
-      window.scrollTo({ top: targetY, behavior: 'auto' });
+      requestAnimationFrame(() => {
+        if (mainRef.current) {
+          mainRef.current.scrollTop = targetY;
+        }
+      });
     });
   }, [stateHydrated]);
 
-  // Persist filters & scroll position in sessionStorage (no URL history loops!)
+  // Persist filters & scroll position in sessionStorage (scoped to <main>, no URL history loops!)
   useEffect(() => {
     if (!stateHydrated) return;
+    const el = mainRef.current;
     const persist = (scrollY: number) => {
       try {
         const payload: SavedLibraryState = {
@@ -124,16 +130,17 @@ export default function QuestionLibraryView({
         sessionStorage.setItem(sessionKey, JSON.stringify(payload));
       } catch { /* noop */ }
     };
-    persist(window.scrollY);
+    persist(el?.scrollTop ?? 0);
     let timer: ReturnType<typeof setTimeout> | null = null;
     const onScroll = () => {
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => persist(window.scrollY), 120);
+      timer = setTimeout(() => persist(el?.scrollTop ?? 0), 100);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    el?.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       if (timer) clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
+      persist(el?.scrollTop ?? 0);
+      el?.removeEventListener('scroll', onScroll);
     };
   }, [stateHydrated, sessionKey, search, status, difficulty, groupFilter, topicFilter, sort]);
 
@@ -184,6 +191,7 @@ export default function QuestionLibraryView({
     setGroupFilter('all');
     setTopicFilter('all');
     setSort('order');
+    if (mainRef.current) mainRef.current.scrollTop = 0;
     try {
       sessionStorage.removeItem(sessionKey);
     } catch { /* noop */ }
@@ -198,7 +206,7 @@ export default function QuestionLibraryView({
         groupFilter,
         topicFilter,
         sort,
-        scrollY: window.scrollY,
+        scrollY: mainRef.current?.scrollTop ?? 0,
       };
       sessionStorage.setItem(sessionKey, JSON.stringify(payload));
     } catch { /* noop */ }
@@ -233,7 +241,12 @@ export default function QuestionLibraryView({
   const totalDone = exercises.filter((e) => solved.has(e.id)).length;
 
   return (
-    <main className="mx-auto w-full max-w-[1080px] flex-1 space-y-4 sm:space-y-6 [@media(max-height:480px)]:space-y-2 px-4 py-4 sm:py-8 [@media(max-height:480px)]:py-2 sm:px-8">
+    <main
+      ref={mainRef}
+      tabIndex={-1}
+      className="min-h-0 flex-1 overflow-y-auto scroll-pt-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] focus:outline-none"
+    >
+      <div className="mx-auto w-full max-w-[1080px] space-y-4 sm:space-y-6 [@media(max-height:480px)]:space-y-2 px-4 py-4 sm:py-8 [@media(max-height:480px)]:py-2 sm:px-8">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12.5px] [@media(max-height:480px)]:text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
         {breadcrumbs.map((bc, idx) => (
           <React.Fragment key={bc.label}>
@@ -623,6 +636,7 @@ export default function QuestionLibraryView({
           )}
         </div>
       )}
+      </div>
     </main>
   );
 }

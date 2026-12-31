@@ -351,7 +351,7 @@ export function SozoHubView({
                 <span style={{ color: 'var(--text-secondary)' }}>
                   {totalDone} / {totalEx} solved
                 </span>
-                <span style={{ color: accentTint }}>{totalPctLabel}</span>
+                <span style={{ color: 'var(--accent)' }}>{totalPctLabel}</span>
               </div>
               <div className="h-[5px] w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--bg-elevated)' }}>
                 <div className="h-full transition-all duration-200" style={{ width: `${totalPctWidth}%`, backgroundColor: accentTint }} />

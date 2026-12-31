@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 
 export default function SqlPatternsIndexPage() {
   return (
-    <div className="flex min-h-screen flex-col" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
+    <div className="flex h-dvh flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
       <SozoAppHeader />
-      <main className="mx-auto w-full max-w-[1080px] flex-1 space-y-6 px-4 py-8 sm:px-8">
+      <main className="min-h-0 flex-1 overflow-y-auto scroll-pt-4 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto w-full max-w-[1080px] space-y-6 px-4 py-8 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
           <Link href="/" className="hover:underline">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -58,6 +59,7 @@ export default function SqlPatternsIndexPage() {
               </div>
             </Link>
           ))}
+        </div>
         </div>
       </main>
     </div>

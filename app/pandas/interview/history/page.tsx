@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function PandasInterviewHistoryPage() {
-  return <SozoTerminalApp routeOverride={{ shellView: 'workspace', module: 'pandas', nav: 'interview' }} />;
+  return <SozoTerminalApp routeOverride={{ shellView: 'workspace', module: 'pandas', nav: 'interview', interviewView: 'history' }} />;
 }

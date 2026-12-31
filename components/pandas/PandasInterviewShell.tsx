@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Clock, History, Play, RotateCcw, Trash2 } from 'lucide-react';
 import questionsRaw from '@/data/pandas/questions.json';
 import solutionsRaw from '@/data/pandas/solutions.json';
@@ -44,13 +45,16 @@ function fmtClock(s: number): string {
 }
 
 export default function PandasInterviewShell({
+  initialView,
   fontSize,
   onActiveLockChange,
 }: {
+  initialView?: 'setup' | 'history';
   fontSize: number;
   onActiveLockChange?: (locked: boolean) => void;
 }) {
-  const [view, setView] = useState<'setup' | 'active' | 'history' | 'replay'>('setup');
+  const router = useRouter();
+  const [view, setView] = useState<'setup' | 'active' | 'history' | 'replay'>(initialView ?? 'setup');
   const [sessions, setSessions] = useState<PandasInterviewSession[]>([]);
   const [active, setActive] = useState<PandasInterviewSession | null>(null);
   const [replay, setReplay] = useState<PandasInterviewSession | null>(null);
@@ -65,14 +69,28 @@ export default function PandasInterviewShell({
   const clientRef = useRef<PythonSandboxClient | null>(null);
   const qMap = useMemo(() => new Map(PANDAS_QUESTIONS.map((q) => [q.id, q])), []);
 
+  const navigateInterview = useCallback(
+    (target: 'setup' | 'history') => {
+      setView(target);
+      router.push(target === 'history' ? '/pandas/interview/history' : '/pandas/interview');
+    },
+    [router]
+  );
+
+  useEffect(() => {
+    if (initialView) {
+      queueMicrotask(() => setView(initialView));
+    }
+  }, [initialView]);
+
   useEffect(() => {
     queueMicrotask(() => {
       const loaded = loadPdInterviews();
       setSessions(loaded);
       const running = loaded.find((s) => s.status === 'active') ?? null;
-      if (running) { setActive(running); setView('active'); }
+      if (running && initialView !== 'history') { setActive(running); setView('active'); }
     });
-  }, []);
+  }, [initialView]);
 
   useEffect(() => {
     onActiveLockChange?.(view === 'active' && Boolean(active));
@@ -223,7 +241,7 @@ export default function PandasInterviewShell({
                 Timed DataFrame assessments with hidden alternate datasets and read-only snapshot replay. Timer starts after Pandas loads.
               </p>
             </div>
-            <button type="button" onClick={() => setView('history')} className="inline-flex h-[36px] items-center gap-1.5 rounded-[5px] border px-3 text-[13px] cursor-pointer" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-header)' }}>
+            <button type="button" onClick={() => navigateInterview('history')} className="inline-flex h-[36px] items-center gap-1.5 rounded-[5px] border px-3 text-[13px] cursor-pointer" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-header)' }}>
               <History className="h-3.5 w-3.5" />
               <span>History ({completed.length})</span>
             </button>
@@ -265,7 +283,7 @@ export default function PandasInterviewShell({
     return (
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[820px] space-y-5">
-          <button type="button" onClick={() => setView('setup')} className="inline-flex items-center gap-1.5 text-[13px] cursor-pointer" style={{ color: 'var(--accent)' }}><ArrowLeft className="h-3.5 w-3.5" />Back to Pandas interviews</button>
+          <button type="button" onClick={() => navigateInterview('setup')} className="inline-flex items-center gap-1.5 text-[13px] cursor-pointer" style={{ color: 'var(--accent)' }}><ArrowLeft className="h-3.5 w-3.5" />Back to Pandas interviews</button>
           <h1 className="text-[22px] font-semibold">Pandas interview history</h1>
           {completed.length === 0 ? (
             <p className="rounded-[6px] border p-6 text-[13px]" style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}>No completed Pandas interviews yet.</p>
@@ -292,7 +310,7 @@ export default function PandasInterviewShell({
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5" style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setView('history')} className="inline-flex items-center gap-1 text-[12.5px] cursor-pointer" style={{ color: 'var(--accent)' }}><ArrowLeft className="h-3.5 w-3.5" />History</button>
+            <button type="button" onClick={() => navigateInterview('history')} className="inline-flex items-center gap-1 text-[12.5px] cursor-pointer" style={{ color: 'var(--accent)' }}><ArrowLeft className="h-3.5 w-3.5" />History</button>
             <h1 className="text-[14px] font-semibold">{replay.modeName} · Replay ({replay.scorePassed}/{replay.scoreTotal})</h1>
           </div>
           <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>Read-only snapshot replay (never auto-executes code)</span>

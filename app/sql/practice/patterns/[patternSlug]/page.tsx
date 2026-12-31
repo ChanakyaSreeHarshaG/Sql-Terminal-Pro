@@ -19,7 +19,7 @@ export default async function SqlPatternDetailPage({ params }: { params: Promise
   if (!pat) notFound();
   const items = getExercisesByTrack('sql', 'patterns').filter((e) => e.patternSlug === pat.slug);
   return (
-    <div className="flex min-h-screen flex-col" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
+    <div className="flex h-dvh flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
       <SozoAppHeader />
       <QuestionLibraryView
         title={`Pattern ${pat.number}: ${pat.name}`}

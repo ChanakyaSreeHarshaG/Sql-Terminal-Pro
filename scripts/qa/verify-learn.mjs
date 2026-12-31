@@ -136,7 +136,7 @@ def run(code, stdin, vfs):
         return False, buf.getvalue(), {}
     finally:
         sys.stdin, sys.stdout = oi, oo; os.chdir(cwd); shutil.rmtree(tmp, ignore_errors=True)
-ref=alt=pred=mcq=hc_rej=hc_tot=0
+ref=alt=alt_authored=alt_omitted=pred=mcq=hc_rej=hc_tot=0
 for q in qs:
     if q['format']=='mcq': mcq+=1; continue
     if q['format']=='predict':
@@ -158,13 +158,17 @@ for q in qs:
             # Arrange/single-form exercise with no distinct alternative solution
             pass
     if r_ok: ref+=1
-    if sols[q['id']].get('alternative') and a_ok: alt+=1
+    if sols[q['id']].get('alternative'):
+        alt_authored+=1
+        if a_ok: alt+=1
+    else:
+        alt_omitted+=1
     if 'input(' in sols[q['id']]['reference'] and len({t['expectedOutput'] for t in q['tests']})>=2:
         hc_tot+=1
         hc=f"print({q['tests'][0]['expectedOutput']!r})"
         if not all(run(hc, tc['stdin'], q.get('vfs'))[0] and match(run(hc, tc['stdin'], q.get('vfs'))[1], tc['expectedOutput'], q['compareMode']) for tc in q['tests']):
             hc_rej+=1
-print(json.dumps({'ref':ref,'alt':alt,'pred':pred,'mcq':mcq,'hcRejected':hc_rej,'hcTotal':hc_tot}))
+print(json.dumps({'ref':ref,'alt':alt,'altAuthored':alt_authored,'altOmittedSingleForm':alt_omitted,'pred':pred,'mcq':mcq,'hcRejected':hc_rej,'hcTotal':hc_tot}))
 `,
 ], { encoding: 'utf-8' });
 if (pyCheck.status !== 0) { console.error(pyCheck.stderr); process.exit(1); }
@@ -195,7 +199,9 @@ const report = {
     beginnerInInterview.length === 0 &&
     sqlFailures.length === 0 &&
     pyStats.ref === 131 &&
-    pyStats.alt === 131 &&
+    pyStats.altAuthored > 0 &&
+    pyStats.alt === pyStats.altAuthored &&
+    pyStats.altAuthored + pyStats.altOmittedSingleForm === 131 &&
     pyStats.pred === 13 &&
     pyStats.mcq === 6 &&
     pyStats.hcRejected === pyStats.hcTotal

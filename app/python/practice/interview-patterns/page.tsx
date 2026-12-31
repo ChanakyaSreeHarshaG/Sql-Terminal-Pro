@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PythonInterviewPatternsPage() {
   const items = getExercisesByTrack('python', 'interview-patterns');
   return (
-    <div className="flex min-h-screen flex-col" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
+    <div className="flex h-dvh flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
       <SozoAppHeader />
       <QuestionLibraryView
         title="Python Interview Patterns"

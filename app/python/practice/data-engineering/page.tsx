@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PythonDataEngPage() {
   const items = getExercisesByTrack('python', 'data-engineering');
   return (
-    <div className="flex min-h-screen flex-col" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
+    <div className="flex h-dvh flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
       <SozoAppHeader />
       <QuestionLibraryView
         title="Python Data Engineering"

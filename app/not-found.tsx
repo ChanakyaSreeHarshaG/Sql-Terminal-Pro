@@ -3,9 +3,10 @@ import SozoAppHeader from '@/components/routing/SozoAppHeader';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
+    <div className="flex h-dvh flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-primary)' }}>
       <SozoAppHeader />
-      <main className="mx-auto flex max-w-[600px] flex-1 flex-col items-start justify-center gap-4 px-6 py-16">
+      <main className="min-h-0 flex-1 overflow-y-auto scroll-pt-4 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex max-w-[600px] flex-col items-start justify-center gap-4 px-6 py-16">
         <span className="font-mono text-[12px] uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
           404 · Route not found
         </span>
@@ -43,6 +44,7 @@ export default function NotFound() {
           >
             Pandas Practice
           </Link>
+        </div>
         </div>
       </main>
     </div>

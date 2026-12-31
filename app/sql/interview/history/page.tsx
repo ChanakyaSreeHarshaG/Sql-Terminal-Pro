@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function SqlInterviewHistoryPage() {
-  return <SozoTerminalApp routeOverride={{ shellView: 'workspace', module: 'sql', nav: 'interview' }} />;
+  return <SozoTerminalApp routeOverride={{ shellView: 'workspace', module: 'sql', nav: 'interview', interviewView: 'history' }} />;
 }

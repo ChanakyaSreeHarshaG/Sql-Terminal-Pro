@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
 import {
   deleteInterviewSession,
@@ -23,6 +24,7 @@ import InterviewHistory from './InterviewHistory';
 type InterviewView = 'setup' | 'active' | 'report' | 'replay' | 'history';
 
 interface InterviewShellProps {
+  initialView?: 'setup' | 'history';
   sqlModule: {
     Database: new () => SqliteLikeDb & { run: (sql: string) => void; close?: () => void };
   } | null;
@@ -39,6 +41,7 @@ interface InterviewShellProps {
 }
 
 export default function InterviewShell({
+  initialView,
   sqlModule,
   engineReady,
   solvedIds,
@@ -50,13 +53,28 @@ export default function InterviewShell({
   onOpenVisualizeFromReplay,
   onActiveLockChange,
 }: InterviewShellProps) {
-  const [view, setView] = useState<InterviewView>('setup');
+  const router = useRouter();
+  const [view, setView] = useState<InterviewView>(initialView ?? 'setup');
   const [sessions, setSessions] = useState<InterviewSession[]>([]);
   const [activeSession, setActiveSession] = useState<InterviewSession | null>(null);
   const [selectedSession, setSelectedSession] = useState<InterviewSession | null>(null);
   const [replayQuestionId, setReplayQuestionId] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
+
+  const navigateInterview = useCallback(
+    (target: 'setup' | 'history') => {
+      setView(target);
+      router.push(target === 'history' ? '/sql/interview/history' : '/sql/interview');
+    },
+    [router]
+  );
+
+  useEffect(() => {
+    if (initialView) {
+      queueMicrotask(() => setView(initialView));
+    }
+  }, [initialView]);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,7 +91,7 @@ export default function InterviewShell({
         null;
       setActiveSession(active);
       setLoading(false);
-      if (active) {
+      if (active && initialView !== 'history') {
         setSelectedSession(active);
         setView('active');
       }
@@ -81,7 +99,7 @@ export default function InterviewShell({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initialView]);
 
   // Keep parent informed of active assessment state
   useEffect(() => {
@@ -271,7 +289,7 @@ export default function InterviewShell({
                   });
                 }
               }}
-              onOpenHistory={() => setView('history')}
+              onOpenHistory={() => navigateInterview('history')}
             />
           )}
 
@@ -284,15 +302,15 @@ export default function InterviewShell({
               }}
               onPracticeWeak={onPracticeQuestion}
               onRetake={() => void handleRetake(selectedSession)}
-              onStartAnother={() => setView('setup')}
-              onBackToHistory={() => setView('history')}
+              onStartAnother={() => navigateInterview('setup')}
+              onBackToHistory={() => navigateInterview('history')}
             />
           )}
 
           {view === 'history' && (
             <InterviewHistory
               sessions={historySessions}
-              onBackToSetup={() => setView('setup')}
+              onBackToSetup={() => navigateInterview('setup')}
               onViewReport={(s) => {
                 setSelectedSession(s);
                 setView('report');
