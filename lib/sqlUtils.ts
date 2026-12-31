@@ -341,10 +341,42 @@ export function compareQueryResults(
   expectedRows: (string | number | null)[][],
   solutionSql: string
 ): VerificationDiff {
-  // 0 expected rows check
+  // 0 expected rows check — MUST still validate column compatibility so arbitrary wrong
+  // empty queries (e.g. SELECT 1 AS wrong WHERE 1=0) cannot pass solely by returning 0 rows!
   if (expectedRows.length === 0) {
     if (userRows.length === 0) {
-      return { state: 'correct', message: 'Correct answer · All expected rows matched (0 rows).' };
+      const expLow = expectedCols.map((c) => c.trim().toLowerCase());
+      const usrLow = userCols.map((c) => c.trim().toLowerCase());
+      const missingCols = expectedCols.filter((_, i) => !usrLow.includes(expLow[i]));
+      const extraCols = userCols.filter((_, i) => !expLow.includes(usrLow[i]));
+      const exactColCount = userCols.length === expectedCols.length;
+      const colNamesMatch =
+        exactColCount && userCols.every((c, i) => c.trim().toLowerCase() === expLow[i]);
+
+      if (expectedCols.length > 0 && (!exactColCount || !colNamesMatch)) {
+        const parts: string[] = [];
+        if (missingCols.length > 0) parts.push(`missing: ${missingCols.join(', ')}`);
+        if (extraCols.length > 0) parts.push(`extra: ${extraCols.join(', ')}`);
+        return {
+          state: 'mismatch',
+          columnCompatible: false,
+          emptyResult: true,
+          missingColumns: missingCols.length ? missingCols : undefined,
+          extraColumns: extraCols.length ? extraCols : undefined,
+          columnMismatch: {
+            expected: expectedCols,
+            actual: userCols,
+            missing: missingCols.length ? missingCols : undefined,
+            extra: extraCols.length ? extraCols : undefined,
+          },
+          message:
+            parts.length > 0
+              ? `0 rows returned, but columns do not match (${parts.join(' · ')}).`
+              : `0 rows returned, but expected ${expectedCols.length} column${expectedCols.length === 1 ? '' : 's'}, got ${userCols.length}.`,
+        };
+      }
+
+      return { state: 'correct', columnCompatible: true, message: 'Correct answer · All expected rows matched (0 rows).' };
     }
     return {
       state: 'mismatch',

@@ -369,18 +369,32 @@ export default function SqlTerminalFocusPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentQuestion?.id]);
 
-  // Compute expected output for active question
+  // Compute expected output for active question (preserving column names even on 0-row queries!)
   useEffect(() => {
     if (!currentQuestion || !engineReady || !dbRef.current) {
       setExpectedResult(null);
       return;
     }
     try {
-      const res = dbRef.current.exec(currentQuestion.solutionSql);
+      const db = dbRef.current;
+      const res = db.exec(currentQuestion.solutionSql);
       if (res && res.length > 0) {
         setExpectedResult({ columns: res[0].columns, values: res[0].values });
       } else {
-        setExpectedResult({ columns: [], values: [] });
+        let cols: string[] = [];
+        const maybePrep = db as SqliteLikeDb & {
+          prepare?: (sql: string) => { getColumnNames: () => string[]; free: () => void };
+        };
+        if (typeof maybePrep.prepare === 'function') {
+          try {
+            const stmt = maybePrep.prepare(currentQuestion.solutionSql);
+            cols = stmt.getColumnNames();
+            stmt.free();
+          } catch {
+            cols = [];
+          }
+        }
+        setExpectedResult({ columns: cols, values: [] });
       }
     } catch {
       setExpectedResult(null);
@@ -662,8 +676,17 @@ export default function SqlTerminalFocusPage() {
 
         if (shouldVerify && currentQuestion && db) {
           const expRes = db.exec(currentQuestion.solutionSql);
-          const eCols = expRes?.[0]?.columns ?? [];
+          let eCols = expRes?.[0]?.columns ?? [];
           const eRows = expRes?.[0]?.values ?? [];
+          if ((!expRes || expRes.length === 0) && typeof (db as unknown as { prepare?: unknown }).prepare === 'function') {
+            try {
+              const stmt = (db as unknown as { prepare: (s: string) => { getColumnNames: () => string[]; free: () => void } }).prepare(currentQuestion.solutionSql);
+              eCols = stmt.getColumnNames();
+              stmt.free();
+            } catch {
+              eCols = [];
+            }
+          }
           const diff = compareQueryResults(
             uCols,
             uRows,

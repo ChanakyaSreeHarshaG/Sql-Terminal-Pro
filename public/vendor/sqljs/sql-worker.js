@@ -65,8 +65,18 @@ self.onmessage = async function (event) {
       );
 
       const first = rawRes && rawRes.length > 0 ? rawRes[0] : null;
-      const columns = first ? first.columns : [];
+      let columns = first ? first.columns : [];
       const allValues = first ? first.values : [];
+      // sql.js omits column names on 0-row result sets; inspect prepared statement metadata cleanly.
+      if (!first && typeof db.prepare === 'function') {
+        try {
+          const stmt = db.prepare(String(msg.sql || ''));
+          columns = stmt.getColumnNames();
+          stmt.free();
+        } catch (_e) {
+          columns = [];
+        }
+      }
       const cap = typeof msg.maxRows === 'number' && msg.maxRows > 0 ? msg.maxRows : DEFAULT_MAX_ROWS;
       const truncated = allValues.length > cap;
 

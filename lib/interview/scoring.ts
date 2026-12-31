@@ -31,6 +31,21 @@ export function makeOutputSnapshot(
  * - No partial credit or hidden weights.
  * - Infrastructure/evaluation failure is marked 'evaluation_unavailable' explicitly.
  */
+function getZeroRowColumns(db: SqliteLikeDb, sql: string): string[] {
+  const maybePrepare = db as SqliteLikeDb & {
+    prepare?: (q: string) => { getColumnNames: () => string[]; free: () => void };
+  };
+  if (typeof maybePrepare.prepare !== 'function') return [];
+  try {
+    const stmt = maybePrepare.prepare(sql);
+    const cols = stmt.getColumnNames();
+    stmt.free();
+    return cols;
+  } catch {
+    return [];
+  }
+}
+
 export function evaluateInterviewQuestion(
   question: SqlQuestion,
   db: SqliteLikeDb | null,
@@ -70,7 +85,7 @@ export function evaluateInterviewQuestion(
   let expectedRows: (string | number | null)[][];
   try {
     const exp = db.exec(question.solutionSql);
-    expectedCols = exp?.[0]?.columns ?? [];
+    expectedCols = exp?.[0]?.columns ?? getZeroRowColumns(db, question.solutionSql);
     expectedRows = exp?.[0]?.values ?? [];
   } catch {
     return {
@@ -85,7 +100,7 @@ export function evaluateInterviewQuestion(
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const res = db.exec(submittedSql);
     const ms = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0));
-    const uCols = res?.[0]?.columns ?? [];
+    const uCols = res?.[0]?.columns ?? getZeroRowColumns(db, submittedSql);
     const uRows = res?.[0]?.values ?? [];
 
     const diff = compareQueryResults(uCols, uRows, expectedCols, expectedRows, question.solutionSql);

@@ -373,6 +373,80 @@ WHERE ABS(rn_asc - rn_desc) <= 1;`,
       'Include a deterministic tiebreaker (emp_id) so duplicate salaries never swap positions between the two orders.',
   },
   {
+    id: 'pat-8-1-gaps-islands',
+    questionId: 'pat-8-1',
+    approachName: 'Gaps & islands (ROW_NUMBER date offset)',
+    sql: `WITH DistinctLogins AS (
+  SELECT DISTINCT user_id, login_date
+  FROM user_logins
+),
+Grouped AS (
+  SELECT
+    user_id,
+    login_date,
+    date(login_date, '-' || ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) || ' days') AS island_key
+  FROM DistinctLogins
+)
+SELECT DISTINCT user_id
+FROM Grouped
+GROUP BY user_id, island_key
+HAVING COUNT(*) >= 3;`,
+    explanation:
+      'Subtracts each login’s sequential row number (in days) from the login date. Consecutive calendar days share the exact same island_key.',
+    differences:
+      'Scales cleanly to any streak length (e.g. 7 or 30 consecutive days) without chaining extra LEAD() columns.',
+    edgeCases:
+      'Deduplicating user_id + login_date first ensures multiple logins on the same calendar day do not inflate the streak count.',
+  },
+  {
+    id: 'pat-12-1-exists',
+    questionId: 'pat-12-1',
+    approachName: 'Correlated EXISTS check',
+    sql: `WITH DayLogins AS (
+  SELECT DISTINCT user_id, login_date
+  FROM user_logins
+)
+SELECT
+  ROUND(
+    100.0 * SUM(
+      CASE WHEN EXISTS (
+        SELECT 1
+        FROM DayLogins l2
+        WHERE l2.user_id = l1.user_id
+          AND l2.login_date = date(l1.login_date, '+1 day')
+      ) THEN 1 ELSE 0 END
+    ) / COUNT(*),
+    1
+  ) AS day_1_retention_pct
+FROM DayLogins l1;`,
+    explanation:
+      'Checks whether each distinct (user_id, login_date) has a matching row on login_date + 1 day using EXISTS instead of a LEFT JOIN.',
+    differences:
+      'Guarantees zero row multiplication even if raw login logs contain multiple same-day events.',
+    edgeCases:
+      'Returns NULL only when the login table is completely empty (division by zero).',
+  },
+  {
+    id: 'pat-16-5-not-exists',
+    questionId: 'pat-16-5',
+    approachName: 'NOT EXISTS anti-join',
+    sql: `SELECT DISTINCT t1.account_id
+FROM transactions t1
+WHERE t1.txn_type = 'Deposit'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM transactions t2
+    WHERE t2.account_id = t1.account_id
+      AND t2.txn_type = 'Withdrawal'
+  );`,
+    explanation:
+      'Selects distinct accounts with a Deposit transaction where no Withdrawal row exists for the same account_id.',
+    differences:
+      'Replaces EXCEPT with an explicit anti-join predicate—useful when you also want to return non-key columns alongside account_id.',
+    edgeCases:
+      'Safer than NOT IN if account_id could ever be NULL in the transactions table.',
+  },
+  {
     id: 'pat-20-1-pre-aggregate',
     questionId: 'pat-20-1',
     approachName: 'Pre-aggregated CTEs',
