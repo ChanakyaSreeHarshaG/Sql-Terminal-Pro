@@ -503,12 +503,16 @@ def _df_to_preview(obj, label="Result"):
         null_cnt = int(s.isna().sum())
         non_null = int(len(s) - null_cnt)
         is_num = pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
+        try:
+            uniq_cnt = int(s.nunique(dropna=True))
+        except TypeError:
+            uniq_cnt = int(s.dropna().astype(str).nunique())
         stats = {
             "name": str(c),
             "dtype": str(s.dtype),
             "nonNull": non_null,
             "nullCount": null_cnt,
-            "unique": int(s.nunique(dropna=True)),
+            "unique": uniq_cnt,
         }
         if is_num and non_null > 0:
             stats["min"] = float(s.min())

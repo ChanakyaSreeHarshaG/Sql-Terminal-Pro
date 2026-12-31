@@ -45,13 +45,15 @@ export default function PandasVisualizerModal({
     [presetId]
   );
 
+  const prevOpenRef = useRef(false);
   useEffect(() => {
-    if (open && initialPresetId && VIZ_PRESETS.some((p) => p.id === initialPresetId)) {
+    if (open && !prevOpenRef.current && initialPresetId && VIZ_PRESETS.some((p) => p.id === initialPresetId)) {
       queueMicrotask(() => setPresetId(initialPresetId));
     }
-    if (!open) {
+    if (!open && prevOpenRef.current) {
       queueMicrotask(() => setPlaying(false));
     }
+    prevOpenRef.current = open;
   }, [open, initialPresetId]);
 
   useEffect(() => {
