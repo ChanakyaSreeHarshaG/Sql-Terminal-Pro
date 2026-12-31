@@ -1,0 +1,5807 @@
+[
+  {
+    "id": "learn-py-001",
+    "lessonId": "py-l01",
+    "order": 1,
+    "topic": "Print statements",
+    "moduleGroup": "Getting Started",
+    "title": "Hello, World!",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Write a program that displays: Hello, World!",
+    "inputFormat": "None",
+    "outputFormat": "Hello, World!",
+    "constraints": "Beginner friendly",
+    "starter": "# Write your print statement below\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Hello, World!"
+      }
+    ],
+    "hints": [
+      "Use the print() command.",
+      "Put Hello, World! inside double quotation marks.",
+      "Exact line: print(\"Hello, World!\")"
+    ],
+    "learningSummary": "You ran your very first Python program using print().",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-002",
+    "lessonId": "py-l01",
+    "order": 2,
+    "topic": "Print statements",
+    "moduleGroup": "Getting Started",
+    "title": "Two-line greeting",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Display Welcome on the first line and Python on the second line.",
+    "inputFormat": "None",
+    "outputFormat": "Two lines: Welcome then Python",
+    "constraints": "Beginner friendly",
+    "starter": "# Print two separate lines\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Welcome\nPython"
+      }
+    ],
+    "hints": [
+      "Call print() twice.",
+      "First line prints Welcome.",
+      "Second line prints Python."
+    ],
+    "learningSummary": "Each print() call starts a new line automatically.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-003",
+    "lessonId": "py-l01",
+    "order": 3,
+    "topic": "Print statements",
+    "moduleGroup": "Getting Started",
+    "title": "Fix the print mistake",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Fix the broken code so it displays Good Morning.",
+    "inputFormat": "None",
+    "outputFormat": "Good Morning",
+    "constraints": "Beginner friendly",
+    "starter": "Print(Good Morning)\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Good Morning"
+      }
+    ],
+    "hints": [
+      "Python is case-sensitive: use lowercase print.",
+      "Wrap text in quotation marks.",
+      "Use print(\"Good Morning\")."
+    ],
+    "learningSummary": "Catching case and missing quote errors is a key beginner skill.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-004",
+    "lessonId": "py-l01",
+    "order": 4,
+    "topic": "Print statements",
+    "moduleGroup": "Getting Started",
+    "title": "Predict multiple prints",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program display?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Read from top to bottom.",
+      "Each print() puts text on its own line.",
+      "Quotes are not printed."
+    ],
+    "learningSummary": "Programs execute line by line in order.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "A\nB\nC",
+    "snippet": "print(\"A\")\nprint(\"B\")\nprint(\"C\")"
+  },
+  {
+    "id": "learn-py-005",
+    "lessonId": "py-l01",
+    "order": 5,
+    "topic": "Print statements",
+    "moduleGroup": "Getting Started",
+    "title": "Print a star row",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Display exactly five asterisks separated by no spaces: *****",
+    "inputFormat": "None",
+    "outputFormat": "*****",
+    "constraints": "Beginner friendly",
+    "starter": "# Display five stars\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "*****"
+      }
+    ],
+    "hints": [
+      "Put five * characters inside quotes.",
+      "Use print().",
+      "print(\"*****\")"
+    ],
+    "learningSummary": "print() can display any symbols placed inside quotation marks.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-006",
+    "lessonId": "py-l02",
+    "order": 6,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Store your city",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create a variable called city, assign Hyderabad to it, and display its value.",
+    "inputFormat": "None",
+    "outputFormat": "Hyderabad",
+    "constraints": "Beginner friendly",
+    "starter": "# Create variable city and print it\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Hyderabad"
+      }
+    ],
+    "hints": [
+      "Use = to assign text inside quotes to city.",
+      "Print the variable name without quotes.",
+      "city = \"Hyderabad\"\nprint(city)"
+    ],
+    "learningSummary": "You stored text in a variable and retrieved it with print().",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "city": "Hyderabad"
+    }
+  },
+  {
+    "id": "learn-py-007",
+    "lessonId": "py-l02",
+    "order": 7,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Store and print a score",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create a variable named score, assign the number 95 to it, and print score.",
+    "inputFormat": "None",
+    "outputFormat": "95",
+    "constraints": "Beginner friendly",
+    "starter": "# Store 95 in score\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "95"
+      }
+    ],
+    "hints": [
+      "Numbers do not need quotes.",
+      "Assign score = 95.",
+      "Call print(score)."
+    ],
+    "learningSummary": "Numbers are stored directly without quotation marks.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "score": 95
+    }
+  },
+  {
+    "id": "learn-py-008",
+    "lessonId": "py-l02",
+    "order": 8,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Reassign a variable",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create level = 1, then update level to 2, and print level.",
+    "inputFormat": "None",
+    "outputFormat": "2",
+    "constraints": "Beginner friendly",
+    "starter": "# Update the variable\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "2"
+      }
+    ],
+    "hints": [
+      "Assign level = 1 first.",
+      "Assign level = 2 on the next line.",
+      "Print level."
+    ],
+    "learningSummary": "Reassigning replaces the old value stored under the same name.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "level": 2
+    }
+  },
+  {
+    "id": "learn-py-009",
+    "lessonId": "py-l02",
+    "order": 9,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Fix the quoted variable",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "The code should display Ravi instead of the word name. Fix it.",
+    "inputFormat": "None",
+    "outputFormat": "Ravi",
+    "constraints": "Beginner friendly",
+    "starter": "name = \"Ravi\"\nprint(\"name\")\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Ravi"
+      }
+    ],
+    "hints": [
+      "Quotes turn name into plain text.",
+      "Remove the quotes inside print().",
+      "Write print(name)."
+    ],
+    "learningSummary": "Never put quotes around a variable name when you want its value.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-010",
+    "lessonId": "py-l02",
+    "order": 10,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Predict variable value",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this code print?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Trace line by line.",
+      "y gets a copy of x's value at that moment.",
+      "Changing x later does not change y."
+    ],
+    "learningSummary": "Assignment copies the current value into a variable.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "10",
+    "snippet": "x = 10\ny = x\nx = 25\nprint(y)"
+  },
+  {
+    "id": "learn-py-011",
+    "lessonId": "py-l02",
+    "order": 11,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Copy and print two labels",
+    "difficulty": "Easy",
+    "format": "arrange",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Arrange these lines so the program prints Hyderabad.",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Hyderabad"
+      }
+    ],
+    "hints": [
+      "A variable must be created before it can be copied.",
+      "Print must come last.",
+      "origin -> dest -> print(dest)."
+    ],
+    "learningSummary": "Statement order matters because Python runs top to bottom.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "arrangeLines": [
+      "print(dest)",
+      "origin = \"Hyderabad\"",
+      "dest = origin"
+    ]
+  },
+  {
+    "id": "learn-py-012",
+    "lessonId": "py-l02",
+    "order": 12,
+    "topic": "Variables and assignment",
+    "moduleGroup": "Getting Started",
+    "title": "Valid variable name check",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Which of these is a VALID Python variable name?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Variable names cannot start with a number.",
+      "Spaces are not allowed.",
+      "Underscores are allowed."
+    ],
+    "learningSummary": "Good variable names use lowercase letters and underscores.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "options": [
+      "1score",
+      "my score",
+      "user_age",
+      "class"
+    ],
+    "correctOptionIndex": 2
+  },
+  {
+    "id": "learn-py-013",
+    "lessonId": "py-l03",
+    "order": 13,
+    "topic": "Data types",
+    "moduleGroup": "Getting Started",
+    "title": "Print an integer type",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create count = 7 and print type(count).",
+    "inputFormat": "None",
+    "outputFormat": "<class 'int'>",
+    "constraints": "Beginner friendly",
+    "starter": "# Use type()\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "<class 'int'>"
+      }
+    ],
+    "hints": [
+      "Assign count = 7.",
+      "Call type(count).",
+      "Wrap it in print()."
+    ],
+    "learningSummary": "Whole numbers have type int.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "count": 7
+    }
+  },
+  {
+    "id": "learn-py-014",
+    "lessonId": "py-l03",
+    "order": 14,
+    "topic": "Data types",
+    "moduleGroup": "Getting Started",
+    "title": "Print a float type",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create price = 19.5 and print type(price).",
+    "inputFormat": "None",
+    "outputFormat": "<class 'float'>",
+    "constraints": "Beginner friendly",
+    "starter": "# Decimal number\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "<class 'float'>"
+      }
+    ],
+    "hints": [
+      "Decimals are floats in Python.",
+      "Store price = 19.5.",
+      "print(type(price))"
+    ],
+    "learningSummary": "Numbers with a decimal point have type float.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "price": 19.5
+    }
+  },
+  {
+    "id": "learn-py-015",
+    "lessonId": "py-l03",
+    "order": 15,
+    "topic": "Data types",
+    "moduleGroup": "Getting Started",
+    "title": "Print a string type",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create lang = \"Python\" and print type(lang).",
+    "inputFormat": "None",
+    "outputFormat": "<class 'str'>",
+    "constraints": "Beginner friendly",
+    "starter": "# Text value\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "<class 'str'>"
+      }
+    ],
+    "hints": [
+      "Text inside quotes is a string.",
+      "Store lang = \"Python\".",
+      "print(type(lang))"
+    ],
+    "learningSummary": "Text inside quotes has type str.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "lang": "Python"
+    }
+  },
+  {
+    "id": "learn-py-016",
+    "lessonId": "py-l03",
+    "order": 16,
+    "topic": "Data types",
+    "moduleGroup": "Getting Started",
+    "title": "Fix the boolean value",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Fix the code so it stores a valid boolean and prints True.",
+    "inputFormat": "None",
+    "outputFormat": "True",
+    "constraints": "Beginner friendly",
+    "starter": "ready = true\nprint(ready)\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "True"
+      }
+    ],
+    "hints": [
+      "Booleans start with a capital letter.",
+      "Change true to True.",
+      "No quotes around True."
+    ],
+    "learningSummary": "Python booleans are strictly True and False.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "ready": true
+    }
+  },
+  {
+    "id": "learn-py-017",
+    "lessonId": "py-l03",
+    "order": 17,
+    "topic": "Data types",
+    "moduleGroup": "Getting Started",
+    "title": "Predict the type of digits in quotes",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program print?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Look closely at the quotes around 42.",
+      "type() returns <class '...'>.",
+      "Quotes always mean string."
+    ],
+    "learningSummary": "Digits inside quotes are text (str), not integers.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "<class 'str'>",
+    "snippet": "x = \"42\"\nprint(type(x))"
+  },
+  {
+    "id": "learn-py-018",
+    "lessonId": "py-l03",
+    "order": 18,
+    "topic": "Data types",
+    "moduleGroup": "Getting Started",
+    "title": "Identify the boolean type",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Which value has data type bool?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Booleans do not use quotes.",
+      "They are capitalized.",
+      "Only two values exist: True and False."
+    ],
+    "learningSummary": "bool represents truth values True and False.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "options": [
+      "\"True\"",
+      "1",
+      "False",
+      "0.0"
+    ],
+    "correctOptionIndex": 2
+  },
+  {
+    "id": "learn-py-019",
+    "lessonId": "py-l04",
+    "order": 19,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "Greet the user",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a person's name from input and print a greeting: Hello <name>",
+    "inputFormat": "One line: person's name",
+    "outputFormat": "Hello <name>",
+    "constraints": "Beginner friendly",
+    "starter": "# Read name and print Hello <name>\n",
+    "tests": [
+      {
+        "stdin": "Chanakya",
+        "expectedOutput": "Hello Chanakya"
+      },
+      {
+        "stdin": "Meera",
+        "expectedOutput": "Hello Meera"
+      },
+      {
+        "stdin": "Arjun",
+        "expectedOutput": "Hello Arjun",
+        "hidden": true
+      },
+      {
+        "stdin": "Zoya",
+        "expectedOutput": "Hello Zoya",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use name = input().",
+      "Pass two items to print: print(\"Hello\", name).",
+      "Or use f-string: print(f\"Hello {name}\")."
+    ],
+    "learningSummary": "print('Hello', name) adds a space automatically between Hello and name.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-020",
+    "lessonId": "py-l04",
+    "order": 20,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "Echo a word twice",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read one word and print it twice on separate lines.",
+    "inputFormat": "One word",
+    "outputFormat": "Same word on 2 lines",
+    "constraints": "Beginner friendly",
+    "starter": "# Read a word and print it two times\n",
+    "tests": [
+      {
+        "stdin": "code",
+        "expectedOutput": "code\ncode"
+      },
+      {
+        "stdin": "data",
+        "expectedOutput": "data\ndata"
+      },
+      {
+        "stdin": "sozo",
+        "expectedOutput": "sozo\nsozo",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Save input() in a variable.",
+      "Call print(word) twice.",
+      "Do not call input() twice!"
+    ],
+    "learningSummary": "Saving input() in a variable lets you reuse the same value.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-021",
+    "lessonId": "py-l04",
+    "order": 21,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "Read two lines and swap output",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two lines (first, then second) and print the second line first, then the first line.",
+    "inputFormat": "Two lines",
+    "outputFormat": "Second line, then first line",
+    "constraints": "Beginner friendly",
+    "starter": "# Read two inputs\n",
+    "tests": [
+      {
+        "stdin": "apple\nbanana",
+        "expectedOutput": "banana\napple"
+      },
+      {
+        "stdin": "one\ntwo",
+        "expectedOutput": "two\none"
+      },
+      {
+        "stdin": "red\nblue",
+        "expectedOutput": "blue\nred",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Call input() twice into two variables.",
+      "Print second first.",
+      "Print first second."
+    ],
+    "learningSummary": "Each input() call consumes the next line from Input.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-022",
+    "lessonId": "py-l04",
+    "order": 22,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "City and state label",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read city on line 1 and state on line 2. Print: <city>, <state>",
+    "inputFormat": "Line 1: city, Line 2: state",
+    "outputFormat": "<city>, <state>",
+    "constraints": "Beginner friendly",
+    "starter": "# Read city and state\n",
+    "tests": [
+      {
+        "stdin": "Hyderabad\nTelangana",
+        "expectedOutput": "Hyderabad, Telangana"
+      },
+      {
+        "stdin": "Pune\nMaharashtra",
+        "expectedOutput": "Pune, Maharashtra"
+      },
+      {
+        "stdin": "Kochi\nKerala",
+        "expectedOutput": "Kochi, Kerala",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Read city = input() and state = input().",
+      "Use print(city + \", \" + state).",
+      "Or f\"{city}, {state}\"."
+    ],
+    "learningSummary": "String joining lets you format text neatly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-023",
+    "lessonId": "py-l04",
+    "order": 23,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "Fix the missing input call",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This code prints the word user instead of reading a name. Fix it.",
+    "inputFormat": "One line: name",
+    "outputFormat": "Hi <name>",
+    "constraints": "Beginner friendly",
+    "starter": "name = \"user\"\nprint(\"Hi\", name)\n",
+    "tests": [
+      {
+        "stdin": "Neha",
+        "expectedOutput": "Hi Neha"
+      },
+      {
+        "stdin": "Kiran",
+        "expectedOutput": "Hi Kiran",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Replace the hardcoded string with input().",
+      "Keep print('Hi', name).",
+      "name = input()"
+    ],
+    "learningSummary": "Always read dynamic values using input() instead of hardcoding.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-024",
+    "lessonId": "py-l04",
+    "order": 24,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "Fill in the input statement",
+    "difficulty": "Easy",
+    "format": "fill",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Complete the blank so the program reads a color and prints it.",
+    "inputFormat": "One color",
+    "outputFormat": "Same color",
+    "constraints": "Beginner friendly",
+    "starter": "color = ___\nprint(color)\n",
+    "tests": [
+      {
+        "stdin": "teal",
+        "expectedOutput": "teal"
+      },
+      {
+        "stdin": "mint",
+        "expectedOutput": "mint",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use the built-in input command.",
+      "Include empty parentheses.",
+      "color = input()"
+    ],
+    "learningSummary": "input() pauses execution and reads one line.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-025",
+    "lessonId": "py-l04",
+    "order": 25,
+    "topic": "User input",
+    "moduleGroup": "Getting Started",
+    "title": "What type does input return?",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What data type does input() ALWAYS return in Python?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Even digits typed by a user start as text.",
+      "It never auto-converts to int.",
+      "Text type is str."
+    ],
+    "learningSummary": "input() always returns a string (str).",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "options": [
+      "int",
+      "str",
+      "float",
+      "Depends on what you type"
+    ],
+    "correctOptionIndex": 1
+  },
+  {
+    "id": "learn-py-026",
+    "lessonId": "py-l05",
+    "order": 26,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Next year age",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a whole-number age and print the age next year (age + 1).",
+    "inputFormat": "One integer",
+    "outputFormat": "age + 1",
+    "constraints": "Beginner friendly",
+    "starter": "# Read age as int and add 1\n",
+    "tests": [
+      {
+        "stdin": "21",
+        "expectedOutput": "22"
+      },
+      {
+        "stdin": "17",
+        "expectedOutput": "18"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Convert input() using int().",
+      "Add 1 to the integer.",
+      "Print the result."
+    ],
+    "learningSummary": "Wrap input() with int() before whole-number math.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-027",
+    "lessonId": "py-l05",
+    "order": 27,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Add two whole numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two integers on separate lines and print their sum.",
+    "inputFormat": "Two integers",
+    "outputFormat": "Their sum",
+    "constraints": "Beginner friendly",
+    "starter": "# Read two integers\n",
+    "tests": [
+      {
+        "stdin": "10\n25",
+        "expectedOutput": "35"
+      },
+      {
+        "stdin": "-4\n9",
+        "expectedOutput": "5"
+      },
+      {
+        "stdin": "100\n250",
+        "expectedOutput": "350",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use int(input()) for each line.",
+      "Add them using +.",
+      "Print the sum."
+    ],
+    "learningSummary": "Converting both inputs avoids string concatenation ('10' + '25' = '1025').",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-028",
+    "lessonId": "py-l05",
+    "order": 28,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Add two decimal prices",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "Read two decimal prices on separate lines and print their total.",
+    "inputFormat": "Two decimal numbers",
+    "outputFormat": "Sum",
+    "constraints": "Beginner friendly",
+    "starter": "# Use float()\n",
+    "tests": [
+      {
+        "stdin": "12.5\n7.25",
+        "expectedOutput": "19.75"
+      },
+      {
+        "stdin": "10.0\n2.5",
+        "expectedOutput": "12.5"
+      },
+      {
+        "stdin": "3.1\n4.2",
+        "expectedOutput": "7.3",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use float(input()) for decimals.",
+      "Add the two floats.",
+      "Print total."
+    ],
+    "learningSummary": "float() handles decimal values.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-029",
+    "lessonId": "py-l05",
+    "order": 29,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Fix the string plus int bug",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Fix this code so it adds 5 to the user's integer input.",
+    "inputFormat": "One integer",
+    "outputFormat": "num + 5",
+    "constraints": "Beginner friendly",
+    "starter": "num = input()\nprint(num + 5)\n",
+    "tests": [
+      {
+        "stdin": "12",
+        "expectedOutput": "17"
+      },
+      {
+        "stdin": "3",
+        "expectedOutput": "8",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "num is text right now.",
+      "Convert num with int(input()).",
+      "Then print(num + 5)."
+    ],
+    "learningSummary": "TypeError happens when adding str and int directly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-030",
+    "lessonId": "py-l05",
+    "order": 30,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Convert number to text message",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer score and print: Score: <score>",
+    "inputFormat": "One integer",
+    "outputFormat": "Score: <score>",
+    "constraints": "Beginner friendly",
+    "starter": "# Use str() or comma in print()\n",
+    "tests": [
+      {
+        "stdin": "88",
+        "expectedOutput": "Score: 88"
+      },
+      {
+        "stdin": "100",
+        "expectedOutput": "Score: 100"
+      },
+      {
+        "stdin": "45",
+        "expectedOutput": "Score: 45",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use str(score) if joining with +.",
+      "print(\"Score: \" + str(score))",
+      "Or print(\"Score:\", score)."
+    ],
+    "learningSummary": "str() turns a number into text when concatenating with +.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-031",
+    "lessonId": "py-l05",
+    "order": 31,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Predict string addition",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program print?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Neither input is converted with int().",
+      "Adding two strings joins them side by side.",
+      "No space is inserted."
+    ],
+    "learningSummary": "String + joins characters instead of adding numbers.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "123",
+    "snippet": "a = \"12\"\nb = \"3\"\nprint(a + b)"
+  },
+  {
+    "id": "learn-py-032",
+    "lessonId": "py-l05",
+    "order": 32,
+    "topic": "Type conversion",
+    "moduleGroup": "Getting Started",
+    "title": "Truncate a decimal to whole number",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a decimal number and print its whole-number integer part using int().",
+    "inputFormat": "One decimal",
+    "outputFormat": "Integer part",
+    "constraints": "Beginner friendly",
+    "starter": "# Convert float to int\n",
+    "tests": [
+      {
+        "stdin": "9.8",
+        "expectedOutput": "9"
+      },
+      {
+        "stdin": "3.2",
+        "expectedOutput": "3"
+      },
+      {
+        "stdin": "15.99",
+        "expectedOutput": "15",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Read with float(input()).",
+      "Pass that float into int().",
+      "int() drops the decimal part."
+    ],
+    "learningSummary": "int(9.8) drops the decimal fraction and returns 9.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-033",
+    "lessonId": "py-l06",
+    "order": 33,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Rectangle area",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read length and width (integers) on two lines and print the area (length * width).",
+    "inputFormat": "Two integers",
+    "outputFormat": "Area",
+    "constraints": "Beginner friendly",
+    "starter": "# Area = length * width\n",
+    "tests": [
+      {
+        "stdin": "5\n4",
+        "expectedOutput": "20"
+      },
+      {
+        "stdin": "10\n3",
+        "expectedOutput": "30"
+      },
+      {
+        "stdin": "7\n8",
+        "expectedOutput": "56",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Read both values with int(input()).",
+      "Multiply using *.",
+      "Print area."
+    ],
+    "learningSummary": "Multiplication uses the * operator.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-034",
+    "lessonId": "py-l06",
+    "order": 34,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Full boxes and leftovers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read total items and box size. Print full boxes on line 1 and leftover items on line 2.",
+    "inputFormat": "Two integers (items, box_size)",
+    "outputFormat": "Two lines: full boxes, leftovers",
+    "constraints": "Beginner friendly",
+    "starter": "# Use // and %\n",
+    "tests": [
+      {
+        "stdin": "17\n5",
+        "expectedOutput": "3\n2"
+      },
+      {
+        "stdin": "20\n4",
+        "expectedOutput": "5\n0"
+      },
+      {
+        "stdin": "9\n10",
+        "expectedOutput": "0\n9",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Full boxes = items // size.",
+      "Leftover = items % size.",
+      "Print on two lines."
+    ],
+    "learningSummary": "// gives the whole quotient; % gives the remainder.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-035",
+    "lessonId": "py-l06",
+    "order": 35,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Square and cube",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer n and print its square on line 1 and its cube on line 2 using **.",
+    "inputFormat": "One integer",
+    "outputFormat": "Square then cube",
+    "constraints": "Beginner friendly",
+    "starter": "# Use **\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "9\n27"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "25\n125"
+      },
+      {
+        "stdin": "2",
+        "expectedOutput": "4\n8",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Square is n ** 2.",
+      "Cube is n ** 3.",
+      "Print each on its own line."
+    ],
+    "learningSummary": "** raises a number to a power.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-036",
+    "lessonId": "py-l06",
+    "order": 36,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Average of three numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "Read three integers on separate lines and print their average.",
+    "inputFormat": "Three integers",
+    "outputFormat": "Average",
+    "constraints": "Beginner friendly",
+    "starter": "# Use parentheses before dividing\n",
+    "tests": [
+      {
+        "stdin": "10\n20\n30",
+        "expectedOutput": "20.0"
+      },
+      {
+        "stdin": "4\n5\n6",
+        "expectedOutput": "5.0"
+      },
+      {
+        "stdin": "1\n2\n4",
+        "expectedOutput": "2.3333333333333335",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Add all three inside parentheses.",
+      "Divide by 3 using /.",
+      "print((a + b + c) / 3)"
+    ],
+    "learningSummary": "Parentheses ensure addition happens before division.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-037",
+    "lessonId": "py-l06",
+    "order": 37,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Minutes to hours and minutes",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read total minutes and print hours and remaining minutes on two lines.",
+    "inputFormat": "Total minutes (integer)",
+    "outputFormat": "Hours then remaining minutes",
+    "constraints": "Beginner friendly",
+    "starter": "# 60 minutes per hour\n",
+    "tests": [
+      {
+        "stdin": "135",
+        "expectedOutput": "2\n15"
+      },
+      {
+        "stdin": "60",
+        "expectedOutput": "1\n0"
+      },
+      {
+        "stdin": "45",
+        "expectedOutput": "0\n45",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "hours = mins // 60",
+      "rem = mins % 60",
+      "Print hours then rem."
+    ],
+    "learningSummary": "Integer division and remainder cleanly split units like time.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-038",
+    "lessonId": "py-l06",
+    "order": 38,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Fix the average formula",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "This code prints 15.0 instead of 10.0 for inputs 5 and 15. Fix the operator precedence.",
+    "inputFormat": "Two integers",
+    "outputFormat": "True average",
+    "constraints": "Beginner friendly",
+    "starter": "a = int(input())\nb = int(input())\nprint(a + b / 2)\n",
+    "tests": [
+      {
+        "stdin": "5\n15",
+        "expectedOutput": "10.0"
+      },
+      {
+        "stdin": "10\n20",
+        "expectedOutput": "15.0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Division runs before addition by default.",
+      "Wrap a + b in parentheses.",
+      "print((a + b) / 2)"
+    ],
+    "learningSummary": "Always group additions inside parentheses when dividing the total.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-039",
+    "lessonId": "py-l06",
+    "order": 39,
+    "topic": "Arithmetic operators",
+    "moduleGroup": "Getting Started",
+    "title": "Last digit of a number",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a positive integer and print its last digit using %.",
+    "inputFormat": "Positive integer",
+    "outputFormat": "Last digit",
+    "constraints": "Beginner friendly",
+    "starter": "# Remainder when divided by 10\n",
+    "tests": [
+      {
+        "stdin": "472",
+        "expectedOutput": "2"
+      },
+      {
+        "stdin": "90",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "7",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "What is the remainder when dividing by 10?",
+      "Use n % 10.",
+      "Print the result."
+    ],
+    "learningSummary": "n % 10 always extracts the final digit of a non-negative integer.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-040",
+    "lessonId": "py-l07",
+    "order": 40,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "Adult check (bool)",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer age and print True if age >= 18, otherwise False.",
+    "inputFormat": "One integer",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "# Print comparison result\n",
+    "tests": [
+      {
+        "stdin": "20",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "18",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "15",
+        "expectedOutput": "False",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use >= to compare.",
+      "No if statement needed yet.",
+      "print(age >= 18)"
+    ],
+    "learningSummary": "Comparisons evaluate directly to True or False.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-041",
+    "lessonId": "py-l07",
+    "order": 41,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "Equal numbers check",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two integers and print True if they are equal, else False.",
+    "inputFormat": "Two integers",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "# Use ==\n",
+    "tests": [
+      {
+        "stdin": "5\n5",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "5\n8",
+        "expectedOutput": "False"
+      },
+      {
+        "stdin": "-1\n-1",
+        "expectedOutput": "True",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use double equals == to compare.",
+      "Single = assigns.",
+      "print(a == b)"
+    ],
+    "learningSummary": "== tests equality between two values.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-042",
+    "lessonId": "py-l07",
+    "order": 42,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "Both positive check",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two integers and print True if both are strictly greater than 0.",
+    "inputFormat": "Two integers",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "# Use and\n",
+    "tests": [
+      {
+        "stdin": "4\n7",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "4\n0",
+        "expectedOutput": "False"
+      },
+      {
+        "stdin": "-2\n5",
+        "expectedOutput": "False",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check a > 0 and b > 0.",
+      "and requires both sides to be True.",
+      "Print the result."
+    ],
+    "learningSummary": "and combines two conditions that must both hold.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-043",
+    "lessonId": "py-l07",
+    "order": 43,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "In range 10 to 50",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer n and print True if 10 <= n <= 50, else False.",
+    "inputFormat": "One integer",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "# Range test\n",
+    "tests": [
+      {
+        "stdin": "25",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "10",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "51",
+        "expectedOutput": "False",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Both bounds are inclusive (<=).",
+      "Use n >= 10 and n <= 50.",
+      "Print the boolean."
+    ],
+    "learningSummary": "Python supports both chained (10 <= n <= 50) and 'and' range checks.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-044",
+    "lessonId": "py-l07",
+    "order": 44,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "Either value is zero",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two integers and print True if at least one of them is 0.",
+    "inputFormat": "Two integers",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "# Use or\n",
+    "tests": [
+      {
+        "stdin": "0\n5",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "3\n7",
+        "expectedOutput": "False"
+      },
+      {
+        "stdin": "0\n0",
+        "expectedOutput": "True",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use or to check either side.",
+      "a == 0 or b == 0",
+      "Print the result."
+    ],
+    "learningSummary": "or returns True if at least one condition is True.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-045",
+    "lessonId": "py-l07",
+    "order": 45,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "Predict boolean logic",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this code print?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Evaluate inside parentheses first.",
+      "not True becomes False.",
+      "True or False becomes True."
+    ],
+    "learningSummary": "not flips a boolean; or succeeds if either side is True.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "True",
+    "snippet": "a = 4\nb = 9\nprint((a < b) or not (b > 5))"
+  },
+  {
+    "id": "learn-py-046",
+    "lessonId": "py-l07",
+    "order": 46,
+    "topic": "Comparison and logical operators",
+    "moduleGroup": "Conditions",
+    "title": "Fix assignment vs comparison",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Fix the mistake so the code prints True when x equals 10.",
+    "inputFormat": "One integer",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "x = int(input())\nprint(x = 10)\n",
+    "tests": [
+      {
+        "stdin": "10",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "False",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "= assigns; == compares.",
+      "Change x = 10 to x == 10.",
+      "Print the comparison."
+    ],
+    "learningSummary": "Use == inside expressions when testing equality.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-047",
+    "lessonId": "py-l08",
+    "order": 47,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Positive or negative",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer. Print Positive if > 0, Negative if < 0, or Zero if equal to 0.",
+    "inputFormat": "One integer",
+    "outputFormat": "Positive, Negative, or Zero",
+    "constraints": "Beginner friendly",
+    "starter": "# Use if / elif / else\n",
+    "tests": [
+      {
+        "stdin": "12",
+        "expectedOutput": "Positive"
+      },
+      {
+        "stdin": "-5",
+        "expectedOutput": "Negative"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "Zero",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check n > 0 first.",
+      "Use elif n < 0.",
+      "Use else for Zero."
+    ],
+    "learningSummary": "if/elif/else handles three mutually exclusive cases cleanly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-048",
+    "lessonId": "py-l08",
+    "order": 48,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Even or odd",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer and print Even if divisible by 2, otherwise Odd.",
+    "inputFormat": "One integer",
+    "outputFormat": "Even or Odd",
+    "constraints": "Beginner friendly",
+    "starter": "# Use % 2\n",
+    "tests": [
+      {
+        "stdin": "8",
+        "expectedOutput": "Even"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "Odd"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "Even",
+        "hidden": true
+      },
+      {
+        "stdin": "-3",
+        "expectedOutput": "Odd",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Even numbers have remainder 0 when divided by 2.",
+      "Check if n % 2 == 0.",
+      "else prints Odd."
+    ],
+    "learningSummary": "The remainder operator % checks divisibility.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-049",
+    "lessonId": "py-l08",
+    "order": 49,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Voting eligibility",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer age. Using age 18 or older as the voting threshold, print Eligible or Not Eligible.",
+    "inputFormat": "One integer age",
+    "outputFormat": "Eligible or Not Eligible",
+    "constraints": "Beginner friendly",
+    "starter": "# Threshold: age >= 18\n",
+    "tests": [
+      {
+        "stdin": "18",
+        "expectedOutput": "Eligible"
+      },
+      {
+        "stdin": "17",
+        "expectedOutput": "Not Eligible"
+      },
+      {
+        "stdin": "42",
+        "expectedOutput": "Eligible",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check age >= 18.",
+      "Be careful with boundary 18.",
+      "Print exact capitalization."
+    ],
+    "learningSummary": "Boundary checks (>= vs >) are essential in real rules.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-050",
+    "lessonId": "py-l08",
+    "order": 50,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Largest of two numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two integers on separate lines and print the larger one (if equal, print that value).",
+    "inputFormat": "Two integers",
+    "outputFormat": "Larger integer",
+    "constraints": "Beginner friendly",
+    "starter": "# Compare a and b\n",
+    "tests": [
+      {
+        "stdin": "14\n9",
+        "expectedOutput": "14"
+      },
+      {
+        "stdin": "3\n22",
+        "expectedOutput": "22"
+      },
+      {
+        "stdin": "7\n7",
+        "expectedOutput": "7",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check if a >= b.",
+      "Print a in the if branch.",
+      "Print b in the else branch."
+    ],
+    "learningSummary": "Simple if/else compares two values without needing extra libraries.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-051",
+    "lessonId": "py-l08",
+    "order": 51,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Largest of three numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read three integers on separate lines and print the largest.",
+    "inputFormat": "Three integers",
+    "outputFormat": "Largest integer",
+    "constraints": "Beginner friendly",
+    "starter": "# Compare a, b, and c\n",
+    "tests": [
+      {
+        "stdin": "5\n12\n9",
+        "expectedOutput": "12"
+      },
+      {
+        "stdin": "20\n4\n15",
+        "expectedOutput": "20"
+      },
+      {
+        "stdin": "3\n3\n8",
+        "expectedOutput": "8",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check if a >= b and a >= c.",
+      "elif b >= a and b >= c.",
+      "else print c."
+    ],
+    "learningSummary": "Combining conditions with 'and' finds the maximum of three values.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-052",
+    "lessonId": "py-l08",
+    "order": 52,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Grade classification",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer score (0-100). Print A (90+), B (75-89), C (60-74), D (40-59), or F (below 40).",
+    "inputFormat": "Integer score 0-100",
+    "outputFormat": "A, B, C, D, or F",
+    "constraints": "Beginner friendly",
+    "starter": "# Ordered elif ladder\n",
+    "tests": [
+      {
+        "stdin": "92",
+        "expectedOutput": "A"
+      },
+      {
+        "stdin": "75",
+        "expectedOutput": "B"
+      },
+      {
+        "stdin": "64",
+        "expectedOutput": "C"
+      },
+      {
+        "stdin": "40",
+        "expectedOutput": "D",
+        "hidden": true
+      },
+      {
+        "stdin": "29",
+        "expectedOutput": "F",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start from the highest threshold (score >= 90).",
+      "Each elif only runs when higher thresholds failed.",
+      "Use else for F."
+    ],
+    "learningSummary": "Ordering elif checks from highest to lowest keeps conditions clean.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-053",
+    "lessonId": "py-l08",
+    "order": 53,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Discount calculation",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "Read bill amount (integer). If amount >= 1000 apply 10% discount; otherwise 5%. Print the final payable amount.",
+    "inputFormat": "Integer bill amount",
+    "outputFormat": "Final amount",
+    "constraints": "Beginner friendly",
+    "starter": "# Calculate payable amount\n",
+    "tests": [
+      {
+        "stdin": "1200",
+        "expectedOutput": "1080.0"
+      },
+      {
+        "stdin": "500",
+        "expectedOutput": "475.0"
+      },
+      {
+        "stdin": "1000",
+        "expectedOutput": "900.0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "10% discount means multiplying by 0.9.",
+      "5% discount means multiplying by 0.95.",
+      "Use if amount >= 1000."
+    ],
+    "learningSummary": "Conditional multipliers handle tiered pricing rules.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-054",
+    "lessonId": "py-l08",
+    "order": 54,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Leap year check",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a year. Print Leap Year if divisible by 400 OR (divisible by 4 and not 100); else Not Leap Year.",
+    "inputFormat": "Integer year",
+    "outputFormat": "Leap Year or Not Leap Year",
+    "constraints": "Beginner friendly",
+    "starter": "# Combine and / or carefully\n",
+    "tests": [
+      {
+        "stdin": "2024",
+        "expectedOutput": "Leap Year"
+      },
+      {
+        "stdin": "1900",
+        "expectedOutput": "Not Leap Year"
+      },
+      {
+        "stdin": "2000",
+        "expectedOutput": "Leap Year",
+        "hidden": true
+      },
+      {
+        "stdin": "2023",
+        "expectedOutput": "Not Leap Year",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check (y % 400 == 0) or (y % 4 == 0 and y % 100 != 0).",
+      "Century years like 1900 are NOT leap years.",
+      "2000 IS a leap year."
+    ],
+    "learningSummary": "Leap year rules combine divisibility tests with and/or.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-055",
+    "lessonId": "py-l08",
+    "order": 55,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Character classification",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a single character. Print Vowel if it is a, e, i, o, u (any case), Digit if '0'-'9', or Other.",
+    "inputFormat": "Single character",
+    "outputFormat": "Vowel, Digit, or Other",
+    "constraints": "Beginner friendly",
+    "starter": "# Classify one character\n",
+    "tests": [
+      {
+        "stdin": "A",
+        "expectedOutput": "Vowel"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "Digit"
+      },
+      {
+        "stdin": "k",
+        "expectedOutput": "Other",
+        "hidden": true
+      },
+      {
+        "stdin": "e",
+        "expectedOutput": "Vowel",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Check if ch.lower() in 'aeiou'.",
+      "Use elif ch >= '0' and ch <= '9' (or ch.isdigit()).",
+      "else print Other."
+    ],
+    "learningSummary": "Membership checks with 'in' simplify multi-choice character tests.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-056",
+    "lessonId": "py-l08",
+    "order": 56,
+    "topic": "If, elif and else",
+    "moduleGroup": "Conditions",
+    "title": "Simple calculator",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "Read integer a, operator (+, -, *, /), and integer b on three lines. Print result. If dividing by 0, print Error.",
+    "inputFormat": "Line 1: int, Line 2: op, Line 3: int",
+    "outputFormat": "Result or Error",
+    "constraints": "Beginner friendly",
+    "starter": "# Handle +, -, *, /\n",
+    "tests": [
+      {
+        "stdin": "12\n+\n8",
+        "expectedOutput": "20"
+      },
+      {
+        "stdin": "10\n/\n4",
+        "expectedOutput": "2.5"
+      },
+      {
+        "stdin": "9\n/\n0",
+        "expectedOutput": "Error",
+        "hidden": true
+      },
+      {
+        "stdin": "6\n*\n7",
+        "expectedOutput": "42",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Read a = int(input()), op = input(), b = int(input()).",
+      "Use if/elif for each operator.",
+      "Inside op == '/', check b == 0 first."
+    ],
+    "learningSummary": "Guarding division by zero prevents ZeroDivisionError crashes.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-057",
+    "lessonId": "py-l09",
+    "order": 57,
+    "topic": "Nested conditions",
+    "moduleGroup": "Conditions",
+    "title": "Ticket entry check",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read age (int) and ticket ('yes'/'no'). If age >= 12 and ticket == 'yes' print Enter; if age >= 12 without ticket print Buy Ticket; else print Kid Zone.",
+    "inputFormat": "Line 1: age, Line 2: yes/no",
+    "outputFormat": "Enter, Buy Ticket, or Kid Zone",
+    "constraints": "Beginner friendly",
+    "starter": "# Nested check inside age >= 12\n",
+    "tests": [
+      {
+        "stdin": "15\nyes",
+        "expectedOutput": "Enter"
+      },
+      {
+        "stdin": "15\nno",
+        "expectedOutput": "Buy Ticket"
+      },
+      {
+        "stdin": "9\nyes",
+        "expectedOutput": "Kid Zone",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer check: if age >= 12:",
+      "Inner check: if ticket == 'yes':",
+      "Match each else to its if."
+    ],
+    "learningSummary": "Nested checks clearly represent two-step rules.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-058",
+    "lessonId": "py-l09",
+    "order": 58,
+    "topic": "Nested conditions",
+    "moduleGroup": "Conditions",
+    "title": "Scholarship eligibility",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read marks (int) and income (int). If marks >= 85: if income <= 300000 print Full else print Half. Else print None.",
+    "inputFormat": "Marks then income",
+    "outputFormat": "Full, Half, or None",
+    "constraints": "Beginner friendly",
+    "starter": "# Outer check on marks\n",
+    "tests": [
+      {
+        "stdin": "90\n200000",
+        "expectedOutput": "Full"
+      },
+      {
+        "stdin": "88\n500000",
+        "expectedOutput": "Half"
+      },
+      {
+        "stdin": "70\n100000",
+        "expectedOutput": "None",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer if tests marks >= 85.",
+      "Inner if tests income <= 300000.",
+      "Outer else prints None."
+    ],
+    "learningSummary": "Inner conditions only run when the outer condition is True.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-059",
+    "lessonId": "py-l09",
+    "order": 59,
+    "topic": "Nested conditions",
+    "moduleGroup": "Conditions",
+    "title": "Even sign label",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read integer n. If n >= 0: print Positive Even / Positive Odd (0 counts Positive Even). Else print Negative Even / Negative Odd.",
+    "inputFormat": "One integer",
+    "outputFormat": "Sign + Even/Odd",
+    "constraints": "Beginner friendly",
+    "starter": "# Nested even/odd check\n",
+    "tests": [
+      {
+        "stdin": "4",
+        "expectedOutput": "Positive Even"
+      },
+      {
+        "stdin": "-3",
+        "expectedOutput": "Negative Odd"
+      },
+      {
+        "stdin": "-6",
+        "expectedOutput": "Negative Even",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer check tests sign (n >= 0).",
+      "Inner check tests parity (n % 2 == 0).",
+      "Check all 4 labels carefully."
+    ],
+    "learningSummary": "Nested if combines two independent properties cleanly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-060",
+    "lessonId": "py-l09",
+    "order": 60,
+    "topic": "Nested conditions",
+    "moduleGroup": "Conditions",
+    "title": "Login check",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read username and password. If username == 'admin': if password == '1234' print Welcome else print Wrong Password. Else print Unknown User.",
+    "inputFormat": "Username then password",
+    "outputFormat": "Welcome, Wrong Password, or Unknown User",
+    "constraints": "Beginner friendly",
+    "starter": "# Check username first\n",
+    "tests": [
+      {
+        "stdin": "admin\n1234",
+        "expectedOutput": "Welcome"
+      },
+      {
+        "stdin": "admin\n0000",
+        "expectedOutput": "Wrong Password"
+      },
+      {
+        "stdin": "guest\n1234",
+        "expectedOutput": "Unknown User",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer if checks username == 'admin'.",
+      "Inner if checks password == '1234'.",
+      "Outer else prints Unknown User."
+    ],
+    "learningSummary": "Nested checks let you give specific feedback at each stage.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-061",
+    "lessonId": "py-l09",
+    "order": 61,
+    "topic": "Nested conditions",
+    "moduleGroup": "Conditions",
+    "title": "Predict nested branch",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this code print?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Check x > 5 first.",
+      "Then check y > 10 inside it.",
+      "Follow the matching indentation."
+    ],
+    "learningSummary": "Trace outer conditions before checking inner ones.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "B",
+    "snippet": "x = 8\ny = 3\nif x > 5:\n    if y > 10:\n        print(\"A\")\n    else:\n        print(\"B\")\nelse:\n    print(\"C\")"
+  },
+  {
+    "id": "learn-py-062",
+    "lessonId": "py-l09",
+    "order": 62,
+    "topic": "Nested conditions",
+    "moduleGroup": "Conditions",
+    "title": "Fix nested indentation",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Fix the indentation so input 5 prints Small.",
+    "inputFormat": "One integer",
+    "outputFormat": "Big, Small, or Non-positive",
+    "constraints": "Beginner friendly",
+    "starter": "n = int(input())\nif n > 0:\n    if n > 10:\n        print(\"Big\")\nelse:\n    print(\"Small\")\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expectedOutput": "Small"
+      },
+      {
+        "stdin": "15",
+        "expectedOutput": "Big"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "Non-positive",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "The else printing Small belongs to the inner if.",
+      "Indent that else by 4 spaces.",
+      "Handle n <= 0 separately."
+    ],
+    "learningSummary": "Indentation determines which if owns an else clause.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-063",
+    "lessonId": "py-l10",
+    "order": 63,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Print numbers 1 to N",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer N and print numbers from 1 to N (inclusive), one per line, using a for loop.",
+    "inputFormat": "One integer N >= 1",
+    "outputFormat": "1..N one per line",
+    "constraints": "Beginner friendly",
+    "starter": "# Use for and range(1, n + 1)\n",
+    "tests": [
+      {
+        "stdin": "4",
+        "expectedOutput": "1\n2\n3\n4"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "1"
+      },
+      {
+        "stdin": "6",
+        "expectedOutput": "1\n2\n3\n4\n5\n6",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "range(1, n + 1) includes n.",
+      "Use for i in range(1, n + 1):",
+      "print(i) inside the loop."
+    ],
+    "learningSummary": "range(1, n + 1) prevents off-by-one errors.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-064",
+    "lessonId": "py-l10",
+    "order": 64,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Print even numbers up to N",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer N and print all even numbers from 2 to N (inclusive), one per line, using a for loop.",
+    "inputFormat": "Integer N >= 2",
+    "outputFormat": "Even numbers 2..N",
+    "constraints": "Beginner friendly",
+    "starter": "# Step size 2\n",
+    "tests": [
+      {
+        "stdin": "8",
+        "expectedOutput": "2\n4\n6\n8"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "2\n4"
+      },
+      {
+        "stdin": "10",
+        "expectedOutput": "2\n4\n6\n8\n10",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use range(2, n + 1, 2).",
+      "Step size 2 jumps directly over odd numbers.",
+      "Print i inside the loop."
+    ],
+    "learningSummary": "The third argument of range() controls the step size.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-065",
+    "lessonId": "py-l10",
+    "order": 65,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Print odd numbers up to N",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer N and print all odd numbers from 1 to N (inclusive), one per line, using a for loop.",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "Odd numbers 1..N",
+    "constraints": "Beginner friendly",
+    "starter": "# Start at 1 with step 2\n",
+    "tests": [
+      {
+        "stdin": "7",
+        "expectedOutput": "1\n3\n5\n7"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "1\n3"
+      },
+      {
+        "stdin": "9",
+        "expectedOutput": "1\n3\n5\n7\n9",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start at 1 and step by 2.",
+      "range(1, n + 1, 2)",
+      "Print i."
+    ],
+    "learningSummary": "Starting range() at 1 with step 2 visits odd numbers.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-066",
+    "lessonId": "py-l10",
+    "order": 66,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Calculate a running sum",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer N and calculate the sum 1 + 2 + ... + N using a for loop.",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "Sum 1..N",
+    "constraints": "Beginner friendly",
+    "starter": "# Initialize total = 0\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expectedOutput": "15"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "1"
+      },
+      {
+        "stdin": "10",
+        "expectedOutput": "55",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start total = 0 before the loop.",
+      "Add i to total inside the loop.",
+      "Print total AFTER the loop."
+    ],
+    "learningSummary": "The accumulator pattern builds totals across loop iterations.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-067",
+    "lessonId": "py-l10",
+    "order": 67,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Multiplication table",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer N and print its multiplication table from 1 to 10 in format: N x i = result",
+    "inputFormat": "One integer N",
+    "outputFormat": "10 lines",
+    "constraints": "Beginner friendly",
+    "starter": "# Loop i from 1 to 10\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Loop i in range(1, 11).",
+      "Print f\"{n} x {i} = {n * i}\".",
+      "Watch spacing around x and =."
+    ],
+    "learningSummary": "Formatted output combines loops with readable text.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-068",
+    "lessonId": "py-l10",
+    "order": 68,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Countdown from N to 1",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer N and count down from N to 1, one per line, using a for loop.",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "N down to 1",
+    "constraints": "Beginner friendly",
+    "starter": "# Negative step -1\n",
+    "tests": [
+      {
+        "stdin": "4",
+        "expectedOutput": "4\n3\n2\n1"
+      },
+      {
+        "stdin": "2",
+        "expectedOutput": "2\n1"
+      },
+      {
+        "stdin": "6",
+        "expectedOutput": "6\n5\n4\n3\n2\n1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use range(n, 0, -1).",
+      "Stop value 0 is excluded, so last value is 1.",
+      "Print i."
+    ],
+    "learningSummary": "A negative step counts backwards in range().",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-069",
+    "lessonId": "py-l10",
+    "order": 69,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Count selected values",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N, then read N integers on separate lines. Count how many are >= 50 using a for loop.",
+    "inputFormat": "N followed by N integers",
+    "outputFormat": "Count >= 50",
+    "constraints": "Beginner friendly",
+    "starter": "# Loop N times and count\n",
+    "tests": [
+      {
+        "stdin": "4\n20\n55\n50\n30",
+        "expectedOutput": "2"
+      },
+      {
+        "stdin": "3\n10\n20\n30",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "5\n90\n50\n49\n60\n100",
+        "expectedOutput": "4",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start count = 0 before the loop.",
+      "Inside for _ in range(n): read x = int(input()).",
+      "If x >= 50, add 1 to count."
+    ],
+    "learningSummary": "Combining loops and if filters/counts incoming data.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-070",
+    "lessonId": "py-l10",
+    "order": 70,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Calculate factorial",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a non-negative integer N and calculate N! (1 * 2 * ... * N; 0! is 1) using a for loop.",
+    "inputFormat": "Integer N >= 0",
+    "outputFormat": "N!",
+    "constraints": "Beginner friendly",
+    "starter": "# Start fact = 1\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expectedOutput": "120"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "1"
+      },
+      {
+        "stdin": "6",
+        "expectedOutput": "720",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start fact = 1 (not 0!).",
+      "Multiply fact *= i for i in range(1, n + 1).",
+      "Print fact."
+    ],
+    "learningSummary": "Product accumulators always start at 1.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-071",
+    "lessonId": "py-l10",
+    "order": 71,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Sum digits of a number",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a non-negative integer as text (or convert it) and sum all its digits using a for loop over its characters.",
+    "inputFormat": "Non-negative integer",
+    "outputFormat": "Sum of digits",
+    "constraints": "Beginner friendly",
+    "starter": "# Loop through characters of input string\n",
+    "tests": [
+      {
+        "stdin": "472",
+        "expectedOutput": "13"
+      },
+      {
+        "stdin": "9001",
+        "expectedOutput": "10"
+      },
+      {
+        "stdin": "555",
+        "expectedOutput": "15",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Keep input as string s = input().",
+      "for ch in s: visits each digit character.",
+      "Add int(ch) to total."
+    ],
+    "learningSummary": "for loops can step directly through every character in text.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-072",
+    "lessonId": "py-l10",
+    "order": 72,
+    "topic": "For loops",
+    "moduleGroup": "Loops",
+    "title": "Identify divisors",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a positive integer N and print all of its positive divisors in ascending order using a for loop.",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "Divisors one per line",
+    "constraints": "Beginner friendly",
+    "starter": "# Divisors satisfy n % i == 0\n",
+    "tests": [
+      {
+        "stdin": "6",
+        "expectedOutput": "1\n2\n3\n6"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "1\n7"
+      },
+      {
+        "stdin": "12",
+        "expectedOutput": "1\n2\n3\n4\n6\n12",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Loop i in range(1, n + 1).",
+      "If n % i == 0, i divides n evenly.",
+      "Print i."
+    ],
+    "learningSummary": "Checking remainder == 0 inside a loop finds every divisor.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-073",
+    "lessonId": "py-l11",
+    "order": 73,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Count up with while",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and print numbers 1 to N using a while loop.",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "1..N",
+    "constraints": "Beginner friendly",
+    "starter": "# Start i = 1\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "1\n2\n3"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "1\n2\n3\n4\n5"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Initialize i = 1.",
+      "while i <= n:",
+      "Print i and increment i += 1."
+    ],
+    "learningSummary": "A while loop needs a starting value, condition, and update.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "while"
+  },
+  {
+    "id": "learn-py-074",
+    "lessonId": "py-l11",
+    "order": 74,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Countdown with while",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and count down to 1 using a while loop, then print Go!",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "Countdown + Go!",
+    "constraints": "Beginner friendly",
+    "starter": "# Subtract 1 each turn\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "3\n2\n1\nGo!"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "1\nGo!"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "4\n3\n2\n1\nGo!",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "while n > 0:",
+      "Print n, then n -= 1.",
+      "Print \"Go!\" after the loop ends."
+    ],
+    "learningSummary": "Code placed after a while loop runs once the condition becomes False.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "while"
+  },
+  {
+    "id": "learn-py-075",
+    "lessonId": "py-l11",
+    "order": 75,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Sum until 0 sentinel",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read integers one per line until you read 0. Print the sum of all numbers before 0.",
+    "inputFormat": "Integers ending with 0",
+    "outputFormat": "Sum",
+    "constraints": "Beginner friendly",
+    "starter": "# Sentinel loop\n",
+    "tests": [
+      {
+        "stdin": "5\n10\n3\n0",
+        "expectedOutput": "18"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "4\n-1\n7\n0",
+        "expectedOutput": "10",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Read the first value before while.",
+      "while n != 0: add to total, then read the next n.",
+      "Print total."
+    ],
+    "learningSummary": "while shines when the input ends with a stop marker (sentinel).",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "while"
+  },
+  {
+    "id": "learn-py-076",
+    "lessonId": "py-l11",
+    "order": 76,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Count digits of positive integer",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a positive integer and count how many digits it has using repeated // 10 inside a while loop.",
+    "inputFormat": "Positive integer",
+    "outputFormat": "Digit count",
+    "constraints": "Beginner friendly",
+    "starter": "# Divide by 10 until 0\n",
+    "tests": [
+      {
+        "stdin": "472",
+        "expectedOutput": "3"
+      },
+      {
+        "stdin": "9",
+        "expectedOutput": "1"
+      },
+      {
+        "stdin": "10000",
+        "expectedOutput": "5",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start count = 0.",
+      "while n > 0: n //= 10; count += 1.",
+      "Print count."
+    ],
+    "learningSummary": "// 10 peels off one digit per iteration.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "while"
+  },
+  {
+    "id": "learn-py-077",
+    "lessonId": "py-l11",
+    "order": 77,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Reverse an integer",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a non-negative integer and print its digits reversed as an integer (e.g., 123 -> 321).",
+    "inputFormat": "Non-negative integer",
+    "outputFormat": "Reversed integer",
+    "constraints": "Beginner friendly",
+    "starter": "# Build rev = rev * 10 + n % 10\n",
+    "tests": [
+      {
+        "stdin": "123",
+        "expectedOutput": "321"
+      },
+      {
+        "stdin": "40",
+        "expectedOutput": "4"
+      },
+      {
+        "stdin": "907",
+        "expectedOutput": "709",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Take last digit with n % 10.",
+      "Append to rev: rev = rev * 10 + digit.",
+      "Shrink n with n //= 10."
+    ],
+    "learningSummary": "Combining % 10 and // 10 transforms digits numerically.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "while"
+  },
+  {
+    "id": "learn-py-078",
+    "lessonId": "py-l11",
+    "order": 78,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "First power of 2 >= N",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a positive integer N and print the smallest power of 2 that is >= N.",
+    "inputFormat": "Integer N >= 1",
+    "outputFormat": "Power of 2 >= N",
+    "constraints": "Beginner friendly",
+    "starter": "# Double p starting from 1\n",
+    "tests": [
+      {
+        "stdin": "10",
+        "expectedOutput": "16"
+      },
+      {
+        "stdin": "8",
+        "expectedOutput": "8"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start p = 1.",
+      "while p < n: p *= 2",
+      "Print p."
+    ],
+    "learningSummary": "while naturally searches until a threshold is reached.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "while"
+  },
+  {
+    "id": "learn-py-079",
+    "lessonId": "py-l11",
+    "order": 79,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Fix the infinite loop",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This loop forgets to increment i. Fix it so it prints 1, 2, 3.",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "i = 1\nwhile i <= 3:\n    print(i)\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "1\n2\n3"
+      }
+    ],
+    "hints": [
+      "i stays 1 forever.",
+      "Add i += 1 inside the loop.",
+      "Indent it under while."
+    ],
+    "learningSummary": "Forgetting to update the loop variable causes infinite loops.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-080",
+    "lessonId": "py-l11",
+    "order": 80,
+    "topic": "While loops",
+    "moduleGroup": "Loops",
+    "title": "Predict while loop output",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program print?",
+    "inputFormat": "None",
+    "outputFormat": "Exact text",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Start x = 1.",
+      "Double x each turn until x is no longer < 10.",
+      "Notice print(x) is AFTER the loop."
+    ],
+    "learningSummary": "Trace variable updates step by step until the condition turns False.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "27",
+    "snippet": "x = 1\nwhile x < 10:\n    x = x * 3\nprint(x)"
+  },
+  {
+    "id": "learn-py-081",
+    "lessonId": "py-l12",
+    "order": 81,
+    "topic": "Break, continue and pass",
+    "moduleGroup": "Loops",
+    "title": "Stop at first zero",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N, then N integers. Print each number until you see 0 (stop immediately using break; do not print 0).",
+    "inputFormat": "N then N integers",
+    "outputFormat": "Values before first 0",
+    "constraints": "Beginner friendly",
+    "starter": "# Use break\n",
+    "tests": [
+      {
+        "stdin": "5\n4\n7\n0\n9\n2",
+        "expectedOutput": "4\n7"
+      },
+      {
+        "stdin": "3\n1\n2\n3",
+        "expectedOutput": "1\n2\n3"
+      },
+      {
+        "stdin": "2\n0\n5",
+        "expectedOutput": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Loop for _ in range(n):",
+      "If x == 0: break",
+      "Otherwise print(x)."
+    ],
+    "learningSummary": "break stops a loop as soon as a stop condition hits.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "break"
+  },
+  {
+    "id": "learn-py-082",
+    "lessonId": "py-l12",
+    "order": 82,
+    "topic": "Break, continue and pass",
+    "moduleGroup": "Loops",
+    "title": "Skip multiples of 3",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and print numbers 1 to N except multiples of 3, using continue.",
+    "inputFormat": "Integer N",
+    "outputFormat": "Non-multiples of 3",
+    "constraints": "Beginner friendly",
+    "starter": "# Use continue\n",
+    "tests": [
+      {
+        "stdin": "7",
+        "expectedOutput": "1\n2\n4\n5\n7"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "1\n2\n4"
+      },
+      {
+        "stdin": "9",
+        "expectedOutput": "1\n2\n4\n5\n7\n8",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Loop i in range(1, n + 1).",
+      "If i % 3 == 0: continue",
+      "Otherwise print(i)."
+    ],
+    "learningSummary": "continue skips the rest of the current iteration.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "continue"
+  },
+  {
+    "id": "learn-py-083",
+    "lessonId": "py-l12",
+    "order": 83,
+    "topic": "Break, continue and pass",
+    "moduleGroup": "Loops",
+    "title": "Sum positive values only",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N, then N integers. Skip negative numbers using continue and print the sum of non-negative values.",
+    "inputFormat": "N then N integers",
+    "outputFormat": "Sum >= 0",
+    "constraints": "Beginner friendly",
+    "starter": "# Skip x < 0\n",
+    "tests": [
+      {
+        "stdin": "5\n10\n-3\n4\n-1\n6",
+        "expectedOutput": "20"
+      },
+      {
+        "stdin": "3\n-2\n-5\n0",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "4\n1\n2\n3\n4",
+        "expectedOutput": "10",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "If x < 0: continue",
+      "Otherwise total += x",
+      "Print total."
+    ],
+    "learningSummary": "continue cleanly ignores unwanted inputs inside a loop.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "continue"
+  },
+  {
+    "id": "learn-py-084",
+    "lessonId": "py-l12",
+    "order": 84,
+    "topic": "Break, continue and pass",
+    "moduleGroup": "Loops",
+    "title": "Placeholder pass block",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read an integer n. Use if n > 0: pass and else: print('Non-positive'). After the if/else, always print Done.",
+    "inputFormat": "One integer",
+    "outputFormat": "Message(s)",
+    "constraints": "Beginner friendly",
+    "starter": "# Use pass inside the if\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expectedOutput": "Done"
+      },
+      {
+        "stdin": "-2",
+        "expectedOutput": "Non-positive\nDone"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "Non-positive\nDone",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "pass fills an intentionally empty block.",
+      "Put pass under if n > 0:",
+      "Print Done unindented at the end."
+    ],
+    "learningSummary": "pass lets you leave a branch intentionally empty without syntax error.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "pass"
+  },
+  {
+    "id": "learn-py-085",
+    "lessonId": "py-l12",
+    "order": 85,
+    "topic": "Break, continue and pass",
+    "moduleGroup": "Loops",
+    "title": "Predict break vs continue",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program print?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "2 is skipped by continue.",
+      "4 triggers break and stops everything.",
+      "Only 1 and 3 print."
+    ],
+    "learningSummary": "Tracing break and continue keeps loop flow clear.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "1\n3",
+    "snippet": "for i in range(1, 6):\n    if i == 2:\n        continue\n    if i == 4:\n        break\n    print(i)"
+  },
+  {
+    "id": "learn-py-086",
+    "lessonId": "py-l13",
+    "order": 86,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Solid star rectangle",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "whitespace_sensitive",
+    "allowTrailingNewline": true,
+    "prompt": "Read rows R and columns C (two lines). Print an R x C rectangle of * characters.",
+    "inputFormat": "R then C",
+    "outputFormat": "R lines of C stars",
+    "constraints": "Beginner friendly",
+    "starter": "# Nested loop for rows & cols\n",
+    "tests": [
+      {
+        "stdin": "2\n4",
+        "expectedOutput": "****\n****"
+      },
+      {
+        "stdin": "3\n2",
+        "expectedOutput": "**\n**\n**"
+      },
+      {
+        "stdin": "1\n5",
+        "expectedOutput": "*****",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer loop runs R times.",
+      "Inner loop builds or prints C stars on one line.",
+      "Print a newline after each row."
+    ],
+    "learningSummary": "Nested loops map directly to rows and columns.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-087",
+    "lessonId": "py-l13",
+    "order": 87,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Right triangle of stars",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "whitespace_sensitive",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and print a left-aligned triangle of stars from 1 star on row 1 to N stars on row N.",
+    "inputFormat": "Integer N",
+    "outputFormat": "Triangle of N rows",
+    "constraints": "Beginner friendly",
+    "starter": "# Row r has r stars\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "*\n**\n***"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "*\n**\n***\n****"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "*",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer loop r in range(1, n + 1).",
+      "Inner loop prints r stars.",
+      "Start a new line after each row."
+    ],
+    "learningSummary": "The inner loop limit can depend on the outer loop variable.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-088",
+    "lessonId": "py-l13",
+    "order": 88,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Number triangle",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "rstrip",
+    "allowTrailingNewline": true,
+    "prompt": "Read N. Row r prints digits 1 through r separated by single spaces (no trailing space needed, or single spaces).",
+    "inputFormat": "Integer N",
+    "outputFormat": "Number triangle",
+    "constraints": "Beginner friendly",
+    "starter": "# Print 1..r on row r\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "1\n1 2\n1 2 3"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "1\n1 2\n1 2 3\n1 2 3 4"
+      },
+      {
+        "stdin": "2",
+        "expectedOutput": "1\n1 2",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use rstrip-safe formatting or ' '.join.",
+      "Outer loop r in range(1, n + 1).",
+      "Inner loop c in range(1, r + 1)."
+    ],
+    "learningSummary": "Using rstrip comparison keeps visual formatting forgiving of end spaces.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-089",
+    "lessonId": "py-l13",
+    "order": 89,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Mini multiplication grid",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "rstrip",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and print an N x N multiplication grid with single-space separated values on each row.",
+    "inputFormat": "Integer N",
+    "outputFormat": "N x N table",
+    "constraints": "Beginner friendly",
+    "starter": "# r * c for r, c in 1..N\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "1 2 3\n2 4 6\n3 6 9"
+      },
+      {
+        "stdin": "2",
+        "expectedOutput": "1 2\n2 4"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Outer r in range(1, n + 1).",
+      "Inner c in range(1, n + 1).",
+      "Print r * c separated by spaces."
+    ],
+    "learningSummary": "Nested loops generate full 2D grids easily.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-090",
+    "lessonId": "py-l13",
+    "order": 90,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Count pairs summing to K",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and target K. Count pairs (i, j) where 1 <= i < j <= N and i + j == K.",
+    "inputFormat": "N then K",
+    "outputFormat": "Pair count",
+    "constraints": "Beginner friendly",
+    "starter": "# Inner loop starts at i + 1\n",
+    "tests": [
+      {
+        "stdin": "5\n6",
+        "expectedOutput": "2"
+      },
+      {
+        "stdin": "4\n10",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "6\n7",
+        "expectedOutput": "3",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "for i in range(1, n + 1):",
+      "for j in range(i + 1, n + 1):",
+      "If i + j == k: count += 1"
+    ],
+    "learningSummary": "Starting the inner loop at i + 1 avoids duplicate pairs.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-091",
+    "lessonId": "py-l13",
+    "order": 91,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Coordinate pairs",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and print all (r, c) pairs with 0 <= r < N and 0 <= c < N formatted as r,c one per line.",
+    "inputFormat": "Integer N",
+    "outputFormat": "r,c lines",
+    "constraints": "Beginner friendly",
+    "starter": "# Print r,c\n",
+    "tests": [
+      {
+        "stdin": "2",
+        "expectedOutput": "0,0\n0,1\n1,0\n1,1"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "0,0"
+      },
+      {
+        "stdin": "3",
+        "expectedOutput": "0,0\n0,1\n0,2\n1,0\n1,1\n1,2\n2,0\n2,1\n2,2",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "for r in range(n):",
+      "for c in range(n):",
+      "print(f\"{r},{c}\")"
+    ],
+    "learningSummary": "Coordinate generation is a classic nested-loop pattern.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-092",
+    "lessonId": "py-l13",
+    "order": 92,
+    "topic": "Nested loops",
+    "moduleGroup": "Loops",
+    "title": "Predict nested print count",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "How many times does hi get printed?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Outer runs 2 times.",
+      "Inner runs 3 times each turn.",
+      "2 * 3 = 6."
+    ],
+    "learningSummary": "Total inner executions equal outer count times inner count.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "6",
+    "snippet": "count = 0\nfor i in range(2):\n    for j in range(3):\n        count += 1\nprint(count)"
+  },
+  {
+    "id": "learn-py-093",
+    "lessonId": "py-l14",
+    "order": 93,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "First and last character",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a non-empty word and print its first character on line 1 and last character on line 2.",
+    "inputFormat": "Non-empty string",
+    "outputFormat": "First then last character",
+    "constraints": "Beginner friendly",
+    "starter": "# Use [0] and [-1]\n",
+    "tests": [
+      {
+        "stdin": "Python",
+        "expectedOutput": "P\nn"
+      },
+      {
+        "stdin": "a",
+        "expectedOutput": "a\na"
+      },
+      {
+        "stdin": "Data",
+        "expectedOutput": "D\na",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "s = input()",
+      "First char is s[0].",
+      "Last char is s[-1]."
+    ],
+    "learningSummary": "Index 0 reads the start; -1 reads the end.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-094",
+    "lessonId": "py-l14",
+    "order": 94,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "String length",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a line of text and print how many characters it contains using len().",
+    "inputFormat": "One line",
+    "outputFormat": "Length integer",
+    "constraints": "Beginner friendly",
+    "starter": "# Use len()\n",
+    "tests": [
+      {
+        "stdin": "hello",
+        "expectedOutput": "5"
+      },
+      {
+        "stdin": "SOZO Lab",
+        "expectedOutput": "8"
+      },
+      {
+        "stdin": "\n",
+        "expectedOutput": "0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "len() counts spaces too.",
+      "s = input()",
+      "print(len(s))"
+    ],
+    "learningSummary": "len(s) measures the exact character count.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-095",
+    "lessonId": "py-l14",
+    "order": 95,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "Clean and uppercase text",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read text that may have leading/trailing spaces. Print it trimmed and in UPPERCASE.",
+    "inputFormat": "Text with optional spaces",
+    "outputFormat": "Trimmed uppercase",
+    "constraints": "Beginner friendly",
+    "starter": "# Chain .strip().upper()\n",
+    "tests": [
+      {
+        "stdin": "  hello  ",
+        "expectedOutput": "HELLO"
+      },
+      {
+        "stdin": " sozo ",
+        "expectedOutput": "SOZO"
+      },
+      {
+        "stdin": "Python",
+        "expectedOutput": "PYTHON",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use .strip() to remove outer spaces.",
+      "Use .upper() to convert to uppercase.",
+      "print(s.strip().upper())"
+    ],
+    "learningSummary": "Chaining string methods cleans messy text in one line.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-096",
+    "lessonId": "py-l14",
+    "order": 96,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "Reverse a string",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a word and print it backwards.",
+    "inputFormat": "One word",
+    "outputFormat": "Reversed word",
+    "constraints": "Beginner friendly",
+    "starter": "# Slice with [::-1]\n",
+    "tests": [
+      {
+        "stdin": "code",
+        "expectedOutput": "edoc"
+      },
+      {
+        "stdin": "level",
+        "expectedOutput": "level"
+      },
+      {
+        "stdin": "abcde",
+        "expectedOutput": "edcba",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "s[::-1] reverses any string.",
+      "Or loop backwards.",
+      "Print the reversed result."
+    ],
+    "learningSummary": "Step -1 in slicing reverses sequences effortlessly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-097",
+    "lessonId": "py-l14",
+    "order": 97,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "Count vowels",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a line of text and count how many vowels (a, e, i, o, u, any case) it contains.",
+    "inputFormat": "Text line",
+    "outputFormat": "Vowel count",
+    "constraints": "Beginner friendly",
+    "starter": "# Loop through characters\n",
+    "tests": [
+      {
+        "stdin": "Hello World",
+        "expectedOutput": "3"
+      },
+      {
+        "stdin": "xyz",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "AEIOU",
+        "expectedOutput": "5",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Convert to lowercase with .lower().",
+      "Check ch in 'aeiou'.",
+      "Increment count."
+    ],
+    "learningSummary": "Iterating over characters checks patterns cleanly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-098",
+    "lessonId": "py-l14",
+    "order": 98,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "Palindrome word check",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a word (ignore case). Print Yes if it reads the same forwards and backwards, else No.",
+    "inputFormat": "One word",
+    "outputFormat": "Yes or No",
+    "constraints": "Beginner friendly",
+    "starter": "# Compare lower == lower[::-1]\n",
+    "tests": [
+      {
+        "stdin": "Madam",
+        "expectedOutput": "Yes"
+      },
+      {
+        "stdin": "Python",
+        "expectedOutput": "No"
+      },
+      {
+        "stdin": "racecar",
+        "expectedOutput": "Yes",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Normalize case with s = input().lower().",
+      "Compare s == s[::-1].",
+      "Print Yes or No."
+    ],
+    "learningSummary": "Case normalization avoids false mismatches.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-099",
+    "lessonId": "py-l14",
+    "order": 99,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "Fix the index out of range bug",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This code raises IndexError when printing the last character. Fix it.",
+    "inputFormat": "Non-empty word",
+    "outputFormat": "Last char",
+    "constraints": "Beginner friendly",
+    "starter": "w = input()\nprint(w[len(w)])\n",
+    "tests": [
+      {
+        "stdin": "cat",
+        "expectedOutput": "t"
+      },
+      {
+        "stdin": "star",
+        "expectedOutput": "r",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Last valid index is len(w) - 1, not len(w).",
+      "Or use w[-1].",
+      "Update the bracket index."
+    ],
+    "learningSummary": "Zero-based indexing makes the last index len - 1.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-100",
+    "lessonId": "py-l14",
+    "order": 100,
+    "topic": "Strings and indexing",
+    "moduleGroup": "Strings",
+    "title": "Count words in a sentence",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a sentence and print how many words it has (separated by whitespace).",
+    "inputFormat": "Sentence",
+    "outputFormat": "Word count",
+    "constraints": "Beginner friendly",
+    "starter": "# Use .split()\n",
+    "tests": [
+      {
+        "stdin": "Learn Python step by step",
+        "expectedOutput": "5"
+      },
+      {
+        "stdin": "  one   two  ",
+        "expectedOutput": "2"
+      },
+      {
+        "stdin": "Hello",
+        "expectedOutput": "1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      ".split() splits on whitespace and ignores extra spaces.",
+      "Count with len(s.split()).",
+      "Print the integer."
+    ],
+    "learningSummary": ".split() turns a sentence into a list of clean words.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-101",
+    "lessonId": "py-l15",
+    "order": 101,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Sum space-separated numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a line of space-separated integers and print their sum.",
+    "inputFormat": "Space-separated integers",
+    "outputFormat": "Sum",
+    "constraints": "Beginner friendly",
+    "starter": "# Split into list, convert each to int\n",
+    "tests": [
+      {
+        "stdin": "10 20 30",
+        "expectedOutput": "60"
+      },
+      {
+        "stdin": "-5 12 3",
+        "expectedOutput": "10"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "7",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Split with input().split().",
+      "Loop through parts and add int(p) to total.",
+      "Print total."
+    ],
+    "learningSummary": "Combining .split() and loops parses numeric lists from input.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-102",
+    "lessonId": "py-l15",
+    "order": 102,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "First three items (slicing)",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated words and print the first 3 joined by single spaces (or all if fewer than 3).",
+    "inputFormat": "Space-separated words",
+    "outputFormat": "Up to first 3 words",
+    "constraints": "Beginner friendly",
+    "starter": "# Use slice [:3]\n",
+    "tests": [
+      {
+        "stdin": "a b c d e",
+        "expectedOutput": "a b c"
+      },
+      {
+        "stdin": "x y",
+        "expectedOutput": "x y"
+      },
+      {
+        "stdin": "one two three",
+        "expectedOutput": "one two three",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use words = input().split().",
+      "Slice words[:3].",
+      "Join with \" \".join(...)."
+    ],
+    "learningSummary": "Slicing handles shorter lists safely without IndexError.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-103",
+    "lessonId": "py-l15",
+    "order": 103,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Append and measure length",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Start with items = ['pen', 'book']. Read one new item from input, append it, and print the length then the last item on two lines.",
+    "inputFormat": "One word",
+    "outputFormat": "Length then last item",
+    "constraints": "Beginner friendly",
+    "starter": "# Use .append()\n",
+    "tests": [
+      {
+        "stdin": "bag",
+        "expectedOutput": "3\nbag"
+      },
+      {
+        "stdin": "ruler",
+        "expectedOutput": "3\nruler",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Do NOT assign items = items.append(...).",
+      "Call items.append(new_item).",
+      "Print len(items) and items[-1]."
+    ],
+    "learningSummary": ".append() updates the list directly in place.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-104",
+    "lessonId": "py-l15",
+    "order": 104,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Find maximum without max()",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated integers and print the largest value by looping through the list.",
+    "inputFormat": "Space-separated integers",
+    "outputFormat": "Maximum integer",
+    "constraints": "Beginner friendly",
+    "starter": "# Track best = nums[0]\n",
+    "tests": [
+      {
+        "stdin": "4 19 7 12",
+        "expectedOutput": "19"
+      },
+      {
+        "stdin": "-8 -3 -20",
+        "expectedOutput": "-3"
+      },
+      {
+        "stdin": "42",
+        "expectedOutput": "42",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Initialize best = nums[0] (works for negative numbers!).",
+      "For each x, if x > best: best = x.",
+      "Print best."
+    ],
+    "learningSummary": "Starting best from nums[0] handles all-negative lists correctly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-105",
+    "lessonId": "py-l15",
+    "order": 105,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Filter even numbers into a list",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated integers and print the even numbers in original order separated by single spaces (blank line if none).",
+    "inputFormat": "Space-separated integers",
+    "outputFormat": "Even values",
+    "constraints": "Beginner friendly",
+    "starter": "# Build evens list\n",
+    "tests": [
+      {
+        "stdin": "1 2 3 4 5 6",
+        "expectedOutput": "2 4 6"
+      },
+      {
+        "stdin": "1 3 5",
+        "expectedOutput": ""
+      },
+      {
+        "stdin": "10 7 8 2",
+        "expectedOutput": "10 8 2",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Start evens = [].",
+      "Append str(x) when x % 2 == 0.",
+      "Print \" \".join(evens)."
+    ],
+    "learningSummary": "Building a new list lets you keep selected items cleanly.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-106",
+    "lessonId": "py-l15",
+    "order": 106,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Sort numbers ascending",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated integers and print them sorted ascending, separated by single spaces.",
+    "inputFormat": "Space-separated integers",
+    "outputFormat": "Sorted integers",
+    "constraints": "Beginner friendly",
+    "starter": "# Use sorted()\n",
+    "tests": [
+      {
+        "stdin": "9 2 5 1",
+        "expectedOutput": "1 2 5 9"
+      },
+      {
+        "stdin": "10 2 30",
+        "expectedOutput": "2 10 30"
+      },
+      {
+        "stdin": "-3 0 -1",
+        "expectedOutput": "-3 -1 0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Convert to int BEFORE sorting (otherwise '10' comes before '2'!).",
+      "Use sorted(nums).",
+      "Join with \" \".join(str(x) for x in ...)."
+    ],
+    "learningSummary": "Sorting strings differs from sorting integers ('10' < '2').",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-107",
+    "lessonId": "py-l15",
+    "order": 107,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Fix the append returns None bug",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This code prints None instead of [1, 2, 3]. Fix it.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "nums = [1, 2]\nnums = nums.append(3)\nprint(nums)\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "[1, 2, 3]"
+      }
+    ],
+    "hints": [
+      ".append() modifies nums directly and returns None.",
+      "Remove 'nums = ' before nums.append(3).",
+      "Then print(nums)."
+    ],
+    "learningSummary": ".append() mutates in place and returns None.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-108",
+    "lessonId": "py-l15",
+    "order": 108,
+    "topic": "Lists and slicing",
+    "moduleGroup": "Collections",
+    "title": "Predict list slice",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program print?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Start at index 1 ('b').",
+      "Stop before index 4 ('e').",
+      "Indexes 1, 2, 3."
+    ],
+    "learningSummary": "Slicing stops before the end index.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "['b', 'c', 'd']",
+    "snippet": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(letters[1:4])"
+  },
+  {
+    "id": "learn-py-109",
+    "lessonId": "py-l16",
+    "order": 109,
+    "topic": "Tuples and sets",
+    "moduleGroup": "Collections",
+    "title": "Unpack a tuple",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Create point = (12, 34), unpack it into x and y, and print x then y on separate lines.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "# Tuple unpacking\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "12\n34"
+      }
+    ],
+    "hints": [
+      "Write x, y = point.",
+      "Print x on line 1.",
+      "Print y on line 2."
+    ],
+    "learningSummary": "Tuple unpacking assigns multiple values cleanly.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredVars": {
+      "x": 12,
+      "y": 34
+    }
+  },
+  {
+    "id": "learn-py-110",
+    "lessonId": "py-l16",
+    "order": 110,
+    "topic": "Tuples and sets",
+    "moduleGroup": "Collections",
+    "title": "Count unique numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated integers and print how many unique numbers appear using set().",
+    "inputFormat": "Space-separated integers",
+    "outputFormat": "Unique count",
+    "constraints": "Beginner friendly",
+    "starter": "# Use len(set(...))\n",
+    "tests": [
+      {
+        "stdin": "1 2 2 3 3 3",
+        "expectedOutput": "3"
+      },
+      {
+        "stdin": "5 5 5",
+        "expectedOutput": "1"
+      },
+      {
+        "stdin": "4 8 1 9",
+        "expectedOutput": "4",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Convert tokens to int.",
+      "Wrap inside set().",
+      "Print len()."
+    ],
+    "learningSummary": "Sets automatically eliminate duplicates.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-111",
+    "lessonId": "py-l16",
+    "order": 111,
+    "topic": "Tuples and sets",
+    "moduleGroup": "Collections",
+    "title": "Common elements of two sets",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read two lines of space-separated integers. Print the common integers in ascending order separated by spaces (empty if none).",
+    "inputFormat": "Two lines of integers",
+    "outputFormat": "Sorted common values",
+    "constraints": "Beginner friendly",
+    "starter": "# Set intersection &\n",
+    "tests": [
+      {
+        "stdin": "1 2 3 4\n3 4 5 6",
+        "expectedOutput": "3 4"
+      },
+      {
+        "stdin": "1 2\n3 4",
+        "expectedOutput": ""
+      },
+      {
+        "stdin": "9 2 5\n5 9 9",
+        "expectedOutput": "5 9",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Build set a and set b.",
+      "Use sorted(a & b).",
+      "Print joined with spaces."
+    ],
+    "learningSummary": "Set intersection (&) finds shared items immediately.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-112",
+    "lessonId": "py-l16",
+    "order": 112,
+    "topic": "Tuples and sets",
+    "moduleGroup": "Collections",
+    "title": "Sorted unique words",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a line of words and print the unique words sorted alphabetically, separated by spaces.",
+    "inputFormat": "Words",
+    "outputFormat": "Sorted unique words",
+    "constraints": "Beginner friendly",
+    "starter": "# sorted(set(...))\n",
+    "tests": [
+      {
+        "stdin": "pear apple pear banana",
+        "expectedOutput": "apple banana pear"
+      },
+      {
+        "stdin": "go go go",
+        "expectedOutput": "go"
+      },
+      {
+        "stdin": "z a m a",
+        "expectedOutput": "a m z",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Split line into words.",
+      "Deduplicate with set(words).",
+      "Sort with sorted() and join."
+    ],
+    "learningSummary": "sorted(set(...)) removes duplicates deterministically.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-113",
+    "lessonId": "py-l16",
+    "order": 113,
+    "topic": "Tuples and sets",
+    "moduleGroup": "Collections",
+    "title": "Fix empty set syntax",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This code tries to add 'a' to an empty set, but {} creates a dict. Fix it.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "s = {}\ns.add('a')\nprint(len(s))\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "1"
+      }
+    ],
+    "hints": [
+      "{} is an empty dict.",
+      "Use set() to create an empty set.",
+      "Keep s.add('a')."
+    ],
+    "learningSummary": "Always use set() for an empty set.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-114",
+    "lessonId": "py-l16",
+    "order": 114,
+    "topic": "Tuples and sets",
+    "moduleGroup": "Collections",
+    "title": "Tuple immutability check",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What happens when you try to run t = (1, 2); t[0] = 9?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Tuples cannot be modified after creation.",
+      "Python raises a type-related error.",
+      "TypeError!"
+    ],
+    "learningSummary": "Tuples protect values from accidental edits.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "options": [
+      "t becomes (9, 2)",
+      "TypeError",
+      "ValueError",
+      "Nothing"
+    ],
+    "correctOptionIndex": 1
+  },
+  {
+    "id": "learn-py-115",
+    "lessonId": "py-l17",
+    "order": 115,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Lookup price by item",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Given prices = {'apple': 30, 'banana': 10, 'mango': 50}, read an item name and print its price or Not Found.",
+    "inputFormat": "Item name",
+    "outputFormat": "Price or Not Found",
+    "constraints": "Beginner friendly",
+    "starter": "# Use .get()\n",
+    "tests": [
+      {
+        "stdin": "mango",
+        "expectedOutput": "50"
+      },
+      {
+        "stdin": "kiwi",
+        "expectedOutput": "Not Found"
+      },
+      {
+        "stdin": "apple",
+        "expectedOutput": "30",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use prices.get(item, 'Not Found').",
+      "Strip whitespace from input().",
+      "Print the result."
+    ],
+    "learningSummary": ".get() avoids KeyError on missing items.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-116",
+    "lessonId": "py-l17",
+    "order": 116,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Count word frequencies",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a line of words and print each unique word with its count sorted alphabetically as word:count (one per line).",
+    "inputFormat": "Words",
+    "outputFormat": "word:count sorted",
+    "constraints": "Beginner friendly",
+    "starter": "# Dict counter\n",
+    "tests": [
+      {
+        "stdin": "cat dog cat",
+        "expectedOutput": "cat:2\ndog:1"
+      },
+      {
+        "stdin": "a a a",
+        "expectedOutput": "a:3"
+      },
+      {
+        "stdin": "b a b c",
+        "expectedOutput": "a:1\nb:2\nc:1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use counts[w] = counts.get(w, 0) + 1.",
+      "Loop for w in sorted(counts):",
+      "Print f\"{w}:{counts[w]}\"."
+    ],
+    "learningSummary": "Dictionary counting is a foundational data pattern.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-117",
+    "lessonId": "py-l17",
+    "order": 117,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Character frequency lookup",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a word on line 1 and a character on line 2. Print how many times that character appears in the word using a dict.",
+    "inputFormat": "Word then target char",
+    "outputFormat": "Count",
+    "constraints": "Beginner friendly",
+    "starter": "# Count chars then lookup\n",
+    "tests": [
+      {
+        "stdin": "banana\na",
+        "expectedOutput": "3"
+      },
+      {
+        "stdin": "hello\nz",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "mississippi\ns",
+        "expectedOutput": "4",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Build counts dict over word.",
+      "Print counts.get(target, 0).",
+      "Handle missing characters gracefully."
+    ],
+    "learningSummary": "Using .get(target, 0) returns 0 when absent.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-118",
+    "lessonId": "py-l17",
+    "order": 118,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Add and update dictionary entry",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Start with stock = {'pen': 10, 'book': 5}. Read an item and quantity to add (two lines). Update stock and print the new total for that item.",
+    "inputFormat": "Item name then integer qty",
+    "outputFormat": "Updated count",
+    "constraints": "Beginner friendly",
+    "starter": "# stock[item] = stock.get(item, 0) + qty\n",
+    "tests": [
+      {
+        "stdin": "pen\n4",
+        "expectedOutput": "14"
+      },
+      {
+        "stdin": "pencil\n7",
+        "expectedOutput": "7"
+      },
+      {
+        "stdin": "book\n5",
+        "expectedOutput": "10",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use .get(item, 0) + qty.",
+      "Store back in stock[item].",
+      "Print stock[item]."
+    ],
+    "learningSummary": "Works identically for new and existing keys.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-119",
+    "lessonId": "py-l17",
+    "order": 119,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Sum all dictionary values",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N, then N lines of 'item price'. Store in a dict and print the sum of all prices.",
+    "inputFormat": "N then N lines of key value",
+    "outputFormat": "Total sum",
+    "constraints": "Beginner friendly",
+    "starter": "# Use sum(d.values())\n",
+    "tests": [
+      {
+        "stdin": "2\ntea 15\ncoffee 40",
+        "expectedOutput": "55"
+      },
+      {
+        "stdin": "3\na 10\nb 20\nc 30",
+        "expectedOutput": "60"
+      },
+      {
+        "stdin": "1\nbread 25",
+        "expectedOutput": "25",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Split each line into k, v = input().split().",
+      "Store d[k] = int(v).",
+      "Print sum(d.values())."
+    ],
+    "learningSummary": ".values() gives all stored values without keys.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-120",
+    "lessonId": "py-l17",
+    "order": 120,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Find key with highest value",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N, then N lines of 'name score'. Print the name with the highest score.",
+    "inputFormat": "N then N name score lines",
+    "outputFormat": "Top scorer name",
+    "constraints": "Beginner friendly",
+    "starter": "# Loop .items()\n",
+    "tests": [
+      {
+        "stdin": "3\nRavi 78\nPriya 95\nArjun 82",
+        "expectedOutput": "Priya"
+      },
+      {
+        "stdin": "2\nAsha 90\nDev 60",
+        "expectedOutput": "Asha"
+      },
+      {
+        "stdin": "1\nMeera 77",
+        "expectedOutput": "Meera",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Track best_name and best_score.",
+      "Iterate for name, score in scores.items():",
+      "Update when score > best_score."
+    ],
+    "learningSummary": ".items() unpacks key and value together.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-121",
+    "lessonId": "py-l17",
+    "order": 121,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Fix missing KeyError",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This code crashes when the key is missing. Fix it to print 0 instead.",
+    "inputFormat": "Key name",
+    "outputFormat": "Value or 0",
+    "constraints": "Beginner friendly",
+    "starter": "d = {\"a\": 1}\nprint(d[input().strip()])\n",
+    "tests": [
+      {
+        "stdin": "b",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "a",
+        "expectedOutput": "1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Replace d[k] with d.get(k, 0).",
+      "Strip input whitespace.",
+      "Keep print()."
+    ],
+    "learningSummary": ".get(k, default) prevents KeyError crashes.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-122",
+    "lessonId": "py-l17",
+    "order": 122,
+    "topic": "Dictionaries",
+    "moduleGroup": "Collections",
+    "title": "Predict dictionary update",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this code print?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Assigning an existing key replaces its old value.",
+      "Only keys remain unique.",
+      "d['x'] is updated to 9."
+    ],
+    "learningSummary": "Dictionary keys are unique; reassigning overwrites the value.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "9",
+    "snippet": "d = {\"x\": 2, \"y\": 5}\nd[\"x\"] = d[\"x\"] + 7\nprint(d[\"x\"])"
+  },
+  {
+    "id": "learn-py-123",
+    "lessonId": "py-l18",
+    "order": 123,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Write a double function",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Define a function double(n) that returns n * 2. Read an integer and print double(n).",
+    "inputFormat": "One integer",
+    "outputFormat": "n * 2",
+    "constraints": "Beginner friendly",
+    "starter": "# Define def double(n):\n",
+    "tests": [
+      {
+        "stdin": "6",
+        "expectedOutput": "12"
+      },
+      {
+        "stdin": "-3",
+        "expectedOutput": "-6"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use def double(n):",
+      "Inside, write return n * 2.",
+      "Call print(double(int(input())))."
+    ],
+    "learningSummary": "Functions wrap logic under a reusable name.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-124",
+    "lessonId": "py-l18",
+    "order": 124,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Function to add two numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Define add(a, b) returning a + b. Read two integers and print add(a, b).",
+    "inputFormat": "Two integers",
+    "outputFormat": "Sum",
+    "constraints": "Beginner friendly",
+    "starter": "# def add(a, b):\n",
+    "tests": [
+      {
+        "stdin": "4\n9",
+        "expectedOutput": "13"
+      },
+      {
+        "stdin": "-5\n5",
+        "expectedOutput": "0"
+      },
+      {
+        "stdin": "20\n30",
+        "expectedOutput": "50",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Parameters a and b receive values when called.",
+      "return a + b",
+      "Call print(add(x, y))."
+    ],
+    "learningSummary": "Multiple parameters are separated by commas.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-125",
+    "lessonId": "py-l18",
+    "order": 125,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Boolean is_even function",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Define is_even(n) returning True if even else False. Read an integer and print is_even(n).",
+    "inputFormat": "One integer",
+    "outputFormat": "True or False",
+    "constraints": "Beginner friendly",
+    "starter": "# Return n % 2 == 0\n",
+    "tests": [
+      {
+        "stdin": "8",
+        "expectedOutput": "True"
+      },
+      {
+        "stdin": "7",
+        "expectedOutput": "False"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "True",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "def is_even(n):",
+      "return n % 2 == 0",
+      "Print the call result."
+    ],
+    "learningSummary": "Returning booleans makes functions easy to reuse in if checks.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-126",
+    "lessonId": "py-l18",
+    "order": 126,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Greeting with default parameter",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Define greet(name='Guest') returning f'Hello, {name}!'. Read a line; if blank call greet(), else greet(line).",
+    "inputFormat": "Optional name",
+    "outputFormat": "Hello, <name>!",
+    "constraints": "Beginner friendly",
+    "starter": "# Default parameter\n",
+    "tests": [
+      {
+        "stdin": "Ananya",
+        "expectedOutput": "Hello, Ananya!"
+      },
+      {
+        "stdin": "\n",
+        "expectedOutput": "Hello, Guest!"
+      },
+      {
+        "stdin": "Vikram",
+        "expectedOutput": "Hello, Vikram!",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "def greet(name=\"Guest\"):",
+      "Check if s == '': print(greet()).",
+      "Else print(greet(s))."
+    ],
+    "learningSummary": "Default parameters let callers omit optional arguments.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-127",
+    "lessonId": "py-l18",
+    "order": 127,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Celsius to Fahrenheit function",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "Define c_to_f(c) returning c * 9 / 5 + 32. Read a float and print c_to_f(c).",
+    "inputFormat": "Celsius float",
+    "outputFormat": "Fahrenheit",
+    "constraints": "Beginner friendly",
+    "starter": "# Temperature converter\n",
+    "tests": [
+      {
+        "stdin": "0",
+        "expectedOutput": "32.0"
+      },
+      {
+        "stdin": "100",
+        "expectedOutput": "212.0"
+      },
+      {
+        "stdin": "25",
+        "expectedOutput": "77.0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Formula: c * 9 / 5 + 32",
+      "return result",
+      "Read float(input())."
+    ],
+    "learningSummary": "Encapsulating formulas makes code self-documenting.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-128",
+    "lessonId": "py-l18",
+    "order": 128,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Square function called in loop",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Define square(x) returning x * x. Read N and print square(1) through square(N), one per line.",
+    "inputFormat": "Integer N",
+    "outputFormat": "Squares 1..N",
+    "constraints": "Beginner friendly",
+    "starter": "# Reuse square() inside for\n",
+    "tests": [
+      {
+        "stdin": "3",
+        "expectedOutput": "1\n4\n9"
+      },
+      {
+        "stdin": "4",
+        "expectedOutput": "1\n4\n9\n16"
+      },
+      {
+        "stdin": "1",
+        "expectedOutput": "1",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Define square(x) first.",
+      "Loop i in range(1, n + 1).",
+      "Print square(i)."
+    ],
+    "learningSummary": "Calling a function inside a loop avoids repeating logic.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-129",
+    "lessonId": "py-l18",
+    "order": 129,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Fix missing return statement",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This function prints instead of returning, so result becomes None. Fix it so it prints 10.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "def add_one(n):\n    print(n + 1)\n\nans = add_one(9)\nprint(ans)\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "10"
+      }
+    ],
+    "hints": [
+      "Change print(n + 1) inside add_one to return n + 1.",
+      "Keep print(ans) outside.",
+      "Functions should return values."
+    ],
+    "learningSummary": "return sends a value back; print only displays it.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredConstruct": "return"
+  },
+  {
+    "id": "learn-py-130",
+    "lessonId": "py-l18",
+    "order": 130,
+    "topic": "Functions and return",
+    "moduleGroup": "Functions",
+    "title": "Arrange function definition and call",
+    "difficulty": "Easy",
+    "format": "arrange",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Arrange these lines so the program defines triple(n) and prints triple(4).",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "12"
+      }
+    ],
+    "hints": [
+      "def line comes first.",
+      "return is indented inside.",
+      "Call print(triple(4)) last."
+    ],
+    "learningSummary": "Define a function before calling it.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "arrangeLines": [
+      "print(triple(4))",
+      "    return n * 3",
+      "def triple(n):"
+    ]
+  },
+  {
+    "id": "learn-py-131",
+    "lessonId": "py-l19",
+    "order": 131,
+    "topic": "Scope and mutability",
+    "moduleGroup": "Functions",
+    "title": "Append safely using a copy",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Write add_item(lst, val) that returns a NEW list with val appended without modifying lst. Print original then new list.",
+    "inputFormat": "One integer",
+    "outputFormat": "Original then copy",
+    "constraints": "Beginner friendly",
+    "starter": "# Use lst.copy()\n",
+    "tests": [
+      {
+        "stdin": "9",
+        "expectedOutput": "[1, 2]\n[1, 2, 9]"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "[1, 2]\n[1, 2, 5]",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Make new_lst = lst.copy().",
+      "Append val to new_lst.",
+      "Return new_lst."
+    ],
+    "learningSummary": "Copying protects the caller's list from mutation.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-132",
+    "lessonId": "py-l19",
+    "order": 132,
+    "topic": "Scope and mutability",
+    "moduleGroup": "Functions",
+    "title": "Local variable shadows global",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this program print?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "x = 5 inside f() is a local variable.",
+      "It does not modify outer x = 10.",
+      "print(x) reads the outer x."
+    ],
+    "learningSummary": "Assignments inside functions create local variables by default.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "10",
+    "snippet": "x = 10\ndef f():\n    x = 5\nf()\nprint(x)"
+  },
+  {
+    "id": "learn-py-133",
+    "lessonId": "py-l19",
+    "order": 133,
+    "topic": "Scope and mutability",
+    "moduleGroup": "Functions",
+    "title": "Return updated count instead of global",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Define bump(count, step) returning count + step. Read count and step and print the updated value.",
+    "inputFormat": "count then step",
+    "outputFormat": "Updated count",
+    "constraints": "Beginner friendly",
+    "starter": "# Pass & return instead of global\n",
+    "tests": [
+      {
+        "stdin": "10\n3",
+        "expectedOutput": "13"
+      },
+      {
+        "stdin": "0\n5",
+        "expectedOutput": "5",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Pass count as a parameter.",
+      "return count + step",
+      "Reassign count = bump(count, step)."
+    ],
+    "learningSummary": "Returning new values avoids messy global state.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "def"
+  },
+  {
+    "id": "learn-py-134",
+    "lessonId": "py-l19",
+    "order": 134,
+    "topic": "Scope and mutability",
+    "moduleGroup": "Functions",
+    "title": "Fix accidental list alias",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "This code accidentally changes a too. Fix line 2 so a remains [1, 2] and b becomes [1, 2, 3].",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nprint(b)\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "[1, 2]\n[1, 2, 3]"
+      }
+    ],
+    "hints": [
+      "b = a shares the exact same list.",
+      "Change line 2 to b = a.copy().",
+      "Keep b.append(3)."
+    ],
+    "learningSummary": "Use .copy() or a[:] to duplicate a list.",
+    "vizSupported": true,
+    "supportsStdin": false
+  },
+  {
+    "id": "learn-py-135",
+    "lessonId": "py-l19",
+    "order": 135,
+    "topic": "Scope and mutability",
+    "moduleGroup": "Functions",
+    "title": "Mutable vs immutable check",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Which of these Python types is MUTABLE (can be changed in place)?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Strings, ints, and tuples cannot change in place.",
+      "Lists can use .append() and item assignment.",
+      "Choose list."
+    ],
+    "learningSummary": "Lists and dictionaries are mutable; str, int, tuple are immutable.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "options": [
+      "str",
+      "tuple",
+      "list",
+      "int"
+    ],
+    "correctOptionIndex": 2
+  },
+  {
+    "id": "learn-py-136",
+    "lessonId": "py-l20",
+    "order": 136,
+    "topic": "List comprehensions",
+    "moduleGroup": "Functions",
+    "title": "Squares comprehension",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read N and print a list of squares [1, 4, 9, ...] up to N using a list comprehension.",
+    "inputFormat": "Integer N",
+    "outputFormat": "List of squares",
+    "constraints": "Beginner friendly",
+    "starter": "# [x*x for x in range(1, n + 1)]\n",
+    "tests": [
+      {
+        "stdin": "4",
+        "expectedOutput": "[1, 4, 9, 16]"
+      },
+      {
+        "stdin": "2",
+        "expectedOutput": "[1, 4]"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "[1, 4, 9, 16, 25]",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Write [i * i for i in range(1, n + 1)].",
+      "Print the list directly.",
+      "Watch range end n + 1."
+    ],
+    "learningSummary": "Comprehensions construct transformed lists concisely.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-137",
+    "lessonId": "py-l20",
+    "order": 137,
+    "topic": "List comprehensions",
+    "moduleGroup": "Functions",
+    "title": "Filter odd numbers",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated integers and print a list of only the odd integers using a list comprehension.",
+    "inputFormat": "Space-separated integers",
+    "outputFormat": "List of odd ints",
+    "constraints": "Beginner friendly",
+    "starter": "# Add if x % 2 != 0\n",
+    "tests": [
+      {
+        "stdin": "1 2 3 4 5",
+        "expectedOutput": "[1, 3, 5]"
+      },
+      {
+        "stdin": "2 4 6",
+        "expectedOutput": "[]"
+      },
+      {
+        "stdin": "7 8 9",
+        "expectedOutput": "[7, 9]",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Parse nums first.",
+      "Filter with [x for x in nums if x % 2 != 0].",
+      "Print the list."
+    ],
+    "learningSummary": "Trailing if filters items inside a comprehension.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "for"
+  },
+  {
+    "id": "learn-py-138",
+    "lessonId": "py-l20",
+    "order": 138,
+    "topic": "List comprehensions",
+    "moduleGroup": "Functions",
+    "title": "Uppercase words list",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated words and print a list of them converted to uppercase using a list comprehension.",
+    "inputFormat": "Words",
+    "outputFormat": "Uppercase list",
+    "constraints": "Beginner friendly",
+    "starter": "# [w.upper() for w in words]\n",
+    "tests": [
+      {
+        "stdin": "sql python pandas",
+        "expectedOutput": "['SQL', 'PYTHON', 'PANDAS']"
+      },
+      {
+        "stdin": "hi",
+        "expectedOutput": "['HI']",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Split input().split().",
+      "Apply w.upper() inside [ ].",
+      "Print result."
+    ],
+    "learningSummary": "Transformations apply cleanly inside comprehensions.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-139",
+    "lessonId": "py-l20",
+    "order": 139,
+    "topic": "List comprehensions",
+    "moduleGroup": "Functions",
+    "title": "Lengths of words",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read space-separated words and print a list of each word's length.",
+    "inputFormat": "Words",
+    "outputFormat": "List of lengths",
+    "constraints": "Beginner friendly",
+    "starter": "# [len(w) for w in words]\n",
+    "tests": [
+      {
+        "stdin": "hi python data",
+        "expectedOutput": "[2, 6, 4]"
+      },
+      {
+        "stdin": "a bb ccc",
+        "expectedOutput": "[1, 2, 3]",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Use len(w).",
+      "Build list with comprehension.",
+      "Print the list."
+    ],
+    "learningSummary": "Maps each item to a derived value.",
+    "vizSupported": true,
+    "supportsStdin": true
+  },
+  {
+    "id": "learn-py-140",
+    "lessonId": "py-l20",
+    "order": 140,
+    "topic": "List comprehensions",
+    "moduleGroup": "Functions",
+    "title": "Predict filtered comprehension",
+    "difficulty": "Easy",
+    "format": "predict",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "What does this code print?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Values 0..4 are checked.",
+      "Keep values > 2 (3 and 4).",
+      "Multiply each by 10."
+    ],
+    "learningSummary": "Filter runs before the output expression.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "expectedPrediction": "[30, 40]",
+    "snippet": "print([x * 10 for x in range(5) if x > 2])"
+  },
+  {
+    "id": "learn-py-141",
+    "lessonId": "py-l21",
+    "order": 141,
+    "topic": "Exception handling",
+    "moduleGroup": "Error Handling",
+    "title": "Safe integer parser",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a line. Try converting with int() and print its double; on ValueError print Invalid Number.",
+    "inputFormat": "Any line",
+    "outputFormat": "Double or Invalid Number",
+    "constraints": "Beginner friendly",
+    "starter": "# try / except ValueError\n",
+    "tests": [
+      {
+        "stdin": "15",
+        "expectedOutput": "30"
+      },
+      {
+        "stdin": "hello",
+        "expectedOutput": "Invalid Number"
+      },
+      {
+        "stdin": "-4",
+        "expectedOutput": "-8",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Wrap int(raw) inside try:",
+      "Catch except ValueError:",
+      "Print Invalid Number."
+    ],
+    "learningSummary": "Specific exception handling protects against bad user text.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "try"
+  },
+  {
+    "id": "learn-py-142",
+    "lessonId": "py-l21",
+    "order": 142,
+    "topic": "Exception handling",
+    "moduleGroup": "Error Handling",
+    "title": "Safe division",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "numeric",
+    "allowTrailingNewline": true,
+    "prompt": "Read two integers a and b. Divide a / b inside try; catch ZeroDivisionError and print Cannot divide by zero.",
+    "inputFormat": "Two integers",
+    "outputFormat": "Quotient or error message",
+    "constraints": "Beginner friendly",
+    "starter": "# Catch ZeroDivisionError\n",
+    "tests": [
+      {
+        "stdin": "10\n2",
+        "expectedOutput": "5.0"
+      },
+      {
+        "stdin": "8\n0",
+        "expectedOutput": "Cannot divide by zero"
+      },
+      {
+        "stdin": "9\n3",
+        "expectedOutput": "3.0",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Perform print(a / b) inside try:",
+      "except ZeroDivisionError:",
+      "Print exact message."
+    ],
+    "learningSummary": "Catching ZeroDivisionError stops crashes cleanly.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "try"
+  },
+  {
+    "id": "learn-py-143",
+    "lessonId": "py-l21",
+    "order": 143,
+    "topic": "Exception handling",
+    "moduleGroup": "Error Handling",
+    "title": "Safe list index lookup",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Given colors = ['red', 'green', 'blue'], read an integer index. Print colors[idx] or Out of range on IndexError.",
+    "inputFormat": "Integer index",
+    "outputFormat": "Color or Out of range",
+    "constraints": "Beginner friendly",
+    "starter": "# Catch IndexError\n",
+    "tests": [
+      {
+        "stdin": "1",
+        "expectedOutput": "green"
+      },
+      {
+        "stdin": "5",
+        "expectedOutput": "Out of range"
+      },
+      {
+        "stdin": "0",
+        "expectedOutput": "red",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "Wrap print(colors[idx]) in try:",
+      "Catch except IndexError:",
+      "Print Out of range."
+    ],
+    "learningSummary": "Handling IndexError prevents lookup crashes.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "try"
+  },
+  {
+    "id": "learn-py-144",
+    "lessonId": "py-l21",
+    "order": 144,
+    "topic": "Exception handling",
+    "moduleGroup": "Error Handling",
+    "title": "Fix bare except to ValueError",
+    "difficulty": "Easy",
+    "format": "debug",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Catch ValueError specifically and print Bad input for non-integers.",
+    "inputFormat": "Any line",
+    "outputFormat": "Integer or Bad input",
+    "constraints": "Beginner friendly",
+    "starter": "try:\n    print(int(input()))\nexcept WrongError:\n    print(\"Bad input\")\n",
+    "tests": [
+      {
+        "stdin": "abc",
+        "expectedOutput": "Bad input"
+      },
+      {
+        "stdin": "42",
+        "expectedOutput": "42",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "WrongError does not exist.",
+      "Replace WrongError with ValueError.",
+      "Keep print('Bad input')."
+    ],
+    "learningSummary": "Always use real built-in exception names.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "ValueError"
+  },
+  {
+    "id": "learn-py-145",
+    "lessonId": "py-l21",
+    "order": 145,
+    "topic": "Exception handling",
+    "moduleGroup": "Error Handling",
+    "title": "Which exception is raised?",
+    "difficulty": "Easy",
+    "format": "mcq",
+    "executionMode": "concept",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Which exception does 10 / 0 raise in Python?",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "",
+    "tests": [],
+    "hints": [
+      "Look at the operation: dividing by zero.",
+      "ValueError is for bad conversions.",
+      "ZeroDivisionError!"
+    ],
+    "learningSummary": "ZeroDivisionError triggers whenever the divisor is zero.",
+    "vizSupported": false,
+    "supportsStdin": false,
+    "options": [
+      "ValueError",
+      "ZeroDivisionError",
+      "SyntaxError",
+      "KeyError"
+    ],
+    "correctOptionIndex": 1
+  },
+  {
+    "id": "learn-py-146",
+    "lessonId": "py-l22",
+    "order": 146,
+    "topic": "File handling",
+    "moduleGroup": "Files",
+    "title": "Read whole file content",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Open notes.txt using with open(...) and print its trimmed content.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "# with open(\"notes.txt\", \"r\") as f:\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "Hello from file"
+      }
+    ],
+    "hints": [
+      "Use with open(\"notes.txt\", \"r\") as f:",
+      "Call f.read().strip().",
+      "Print it."
+    ],
+    "learningSummary": "with open() reads safely and closes automatically.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredConstruct": "open",
+    "vfs": {
+      "notes.txt": "Hello from file\n"
+    }
+  },
+  {
+    "id": "learn-py-147",
+    "lessonId": "py-l22",
+    "order": 147,
+    "topic": "File handling",
+    "moduleGroup": "Files",
+    "title": "Count non-empty lines",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Open log.txt and print the count of non-empty lines.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "# Skip blank lines with .strip()\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "3"
+      }
+    ],
+    "hints": [
+      "Loop for line in f:",
+      "If line.strip(): count += 1",
+      "Print count."
+    ],
+    "learningSummary": "Iterating line by line handles large files neatly.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredConstruct": "open",
+    "vfs": {
+      "log.txt": "start\n\nprocess\ndone\n"
+    }
+  },
+  {
+    "id": "learn-py-148",
+    "lessonId": "py-l22",
+    "order": 148,
+    "topic": "File handling",
+    "moduleGroup": "Files",
+    "title": "Sum numbers from file",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Open numbers.txt (one integer per line) and print their sum.",
+    "inputFormat": "None",
+    "outputFormat": "Output",
+    "constraints": "Beginner friendly",
+    "starter": "# Convert each stripped line with int()\n",
+    "tests": [
+      {
+        "stdin": "",
+        "expectedOutput": "60"
+      }
+    ],
+    "hints": [
+      "Loop over f.",
+      "Add int(line.strip()) if line.strip().",
+      "Print total."
+    ],
+    "learningSummary": "Combining file reading with loops sums stored data.",
+    "vizSupported": true,
+    "supportsStdin": false,
+    "requiredConstruct": "open",
+    "vfs": {
+      "numbers.txt": "10\n20\n30\n"
+    }
+  },
+  {
+    "id": "learn-py-149",
+    "lessonId": "py-l22",
+    "order": 149,
+    "topic": "File handling",
+    "moduleGroup": "Files",
+    "title": "Handle missing file gracefully",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read a filename from input. Try opening and printing its trimmed content; if missing, print File not found.",
+    "inputFormat": "Filename",
+    "outputFormat": "Content or File not found",
+    "constraints": "Beginner friendly",
+    "starter": "# Catch FileNotFoundError\n",
+    "tests": [
+      {
+        "stdin": "data.txt",
+        "expectedOutput": "OK"
+      },
+      {
+        "stdin": "missing.txt",
+        "expectedOutput": "File not found"
+      }
+    ],
+    "hints": [
+      "Wrap with open(name, 'r') inside try:",
+      "Catch except FileNotFoundError:",
+      "Print File not found."
+    ],
+    "learningSummary": "Graceful handling prevents crashes when files are missing.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "FileNotFoundError",
+    "vfs": {
+      "data.txt": "OK\n"
+    }
+  },
+  {
+    "id": "learn-py-150",
+    "lessonId": "py-l22",
+    "order": 150,
+    "topic": "File handling",
+    "moduleGroup": "Files",
+    "title": "Write and read back a file",
+    "difficulty": "Easy",
+    "format": "code",
+    "executionMode": "program",
+    "compareMode": "normalized",
+    "allowTrailingNewline": true,
+    "prompt": "Read one line of text from input. Write it to out.txt ('w' mode), then reopen out.txt ('r' mode) and print its trimmed contents.",
+    "inputFormat": "One line of text",
+    "outputFormat": "Same line read back",
+    "constraints": "Beginner friendly",
+    "starter": "# Write then read back\n",
+    "tests": [
+      {
+        "stdin": "SOZO Data Lab",
+        "expectedOutput": "SOZO Data Lab"
+      },
+      {
+        "stdin": "Python Ready",
+        "expectedOutput": "Python Ready",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "with open(\"out.txt\", \"w\") as f: f.write(msg)",
+      "Then with open(\"out.txt\", \"r\") as f: print(f.read().strip())",
+      "Always close by exiting the first with block."
+    ],
+    "learningSummary": "Opening with 'w' writes new content; 'r' reads it back.",
+    "vizSupported": true,
+    "supportsStdin": true,
+    "requiredConstruct": "open"
+  }
+]

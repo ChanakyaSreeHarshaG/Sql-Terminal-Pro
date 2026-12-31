@@ -1,0 +1,1202 @@
+{
+  "learn-py-001": {
+    "reference": "print(\"Hello, World!\")",
+    "alternative": "print('Hello, World!')",
+    "explanation": "You ran your very first Python program using print().",
+    "commonMistakes": [
+      "Use the print() command."
+    ]
+  },
+  "learn-py-002": {
+    "reference": "print(\"Welcome\")\nprint(\"Python\")",
+    "alternative": "print(\"Welcome\\nPython\")",
+    "explanation": "Each print() call starts a new line automatically.",
+    "commonMistakes": [
+      "Call print() twice."
+    ]
+  },
+  "learn-py-003": {
+    "reference": "print(\"Good Morning\")",
+    "alternative": "print('Good Morning')",
+    "explanation": "Catching case and missing quote errors is a key beginner skill.",
+    "commonMistakes": [
+      "Python is case-sensitive: use lowercase print."
+    ]
+  },
+  "learn-py-004": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Programs execute line by line in order.",
+    "commonMistakes": [
+      "Read from top to bottom."
+    ]
+  },
+  "learn-py-005": {
+    "reference": "print(\"*****\")",
+    "alternative": "print(\"*\" * 5)",
+    "explanation": "print() can display any symbols placed inside quotation marks.",
+    "commonMistakes": [
+      "Put five * characters inside quotes."
+    ]
+  },
+  "learn-py-006": {
+    "reference": "city = \"Hyderabad\"\nprint(city)",
+    "alternative": "city = 'Hyderabad'\nprint(city)",
+    "explanation": "You stored text in a variable and retrieved it with print().",
+    "commonMistakes": [
+      "Use = to assign text inside quotes to city."
+    ]
+  },
+  "learn-py-007": {
+    "reference": "score = 95\nprint(score)",
+    "alternative": "score = 95\nprint(f'{score}')",
+    "explanation": "Numbers are stored directly without quotation marks.",
+    "commonMistakes": [
+      "Numbers do not need quotes."
+    ]
+  },
+  "learn-py-008": {
+    "reference": "level = 1\nlevel = 2\nprint(level)",
+    "alternative": "level = 1\nlevel = level + 1\nprint(level)",
+    "explanation": "Reassigning replaces the old value stored under the same name.",
+    "commonMistakes": [
+      "Assign level = 1 first."
+    ]
+  },
+  "learn-py-009": {
+    "reference": "name = \"Ravi\"\nprint(name)",
+    "alternative": "name = 'Ravi'\nprint(name)",
+    "explanation": "Never put quotes around a variable name when you want its value.",
+    "commonMistakes": [
+      "Quotes turn name into plain text."
+    ]
+  },
+  "learn-py-010": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Assignment copies the current value into a variable.",
+    "commonMistakes": [
+      "Trace line by line."
+    ]
+  },
+  "learn-py-011": {
+    "reference": "origin = \"Hyderabad\"\ndest = origin\nprint(dest)",
+    "alternative": "origin = \"Hyderabad\"\ndest = origin\nprint(dest)",
+    "explanation": "Statement order matters because Python runs top to bottom.",
+    "commonMistakes": [
+      "A variable must be created before it can be copied."
+    ]
+  },
+  "learn-py-012": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Good variable names use lowercase letters and underscores.",
+    "commonMistakes": [
+      "Variable names cannot start with a number."
+    ]
+  },
+  "learn-py-013": {
+    "reference": "count = 7\nprint(type(count))",
+    "alternative": "count = 7\nt = type(count)\nprint(t)",
+    "explanation": "Whole numbers have type int.",
+    "commonMistakes": [
+      "Assign count = 7."
+    ]
+  },
+  "learn-py-014": {
+    "reference": "price = 19.5\nprint(type(price))",
+    "alternative": "price = 19.5\nprint(type(price))",
+    "explanation": "Numbers with a decimal point have type float.",
+    "commonMistakes": [
+      "Decimals are floats in Python."
+    ]
+  },
+  "learn-py-015": {
+    "reference": "lang = \"Python\"\nprint(type(lang))",
+    "alternative": "lang = 'Python'\nprint(type(lang))",
+    "explanation": "Text inside quotes has type str.",
+    "commonMistakes": [
+      "Text inside quotes is a string."
+    ]
+  },
+  "learn-py-016": {
+    "reference": "ready = True\nprint(ready)",
+    "alternative": "ready = True\nprint(ready)",
+    "explanation": "Python booleans are strictly True and False.",
+    "commonMistakes": [
+      "Booleans start with a capital letter."
+    ]
+  },
+  "learn-py-017": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Digits inside quotes are text (str), not integers.",
+    "commonMistakes": [
+      "Look closely at the quotes around 42."
+    ]
+  },
+  "learn-py-018": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "bool represents truth values True and False.",
+    "commonMistakes": [
+      "Booleans do not use quotes."
+    ]
+  },
+  "learn-py-019": {
+    "reference": "name = input()\nprint(\"Hello\", name)",
+    "alternative": "name = input()\nprint(\"Hello \" + name)",
+    "explanation": "print('Hello', name) adds a space automatically between Hello and name.",
+    "commonMistakes": [
+      "Use name = input()."
+    ]
+  },
+  "learn-py-020": {
+    "reference": "w = input()\nprint(w)\nprint(w)",
+    "alternative": "w = input()\nprint(f\"{w}\\n{w}\")",
+    "explanation": "Saving input() in a variable lets you reuse the same value.",
+    "commonMistakes": [
+      "Save input() in a variable."
+    ]
+  },
+  "learn-py-021": {
+    "reference": "a = input()\nb = input()\nprint(b)\nprint(a)",
+    "alternative": "a = input()\nb = input()\nprint(b + '\\n' + a)",
+    "explanation": "Each input() call consumes the next line from Input.",
+    "commonMistakes": [
+      "Call input() twice into two variables."
+    ]
+  },
+  "learn-py-022": {
+    "reference": "city = input()\nstate = input()\nprint(city + \", \" + state)",
+    "alternative": "c = input()\ns = input()\nprint(f\"{c}, {s}\")",
+    "explanation": "String joining lets you format text neatly.",
+    "commonMistakes": [
+      "Read city = input() and state = input()."
+    ]
+  },
+  "learn-py-023": {
+    "reference": "name = input()\nprint(\"Hi\", name)",
+    "alternative": "name = input()\nprint(\"Hi \" + name)",
+    "explanation": "Always read dynamic values using input() instead of hardcoding.",
+    "commonMistakes": [
+      "Replace the hardcoded string with input()."
+    ]
+  },
+  "learn-py-024": {
+    "reference": "color = input()\nprint(color)",
+    "alternative": "color = input()\nprint(f'{color}')",
+    "explanation": "input() pauses execution and reads one line.",
+    "commonMistakes": [
+      "Use the built-in input command."
+    ]
+  },
+  "learn-py-025": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "input() always returns a string (str).",
+    "commonMistakes": [
+      "Even digits typed by a user start as text."
+    ]
+  },
+  "learn-py-026": {
+    "reference": "age = int(input())\nprint(age + 1)",
+    "alternative": "age = input()\nprint(int(age) + 1)",
+    "explanation": "Wrap input() with int() before whole-number math.",
+    "commonMistakes": [
+      "Convert input() using int()."
+    ]
+  },
+  "learn-py-027": {
+    "reference": "a = int(input())\nb = int(input())\nprint(a + b)",
+    "alternative": "a = input()\nb = input()\nprint(int(a) + int(b))",
+    "explanation": "Converting both inputs avoids string concatenation ('10' + '25' = '1025').",
+    "commonMistakes": [
+      "Use int(input()) for each line."
+    ]
+  },
+  "learn-py-028": {
+    "reference": "a = float(input())\nb = float(input())\nprint(a + b)",
+    "alternative": "p1 = float(input())\np2 = float(input())\nprint(round(p1 + p2, 6))",
+    "explanation": "float() handles decimal values.",
+    "commonMistakes": [
+      "Use float(input()) for decimals."
+    ]
+  },
+  "learn-py-029": {
+    "reference": "num = int(input())\nprint(num + 5)",
+    "alternative": "num = input()\nprint(int(num) + 5)",
+    "explanation": "TypeError happens when adding str and int directly.",
+    "commonMistakes": [
+      "num is text right now."
+    ]
+  },
+  "learn-py-030": {
+    "reference": "score = int(input())\nprint(\"Score: \" + str(score))",
+    "alternative": "score = int(input())\nprint(\"Score:\", score)",
+    "explanation": "str() turns a number into text when concatenating with +.",
+    "commonMistakes": [
+      "Use str(score) if joining with +."
+    ]
+  },
+  "learn-py-031": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "String + joins characters instead of adding numbers.",
+    "commonMistakes": [
+      "Neither input is converted with int()."
+    ]
+  },
+  "learn-py-032": {
+    "reference": "x = float(input())\nprint(int(x))",
+    "alternative": "print(int(float(input())))",
+    "explanation": "int(9.8) drops the decimal fraction and returns 9.",
+    "commonMistakes": [
+      "Read with float(input())."
+    ]
+  },
+  "learn-py-033": {
+    "reference": "length = int(input())\nwidth = int(input())\nprint(length * width)",
+    "alternative": "l = int(input())\nw = int(input())\nprint(w * l)",
+    "explanation": "Multiplication uses the * operator.",
+    "commonMistakes": [
+      "Read both values with int(input())."
+    ]
+  },
+  "learn-py-034": {
+    "reference": "items = int(input())\nsize = int(input())\nprint(items // size)\nprint(items % size)",
+    "alternative": "n = int(input())\nk = int(input())\nprint(n // k, n % k, sep='\\n')",
+    "explanation": "// gives the whole quotient; % gives the remainder.",
+    "commonMistakes": [
+      "Full boxes = items // size."
+    ]
+  },
+  "learn-py-035": {
+    "reference": "n = int(input())\nprint(n ** 2)\nprint(n ** 3)",
+    "alternative": "n = int(input())\nprint(n * n)\nprint(n * n * n)",
+    "explanation": "** raises a number to a power.",
+    "commonMistakes": [
+      "Square is n ** 2."
+    ]
+  },
+  "learn-py-036": {
+    "reference": "a = int(input())\nb = int(input())\nc = int(input())\nprint((a + b + c) / 3)",
+    "alternative": "nums = [int(input()) for _ in range(3)]\nprint(sum(nums) / 3)",
+    "explanation": "Parentheses ensure addition happens before division.",
+    "commonMistakes": [
+      "Add all three inside parentheses."
+    ]
+  },
+  "learn-py-037": {
+    "reference": "mins = int(input())\nprint(mins // 60)\nprint(mins % 60)",
+    "alternative": "m = int(input())\nprint(divmod(m, 60)[0])\nprint(divmod(m, 60)[1])",
+    "explanation": "Integer division and remainder cleanly split units like time.",
+    "commonMistakes": [
+      "hours = mins // 60"
+    ]
+  },
+  "learn-py-038": {
+    "reference": "a = int(input())\nb = int(input())\nprint((a + b) / 2)",
+    "alternative": "a = int(input())\nb = int(input())\nt = a + b\nprint(t / 2)",
+    "explanation": "Always group additions inside parentheses when dividing the total.",
+    "commonMistakes": [
+      "Division runs before addition by default."
+    ]
+  },
+  "learn-py-039": {
+    "reference": "n = int(input())\nprint(n % 10)",
+    "alternative": "print(int(input()) % 10)",
+    "explanation": "n % 10 always extracts the final digit of a non-negative integer.",
+    "commonMistakes": [
+      "What is the remainder when dividing by 10?"
+    ]
+  },
+  "learn-py-040": {
+    "reference": "age = int(input())\nprint(age >= 18)",
+    "alternative": "print(int(input()) >= 18)",
+    "explanation": "Comparisons evaluate directly to True or False.",
+    "commonMistakes": [
+      "Use >= to compare."
+    ]
+  },
+  "learn-py-041": {
+    "reference": "a = int(input())\nb = int(input())\nprint(a == b)",
+    "alternative": "a = int(input())\nb = int(input())\nprint(not (a != b))",
+    "explanation": "== tests equality between two values.",
+    "commonMistakes": [
+      "Use double equals == to compare."
+    ]
+  },
+  "learn-py-042": {
+    "reference": "a = int(input())\nb = int(input())\nprint(a > 0 and b > 0)",
+    "alternative": "a = int(input())\nb = int(input())\nprint((a > 0) and (b > 0))",
+    "explanation": "and combines two conditions that must both hold.",
+    "commonMistakes": [
+      "Check a > 0 and b > 0."
+    ]
+  },
+  "learn-py-043": {
+    "reference": "n = int(input())\nprint(n >= 10 and n <= 50)",
+    "alternative": "n = int(input())\nprint(10 <= n <= 50)",
+    "explanation": "Python supports both chained (10 <= n <= 50) and 'and' range checks.",
+    "commonMistakes": [
+      "Both bounds are inclusive (<=)."
+    ]
+  },
+  "learn-py-044": {
+    "reference": "a = int(input())\nb = int(input())\nprint(a == 0 or b == 0)",
+    "alternative": "a = int(input())\nb = int(input())\nprint(a * b == 0)",
+    "explanation": "or returns True if at least one condition is True.",
+    "commonMistakes": [
+      "Use or to check either side."
+    ]
+  },
+  "learn-py-045": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "not flips a boolean; or succeeds if either side is True.",
+    "commonMistakes": [
+      "Evaluate inside parentheses first."
+    ]
+  },
+  "learn-py-046": {
+    "reference": "x = int(input())\nprint(x == 10)",
+    "alternative": "print(int(input()) == 10)",
+    "explanation": "Use == inside expressions when testing equality.",
+    "commonMistakes": [
+      "= assigns; == compares."
+    ]
+  },
+  "learn-py-047": {
+    "reference": "n = int(input())\nif n > 0:\n    print(\"Positive\")\nelif n < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")",
+    "alternative": "n = int(input())\nprint(\"Positive\" if n > 0 else \"Negative\" if n < 0 else \"Zero\")",
+    "explanation": "if/elif/else handles three mutually exclusive cases cleanly.",
+    "commonMistakes": [
+      "Check n > 0 first."
+    ]
+  },
+  "learn-py-048": {
+    "reference": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+    "alternative": "n = int(input())\nprint(\"Even\" if n % 2 == 0 else \"Odd\")",
+    "explanation": "The remainder operator % checks divisibility.",
+    "commonMistakes": [
+      "Even numbers have remainder 0 when divided by 2."
+    ]
+  },
+  "learn-py-049": {
+    "reference": "age = int(input())\nif age >= 18:\n    print(\"Eligible\")\nelse:\n    print(\"Not Eligible\")",
+    "alternative": "age = int(input())\nprint(\"Eligible\" if age >= 18 else \"Not Eligible\")",
+    "explanation": "Boundary checks (>= vs >) are essential in real rules.",
+    "commonMistakes": [
+      "Check age >= 18."
+    ]
+  },
+  "learn-py-050": {
+    "reference": "a = int(input())\nb = int(input())\nif a >= b:\n    print(a)\nelse:\n    print(b)",
+    "alternative": "a = int(input())\nb = int(input())\nprint(max(a, b))",
+    "explanation": "Simple if/else compares two values without needing extra libraries.",
+    "commonMistakes": [
+      "Check if a >= b."
+    ]
+  },
+  "learn-py-051": {
+    "reference": "a = int(input())\nb = int(input())\nc = int(input())\nif a >= b and a >= c:\n    print(a)\nelif b >= a and b >= c:\n    print(b)\nelse:\n    print(c)",
+    "alternative": "print(max(int(input()), int(input()), int(input())))",
+    "explanation": "Combining conditions with 'and' finds the maximum of three values.",
+    "commonMistakes": [
+      "Check if a >= b and a >= c."
+    ]
+  },
+  "learn-py-052": {
+    "reference": "s = int(input())\nif s >= 90:\n    print(\"A\")\nelif s >= 75:\n    print(\"B\")\nelif s >= 60:\n    print(\"C\")\nelif s >= 40:\n    print(\"D\")\nelse:\n    print(\"F\")",
+    "alternative": "s = int(input())\nif s < 40: print(\"F\")\nelif s < 60: print(\"D\")\nelif s < 75: print(\"C\")\nelif s < 90: print(\"B\")\nelse: print(\"A\")",
+    "explanation": "Ordering elif checks from highest to lowest keeps conditions clean.",
+    "commonMistakes": [
+      "Start from the highest threshold (score >= 90)."
+    ]
+  },
+  "learn-py-053": {
+    "reference": "amt = int(input())\nif amt >= 1000:\n    print(amt * 0.9)\nelse:\n    print(amt * 0.95)",
+    "alternative": "amt = int(input())\nrate = 0.10 if amt >= 1000 else 0.05\nprint(amt - amt * rate)",
+    "explanation": "Conditional multipliers handle tiered pricing rules.",
+    "commonMistakes": [
+      "10% discount means multiplying by 0.9."
+    ]
+  },
+  "learn-py-054": {
+    "reference": "y = int(input())\nif (y % 400 == 0) or (y % 4 == 0 and y % 100 != 0):\n    print(\"Leap Year\")\nelse:\n    print(\"Not Leap Year\")",
+    "alternative": "y = int(input())\nif y % 400 == 0: print(\"Leap Year\")\nelif y % 100 == 0: print(\"Not Leap Year\")\nelif y % 4 == 0: print(\"Leap Year\")\nelse: print(\"Not Leap Year\")",
+    "explanation": "Leap year rules combine divisibility tests with and/or.",
+    "commonMistakes": [
+      "Check (y % 400 == 0) or (y % 4 == 0 and y % 100 != 0)."
+    ]
+  },
+  "learn-py-055": {
+    "reference": "ch = input()\nif ch.lower() in \"aeiou\":\n    print(\"Vowel\")\nelif \"0\" <= ch <= \"9\":\n    print(\"Digit\")\nelse:\n    print(\"Other\")",
+    "alternative": "c = input()\nif c in \"aeiouAEIOU\": print(\"Vowel\")\nelif c.isdigit(): print(\"Digit\")\nelse: print(\"Other\")",
+    "explanation": "Membership checks with 'in' simplify multi-choice character tests.",
+    "commonMistakes": [
+      "Check if ch.lower() in 'aeiou'."
+    ]
+  },
+  "learn-py-056": {
+    "reference": "a = int(input())\nop = input()\nb = int(input())\nif op == \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelif op == \"*\":\n    print(a * b)\nelif op == \"/\":\n    if b == 0:\n        print(\"Error\")\n    else:\n        print(a / b)",
+    "alternative": "a = int(input())\nop = input()\nb = int(input())\nif op == \"+\": print(a + b)\nelif op == \"-\": print(a - b)\nelif op == \"*\": print(a * b)\nelif op == \"/\": print(\"Error\" if b == 0 else a / b)",
+    "explanation": "Guarding division by zero prevents ZeroDivisionError crashes.",
+    "commonMistakes": [
+      "Read a = int(input()), op = input(), b = int(input())."
+    ]
+  },
+  "learn-py-057": {
+    "reference": "age = int(input())\nticket = input()\nif age >= 12:\n    if ticket == \"yes\":\n        print(\"Enter\")\n    else:\n        print(\"Buy Ticket\")\nelse:\n    print(\"Kid Zone\")",
+    "alternative": "age = int(input())\nt = input()\nif age < 12: print(\"Kid Zone\")\nelif t == \"yes\": print(\"Enter\")\nelse: print(\"Buy Ticket\")",
+    "explanation": "Nested checks clearly represent two-step rules.",
+    "commonMistakes": [
+      "Outer check: if age >= 12:"
+    ]
+  },
+  "learn-py-058": {
+    "reference": "marks = int(input())\nincome = int(input())\nif marks >= 85:\n    if income <= 300000:\n        print(\"Full\")\n    else:\n        print(\"Half\")\nelse:\n    print(\"None\")",
+    "alternative": "m = int(input())\ninc = int(input())\nif m < 85: print(\"None\")\nelif inc <= 300000: print(\"Full\")\nelse: print(\"Half\")",
+    "explanation": "Inner conditions only run when the outer condition is True.",
+    "commonMistakes": [
+      "Outer if tests marks >= 85."
+    ]
+  },
+  "learn-py-059": {
+    "reference": "n = int(input())\nif n >= 0:\n    if n % 2 == 0:\n        print(\"Positive Even\")\n    else:\n        print(\"Positive Odd\")\nelse:\n    if n % 2 == 0:\n        print(\"Negative Even\")\n    else:\n        print(\"Negative Odd\")",
+    "alternative": "n = int(input())\ns = \"Positive\" if n >= 0 else \"Negative\"\np = \"Even\" if n % 2 == 0 else \"Odd\"\nprint(s, p)",
+    "explanation": "Nested if combines two independent properties cleanly.",
+    "commonMistakes": [
+      "Outer check tests sign (n >= 0)."
+    ]
+  },
+  "learn-py-060": {
+    "reference": "user = input()\npwd = input()\nif user == \"admin\":\n    if pwd == \"1234\":\n        print(\"Welcome\")\n    else:\n        print(\"Wrong Password\")\nelse:\n    print(\"Unknown User\")",
+    "alternative": "u = input()\np = input()\nif u != \"admin\": print(\"Unknown User\")\nelif p == \"1234\": print(\"Welcome\")\nelse: print(\"Wrong Password\")",
+    "explanation": "Nested checks let you give specific feedback at each stage.",
+    "commonMistakes": [
+      "Outer if checks username == 'admin'."
+    ]
+  },
+  "learn-py-061": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Trace outer conditions before checking inner ones.",
+    "commonMistakes": [
+      "Check x > 5 first."
+    ]
+  },
+  "learn-py-062": {
+    "reference": "n = int(input())\nif n > 0:\n    if n > 10:\n        print(\"Big\")\n    else:\n        print(\"Small\")\nelse:\n    print(\"Non-positive\")",
+    "alternative": "n = int(input())\nif n <= 0: print(\"Non-positive\")\nelif n > 10: print(\"Big\")\nelse: print(\"Small\")",
+    "explanation": "Indentation determines which if owns an else clause.",
+    "commonMistakes": [
+      "The else printing Small belongs to the inner if."
+    ]
+  },
+  "learn-py-063": {
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)",
+    "alternative": "n = int(input())\nfor k in range(n):\n    print(k + 1)",
+    "explanation": "range(1, n + 1) prevents off-by-one errors.",
+    "commonMistakes": [
+      "range(1, n + 1) includes n."
+    ]
+  },
+  "learn-py-064": {
+    "reference": "n = int(input())\nfor i in range(2, n + 1, 2):\n    print(i)",
+    "alternative": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        print(i)",
+    "explanation": "The third argument of range() controls the step size.",
+    "commonMistakes": [
+      "Use range(2, n + 1, 2)."
+    ]
+  },
+  "learn-py-065": {
+    "reference": "n = int(input())\nfor i in range(1, n + 1, 2):\n    print(i)",
+    "alternative": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 2 == 1:\n        print(i)",
+    "explanation": "Starting range() at 1 with step 2 visits odd numbers.",
+    "commonMistakes": [
+      "Start at 1 and step by 2."
+    ]
+  },
+  "learn-py-066": {
+    "reference": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)",
+    "alternative": "n = int(input())\nprint(sum(range(1, n + 1)))",
+    "explanation": "The accumulator pattern builds totals across loop iterations.",
+    "commonMistakes": [
+      "Start total = 0 before the loop."
+    ]
+  },
+  "learn-py-067": {
+    "reference": "n = int(input())\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")",
+    "alternative": "n = int(input())\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)",
+    "explanation": "Formatted output combines loops with readable text.",
+    "commonMistakes": [
+      "Loop i in range(1, 11)."
+    ]
+  },
+  "learn-py-068": {
+    "reference": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)",
+    "alternative": "n = int(input())\nfor i in reversed(range(1, n + 1)):\n    print(i)",
+    "explanation": "A negative step counts backwards in range().",
+    "commonMistakes": [
+      "Use range(n, 0, -1)."
+    ]
+  },
+  "learn-py-069": {
+    "reference": "n = int(input())\ncount = 0\nfor _ in range(n):\n    x = int(input())\n    if x >= 50:\n        count += 1\nprint(count)",
+    "alternative": "n = int(input())\nprint(sum(1 for _ in range(n) if int(input()) >= 50))",
+    "explanation": "Combining loops and if filters/counts incoming data.",
+    "commonMistakes": [
+      "Start count = 0 before the loop."
+    ]
+  },
+  "learn-py-070": {
+    "reference": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)",
+    "alternative": "n = int(input())\nf = 1\nfor i in range(2, n + 1):\n    f = f * i\nprint(f)",
+    "explanation": "Product accumulators always start at 1.",
+    "commonMistakes": [
+      "Start fact = 1 (not 0!)."
+    ]
+  },
+  "learn-py-071": {
+    "reference": "s = input().strip()\ntotal = 0\nfor ch in s:\n    total += int(ch)\nprint(total)",
+    "alternative": "s = input().strip()\nprint(sum(int(d) for d in s))",
+    "explanation": "for loops can step directly through every character in text.",
+    "commonMistakes": [
+      "Keep input as string s = input()."
+    ]
+  },
+  "learn-py-072": {
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    if n % i == 0:\n        print(i)",
+    "alternative": "n = int(input())\nfor i in range(1, n + 1):\n    if not (n % i):\n        print(i)",
+    "explanation": "Checking remainder == 0 inside a loop finds every divisor.",
+    "commonMistakes": [
+      "Loop i in range(1, n + 1)."
+    ]
+  },
+  "learn-py-073": {
+    "reference": "n = int(input())\ni = 1\nwhile i <= n:\n    print(i)\n    i += 1",
+    "alternative": "n = int(input())\ni = 0\nwhile i < n:\n    i += 1\n    print(i)",
+    "explanation": "A while loop needs a starting value, condition, and update.",
+    "commonMistakes": [
+      "Initialize i = 1."
+    ]
+  },
+  "learn-py-074": {
+    "reference": "n = int(input())\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Go!\")",
+    "alternative": "n = int(input())\nwhile n >= 1:\n    print(n)\n    n = n - 1\nprint(\"Go!\")",
+    "explanation": "Code placed after a while loop runs once the condition becomes False.",
+    "commonMistakes": [
+      "while n > 0:"
+    ]
+  },
+  "learn-py-075": {
+    "reference": "total = 0\nn = int(input())\nwhile n != 0:\n    total += n\n    n = int(input())\nprint(total)",
+    "alternative": "total = 0\nwhile True:\n    x = int(input())\n    if x == 0: break\n    total += x\nprint(total)",
+    "explanation": "while shines when the input ends with a stop marker (sentinel).",
+    "commonMistakes": [
+      "Read the first value before while."
+    ]
+  },
+  "learn-py-076": {
+    "reference": "n = int(input())\ncount = 0\nwhile n > 0:\n    n //= 10\n    count += 1\nprint(count)",
+    "alternative": "print(len(str(int(input()))))",
+    "explanation": "// 10 peels off one digit per iteration.",
+    "commonMistakes": [
+      "Start count = 0."
+    ]
+  },
+  "learn-py-077": {
+    "reference": "n = int(input())\nrev = 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint(rev)",
+    "alternative": "print(int(str(int(input()))[::-1]))",
+    "explanation": "Combining % 10 and // 10 transforms digits numerically.",
+    "commonMistakes": [
+      "Take last digit with n % 10."
+    ]
+  },
+  "learn-py-078": {
+    "reference": "n = int(input())\np = 1\nwhile p < n:\n    p *= 2\nprint(p)",
+    "alternative": "n = int(input())\np = 1\nwhile p < n:\n    p = p + p\nprint(p)",
+    "explanation": "while naturally searches until a threshold is reached.",
+    "commonMistakes": [
+      "Start p = 1."
+    ]
+  },
+  "learn-py-079": {
+    "reference": "i = 1\nwhile i <= 3:\n    print(i)\n    i += 1",
+    "alternative": "i = 1\nwhile i < 4:\n    print(i)\n    i = i + 1",
+    "explanation": "Forgetting to update the loop variable causes infinite loops.",
+    "commonMistakes": [
+      "i stays 1 forever."
+    ]
+  },
+  "learn-py-080": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Trace variable updates step by step until the condition turns False.",
+    "commonMistakes": [
+      "Start x = 1."
+    ]
+  },
+  "learn-py-081": {
+    "reference": "n = int(input())\nfor _ in range(n):\n    x = int(input())\n    if x == 0:\n        break\n    print(x)",
+    "alternative": "n = int(input())\nvals = [int(input()) for _ in range(n)]\nfor v in vals:\n    if v == 0: break\n    print(v)",
+    "explanation": "break stops a loop as soon as a stop condition hits.",
+    "commonMistakes": [
+      "Loop for _ in range(n):"
+    ]
+  },
+  "learn-py-082": {
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0:\n        continue\n    print(i)",
+    "alternative": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 != 0:\n        print(i)",
+    "explanation": "continue skips the rest of the current iteration.",
+    "commonMistakes": [
+      "Loop i in range(1, n + 1)."
+    ]
+  },
+  "learn-py-083": {
+    "reference": "n = int(input())\ntotal = 0\nfor _ in range(n):\n    x = int(input())\n    if x < 0:\n        continue\n    total += x\nprint(total)",
+    "alternative": "n = int(input())\nt = 0\nfor _ in range(n):\n    x = int(input())\n    if x >= 0: t += x\nprint(t)",
+    "explanation": "continue cleanly ignores unwanted inputs inside a loop.",
+    "commonMistakes": [
+      "If x < 0: continue"
+    ]
+  },
+  "learn-py-084": {
+    "reference": "n = int(input())\nif n > 0:\n    pass\nelse:\n    print(\"Non-positive\")\nprint(\"Done\")",
+    "alternative": "n = int(input())\nif n <= 0:\n    print(\"Non-positive\")\nelse:\n    pass\nprint(\"Done\")",
+    "explanation": "pass lets you leave a branch intentionally empty without syntax error.",
+    "commonMistakes": [
+      "pass fills an intentionally empty block."
+    ]
+  },
+  "learn-py-085": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Tracing break and continue keeps loop flow clear.",
+    "commonMistakes": [
+      "2 is skipped by continue."
+    ]
+  },
+  "learn-py-086": {
+    "reference": "r = int(input())\nc = int(input())\nfor _ in range(r):\n    for _ in range(c):\n        print(\"*\", end=\"\")\n    print()",
+    "alternative": "r = int(input())\nc = int(input())\nfor _ in range(r):\n    print('*' * c)",
+    "explanation": "Nested loops map directly to rows and columns.",
+    "commonMistakes": [
+      "Outer loop runs R times."
+    ]
+  },
+  "learn-py-087": {
+    "reference": "n = int(input())\nfor r in range(1, n + 1):\n    for _ in range(r):\n        print(\"*\", end=\"\")\n    print()",
+    "alternative": "n = int(input())\nfor r in range(1, n + 1):\n    print('*' * r)",
+    "explanation": "The inner loop limit can depend on the outer loop variable.",
+    "commonMistakes": [
+      "Outer loop r in range(1, n + 1)."
+    ]
+  },
+  "learn-py-088": {
+    "reference": "n = int(input())\nfor r in range(1, n + 1):\n    for c in range(1, r + 1):\n        print(c, end=\" \" if c < r else \"\")\n    print()",
+    "alternative": "n = int(input())\nfor r in range(1, n + 1):\n    print(\" \".join(str(c) for c in range(1, r + 1)))",
+    "explanation": "Using rstrip comparison keeps visual formatting forgiving of end spaces.",
+    "commonMistakes": [
+      "Use rstrip-safe formatting or ' '.join."
+    ]
+  },
+  "learn-py-089": {
+    "reference": "n = int(input())\nfor r in range(1, n + 1):\n    row = []\n    for c in range(1, n + 1):\n        row.append(str(r * c))\n    print(\" \".join(row))",
+    "alternative": "n = int(input())\nfor r in range(1, n + 1):\n    print(\" \".join(str(r * c) for c in range(1, n + 1)))",
+    "explanation": "Nested loops generate full 2D grids easily.",
+    "commonMistakes": [
+      "Outer r in range(1, n + 1)."
+    ]
+  },
+  "learn-py-090": {
+    "reference": "n = int(input())\nk = int(input())\ncount = 0\nfor i in range(1, n + 1):\n    for j in range(i + 1, n + 1):\n        if i + j == k:\n            count += 1\nprint(count)",
+    "alternative": "n = int(input())\nk = int(input())\nprint(sum(1 for i in range(1, n + 1) for j in range(i + 1, n + 1) if i + j == k))",
+    "explanation": "Starting the inner loop at i + 1 avoids duplicate pairs.",
+    "commonMistakes": [
+      "for i in range(1, n + 1):"
+    ]
+  },
+  "learn-py-091": {
+    "reference": "n = int(input())\nfor r in range(n):\n    for c in range(n):\n        print(f\"{r},{c}\")",
+    "alternative": "n = int(input())\nfor r in range(n):\n    for c in range(n):\n        print(str(r) + \",\" + str(c))",
+    "explanation": "Coordinate generation is a classic nested-loop pattern.",
+    "commonMistakes": [
+      "for r in range(n):"
+    ]
+  },
+  "learn-py-092": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Total inner executions equal outer count times inner count.",
+    "commonMistakes": [
+      "Outer runs 2 times."
+    ]
+  },
+  "learn-py-093": {
+    "reference": "s = input()\nprint(s[0])\nprint(s[-1])",
+    "alternative": "s = input()\nprint(s[0])\nprint(s[len(s) - 1])",
+    "explanation": "Index 0 reads the start; -1 reads the end.",
+    "commonMistakes": [
+      "s = input()"
+    ]
+  },
+  "learn-py-094": {
+    "reference": "s = input()\nprint(len(s))",
+    "alternative": "s = input()\nc = 0\nfor _ in s: c += 1\nprint(c)",
+    "explanation": "len(s) measures the exact character count.",
+    "commonMistakes": [
+      "len() counts spaces too."
+    ]
+  },
+  "learn-py-095": {
+    "reference": "s = input()\nprint(s.strip().upper())",
+    "alternative": "print(input().upper().strip())",
+    "explanation": "Chaining string methods cleans messy text in one line.",
+    "commonMistakes": [
+      "Use .strip() to remove outer spaces."
+    ]
+  },
+  "learn-py-096": {
+    "reference": "s = input()\nprint(s[::-1])",
+    "alternative": "s = input()\nout = ''\nfor ch in s: out = ch + out\nprint(out)",
+    "explanation": "Step -1 in slicing reverses sequences effortlessly.",
+    "commonMistakes": [
+      "s[::-1] reverses any string."
+    ]
+  },
+  "learn-py-097": {
+    "reference": "s = input().lower()\ncount = 0\nfor ch in s:\n    if ch in \"aeiou\":\n        count += 1\nprint(count)",
+    "alternative": "s = input().lower()\nprint(sum(1 for ch in s if ch in \"aeiou\"))",
+    "explanation": "Iterating over characters checks patterns cleanly.",
+    "commonMistakes": [
+      "Convert to lowercase with .lower()."
+    ]
+  },
+  "learn-py-098": {
+    "reference": "w = input().strip().lower()\nif w == w[::-1]:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+    "alternative": "w = input().strip().lower()\nprint(\"Yes\" if w == \"\".join(reversed(w)) else \"No\")",
+    "explanation": "Case normalization avoids false mismatches.",
+    "commonMistakes": [
+      "Normalize case with s = input().lower()."
+    ]
+  },
+  "learn-py-099": {
+    "reference": "w = input()\nprint(w[-1])",
+    "alternative": "w = input()\nprint(w[len(w) - 1])",
+    "explanation": "Zero-based indexing makes the last index len - 1.",
+    "commonMistakes": [
+      "Last valid index is len(w) - 1, not len(w)."
+    ]
+  },
+  "learn-py-100": {
+    "reference": "s = input()\nprint(len(s.split()))",
+    "alternative": "print(len(input().split()))",
+    "explanation": ".split() turns a sentence into a list of clean words.",
+    "commonMistakes": [
+      ".split() splits on whitespace and ignores extra spaces."
+    ]
+  },
+  "learn-py-101": {
+    "reference": "parts = input().split()\ntotal = 0\nfor p in parts:\n    total += int(p)\nprint(total)",
+    "alternative": "print(sum(int(x) for x in input().split()))",
+    "explanation": "Combining .split() and loops parses numeric lists from input.",
+    "commonMistakes": [
+      "Split with input().split()."
+    ]
+  },
+  "learn-py-102": {
+    "reference": "words = input().split()\nprint(\" \".join(words[:3]))",
+    "alternative": "w = input().split()\nprint(\" \".join(w[0:3]))",
+    "explanation": "Slicing handles shorter lists safely without IndexError.",
+    "commonMistakes": [
+      "Use words = input().split()."
+    ]
+  },
+  "learn-py-103": {
+    "reference": "items = [\"pen\", \"book\"]\nitems.append(input().strip())\nprint(len(items))\nprint(items[-1])",
+    "alternative": "items = [\"pen\", \"book\"] + [input().strip()]\nprint(len(items))\nprint(items[-1])",
+    "explanation": ".append() updates the list directly in place.",
+    "commonMistakes": [
+      "Do NOT assign items = items.append(...)."
+    ]
+  },
+  "learn-py-104": {
+    "reference": "nums = [int(x) for x in input().split()]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)",
+    "alternative": "print(max(int(x) for x in input().split()))",
+    "explanation": "Starting best from nums[0] handles all-negative lists correctly.",
+    "commonMistakes": [
+      "Initialize best = nums[0] (works for negative numbers!)."
+    ]
+  },
+  "learn-py-105": {
+    "reference": "parts = input().split()\nevens = []\nfor p in parts:\n    if int(p) % 2 == 0:\n        evens.append(p)\nprint(\" \".join(evens))",
+    "alternative": "print(\" \".join(x for x in input().split() if int(x) % 2 == 0))",
+    "explanation": "Building a new list lets you keep selected items cleanly.",
+    "commonMistakes": [
+      "Start evens = []."
+    ]
+  },
+  "learn-py-106": {
+    "reference": "nums = sorted(int(x) for x in input().split())\nprint(\" \".join(str(x) for x in nums))",
+    "alternative": "nums = list(map(int, input().split()))\nnums.sort()\nprint(\" \".join(map(str, nums)))",
+    "explanation": "Sorting strings differs from sorting integers ('10' < '2').",
+    "commonMistakes": [
+      "Convert to int BEFORE sorting (otherwise '10' comes before '2'!)."
+    ]
+  },
+  "learn-py-107": {
+    "reference": "nums = [1, 2]\nnums.append(3)\nprint(nums)",
+    "alternative": "nums = [1, 2]\nnums = nums + [3]\nprint(nums)",
+    "explanation": ".append() mutates in place and returns None.",
+    "commonMistakes": [
+      ".append() modifies nums directly and returns None."
+    ]
+  },
+  "learn-py-108": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Slicing stops before the end index.",
+    "commonMistakes": [
+      "Start at index 1 ('b')."
+    ]
+  },
+  "learn-py-109": {
+    "reference": "point = (12, 34)\nx, y = point\nprint(x)\nprint(y)",
+    "alternative": "point = (12, 34)\nprint(point[0])\nprint(point[1])",
+    "explanation": "Tuple unpacking assigns multiple values cleanly.",
+    "commonMistakes": [
+      "Write x, y = point."
+    ]
+  },
+  "learn-py-110": {
+    "reference": "nums = [int(x) for x in input().split()]\nprint(len(set(nums)))",
+    "alternative": "print(len(set(map(int, input().split()))))",
+    "explanation": "Sets automatically eliminate duplicates.",
+    "commonMistakes": [
+      "Convert tokens to int."
+    ]
+  },
+  "learn-py-111": {
+    "reference": "a = set(int(x) for x in input().split())\nb = set(int(x) for x in input().split())\nprint(\" \".join(str(x) for x in sorted(a & b)))",
+    "alternative": "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\nprint(\" \".join(map(str, sorted(a.intersection(b)))))",
+    "explanation": "Set intersection (&) finds shared items immediately.",
+    "commonMistakes": [
+      "Build set a and set b."
+    ]
+  },
+  "learn-py-112": {
+    "reference": "words = input().split()\nprint(\" \".join(sorted(set(words))))",
+    "alternative": "print(\" \".join(sorted(dict.fromkeys(input().split()))))",
+    "explanation": "sorted(set(...)) removes duplicates deterministically.",
+    "commonMistakes": [
+      "Split line into words."
+    ]
+  },
+  "learn-py-113": {
+    "reference": "s = set()\ns.add('a')\nprint(len(s))",
+    "alternative": "s = set()\ns.update(['a'])\nprint(len(s))",
+    "explanation": "Always use set() for an empty set.",
+    "commonMistakes": [
+      "{} is an empty dict."
+    ]
+  },
+  "learn-py-114": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Tuples protect values from accidental edits.",
+    "commonMistakes": [
+      "Tuples cannot be modified after creation."
+    ]
+  },
+  "learn-py-115": {
+    "reference": "prices = {\"apple\": 30, \"banana\": 10, \"mango\": 50}\nprint(prices.get(input().strip(), \"Not Found\"))",
+    "alternative": "prices = {\"apple\": 30, \"banana\": 10, \"mango\": 50}\nk = input().strip()\nprint(prices[k] if k in prices else \"Not Found\")",
+    "explanation": ".get() avoids KeyError on missing items.",
+    "commonMistakes": [
+      "Use prices.get(item, 'Not Found')."
+    ]
+  },
+  "learn-py-116": {
+    "reference": "counts = {}\nfor w in input().split():\n    counts[w] = counts.get(w, 0) + 1\nfor w in sorted(counts):\n    print(f\"{w}:{counts[w]}\")",
+    "alternative": "c = {}\nfor w in input().split():\n    if w in c: c[w] += 1\n    else: c[w] = 1\nfor k in sorted(c):\n    print(k + \":\" + str(c[k]))",
+    "explanation": "Dictionary counting is a foundational data pattern.",
+    "commonMistakes": [
+      "Use counts[w] = counts.get(w, 0) + 1."
+    ]
+  },
+  "learn-py-117": {
+    "reference": "w = input()\ntarget = input()\ncounts = {}\nfor ch in w:\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts.get(target, 0))",
+    "alternative": "w = input()\nt = input()\nprint(w.count(t))",
+    "explanation": "Using .get(target, 0) returns 0 when absent.",
+    "commonMistakes": [
+      "Build counts dict over word."
+    ]
+  },
+  "learn-py-118": {
+    "reference": "stock = {\"pen\": 10, \"book\": 5}\nitem = input().strip()\nqty = int(input())\nstock[item] = stock.get(item, 0) + qty\nprint(stock[item])",
+    "alternative": "stock = {\"pen\": 10, \"book\": 5}\nk = input().strip()\nq = int(input())\nif k in stock: stock[k] += q\nelse: stock[k] = q\nprint(stock[k])",
+    "explanation": "Works identically for new and existing keys.",
+    "commonMistakes": [
+      "Use .get(item, 0) + qty."
+    ]
+  },
+  "learn-py-119": {
+    "reference": "n = int(input())\nprices = {}\nfor _ in range(n):\n    k, v = input().split()\n    prices[k] = int(v)\nprint(sum(prices.values()))",
+    "alternative": "n = int(input())\nd = {}\nfor _ in range(n):\n    k, v = input().split()\n    d[k] = int(v)\nt = 0\nfor v in d.values(): t += v\nprint(t)",
+    "explanation": ".values() gives all stored values without keys.",
+    "commonMistakes": [
+      "Split each line into k, v = input().split()."
+    ]
+  },
+  "learn-py-120": {
+    "reference": "n = int(input())\nscores = {}\nfor _ in range(n):\n    name, s = input().split()\n    scores[name] = int(s)\nbest_name = None\nbest_score = None\nfor name, s in scores.items():\n    if best_score is None or s > best_score:\n        best_score = s\n        best_name = name\nprint(best_name)",
+    "alternative": "n = int(input())\nd = {}\nfor _ in range(n):\n    k, v = input().split()\n    d[k] = int(v)\nprint(max(d, key=d.get))",
+    "explanation": ".items() unpacks key and value together.",
+    "commonMistakes": [
+      "Track best_name and best_score."
+    ]
+  },
+  "learn-py-121": {
+    "reference": "d = {\"a\": 1}\nprint(d.get(input().strip(), 0))",
+    "alternative": "d = {\"a\": 1}\nk = input().strip()\nprint(d[k] if k in d else 0)",
+    "explanation": ".get(k, default) prevents KeyError crashes.",
+    "commonMistakes": [
+      "Replace d[k] with d.get(k, 0)."
+    ]
+  },
+  "learn-py-122": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Dictionary keys are unique; reassigning overwrites the value.",
+    "commonMistakes": [
+      "Assigning an existing key replaces its old value."
+    ]
+  },
+  "learn-py-123": {
+    "reference": "def double(n):\n    return n * 2\n\nprint(double(int(input())))",
+    "alternative": "def double(n):\n    res = n + n\n    return res\nprint(double(int(input())))",
+    "explanation": "Functions wrap logic under a reusable name.",
+    "commonMistakes": [
+      "Use def double(n):"
+    ]
+  },
+  "learn-py-124": {
+    "reference": "def add(a, b):\n    return a + b\n\na = int(input())\nb = int(input())\nprint(add(a, b))",
+    "alternative": "def add(a, b):\n    s = a + b\n    return s\nx, y = int(input()), int(input())\nprint(add(x, y))",
+    "explanation": "Multiple parameters are separated by commas.",
+    "commonMistakes": [
+      "Parameters a and b receive values when called."
+    ]
+  },
+  "learn-py-125": {
+    "reference": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(int(input())))",
+    "alternative": "def is_even(n):\n    if n % 2 == 0:\n        return True\n    return False\nprint(is_even(int(input())))",
+    "explanation": "Returning booleans makes functions easy to reuse in if checks.",
+    "commonMistakes": [
+      "def is_even(n):"
+    ]
+  },
+  "learn-py-126": {
+    "reference": "def greet(name=\"Guest\"):\n    return f\"Hello, {name}!\"\n\ns = input().strip()\nif s:\n    print(greet(s))\nelse:\n    print(greet())",
+    "alternative": "def greet(name=\"Guest\"):\n    return \"Hello, \" + name + \"!\"\ns = input().strip()\nprint(greet(s) if s else greet())",
+    "explanation": "Default parameters let callers omit optional arguments.",
+    "commonMistakes": [
+      "def greet(name=\"Guest\"):"
+    ]
+  },
+  "learn-py-127": {
+    "reference": "def c_to_f(c):\n    return c * 9 / 5 + 32\n\nprint(c_to_f(float(input())))",
+    "alternative": "def c_to_f(c):\n    return c * 1.8 + 32\nprint(c_to_f(float(input())))",
+    "explanation": "Encapsulating formulas makes code self-documenting.",
+    "commonMistakes": [
+      "Formula: c * 9 / 5 + 32"
+    ]
+  },
+  "learn-py-128": {
+    "reference": "def square(x):\n    return x * x\n\nn = int(input())\nfor i in range(1, n + 1):\n    print(square(i))",
+    "alternative": "def square(x):\n    return x ** 2\nn = int(input())\nfor i in range(1, n + 1):\n    print(square(i))",
+    "explanation": "Calling a function inside a loop avoids repeating logic.",
+    "commonMistakes": [
+      "Define square(x) first."
+    ]
+  },
+  "learn-py-129": {
+    "reference": "def add_one(n):\n    return n + 1\n\nans = add_one(9)\nprint(ans)",
+    "alternative": "def add_one(n):\n    return n + 1\nprint(add_one(9))",
+    "explanation": "return sends a value back; print only displays it.",
+    "commonMistakes": [
+      "Change print(n + 1) inside add_one to return n + 1."
+    ]
+  },
+  "learn-py-130": {
+    "reference": "def triple(n):\n    return n * 3\nprint(triple(4))",
+    "alternative": "def triple(n):\n    return n * 3\nprint(triple(4))",
+    "explanation": "Define a function before calling it.",
+    "commonMistakes": [
+      "def line comes first."
+    ]
+  },
+  "learn-py-131": {
+    "reference": "def add_item(lst, val):\n    copy_lst = lst.copy()\n    copy_lst.append(val)\n    return copy_lst\n\na = [1, 2]\nb = add_item(a, int(input()))\nprint(a)\nprint(b)",
+    "alternative": "def add_item(lst, val):\n    return lst + [val]\na = [1, 2]\nb = add_item(a, int(input()))\nprint(a)\nprint(b)",
+    "explanation": "Copying protects the caller's list from mutation.",
+    "commonMistakes": [
+      "Make new_lst = lst.copy()."
+    ]
+  },
+  "learn-py-132": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Assignments inside functions create local variables by default.",
+    "commonMistakes": [
+      "x = 5 inside f() is a local variable."
+    ]
+  },
+  "learn-py-133": {
+    "reference": "def bump(count, step):\n    return count + step\n\nc = int(input())\ns = int(input())\nc = bump(c, s)\nprint(c)",
+    "alternative": "def bump(c, s):\n    return s + c\nc = int(input())\ns = int(input())\nprint(bump(c, s))",
+    "explanation": "Returning new values avoids messy global state.",
+    "commonMistakes": [
+      "Pass count as a parameter."
+    ]
+  },
+  "learn-py-134": {
+    "reference": "a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)\nprint(b)",
+    "alternative": "a = [1, 2]\nb = a[:]\nb.append(3)\nprint(a)\nprint(b)",
+    "explanation": "Use .copy() or a[:] to duplicate a list.",
+    "commonMistakes": [
+      "b = a shares the exact same list."
+    ]
+  },
+  "learn-py-135": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Lists and dictionaries are mutable; str, int, tuple are immutable.",
+    "commonMistakes": [
+      "Strings, ints, and tuples cannot change in place."
+    ]
+  },
+  "learn-py-136": {
+    "reference": "n = int(input())\nprint([i * i for i in range(1, n + 1)])",
+    "alternative": "n = int(input())\nprint([i ** 2 for i in range(1, n + 1)])",
+    "explanation": "Comprehensions construct transformed lists concisely.",
+    "commonMistakes": [
+      "Write [i * i for i in range(1, n + 1)]."
+    ]
+  },
+  "learn-py-137": {
+    "reference": "nums = [int(x) for x in input().split()]\nprint([x for x in nums if x % 2 != 0])",
+    "alternative": "print([int(s) for s in input().split() if int(s) % 2 == 1])",
+    "explanation": "Trailing if filters items inside a comprehension.",
+    "commonMistakes": [
+      "Parse nums first."
+    ]
+  },
+  "learn-py-138": {
+    "reference": "words = input().split()\nprint([w.upper() for w in words])",
+    "alternative": "print([w.upper() for w in input().split()])",
+    "explanation": "Transformations apply cleanly inside comprehensions.",
+    "commonMistakes": [
+      "Split input().split()."
+    ]
+  },
+  "learn-py-139": {
+    "reference": "print([len(w) for w in input().split()])",
+    "alternative": "print(list(map(len, input().split())))",
+    "explanation": "Maps each item to a derived value.",
+    "commonMistakes": [
+      "Use len(w)."
+    ]
+  },
+  "learn-py-140": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "Filter runs before the output expression.",
+    "commonMistakes": [
+      "Values 0..4 are checked."
+    ]
+  },
+  "learn-py-141": {
+    "reference": "raw = input().strip()\ntry:\n    print(int(raw) * 2)\nexcept ValueError:\n    print(\"Invalid Number\")",
+    "alternative": "try:\n    print(int(input().strip()) * 2)\nexcept ValueError:\n    print(\"Invalid Number\")",
+    "explanation": "Specific exception handling protects against bad user text.",
+    "commonMistakes": [
+      "Wrap int(raw) inside try:"
+    ]
+  },
+  "learn-py-142": {
+    "reference": "a = int(input())\nb = int(input())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
+    "alternative": "a = int(input())\nb = int(input())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
+    "explanation": "Catching ZeroDivisionError stops crashes cleanly.",
+    "commonMistakes": [
+      "Perform print(a / b) inside try:"
+    ]
+  },
+  "learn-py-143": {
+    "reference": "colors = [\"red\", \"green\", \"blue\"]\nidx = int(input())\ntry:\n    print(colors[idx])\nexcept IndexError:\n    print(\"Out of range\")",
+    "alternative": "colors = [\"red\", \"green\", \"blue\"]\ni = int(input())\ntry:\n    print(colors[i])\nexcept IndexError:\n    print(\"Out of range\")",
+    "explanation": "Handling IndexError prevents lookup crashes.",
+    "commonMistakes": [
+      "Wrap print(colors[idx]) in try:"
+    ]
+  },
+  "learn-py-144": {
+    "reference": "try:\n    print(int(input()))\nexcept ValueError:\n    print(\"Bad input\")",
+    "alternative": "try:\n    n = int(input())\n    print(n)\nexcept ValueError:\n    print(\"Bad input\")",
+    "explanation": "Always use real built-in exception names.",
+    "commonMistakes": [
+      "WrongError does not exist."
+    ]
+  },
+  "learn-py-145": {
+    "reference": "",
+    "alternative": "",
+    "explanation": "ZeroDivisionError triggers whenever the divisor is zero.",
+    "commonMistakes": [
+      "Look at the operation: dividing by zero."
+    ]
+  },
+  "learn-py-146": {
+    "reference": "with open(\"notes.txt\", \"r\") as f:\n    print(f.read().strip())",
+    "alternative": "with open(\"notes.txt\") as f:\n    print(f.read().strip())",
+    "explanation": "with open() reads safely and closes automatically.",
+    "commonMistakes": [
+      "Use with open(\"notes.txt\", \"r\") as f:"
+    ]
+  },
+  "learn-py-147": {
+    "reference": "count = 0\nwith open(\"log.txt\", \"r\") as f:\n    for line in f:\n        if line.strip():\n            count += 1\nprint(count)",
+    "alternative": "with open(\"log.txt\", \"r\") as f:\n    print(sum(1 for ln in f if ln.strip()))",
+    "explanation": "Iterating line by line handles large files neatly.",
+    "commonMistakes": [
+      "Loop for line in f:"
+    ]
+  },
+  "learn-py-148": {
+    "reference": "total = 0\nwith open(\"numbers.txt\", \"r\") as f:\n    for line in f:\n        if line.strip():\n            total += int(line.strip())\nprint(total)",
+    "alternative": "with open(\"numbers.txt\") as f:\n    print(sum(int(x) for x in f if x.strip()))",
+    "explanation": "Combining file reading with loops sums stored data.",
+    "commonMistakes": [
+      "Loop over f."
+    ]
+  },
+  "learn-py-149": {
+    "reference": "name = input().strip()\ntry:\n    with open(name, \"r\") as f:\n        print(f.read().strip())\nexcept FileNotFoundError:\n    print(\"File not found\")",
+    "alternative": "name = input().strip()\ntry:\n    with open(name) as f:\n        print(f.read().strip())\nexcept FileNotFoundError:\n    print(\"File not found\")",
+    "explanation": "Graceful handling prevents crashes when files are missing.",
+    "commonMistakes": [
+      "Wrap with open(name, 'r') inside try:"
+    ]
+  },
+  "learn-py-150": {
+    "reference": "msg = input()\nwith open(\"out.txt\", \"w\") as f:\n    f.write(msg)\nwith open(\"out.txt\", \"r\") as f:\n    print(f.read().strip())",
+    "alternative": "msg = input()\nwith open(\"out.txt\", \"w\") as f:\n    f.write(msg + \"\\n\")\nwith open(\"out.txt\", \"r\") as f:\n    print(f.read().strip())",
+    "explanation": "Opening with 'w' writes new content; 'r' reads it back.",
+    "commonMistakes": [
+      "with open(\"out.txt\", \"w\") as f: f.write(msg)"
+    ]
+  }
+}

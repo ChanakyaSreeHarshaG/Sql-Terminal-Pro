@@ -1,0 +1,1449 @@
+[
+  {
+    "id": "py-l01",
+    "tech": "python",
+    "order": 1,
+    "moduleGroup": "Getting Started",
+    "title": "Your First Python Program",
+    "slug": "print-statements",
+    "exerciseIds": [
+      "learn-py-001",
+      "learn-py-002",
+      "learn-py-003",
+      "learn-py-004",
+      "learn-py-005"
+    ],
+    "prerequisites": [],
+    "whatIsIt": "print() is a built-in Python command that shows text or numbers on the screen.",
+    "whyUseIt": "Programs need a way to communicate results, messages, and answers back to people.",
+    "syntax": "print(\"Hello\")",
+    "workedExample": {
+      "code": "print(\"Hello\")",
+      "expectedOutput": "Hello",
+      "lineByLine": [
+        {
+          "line": "print",
+          "explanation": "The command that tells Python to display something on the screen."
+        },
+        {
+          "line": "( ... )",
+          "explanation": "Parentheses wrap the information you want print to display."
+        },
+        {
+          "line": "\"Hello\"",
+          "explanation": "Quotation marks tell Python that Hello is text, not a command."
+        }
+      ],
+      "note": "When you click Run, Python reads the line from top to bottom and displays Hello in the Output tab."
+    },
+    "commonMistakes": [
+      "Forgetting quotation marks around text: print(Hello) causes a NameError.",
+      "Writing Print instead of print: Python is case-sensitive.",
+      "Forgetting the closing parenthesis or closing quotation mark."
+    ],
+    "knowledgeCheck": {
+      "question": "What does print(\"Welcome\") display?",
+      "options": [
+        "\"Welcome\"",
+        "Welcome",
+        "print(Welcome)",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Quotation marks mark the text in code; Python does not print the quotes themselves."
+    },
+    "nextLessonId": "py-l02",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "print() displays output on screen.",
+      "Put text inside quotation marks.",
+      "Python commands are case-sensitive."
+    ]
+  },
+  {
+    "id": "py-l02",
+    "tech": "python",
+    "order": 2,
+    "moduleGroup": "Getting Started",
+    "title": "Variables and Assignment",
+    "slug": "variables-assignment",
+    "exerciseIds": [
+      "learn-py-006",
+      "learn-py-007",
+      "learn-py-008",
+      "learn-py-009",
+      "learn-py-010",
+      "learn-py-011",
+      "learn-py-012"
+    ],
+    "prerequisites": [
+      "py-l01"
+    ],
+    "whatIsIt": "A variable is a named label that stores a value so you can reuse or change it later.",
+    "whyUseIt": "Instead of retyping values everywhere, variables keep data organized and easy to update.",
+    "syntax": "name = \"Chanakya\"\nprint(name)",
+    "workedExample": {
+      "code": "name = \"Chanakya\"\nprint(name)",
+      "expectedOutput": "Chanakya",
+      "lineByLine": [
+        {
+          "line": "name = \"Chanakya\"",
+          "explanation": "Creates a variable named name and stores the text Chanakya in it."
+        },
+        {
+          "line": "print(name)",
+          "explanation": "Looks up the value stored inside name and displays it (no quotes around name!)."
+        }
+      ],
+      "note": "Notice = means store the value on the right into the name on the left."
+    },
+    "commonMistakes": [
+      "Putting quotes around a variable name: print(\"name\") displays the word name, not its value.",
+      "Starting a variable name with a digit (like 1city) or including spaces (my city).",
+      "Using a variable before creating it on an earlier line."
+    ],
+    "knowledgeCheck": {
+      "question": "If city = \"Pune\", what does print(\"city\") show?",
+      "options": [
+        "Pune",
+        "city",
+        "Error",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because city is inside quotation marks, Python prints the literal word \"city\"."
+    },
+    "nextLessonId": "py-l03",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Use = to store a value in a variable.",
+      "Do not put quotes around variable names when retrieving them.",
+      "Update a variable by assigning a new value to the same name."
+    ]
+  },
+  {
+    "id": "py-l03",
+    "tech": "python",
+    "order": 3,
+    "moduleGroup": "Getting Started",
+    "title": "Data Types",
+    "slug": "data-types",
+    "exerciseIds": [
+      "learn-py-013",
+      "learn-py-014",
+      "learn-py-015",
+      "learn-py-016",
+      "learn-py-017",
+      "learn-py-018"
+    ],
+    "prerequisites": [
+      "py-l02"
+    ],
+    "whatIsIt": "Every value in Python has a type that describes what kind of data it is.",
+    "whyUseIt": "Python handles whole numbers, decimals, text, and true/false values differently.",
+    "syntax": "age = 22\nheight = 5.9\nname = 'Ravi'\nactive = True\nprint(type(age))",
+    "workedExample": {
+      "code": "age = 22\nprint(type(age))",
+      "expectedOutput": "<class 'int'>",
+      "lineByLine": [
+        {
+          "line": "age = 22",
+          "explanation": "Stores a whole number (integer) in age."
+        },
+        {
+          "line": "print(type(age))",
+          "explanation": "type() tells you the data type of a value; print() displays it."
+        }
+      ],
+      "note": "The four starter types are int (whole numbers), float (decimals), str (text), and bool (True/False)."
+    },
+    "commonMistakes": [
+      "Writing true or false in lowercase instead of True and False.",
+      "Putting quotes around numbers like \"42\", which turns them into text (str).",
+      "Confusing whole numbers (int) with decimals (float)."
+    ],
+    "knowledgeCheck": {
+      "question": "What is the data type of \"100\"?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anything inside quotation marks is a string (str), even if it contains digits."
+    },
+    "nextLessonId": "py-l04",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "int holds whole numbers, float holds decimals.",
+      "str holds text inside quotes.",
+      "bool holds True or False.",
+      "Use type(value) to inspect a value's type."
+    ]
+  },
+  {
+    "id": "py-l04",
+    "tech": "python",
+    "order": 4,
+    "moduleGroup": "Getting Started",
+    "title": "User Input",
+    "slug": "user-input",
+    "exerciseIds": [
+      "learn-py-019",
+      "learn-py-020",
+      "learn-py-021",
+      "learn-py-022",
+      "learn-py-023",
+      "learn-py-024",
+      "learn-py-025"
+    ],
+    "prerequisites": [
+      "py-l02",
+      "py-l03"
+    ],
+    "whatIsIt": "input() pauses your program and reads one line of text typed by the user.",
+    "whyUseIt": "Real programs respond to different inputs instead of only printing fixed text.",
+    "syntax": "name = input()\nprint(name)",
+    "workedExample": {
+      "code": "name = input()\nprint(name)",
+      "stdin": "Chanakya",
+      "expectedOutput": "Chanakya",
+      "lineByLine": [
+        {
+          "line": "name = input()",
+          "explanation": "Reads one line from the Input box and stores it as text (str) in name."
+        },
+        {
+          "line": "print(name)",
+          "explanation": "Displays whatever text the user entered."
+        }
+      ],
+      "note": "input() always returns a string (str), even if the user types digits like 25."
+    },
+    "commonMistakes": [
+      "Calling input() more times than there are lines in the Input box (causes EOFError).",
+      "Forgetting to save the result of input() inside a variable.",
+      "Hardcoding a sample name instead of using input()."
+    ],
+    "knowledgeCheck": {
+      "question": "If a user enters 42 into age = input(), what is type(age)?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "correctIndex": 2,
+      "explanation": "input() always returns text (str). Conversion happens in the next lesson."
+    },
+    "nextLessonId": "py-l05",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "input() reads one line of text.",
+      "Each input() call needs one line in Input.",
+      "input() always returns str."
+    ]
+  },
+  {
+    "id": "py-l05",
+    "tech": "python",
+    "order": 5,
+    "moduleGroup": "Getting Started",
+    "title": "Type Conversion",
+    "slug": "type-conversion",
+    "exerciseIds": [
+      "learn-py-026",
+      "learn-py-027",
+      "learn-py-028",
+      "learn-py-029",
+      "learn-py-030",
+      "learn-py-031",
+      "learn-py-032"
+    ],
+    "prerequisites": [
+      "py-l03",
+      "py-l04"
+    ],
+    "whatIsIt": "Type conversion changes a value from one data type to another using int(), float(), or str().",
+    "whyUseIt": "input() returns text, so you must convert text to a number before doing math.",
+    "syntax": "age = int(input())\nprint(age + 1)",
+    "workedExample": {
+      "code": "age = int(input())\nprint(age + 1)",
+      "stdin": "21",
+      "expectedOutput": "22",
+      "lineByLine": [
+        {
+          "line": "input()",
+          "explanation": "Reads \"21\" as text (str)."
+        },
+        {
+          "line": "int(...)",
+          "explanation": "Converts text '21' into the whole number 21."
+        },
+        {
+          "line": "print(age + 1)",
+          "explanation": "Adds 1 to 21 and prints 22."
+        }
+      ],
+      "note": "Wrong: age = input(); print(age + 1) causes TypeError because you cannot add text and a number. Fixed: wrap input() with int()."
+    },
+    "commonMistakes": [
+      "Forgetting int() or float() before arithmetic on input().",
+      "Calling int(\"3.5\") directly \u2014 use float(\"3.5\") first for decimal strings.",
+      "Joining text and numbers with + without calling str()."
+    ],
+    "knowledgeCheck": {
+      "question": "What happens if you run print(\"20\" + \"5\")?",
+      "options": [
+        "25",
+        "205",
+        "TypeError",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both values are strings, so + joins the text together to make 205."
+    },
+    "nextLessonId": "py-l06",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "int() converts to whole number.",
+      "float() converts to decimal.",
+      "str() converts to text."
+    ]
+  },
+  {
+    "id": "py-l06",
+    "tech": "python",
+    "order": 6,
+    "moduleGroup": "Getting Started",
+    "title": "Arithmetic Operators",
+    "slug": "arithmetic-operators",
+    "exerciseIds": [
+      "learn-py-033",
+      "learn-py-034",
+      "learn-py-035",
+      "learn-py-036",
+      "learn-py-037",
+      "learn-py-038",
+      "learn-py-039"
+    ],
+    "prerequisites": [
+      "py-l05"
+    ],
+    "whatIsIt": "Arithmetic operators let Python calculate: +, -, *, / (decimal division), // (whole division), % (remainder), and ** (power).",
+    "whyUseIt": "Calculations power billing, averages, time conversion, scores, and data analysis.",
+    "syntax": "total = a + b\nremainder = a % b\nwhole = a // b",
+    "workedExample": {
+      "code": "items = int(input())\nbox_size = int(input())\nprint(items // box_size)\nprint(items % box_size)",
+      "stdin": "17\n5",
+      "expectedOutput": "3\n2",
+      "lineByLine": [
+        {
+          "line": "items // box_size",
+          "explanation": "Floor division (//) gives how many full boxes fit: 3."
+        },
+        {
+          "line": "items % box_size",
+          "explanation": "Remainder (%) gives how many items are left over: 2."
+        }
+      ],
+      "note": "Regular division (/) always returns a float, like 10 / 2 == 5.0."
+    },
+    "commonMistakes": [
+      "Using / when you need a whole-number quotient (//).",
+      "Forgetting operator precedence: use parentheses (a + b) / 2 instead of a + b / 2.",
+      "Using ^ for exponent instead of **."
+    ],
+    "knowledgeCheck": {
+      "question": "What is 14 % 4?",
+      "options": [
+        "3",
+        "2",
+        "3.5",
+        "1"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 fits into 14 three times (12), leaving a remainder of 2."
+    },
+    "nextLessonId": "py-l07",
+    "relatedPracticeIds": [
+      "py-001"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Use // for whole division and % for remainder.",
+      "Use ** for powers.",
+      "Use parentheses to make order of operations clear."
+    ]
+  },
+  {
+    "id": "py-l07",
+    "tech": "python",
+    "order": 7,
+    "moduleGroup": "Conditions",
+    "title": "Comparison and Logical Operators",
+    "slug": "comparison-logical",
+    "exerciseIds": [
+      "learn-py-040",
+      "learn-py-041",
+      "learn-py-042",
+      "learn-py-043",
+      "learn-py-044",
+      "learn-py-045",
+      "learn-py-046"
+    ],
+    "prerequisites": [
+      "py-l03",
+      "py-l06"
+    ],
+    "whatIsIt": "Comparisons (==, !=, <, <=, >, >=) test relationships and produce True or False. Logical operators (and, or, not) combine tests.",
+    "whyUseIt": "Decisions in code depend on checking whether conditions are True or False.",
+    "syntax": "is_valid = (age >= 18) and (score >= 50)",
+    "workedExample": {
+      "code": "age = int(input())\nprint(age >= 18)",
+      "stdin": "20",
+      "expectedOutput": "True",
+      "lineByLine": [
+        {
+          "line": "age = int(input())",
+          "explanation": "Reads age as a whole number."
+        },
+        {
+          "line": "age >= 18",
+          "explanation": "Checks whether age is greater than or equal to 18; outputs True or False."
+        }
+      ],
+      "note": "Use == (double equals) to compare two values. Single = stores a value in a variable."
+    },
+    "commonMistakes": [
+      "Using = instead of == when comparing values.",
+      "Writing a < b and c instead of a < b and a < c.",
+      "Forgetting that and requires BOTH sides to be True, while or requires at least one."
+    ],
+    "knowledgeCheck": {
+      "question": "What does (5 > 3) and (2 > 8) evaluate to?",
+      "options": [
+        "True",
+        "False",
+        "5",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "With 'and', both sides must be True. Because 2 > 8 is False, the result is False."
+    },
+    "nextLessonId": "py-l08",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "== compares; = assigns.",
+      "Comparisons return bool (True/False).",
+      "Combine checks with and, or, not."
+    ]
+  },
+  {
+    "id": "py-l08",
+    "tech": "python",
+    "order": 8,
+    "moduleGroup": "Conditions",
+    "title": "If, Elif and Else",
+    "slug": "if-elif-else",
+    "exerciseIds": [
+      "learn-py-047",
+      "learn-py-048",
+      "learn-py-049",
+      "learn-py-050",
+      "learn-py-051",
+      "learn-py-052",
+      "learn-py-053",
+      "learn-py-054",
+      "learn-py-055",
+      "learn-py-056"
+    ],
+    "prerequisites": [
+      "py-l07"
+    ],
+    "whatIsIt": "if, elif, and else let your program choose which indented block of code to run based on a condition.",
+    "whyUseIt": "Programs react differently depending on input values \u2014 like pass/fail, discounts, or odd/even.",
+    "syntax": "if score >= 50:\n    print('Pass')\nelse:\n    print('Fail')",
+    "workedExample": {
+      "code": "n = int(input())\nif n > 0:\n    print('Positive')\nelif n < 0:\n    print('Negative')\nelse:\n    print('Zero')",
+      "stdin": "-4",
+      "expectedOutput": "Negative",
+      "lineByLine": [
+        {
+          "line": "if n > 0:",
+          "explanation": "Checks first condition; -4 > 0 is False, so skips it."
+        },
+        {
+          "line": "elif n < 0:",
+          "explanation": "Checks next condition; -4 < 0 is True, so runs the indented print."
+        },
+        {
+          "line": "else:",
+          "explanation": "Skipped because the elif branch already matched."
+        }
+      ],
+      "note": "Always end if, elif, and else lines with a colon (:) and indent the body by 4 spaces."
+    },
+    "commonMistakes": [
+      "Forgetting the colon (:) at the end of if, elif, or else.",
+      "Using inconsistent indentation inside a branch.",
+      "Using multiple separate if statements when only one branch should run."
+    ],
+    "knowledgeCheck": {
+      "question": "In an if / elif / else chain, how many branches can run?",
+      "options": [
+        "All of them",
+        "At most one",
+        "Always two",
+        "Zero only"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python stops after the first True condition in an if/elif/else chain."
+    },
+    "nextLessonId": "py-l09",
+    "relatedPracticeIds": [
+      "py-002"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "End conditions with a colon (:).",
+      "Indent blocks by 4 spaces.",
+      "Only the first matching branch runs."
+    ]
+  },
+  {
+    "id": "py-l09",
+    "tech": "python",
+    "order": 9,
+    "moduleGroup": "Conditions",
+    "title": "Nested Conditions",
+    "slug": "nested-conditions",
+    "exerciseIds": [
+      "learn-py-057",
+      "learn-py-058",
+      "learn-py-059",
+      "learn-py-060",
+      "learn-py-061",
+      "learn-py-062"
+    ],
+    "prerequisites": [
+      "py-l08"
+    ],
+    "whatIsIt": "A nested condition is an if statement placed inside another if or else branch.",
+    "whyUseIt": "Some decisions depend on a second check only after the first check succeeds.",
+    "syntax": "if age >= 18:\n    if has_id == 'yes':\n        print('Allowed')\n    else:\n        print('Show ID')",
+    "workedExample": {
+      "code": "age = int(input())\nhas_id = input()\nif age >= 18:\n    if has_id == 'yes':\n        print('Allowed')\n    else:\n        print('Need ID')\nelse:\n    print('Underage')",
+      "stdin": "20\nyes",
+      "expectedOutput": "Allowed",
+      "lineByLine": [
+        {
+          "line": "if age >= 18:",
+          "explanation": "Outer check passes (20 >= 18)."
+        },
+        {
+          "line": "if has_id == 'yes':",
+          "explanation": "Inner check runs inside the outer block and prints Allowed."
+        }
+      ],
+      "note": "Each nested level adds 4 more spaces of indentation."
+    },
+    "commonMistakes": [
+      "Mixing up which else belongs to which if (match indentation carefully).",
+      "Forgetting to keep inner code indented by 8 spaces.",
+      "Over-nesting when a single 'and' condition is simpler."
+    ],
+    "knowledgeCheck": {
+      "question": "If the outer if is False, does an inner if run?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if there is an elif",
+        "Sometimes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python skips the entire body of a False if branch, including nested checks."
+    },
+    "nextLessonId": "py-l10",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Nested if sits inside another branch.",
+      "Indentation matches each else to its if.",
+      "Add 4 spaces per nesting level."
+    ]
+  },
+  {
+    "id": "py-l10",
+    "tech": "python",
+    "order": 10,
+    "moduleGroup": "Loops",
+    "title": "For Loops",
+    "slug": "for-loops",
+    "exerciseIds": [
+      "learn-py-063",
+      "learn-py-064",
+      "learn-py-065",
+      "learn-py-066",
+      "learn-py-067",
+      "learn-py-068",
+      "learn-py-069",
+      "learn-py-070",
+      "learn-py-071",
+      "learn-py-072"
+    ],
+    "prerequisites": [
+      "py-l06",
+      "py-l08"
+    ],
+    "whatIsIt": "A for loop repeats a block of code a known number of times, often using range(start, stop, step).",
+    "whyUseIt": "Loops save you from writing the same line 10 or 1000 times.",
+    "syntax": "for i in range(1, 5):\n    print(i)",
+    "workedExample": {
+      "code": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)",
+      "expectedOutput": "6",
+      "lineByLine": [
+        {
+          "line": "total = 0",
+          "explanation": "Starts a running total at 0 before the loop."
+        },
+        {
+          "line": "for i in range(1, 4):",
+          "explanation": "Visits 1, 2, 3 (stops before 4!)."
+        },
+        {
+          "line": "total = total + i",
+          "explanation": "Adds each value of i to total: 1, then 3, then 6."
+        },
+        {
+          "line": "print(total)",
+          "explanation": "Runs once AFTER the loop ends and prints 6."
+        }
+      ],
+      "note": "range(1, 4) includes 1 and stops BEFORE 4, producing 1, 2, 3."
+    },
+    "commonMistakes": [
+      "Off-by-one error: range(1, n) stops at n - 1. Use range(1, n + 1) to include n.",
+      "Resetting total = 0 INSIDE the loop instead of before it.",
+      "Indenting the final print() so it prints on every step instead of once at the end."
+    ],
+    "knowledgeCheck": {
+      "question": "Which numbers does range(1, 4) generate?",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 2, 3",
+        "0, 1, 2, 3",
+        "2, 3, 4"
+      ],
+      "correctIndex": 1,
+      "explanation": "range(start, stop) includes start and excludes stop."
+    },
+    "nextLessonId": "py-l11",
+    "relatedPracticeIds": [
+      "py-003"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "range(start, stop, step) stops before stop.",
+      "Initialize accumulators before the loop.",
+      "Indentation controls what repeats."
+    ]
+  },
+  {
+    "id": "py-l11",
+    "tech": "python",
+    "order": 11,
+    "moduleGroup": "Loops",
+    "title": "While Loops",
+    "slug": "while-loops",
+    "exerciseIds": [
+      "learn-py-073",
+      "learn-py-074",
+      "learn-py-075",
+      "learn-py-076",
+      "learn-py-077",
+      "learn-py-078",
+      "learn-py-079",
+      "learn-py-080"
+    ],
+    "prerequisites": [
+      "py-l07",
+      "py-l08"
+    ],
+    "whatIsIt": "A while loop keeps repeating as long as its condition stays True.",
+    "whyUseIt": "Use while when you do not know the exact step count upfront (like dividing digits or reading until 0).",
+    "syntax": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
+    "workedExample": {
+      "code": "count = 3\nwhile count > 0:\n    print(count)\n    count = count - 1",
+      "expectedOutput": "3\n2\n1",
+      "lineByLine": [
+        {
+          "line": "count = 3",
+          "explanation": "Sets the starting value."
+        },
+        {
+          "line": "while count > 0:",
+          "explanation": "Checks condition before every turn."
+        },
+        {
+          "line": "count = count - 1",
+          "explanation": "Moves count closer to 0 so the loop eventually stops."
+        }
+      ],
+      "note": "Always update the variable tested in the condition, or the loop will run forever."
+    },
+    "commonMistakes": [
+      "Forgetting to update the loop variable (causes an infinite loop timeout).",
+      "Using > instead of >= when the boundary value should be included.",
+      "Reading input only before the loop when you need a new value on every turn."
+    ],
+    "knowledgeCheck": {
+      "question": "What happens if the while condition is False right at the start?",
+      "options": [
+        "Runs once",
+        "Runs zero times",
+        "Runs forever",
+        "Raises an error"
+      ],
+      "correctIndex": 1,
+      "explanation": "while checks its condition BEFORE running the loop body."
+    },
+    "nextLessonId": "py-l12",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "while repeats while the condition is True.",
+      "Always update variables toward exit.",
+      "False at start means zero iterations."
+    ]
+  },
+  {
+    "id": "py-l12",
+    "tech": "python",
+    "order": 12,
+    "moduleGroup": "Loops",
+    "title": "Break, Continue and Pass",
+    "slug": "break-continue-pass",
+    "exerciseIds": [
+      "learn-py-081",
+      "learn-py-082",
+      "learn-py-083",
+      "learn-py-084",
+      "learn-py-085"
+    ],
+    "prerequisites": [
+      "py-l10",
+      "py-l11"
+    ],
+    "whatIsIt": "break stops a loop immediately, continue skips the rest of the current turn, and pass is a safe empty placeholder.",
+    "whyUseIt": "They give you fine control over stopping early or skipping unwanted items inside loops.",
+    "syntax": "for x in range(1, 6):\n    if x == 3:\n        continue\n    print(x)",
+    "workedExample": {
+      "code": "for x in range(1, 6):\n    if x == 3:\n        continue\n    print(x)",
+      "expectedOutput": "1\n2\n4\n5",
+      "lineByLine": [
+        {
+          "line": "if x == 3:",
+          "explanation": "Matches only when x equals 3."
+        },
+        {
+          "line": "continue",
+          "explanation": "Skips print(x) for 3 and jumps straight to x = 4."
+        }
+      ],
+      "note": "Unlike continue, break stops the entire loop immediately."
+    },
+    "commonMistakes": [
+      "Using break when you only meant to skip one item (continue).",
+      "Forgetting that pass does nothing \u2014 it only satisfies Python's indentation rule.",
+      "Forgetting to update a while counter before calling continue (causes an infinite loop)."
+    ],
+    "knowledgeCheck": {
+      "question": "Which keyword skips just the current loop iteration?",
+      "options": [
+        "break",
+        "continue",
+        "pass",
+        "stop"
+      ],
+      "correctIndex": 1,
+      "explanation": "continue jumps to the next iteration without ending the loop."
+    },
+    "nextLessonId": "py-l13",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "break exits the loop.",
+      "continue skips to the next turn.",
+      "pass is a do-nothing placeholder."
+    ]
+  },
+  {
+    "id": "py-l13",
+    "tech": "python",
+    "order": 13,
+    "moduleGroup": "Loops",
+    "title": "Nested Loops",
+    "slug": "nested-loops",
+    "exerciseIds": [
+      "learn-py-086",
+      "learn-py-087",
+      "learn-py-088",
+      "learn-py-089",
+      "learn-py-090",
+      "learn-py-091",
+      "learn-py-092"
+    ],
+    "prerequisites": [
+      "py-l10"
+    ],
+    "whatIsIt": "A nested loop places one loop inside another loop so you can handle rows and columns or pairs.",
+    "whyUseIt": "Patterns, grids, tables, and comparing every pair of items rely on nested loops.",
+    "syntax": "for r in range(1, 4):\n    for c in range(1, 4):\n        print('*', end='')\n    print()",
+    "workedExample": {
+      "code": "for r in range(1, 3):\n    for c in range(1, 4):\n        print(c, end=' ')\n    print()",
+      "expectedOutput": "1 2 3 \n1 2 3 ",
+      "lineByLine": [
+        {
+          "line": "for r in range(1, 3):",
+          "explanation": "Outer loop runs once per row (2 rows)."
+        },
+        {
+          "line": "for c in range(1, 4):",
+          "explanation": "Inner loop runs completely (1, 2, 3) for every single row."
+        },
+        {
+          "line": "print()",
+          "explanation": "Starts a new line after each row finishes."
+        }
+      ],
+      "note": "With end='', print() stays on the same line until an empty print() ends the row."
+    },
+    "commonMistakes": [
+      "Using the same loop variable (i) for both outer and inner loops.",
+      "Putting print() inside the inner loop instead of after it.",
+      "Accidentally adding or dropping trailing spaces in pattern rows."
+    ],
+    "knowledgeCheck": {
+      "question": "If an outer loop runs 3 times and an inner loop runs 4 times, how many total inner steps happen?",
+      "options": [
+        "7",
+        "12",
+        "3",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "The inner loop completes all 4 steps for each of the 3 outer steps: 3 * 4 = 12."
+    },
+    "nextLessonId": "py-l14",
+    "relatedPracticeIds": [],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Outer loop controls rows; inner loop controls columns.",
+      "Use distinct loop variables (r, c).",
+      "End each row with print()."
+    ]
+  },
+  {
+    "id": "py-l14",
+    "tech": "python",
+    "order": 14,
+    "moduleGroup": "Strings",
+    "title": "Strings and Indexing",
+    "slug": "strings-indexing",
+    "exerciseIds": [
+      "learn-py-093",
+      "learn-py-094",
+      "learn-py-095",
+      "learn-py-096",
+      "learn-py-097",
+      "learn-py-098",
+      "learn-py-099",
+      "learn-py-100"
+    ],
+    "prerequisites": [
+      "py-l03",
+      "py-l10"
+    ],
+    "whatIsIt": "Strings are ordered sequences of characters. You can measure them with len(), read characters by index, and transform them with methods like .upper() and .strip().",
+    "whyUseIt": "Real data contains names, codes, emails, and labels that must be cleaned and inspected.",
+    "syntax": "word = \"Python\"\nprint(word[0], word[-1], len(word))",
+    "workedExample": {
+      "code": "word = \"Python\"\nprint(word[0])\nprint(word[-1])",
+      "expectedOutput": "P\nn",
+      "lineByLine": [
+        {
+          "line": "word[0]",
+          "explanation": "Index 0 is always the first character (P)."
+        },
+        {
+          "line": "word[-1]",
+          "explanation": "Index -1 is always the last character (n)."
+        }
+      ],
+      "note": "Python starts counting positions at 0, so a 6-letter word uses indexes 0 through 5."
+    },
+    "commonMistakes": [
+      "Using word[len(word)] instead of word[len(word) - 1] or word[-1] (IndexError).",
+      "Forgetting that string methods return a NEW string instead of modifying the original.",
+      "Expecting uppercase and lowercase letters to compare equal without .lower()."
+    ],
+    "knowledgeCheck": {
+      "question": "What is \"SOZO\"[1]?",
+      "options": [
+        "S",
+        "O",
+        "Z",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Index 0 is 'S', so index 1 is 'O'."
+    },
+    "nextLessonId": "py-l15",
+    "relatedPracticeIds": [
+      "py-004"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Indexing starts at 0.",
+      "-1 gets the last character.",
+      "len(s) counts characters; methods like .strip() return new strings."
+    ]
+  },
+  {
+    "id": "py-l15",
+    "tech": "python",
+    "order": 15,
+    "moduleGroup": "Collections",
+    "title": "Lists and Slicing",
+    "slug": "lists-slicing",
+    "exerciseIds": [
+      "learn-py-101",
+      "learn-py-102",
+      "learn-py-103",
+      "learn-py-104",
+      "learn-py-105",
+      "learn-py-106",
+      "learn-py-107",
+      "learn-py-108"
+    ],
+    "prerequisites": [
+      "py-l10",
+      "py-l14"
+    ],
+    "whatIsIt": "A list stores multiple values in order inside square brackets [ ]. You can add items with .append(), index, and slice [start:stop].",
+    "whyUseIt": "Instead of creating num1, num2, num3..., one list holds an entire collection of data.",
+    "syntax": "nums = [10, 20, 30, 40]\nprint(nums[1:3])",
+    "workedExample": {
+      "code": "nums = [10, 20, 30, 40]\nnums.append(50)\nprint(nums[0], nums[-1], len(nums))",
+      "expectedOutput": "10 50 5",
+      "lineByLine": [
+        {
+          "line": "nums = [...]",
+          "explanation": "Creates a list with four items."
+        },
+        {
+          "line": "nums.append(50)",
+          "explanation": "Adds 50 to the end of the list."
+        },
+        {
+          "line": "nums[0], nums[-1], len(nums)",
+          "explanation": "Reads first item, last item, and total length."
+        }
+      ],
+      "note": "Slicing nums[1:3] stops BEFORE index 3, returning [20, 30]."
+    },
+    "commonMistakes": [
+      "Writing nums = nums.append(5) \u2014 .append() returns None!",
+      "Thinking slice end index is included.",
+      "Reading an empty list's [0] without checking len(nums) > 0."
+    ],
+    "knowledgeCheck": {
+      "question": "What does [10, 20, 30, 40][1:3] produce?",
+      "options": [
+        "[10, 20]",
+        "[20, 30]",
+        "[20, 30, 40]",
+        "[10, 20, 30]"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slicing starts at index 1 (20) and stops before index 3 (40)."
+    },
+    "nextLessonId": "py-l16",
+    "relatedPracticeIds": [
+      "py-005",
+      "py-006"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Lists use square brackets [ ].",
+      ".append() modifies the list in place.",
+      "Slices [start:stop] exclude stop."
+    ]
+  },
+  {
+    "id": "py-l16",
+    "tech": "python",
+    "order": 16,
+    "moduleGroup": "Collections",
+    "title": "Tuples and Sets",
+    "slug": "tuples-sets",
+    "exerciseIds": [
+      "learn-py-109",
+      "learn-py-110",
+      "learn-py-111",
+      "learn-py-112",
+      "learn-py-113",
+      "learn-py-114"
+    ],
+    "prerequisites": [
+      "py-l15"
+    ],
+    "whatIsIt": "A tuple (a, b) is an ordered collection that cannot be changed. A set {a, b} holds unique values with no duplicates.",
+    "whyUseIt": "Tuples protect fixed records; sets remove duplicates and make membership checks very fast.",
+    "syntax": "coords = (10, 20)\nunique_vals = set([1, 2, 2, 3])",
+    "workedExample": {
+      "code": "items = [1, 2, 2, 3, 1]\nprint(len(set(items)))",
+      "expectedOutput": "3",
+      "lineByLine": [
+        {
+          "line": "set(items)",
+          "explanation": "Drops duplicates, leaving {1, 2, 3}."
+        },
+        {
+          "line": "len(...)",
+          "explanation": "Counts the unique items: 3."
+        }
+      ],
+      "note": "Use sorted(set_val) when printing set items in predictable order."
+    },
+    "commonMistakes": [
+      "Trying to modify a tuple item (tuples are immutable and raise TypeError).",
+      "Creating an empty set with {} \u2014 that makes an empty dictionary! Use set().",
+      "Assuming set iteration order is always sorted."
+    ],
+    "knowledgeCheck": {
+      "question": "How do you create an empty set in Python?",
+      "options": [
+        "{}",
+        "[]",
+        "set()",
+        "()"
+      ],
+      "correctIndex": 2,
+      "explanation": "{} creates an empty dict. Use set() for an empty set."
+    },
+    "nextLessonId": "py-l17",
+    "relatedPracticeIds": [
+      "py-007"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Tuples are immutable ( ).",
+      "Sets store unique items { } / set().",
+      "Use sorted() before printing unique values."
+    ]
+  },
+  {
+    "id": "py-l17",
+    "tech": "python",
+    "order": 17,
+    "moduleGroup": "Collections",
+    "title": "Dictionaries",
+    "slug": "dictionaries",
+    "exerciseIds": [
+      "learn-py-115",
+      "learn-py-116",
+      "learn-py-117",
+      "learn-py-118",
+      "learn-py-119",
+      "learn-py-120",
+      "learn-py-121",
+      "learn-py-122"
+    ],
+    "prerequisites": [
+      "py-l15"
+    ],
+    "whatIsIt": "A dictionary stores key-value pairs inside curly braces {key: value}, letting you look up values by name instead of position.",
+    "whyUseIt": "Dictionaries model profiles, settings, price lists, and frequency counts cleanly.",
+    "syntax": "scores = {\"Ravi\": 80, \"Priya\": 95}\nprint(scores.get(\"Neha\", 0))",
+    "workedExample": {
+      "code": "counts = {}\nfor ch in \"aab\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"a\"], counts[\"b\"])",
+      "expectedOutput": "2 1",
+      "lineByLine": [
+        {
+          "line": "counts = {}",
+          "explanation": "Creates an empty dictionary."
+        },
+        {
+          "line": "counts.get(ch, 0) + 1",
+          "explanation": "Gets the current count (or 0 if missing) and adds 1."
+        }
+      ],
+      "note": ".get(key, default) safely avoids KeyError when a key is not present yet."
+    },
+    "commonMistakes": [
+      "Using d[key] on a missing key without checking or using .get().",
+      "Confusing keys with values when looping over a dictionary.",
+      "Forgetting quotes around string keys."
+    ],
+    "knowledgeCheck": {
+      "question": "What does {\"a\": 1}.get(\"b\", 0) return?",
+      "options": [
+        "KeyError",
+        "None",
+        "0",
+        "1"
+      ],
+      "correctIndex": 2,
+      "explanation": ".get(key, default) returns the default value (0) when the key is missing."
+    },
+    "nextLessonId": "py-l18",
+    "relatedPracticeIds": [
+      "py-008"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Dictionaries map keys to values.",
+      "Use .get(key, default) for safe lookups.",
+      "Use .items() to loop over key and value together."
+    ]
+  },
+  {
+    "id": "py-l18",
+    "tech": "python",
+    "order": 18,
+    "moduleGroup": "Functions",
+    "title": "Functions and Return",
+    "slug": "functions-return",
+    "exerciseIds": [
+      "learn-py-123",
+      "learn-py-124",
+      "learn-py-125",
+      "learn-py-126",
+      "learn-py-127",
+      "learn-py-128",
+      "learn-py-129",
+      "learn-py-130"
+    ],
+    "prerequisites": [
+      "py-l08",
+      "py-l10"
+    ],
+    "whatIsIt": "A function groups reusable steps under a name using def. return sends a calculated answer back to the caller.",
+    "whyUseIt": "Functions make programs modular, testable, and easy to reuse without copy-pasting.",
+    "syntax": "def double(n):\n    return n * 2\n\nprint(double(6))",
+    "workedExample": {
+      "code": "def add(a, b):\n    return a + b\n\nprint(add(4, 5))",
+      "expectedOutput": "9",
+      "lineByLine": [
+        {
+          "line": "def add(a, b):",
+          "explanation": "Defines a reusable function accepting two inputs a and b."
+        },
+        {
+          "line": "return a + b",
+          "explanation": "Hands back the computed sum and exits the function."
+        },
+        {
+          "line": "print(add(4, 5))",
+          "explanation": "Calls add with 4 and 5, then displays the returned 9."
+        }
+      ],
+      "note": "print() only shows text on screen; return gives a value back so the rest of your program can use it."
+    },
+    "commonMistakes": [
+      "Using print() inside a function when the caller expects a returned value (gets None).",
+      "Forgetting to actually call the function after defining it.",
+      "Writing code below return inside the same block (it never runs)."
+    ],
+    "knowledgeCheck": {
+      "question": "What does a Python function return if it has no return statement?",
+      "options": [
+        "0",
+        "False",
+        "None",
+        "Error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Functions without an explicit return automatically return None."
+    },
+    "nextLessonId": "py-l19",
+    "relatedPracticeIds": [
+      "py-001",
+      "py-002"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Define with def name(params):",
+      "Use return to send a value back.",
+      "Keep print() outside reusable calculation functions."
+    ]
+  },
+  {
+    "id": "py-l19",
+    "tech": "python",
+    "order": 19,
+    "moduleGroup": "Functions",
+    "title": "Scope and Mutability",
+    "slug": "scope-mutability",
+    "exerciseIds": [
+      "learn-py-131",
+      "learn-py-132",
+      "learn-py-133",
+      "learn-py-134",
+      "learn-py-135"
+    ],
+    "prerequisites": [
+      "py-l15",
+      "py-l18"
+    ],
+    "whatIsIt": "Scope decides where a variable exists (local inside a function vs global outside). Mutability decides whether a value (like a list) can change in place.",
+    "whyUseIt": "Understanding scope and copying prevents accidental bugs where changing one variable unexpectedly alters another.",
+    "syntax": "copy_list = original.copy()\ncopy_list.append(99)",
+    "workedExample": {
+      "code": "a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)\nprint(b)",
+      "expectedOutput": "[1, 2]\n[1, 2, 3]",
+      "lineByLine": [
+        {
+          "line": "b = a.copy()",
+          "explanation": "Creates a separate list copy instead of sharing the exact same list."
+        },
+        {
+          "line": "b.append(3)",
+          "explanation": "Only modifies b; a stays [1, 2]."
+        }
+      ],
+      "note": "If you write b = a without .copy(), BOTH names point to the same list in memory."
+    },
+    "commonMistakes": [
+      "Using b = a expecting a separate copy of a list.",
+      "Reading a local function variable outside the function (NameError).",
+      "Mutating a caller's list when asked to return a new list."
+    ],
+    "knowledgeCheck": {
+      "question": "If a = [1, 2] and b = a; b.append(3), what is a?",
+      "options": [
+        "[1, 2]",
+        "[1, 2, 3]",
+        "[3]",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "b and a point to the exact same list object, so appending through b changes a too."
+    },
+    "nextLessonId": "py-l20",
+    "relatedPracticeIds": [
+      "py-006"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Local variables exist only inside their function.",
+      "Lists and dicts are mutable; ints, strs, tuples are immutable.",
+      "Use .copy() to avoid shared-list surprises."
+    ]
+  },
+  {
+    "id": "py-l20",
+    "tech": "python",
+    "order": 20,
+    "moduleGroup": "Functions",
+    "title": "List Comprehensions",
+    "slug": "list-comprehensions",
+    "exerciseIds": [
+      "learn-py-136",
+      "learn-py-137",
+      "learn-py-138",
+      "learn-py-139",
+      "learn-py-140"
+    ],
+    "prerequisites": [
+      "py-l10",
+      "py-l15"
+    ],
+    "whatIsIt": "A list comprehension builds a new list in one concise, readable expression: [expr for item in items if cond].",
+    "whyUseIt": "It replaces short build-and-append loops with clean Pythonic code.",
+    "syntax": "squares = [x * x for x in range(1, 5)]",
+    "workedExample": {
+      "code": "evens = [x for x in range(1, 7) if x % 2 == 0]\nprint(evens)",
+      "expectedOutput": "[2, 4, 6]",
+      "lineByLine": [
+        {
+          "line": "for x in range(1, 7)",
+          "explanation": "Visits 1 through 6."
+        },
+        {
+          "line": "if x % 2 == 0",
+          "explanation": "Keeps only even numbers."
+        },
+        {
+          "line": "[x ...]",
+          "explanation": "Collects kept items into a new list."
+        }
+      ],
+      "note": "Always make sure the comprehension stays short and readable; use a normal for loop for complex logic."
+    },
+    "commonMistakes": [
+      "Putting the filter if in the wrong position.",
+      "Forgetting the square brackets [ ].",
+      "Over-nesting multiple loops inside one hard-to-read line."
+    ],
+    "knowledgeCheck": {
+      "question": "What does [x * 2 for x in [1, 2, 3]] return?",
+      "options": [
+        "[1, 2, 3]",
+        "[2, 4, 6]",
+        "[3, 4, 5]",
+        "6"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each element is multiplied by 2 and collected in a new list."
+    },
+    "nextLessonId": "py-l21",
+    "relatedPracticeIds": [
+      "py-010"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Syntax: [expr for x in seq if cond].",
+      "Returns a new list.",
+      "Keep comprehensions simple and readable."
+    ]
+  },
+  {
+    "id": "py-l21",
+    "tech": "python",
+    "order": 21,
+    "moduleGroup": "Error Handling",
+    "title": "Exception Handling",
+    "slug": "exception-handling",
+    "exerciseIds": [
+      "learn-py-141",
+      "learn-py-142",
+      "learn-py-143",
+      "learn-py-144",
+      "learn-py-145"
+    ],
+    "prerequisites": [
+      "py-l05",
+      "py-l08"
+    ],
+    "whatIsIt": "try and except let your program catch runtime errors (like bad numbers or dividing by zero) and respond gracefully instead of crashing.",
+    "whyUseIt": "Real user input and files are messy; handling expected errors keeps software reliable.",
+    "syntax": "try:\n    n = int(input())\nexcept ValueError:\n    print('Invalid')",
+    "workedExample": {
+      "code": "raw = input()\ntry:\n    print(int(raw) * 2)\nexcept ValueError:\n    print('Invalid')",
+      "stdin": "abc",
+      "expectedOutput": "Invalid",
+      "lineByLine": [
+        {
+          "line": "try:",
+          "explanation": "Attempts the risky conversion int(raw)."
+        },
+        {
+          "line": "except ValueError:",
+          "explanation": "Runs ONLY if int(raw) raises a ValueError."
+        }
+      ],
+      "note": "Always catch specific exception types (ValueError, ZeroDivisionError, KeyError) instead of bare except."
+    },
+    "commonMistakes": [
+      "Using bare except: which hides unexpected bugs.",
+      "Putting too much unrelated code inside the try block.",
+      "Misspelling exception names (ValueError, ZeroDivisionError)."
+    ],
+    "knowledgeCheck": {
+      "question": "Which exception does int('hello') raise?",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "KeyError",
+        "ZeroDivisionError"
+      ],
+      "correctIndex": 1,
+      "explanation": "'hello' is the right type (str) but an invalid numeric value, so Python raises ValueError."
+    },
+    "nextLessonId": "py-l22",
+    "relatedPracticeIds": [
+      "py-009"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Wrap risky code in try:",
+      "Catch specific errors with except Type:",
+      "Keep try blocks small."
+    ]
+  },
+  {
+    "id": "py-l22",
+    "tech": "python",
+    "order": 22,
+    "moduleGroup": "Files",
+    "title": "File Handling",
+    "slug": "file-handling",
+    "exerciseIds": [
+      "learn-py-146",
+      "learn-py-147",
+      "learn-py-148",
+      "learn-py-149",
+      "learn-py-150"
+    ],
+    "prerequisites": [
+      "py-l10",
+      "py-l14",
+      "py-l21"
+    ],
+    "whatIsIt": "with open(filename, mode) safely reads from or writes to files and closes them automatically when the block ends.",
+    "whyUseIt": "Programs save logs, read CSV/text reports, and process data files stored on disk.",
+    "syntax": "with open(\"notes.txt\", \"r\") as f:\n    text = f.read()",
+    "workedExample": {
+      "code": "with open(\"notes.txt\", \"r\") as f:\n    lines = [ln.strip() for ln in f if ln.strip()]\nprint(len(lines))",
+      "expectedOutput": "3",
+      "lineByLine": [
+        {
+          "line": "with open(\"notes.txt\", \"r\") as f:",
+          "explanation": "Opens notes.txt in read mode ('r') and guarantees closing."
+        },
+        {
+          "line": "ln.strip()",
+          "explanation": "Removes trailing newline characters from each line."
+        }
+      ],
+      "note": "In SOZO Data Lab, file exercises run in a clean isolated virtual folder reset before every test."
+    },
+    "commonMistakes": [
+      "Forgetting .strip() when lines end with '\\n'.",
+      "Opening a file in 'w' mode when you meant 'r' (overwrites content).",
+      "Forgetting to handle FileNotFoundError for optional files."
+    ],
+    "knowledgeCheck": {
+      "question": "Why is 'with open(...) as f:' recommended over plain open()?",
+      "options": [
+        "It makes files smaller",
+        "It automatically closes the file",
+        "It skips errors silently",
+        "It runs faster"
+      ],
+      "correctIndex": 1,
+      "explanation": "The with block automatically closes the file even if an error occurs inside."
+    },
+    "nextLessonId": null,
+    "relatedPracticeIds": [
+      "py-f-086",
+      "py-f-089"
+    ],
+    "supportsViz": true,
+    "summaryPoints": [
+      "Always use with open(...) as f:",
+      "Strip trailing newlines with .strip().",
+      "Read mode is 'r', write mode is 'w'."
+    ]
+  }
+]
