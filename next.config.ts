@@ -20,11 +20,39 @@ const securityHeaders = [
       "font-src 'self' data:",
       "connect-src 'self'",
       "worker-src 'self'",
+      "frame-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
     ].join("; "),
   },
+];
+
+// Dedicated strict sandbox CSP for the opaque-origin Pyodide iframe.
+// Zero access to parent cookies, localStorage, IndexedDB, DOM, or external origins.
+const pythonSandboxHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: "Content-Security-Policy",
+    value: [
+      "default-src 'none'",
+      "script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://sql-terminal-pro.vercel.app http://127.0.0.1:3102 http://localhost:3000",
+      "worker-src blob:",
+      "connect-src https://sql-terminal-pro.vercel.app http://127.0.0.1:3102 http://localhost:3000",
+      "frame-ancestors 'self'",
+      "base-uri 'none'",
+      "form-action 'none'",
+    ].join("; "),
+  },
+];
+
+// Public static Pyodide runtime assets require CORS * so the opaque (`null`)
+// sandboxed iframe can fetch them with credentials omitted.
+const pyodideAssetHeaders = [
+  { key: "Access-Control-Allow-Origin", value: "*" },
+  { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
 ];
 
 const nextConfig: NextConfig = {
@@ -34,6 +62,21 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/sandbox/:path*",
+        headers: pythonSandboxHeaders,
+      },
+      {
+        source: "/sandbox/python-worker.js",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
+        source: "/vendor/pyodide/:path*",
+        headers: pyodideAssetHeaders,
       },
     ];
   },

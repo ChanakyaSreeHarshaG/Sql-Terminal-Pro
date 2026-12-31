@@ -1,0 +1,1472 @@
+[
+  {
+    "id": "py-001",
+    "title": "Pack full batches",
+    "track": "Fundamentals",
+    "topic": "Integer division",
+    "difficulty": "Easy",
+    "task": "Given a nonnegative item count and a positive batch size, return [full batches, leftover items]. Both inputs are integers.",
+    "function": "pack",
+    "starter": "def pack(items, size):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          17,
+          5
+        ],
+        "expected": [
+          3,
+          2
+        ]
+      },
+      {
+        "args": [
+          20,
+          5
+        ],
+        "expected": [
+          4,
+          0
+        ]
+      },
+      {
+        "args": [
+          0,
+          4
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      }
+    ],
+    "hints": [
+      "Separate complete groups from the remainder.",
+      "Use floor division for full batches.",
+      "Use modulo for the items left over."
+    ]
+  },
+  {
+    "id": "py-002",
+    "title": "Label a reading",
+    "track": "Fundamentals",
+    "topic": "Conditions",
+    "difficulty": "Easy",
+    "task": "Return \"low\" for an integer below 10, \"high\" above 30, and \"normal\" otherwise.",
+    "function": "label",
+    "starter": "def label(x):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          8
+        ],
+        "expected": "low"
+      },
+      {
+        "args": [
+          22
+        ],
+        "expected": "normal"
+      },
+      {
+        "args": [
+          35
+        ],
+        "expected": "high"
+      }
+    ],
+    "hints": [
+      "Check both endpoints.",
+      "Return early for readings below 10.",
+      "Then test above 30 and use normal as the fallback."
+    ]
+  },
+  {
+    "id": "py-003",
+    "title": "Positive deposits",
+    "track": "Fundamentals",
+    "topic": "Loops",
+    "difficulty": "Easy",
+    "task": "Sum only positive integers in the input list. Return 0 if none qualify.",
+    "function": "deposits",
+    "starter": "def deposits(xs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": 11
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Start from zero.",
+      "Visit each amount once.",
+      "Add an amount only if it is positive."
+    ]
+  },
+  {
+    "id": "py-004",
+    "title": "Clean a label",
+    "track": "Fundamentals",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "task": "Trim outer whitespace, collapse each internal whitespace run to one space and lowercase the text.",
+    "function": "clean",
+    "starter": "def clean(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": "banana"
+      },
+      {
+        "args": [
+          "Data Lab"
+        ],
+        "expected": "data lab"
+      },
+      {
+        "args": [
+          "aabb"
+        ],
+        "expected": "aabb"
+      }
+    ],
+    "hints": [
+      "A token may follow several spaces.",
+      "Split without a separator to drop empty tokens.",
+      "Join with one space and lowercase."
+    ]
+  },
+  {
+    "id": "py-005",
+    "title": "Even positions",
+    "track": "Fundamentals",
+    "topic": "Slicing",
+    "difficulty": "Easy",
+    "task": "Return a new list of integers at zero-based indices 0, 2, 4 and so on.",
+    "function": "sample",
+    "starter": "def sample(xs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": [
+          3,
+          0,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Position and value are different.",
+      "Start at index zero.",
+      "Advance two positions each time."
+    ]
+  },
+  {
+    "id": "py-006",
+    "title": "Change a copy",
+    "track": "Fundamentals",
+    "topic": "List references",
+    "difficulty": "Easy",
+    "task": "Return a new list containing all the input integers followed by value. Leave xs unchanged.",
+    "function": "append_copy",
+    "starter": "def append_copy(xs, value):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ],
+          0
+        ],
+        "expected": [
+          3,
+          -1,
+          0,
+          3,
+          5,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          1
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [],
+          2
+        ],
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "hints": [
+      "Assignment shares a list.",
+      "Copy the original list first.",
+      "Append the extra value to the copy and return it."
+    ]
+  },
+  {
+    "id": "py-007",
+    "title": "Count readings",
+    "track": "Fundamentals",
+    "topic": "Sets",
+    "difficulty": "Easy",
+    "task": "Return the number of distinct integers in xs.",
+    "function": "distinct",
+    "starter": "def distinct(xs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Repeated values count once.",
+      "Build a set from the input.",
+      "Return its size, including zero for an empty set."
+    ]
+  },
+  {
+    "id": "py-008",
+    "title": "Character counts",
+    "track": "Fundamentals",
+    "topic": "Dictionaries",
+    "difficulty": "Easy",
+    "task": "Return a dictionary mapping every character to its frequency. Count spaces and preserve case.",
+    "function": "counts",
+    "starter": "def counts(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": {
+          "b": 1,
+          "a": 3,
+          "n": 2
+        }
+      },
+      {
+        "args": [
+          "Data Lab"
+        ],
+        "expected": {
+          "D": 1,
+          "a": 3,
+          "t": 1,
+          " ": 1,
+          "L": 1,
+          "b": 1
+        }
+      },
+      {
+        "args": [
+          "aabb"
+        ],
+        "expected": {
+          "a": 2,
+          "b": 2
+        }
+      }
+    ],
+    "hints": [
+      "Each character is a key.",
+      "Start unseen keys at zero.",
+      "Increment the current key on every visit."
+    ]
+  },
+  {
+    "id": "py-009",
+    "title": "Parse an integer",
+    "track": "Fundamentals",
+    "topic": "Exceptions",
+    "difficulty": "Easy",
+    "task": "Return int(s) in base 10 for a short string accepted by Python. Return None on ValueError.",
+    "function": "parse",
+    "starter": "def parse(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "42"
+        ],
+        "expected": 42
+      },
+      {
+        "args": [
+          "-7"
+        ],
+        "expected": -7
+      },
+      {
+        "args": [
+          "2.2"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Conversion can fail.",
+      "Try the conversion once.",
+      "Catch ValueError and return None."
+    ]
+  },
+  {
+    "id": "py-010",
+    "title": "Scale active values",
+    "track": "Fundamentals",
+    "topic": "Comprehensions",
+    "difficulty": "Easy",
+    "task": "Keep strictly positive list entries in order and multiply each by the integer factor. Filter before multiplying.",
+    "function": "scale",
+    "starter": "def scale(xs, factor):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ],
+          -1
+        ],
+        "expected": [
+          -3,
+          -3,
+          -5
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "A zero factor still gives one output per qualifying entry.",
+      "Test the original value.",
+      "Multiply only after the test succeeds."
+    ]
+  },
+  {
+    "id": "py-011",
+    "title": "Password checklist",
+    "track": "Interview patterns",
+    "topic": "String scan",
+    "difficulty": "Easy",
+    "task": "Return True if s has at least 8 characters and includes ASCII uppercase, lowercase, a digit and one of @#$%&!. Other characters are allowed. Practise without regex or character classification methods. Use fictional inputs only.",
+    "function": "strong",
+    "starter": "def strong(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "Hello@123"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "hello123"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "Ab@1"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Length alone cannot confirm the four categories.",
+      "Track which categories appear while scanning.",
+      "Use character ranges for letters and digits and membership for the symbols."
+    ]
+  },
+  {
+    "id": "py-012",
+    "title": "First unique character",
+    "track": "Interview patterns",
+    "topic": "Frequency map",
+    "difficulty": "Easy",
+    "task": "Return the first character occurring exactly once, or None. Spaces count and case matters.",
+    "function": "unique",
+    "starter": "def unique(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": "b"
+      },
+      {
+        "args": [
+          "Data Lab"
+        ],
+        "expected": "D"
+      },
+      {
+        "args": [
+          "aabb"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "The earliest unique character can be found after counting.",
+      "Count all characters before deciding.",
+      "Scan the original order and return the first count of one."
+    ]
+  },
+  {
+    "id": "py-013",
+    "title": "Second distinct salary",
+    "track": "Interview patterns",
+    "topic": "Ranking",
+    "difficulty": "Easy",
+    "task": "Return the second largest distinct integer or None when fewer than two distinct values exist.",
+    "function": "second",
+    "starter": "def second(xs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Ties at the top share one position.",
+      "Remove duplicates before sorting.",
+      "Take the second value in descending order if available."
+    ]
+  },
+  {
+    "id": "py-014",
+    "title": "Pair target",
+    "track": "Interview patterns",
+    "topic": "Hash lookup",
+    "difficulty": "Medium",
+    "task": "Return whether two distinct indices in the integer list sum to target. Equal values at two indices are allowed.",
+    "function": "pair",
+    "starter": "def pair(xs, target):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ],
+          8
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          0
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Each current number needs a complement.",
+      "Look for the complement among earlier values.",
+      "Insert the current value after the lookup to avoid self-pairing."
+    ]
+  },
+  {
+    "id": "py-015",
+    "title": "Mirror text",
+    "track": "Interview patterns",
+    "topic": "Two pointers",
+    "difficulty": "Easy",
+    "task": "Return whether s reads identically backwards, including spaces and case. The empty string qualifies.",
+    "function": "mirror",
+    "starter": "def mirror(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "Data Lab"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "aabb"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Check the outside pair first.",
+      "Move both ends inward after each match.",
+      "A mismatch ends the check immediately."
+    ]
+  },
+  {
+    "id": "py-016",
+    "title": "Peak rolling sum",
+    "track": "Interview patterns",
+    "topic": "Sliding window",
+    "difficulty": "Medium",
+    "task": "Find the largest sum of exactly k adjacent integers. Return None for k below 1 or above the list length.",
+    "function": "peak",
+    "starter": "def peak(xs,k):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ],
+          3
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "A fixed window gains and loses one item.",
+      "Start with the first complete window, even when negative.",
+      "Subtract the outgoing item and add the incoming item before comparing."
+    ]
+  },
+  {
+    "id": "py-017",
+    "title": "Balance point",
+    "track": "Interview patterns",
+    "topic": "Prefix sums",
+    "difficulty": "Medium",
+    "task": "Return the smallest zero-based index whose left and right sums are equal, excluding the current item. Return -1 if absent.",
+    "function": "balance",
+    "starter": "def balance(xs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": -1
+      }
+    ],
+    "hints": [
+      "Empty sides sum to zero.",
+      "Keep a running left sum and a fixed total.",
+      "Subtract the current value and left sum from the total to get the right sum."
+    ]
+  },
+  {
+    "id": "py-018",
+    "title": "First qualifying reading",
+    "track": "Interview patterns",
+    "topic": "Binary search",
+    "difficulty": "Medium",
+    "task": "In a sorted nondecreasing integer list, find the first index with value at least t. Return len(xs) if absent. Aim for logarithmic time.",
+    "function": "lower",
+    "starter": "def lower(xs,t):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            -1,
+            0,
+            3,
+            3,
+            5
+          ],
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Consider the insertion point before duplicates.",
+      "Maintain a half-open search interval.",
+      "When the middle qualifies, keep that index as a possible boundary."
+    ]
+  },
+  {
+    "id": "py-019",
+    "title": "Nested delimiters",
+    "track": "Interview patterns",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "task": "Input contains only () and []. Return whether every opening bracket has a correctly nested matching close. Empty is valid.",
+    "function": "valid",
+    "starter": "def valid(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "([])"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "([)]"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "[]()"
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "The last opening bracket must close first.",
+      "Push expected closing symbols on a stack.",
+      "Reject mismatches and check the stack is empty at the end."
+    ]
+  },
+  {
+    "id": "py-020",
+    "title": "Longest login streak",
+    "track": "Interview patterns",
+    "topic": "Gaps and islands",
+    "difficulty": "Medium",
+    "task": "Find the longest run of consecutive integer day numbers. Ignore duplicates and input order. Return 0 for empty input.",
+    "function": "streak",
+    "starter": "def streak(days):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "A streak starts where the preceding day is missing.",
+      "Store distinct days for fast lookups.",
+      "Walk forward only from starts and keep the longest length."
+    ]
+  },
+  {
+    "id": "py-021",
+    "title": "Drop missing readings",
+    "track": "Data engineering",
+    "topic": "Missing data",
+    "difficulty": "Easy",
+    "task": "Return all non-null integers in original order. JSON null becomes Python None.",
+    "function": "present",
+    "starter": "def present(xs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            1,
+            null,
+            0
+          ]
+        ],
+        "expected": [
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            null
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Zero is a valid reading.",
+      "Test identity against None.",
+      "Append each present value without sorting."
+    ]
+  },
+  {
+    "id": "py-022",
+    "title": "Normalize city names",
+    "track": "Data engineering",
+    "topic": "Cleaning",
+    "difficulty": "Easy",
+    "task": "Trim both ends of each string, lowercase it and drop empty results. Preserve duplicates and internal whitespace.",
+    "function": "cities",
+    "starter": "def cities(names):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "banana",
+            " Pune ",
+            ""
+          ]
+        ],
+        "expected": [
+          "banana",
+          "pune"
+        ]
+      },
+      {
+        "args": [
+          [
+            "Data Lab",
+            " Pune ",
+            ""
+          ]
+        ],
+        "expected": [
+          "data lab",
+          "pune"
+        ]
+      },
+      {
+        "args": [
+          [
+            "aabb",
+            " Pune ",
+            ""
+          ]
+        ],
+        "expected": [
+          "aabb",
+          "pune"
+        ]
+      }
+    ],
+    "hints": [
+      "A whitespace-only name disappears.",
+      "Strip the ends before checking emptiness.",
+      "Lowercase each surviving name."
+    ]
+  },
+  {
+    "id": "py-023",
+    "title": "Flatten API pages",
+    "track": "Data engineering",
+    "topic": "Pagination",
+    "difficulty": "Easy",
+    "task": "Combine lists of integer IDs from consecutive pages into one list in page order. Preserve repeats.",
+    "function": "flatten",
+    "starter": "def flatten(pages):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            [
+              3
+            ],
+            [],
+            [
+              -1,
+              0,
+              3,
+              5
+            ]
+          ]
+        ],
+        "expected": [
+          3,
+          -1,
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0
+            ],
+            [],
+            []
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            [],
+            [],
+            []
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "An empty page can precede more data.",
+      "Visit each page in sequence.",
+      "Extend the result by all IDs in that page."
+    ]
+  },
+  {
+    "id": "py-024",
+    "title": "Extract nested IDs",
+    "track": "Data engineering",
+    "topic": "Nested JSON",
+    "difficulty": "Easy",
+    "task": "Each dictionary may have a user field containing a dictionary or None. Extract integer user.id values in order, skipping missing and null IDs. Keep zero.",
+    "function": "ids",
+    "starter": "def ids(records):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {},
+            {
+              "user": null
+            },
+            {
+              "user": {}
+            },
+            {
+              "user": {
+                "id": null
+              }
+            },
+            {
+              "user": {
+                "id": 3
+              }
+            },
+            {
+              "user": {
+                "id": -1
+              }
+            },
+            {
+              "user": {
+                "id": 0
+              }
+            },
+            {
+              "user": {
+                "id": 3
+              }
+            },
+            {
+              "user": {
+                "id": 5
+              }
+            }
+          ]
+        ],
+        "expected": [
+          3,
+          -1,
+          0,
+          3,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            {},
+            {
+              "user": null
+            },
+            {
+              "user": {}
+            },
+            {
+              "user": {
+                "id": null
+              }
+            },
+            {
+              "user": {
+                "id": 0
+              }
+            }
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            {},
+            {
+              "user": null
+            },
+            {
+              "user": {}
+            },
+            {
+              "user": {
+                "id": null
+              }
+            }
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "The parent can be absent.",
+      "Use an empty dictionary when user is missing or null.",
+      "Read id safely and skip only None."
+    ]
+  },
+  {
+    "id": "py-025",
+    "title": "Retry-safe ingestion",
+    "track": "Data engineering",
+    "topic": "Deduplication",
+    "difficulty": "Easy",
+    "task": "Return distinct integer event IDs in order of first arrival.",
+    "function": "dedup",
+    "starter": "def dedup(ids):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": [
+          3,
+          -1,
+          0,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Keep the earliest copy.",
+      "Use a set to track IDs already emitted.",
+      "Append an ID only on its first visit."
+    ]
+  },
+  {
+    "id": "py-026",
+    "title": "Revenue by city",
+    "track": "Data engineering",
+    "topic": "Group by",
+    "difficulty": "Medium",
+    "task": "Each record has city (string) and value (integer). Return net value per city as a dictionary, including refunds and zero totals.",
+    "function": "revenue",
+    "starter": "def revenue(rows):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "city": "Pune",
+              "value": 3
+            },
+            {
+              "city": "Delhi",
+              "value": -1
+            },
+            {
+              "city": "Pune",
+              "value": 0
+            },
+            {
+              "city": "Kochi",
+              "value": 3
+            },
+            {
+              "city": "Pune",
+              "value": 5
+            }
+          ]
+        ],
+        "expected": {
+          "Kochi": 3,
+          "Pune": 8,
+          "Delhi": -1
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Pune",
+              "value": 0
+            }
+          ]
+        ],
+        "expected": {
+          "Pune": 0
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Each city needs an accumulator.",
+      "Initialize each new city at zero.",
+      "Add the signed value to that city only."
+    ]
+  },
+  {
+    "id": "py-027",
+    "title": "Latest sensor snapshot",
+    "track": "Data engineering",
+    "topic": "Upsert",
+    "difficulty": "Easy",
+    "task": "Records contain city (string) and value (integer), oldest first. Return a dictionary of the last value seen per city.",
+    "function": "latest",
+    "starter": "def latest(rows):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "city": "Pune",
+              "value": 3
+            },
+            {
+              "city": "Delhi",
+              "value": -1
+            },
+            {
+              "city": "Pune",
+              "value": 0
+            },
+            {
+              "city": "Kochi",
+              "value": 3
+            },
+            {
+              "city": "Pune",
+              "value": 5
+            }
+          ]
+        ],
+        "expected": {
+          "Pune": 5,
+          "Kochi": 3,
+          "Delhi": -1
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Pune",
+              "value": 0
+            }
+          ]
+        ],
+        "expected": {
+          "Pune": 0
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Timestamps are implicit in input order.",
+      "Process records from oldest to newest.",
+      "Assign each new value to its city even if it decreases."
+    ]
+  },
+  {
+    "id": "py-028",
+    "title": "Chunk a load",
+    "track": "Data engineering",
+    "topic": "Batching",
+    "difficulty": "Easy",
+    "task": "Split an ordered integer list into consecutive batches of at most k items. Fill each batch before starting another. k is positive. Empty input gives [].",
+    "function": "batches",
+    "starter": "def batches(xs,k):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ],
+          1
+        ],
+        "expected": [
+          [
+            3
+          ],
+          [
+            -1
+          ],
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          2
+        ],
+        "expected": [
+          [
+            0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Start each chunk at a multiple of k.",
+      "Advance the start index by k.",
+      "Slice up to start plus k, retaining the short final slice."
+    ]
+  },
+  {
+    "id": "py-029",
+    "title": "Read a quoted CSV row",
+    "track": "Data engineering",
+    "topic": "CSV",
+    "difficulty": "Medium",
+    "task": "Parse one nonempty valid comma-separated CSV record without line breaks. Double quotes enclose fields and doubled quotes escape quotes. Keep spaces and empty fields. Return a list of strings.",
+    "function": "fields",
+    "starter": "def fields(line):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "a,\"b,c\",d"
+        ],
+        "expected": [
+          "a",
+          "b,c",
+          "d"
+        ]
+      },
+      {
+        "args": [
+          "x,,z"
+        ],
+        "expected": [
+          "x",
+          "",
+          "z"
+        ]
+      },
+      {
+        "args": [
+          "\"a\"\"b\",2"
+        ],
+        "expected": [
+          "a\"b",
+          "2"
+        ]
+      }
+    ],
+    "hints": [
+      "Commas inside quotes are data.",
+      "Use the standard csv reader on a one-line iterable.",
+      "Read one record and leave the fields as strings."
+    ]
+  },
+  {
+    "id": "py-030",
+    "title": "Daily audit gaps",
+    "track": "Data engineering",
+    "topic": "Data quality",
+    "difficulty": "Medium",
+    "task": "Return all missing integer days between the minimum and maximum observed day, in ascending order. Ignore duplicates. Span at most 500 days. Empty input gives [].",
+    "function": "missing",
+    "starter": "def missing(days):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Only internal gaps matter.",
+      "Build a set of observed days and handle empty input first.",
+      "Visit the full inclusive range and emit absent days."
+    ]
+  }
+]

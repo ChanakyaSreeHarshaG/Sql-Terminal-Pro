@@ -1,0 +1,3872 @@
+{
+  "py-001": [
+    {
+      "args": [
+        1,
+        3
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        6,
+        7
+      ],
+      "expected": [
+        0,
+        6
+      ]
+    },
+    {
+      "args": [
+        23,
+        2
+      ],
+      "expected": [
+        11,
+        1
+      ]
+    },
+    {
+      "args": [
+        50,
+        50
+      ],
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "args": [
+        100,
+        3
+      ],
+      "expected": [
+        33,
+        1
+      ]
+    },
+    {
+      "args": [
+        42,
+        8
+      ],
+      "expected": [
+        5,
+        2
+      ]
+    },
+    {
+      "args": [
+        99,
+        1
+      ],
+      "expected": [
+        99,
+        0
+      ]
+    }
+  ],
+  "py-002": [
+    {
+      "args": [
+        10
+      ],
+      "expected": "normal"
+    },
+    {
+      "args": [
+        30
+      ],
+      "expected": "normal"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": "low"
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": "low"
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": "low"
+    },
+    {
+      "args": [
+        11
+      ],
+      "expected": "normal"
+    },
+    {
+      "args": [
+        29
+      ],
+      "expected": "normal"
+    },
+    {
+      "args": [
+        31
+      ],
+      "expected": "high"
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": "high"
+    }
+  ],
+  "py-003": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": 20
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": 17
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": 100000
+    }
+  ],
+  "py-004": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        " "
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "Aa"
+      ],
+      "expected": "aa"
+    },
+    {
+      "args": [
+        "aabcc"
+      ],
+      "expected": "aabcc"
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": "x"
+    },
+    {
+      "args": [
+        "1112"
+      ],
+      "expected": "1112"
+    },
+    {
+      "args": [
+        "abca"
+      ],
+      "expected": "abca"
+    },
+    {
+      "args": [
+        "aaabbccc"
+      ],
+      "expected": "aaabbccc"
+    },
+    {
+      "args": [
+        "A  B  "
+      ],
+      "expected": "a b"
+    },
+    {
+      "args": [
+        "abcabc"
+      ],
+      "expected": "abcabc"
+    },
+    {
+      "args": [
+        "  Hi\tTHERE\n"
+      ],
+      "expected": "hi there"
+    }
+  ],
+  "py-005": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": [
+        -4,
+        -9
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": [
+        10,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": [
+        -8,
+        4,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": [
+        100000
+      ]
+    }
+  ],
+  "py-006": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ],
+        3
+      ],
+      "expected": [
+        -4,
+        -1,
+        -9,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        4
+      ],
+      "expected": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        5
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ],
+        6
+      ],
+      "expected": [
+        10,
+        -10,
+        10,
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        7
+      ],
+      "expected": [
+        8,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        8
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ],
+        9
+      ],
+      "expected": [
+        3,
+        1,
+        2,
+        1,
+        3,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        10
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ],
+        11
+      ],
+      "expected": [
+        -8,
+        0,
+        4,
+        4,
+        9,
+        11
+      ]
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ],
+        12
+      ],
+      "expected": [
+        100000,
+        -100000,
+        12
+      ]
+    }
+  ],
+  "py-007": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": 2
+    }
+  ],
+  "py-008": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": {}
+    },
+    {
+      "args": [
+        " "
+      ],
+      "expected": {
+        " ": 1
+      }
+    },
+    {
+      "args": [
+        "Aa"
+      ],
+      "expected": {
+        "A": 1,
+        "a": 1
+      }
+    },
+    {
+      "args": [
+        "aabcc"
+      ],
+      "expected": {
+        "a": 2,
+        "b": 1,
+        "c": 2
+      }
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": {
+        "x": 1
+      }
+    },
+    {
+      "args": [
+        "1112"
+      ],
+      "expected": {
+        "1": 3,
+        "2": 1
+      }
+    },
+    {
+      "args": [
+        "abca"
+      ],
+      "expected": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      }
+    },
+    {
+      "args": [
+        "aaabbccc"
+      ],
+      "expected": {
+        "a": 3,
+        "b": 2,
+        "c": 3
+      }
+    },
+    {
+      "args": [
+        "A  B  "
+      ],
+      "expected": {
+        "A": 1,
+        " ": 4,
+        "B": 1
+      }
+    },
+    {
+      "args": [
+        "abcabc"
+      ],
+      "expected": {
+        "a": 2,
+        "b": 2,
+        "c": 2
+      }
+    }
+  ],
+  "py-009": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "  +5 "
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "-0"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "1_000"
+      ],
+      "expected": 1000
+    },
+    {
+      "args": [
+        "0x10"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "1 2"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "none"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "003"
+      ],
+      "expected": 3
+    }
+  ],
+  "py-010": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ],
+        -1
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        1
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ],
+        -1
+      ],
+      "expected": [
+        -10,
+        -10
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ],
+        -1
+      ],
+      "expected": [
+        -3,
+        -1,
+        -2,
+        -1,
+        -3
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ],
+        1
+      ],
+      "expected": [
+        4,
+        4,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ],
+        -1
+      ],
+      "expected": [
+        -100000
+      ]
+    }
+  ],
+  "py-011": [
+    {
+      "args": [
+        "Ab12345!"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "Ab1234!"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "ABCDEFG1!"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "abcdefg1@"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "ABCdefgh!"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Abc1234?"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Abc1234$"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "Abc 123#"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "Axyz123%"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "Xy00000&"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "Abcdef@\uff19"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": false
+    }
+  ],
+  "py-012": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        " "
+      ],
+      "expected": " "
+    },
+    {
+      "args": [
+        "Aa"
+      ],
+      "expected": "A"
+    },
+    {
+      "args": [
+        "aabcc"
+      ],
+      "expected": "b"
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": "x"
+    },
+    {
+      "args": [
+        "1112"
+      ],
+      "expected": "2"
+    },
+    {
+      "args": [
+        "abca"
+      ],
+      "expected": "b"
+    },
+    {
+      "args": [
+        "aaabbccc"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "A  B  "
+      ],
+      "expected": "A"
+    },
+    {
+      "args": [
+        "abcabc"
+      ],
+      "expected": null
+    }
+  ],
+  "py-013": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": -4
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": -10
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": -100000
+    },
+    {
+      "args": [
+        [
+          90,
+          90,
+          70
+        ]
+      ],
+      "expected": 70
+    }
+  ],
+  "py-014": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ],
+        -10
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        4
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        6
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ],
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        16
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ],
+        4
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        8
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ],
+        1
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ],
+        0
+      ],
+      "expected": true
+    }
+  ],
+  "py-015": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        " "
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "Aa"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "aabcc"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "1112"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "abca"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "aaabbccc"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "A  B  "
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "abcabc"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "aba"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "abba"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "AaA"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "aA"
+      ],
+      "expected": false
+    }
+  ],
+  "py-016": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ],
+        2
+      ],
+      "expected": -5
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        0
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        2
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ],
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        3
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ],
+        4
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        1
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ],
+        -1
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ],
+        2
+      ],
+      "expected": 0
+    }
+  ],
+  "py-017": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "expected": 1
+    }
+  ],
+  "py-018": [
+    {
+      "args": [
+        [
+          -9,
+          -4,
+          -1
+        ],
+        -6
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          -10,
+          10,
+          10
+        ],
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        7
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        4
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        3
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ],
+        4
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          -100000,
+          100000
+        ],
+        0
+      ],
+      "expected": 1
+    }
+  ],
+  "py-019": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "["
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        ")"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "(()"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "()()"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "]["
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "[[]]"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "([][])"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "[[))"
+      ],
+      "expected": false
+    }
+  ],
+  "py-020": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          3,
+          3,
+          7,
+          8
+        ]
+      ],
+      "expected": 3
+    }
+  ],
+  "py-021": [
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          null
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          null
+        ]
+      ],
+      "expected": [
+        -1
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          0,
+          null
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          null,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          -2,
+          5
+        ]
+      ],
+      "expected": [
+        -2,
+        5
+      ]
+    }
+  ],
+  "py-022": [
+    {
+      "args": [
+        [
+          "",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          " ",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "Aa",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "aa",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "aabcc",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "aabcc",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "x",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "x",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "1112",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "1112",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "abca",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "abca",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "aaabbccc",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "aaabbccc",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "A  B  ",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "a  b",
+        "pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "abcabc",
+          " Pune ",
+          ""
+        ]
+      ],
+      "expected": [
+        "abcabc",
+        "pune"
+      ]
+    }
+  ],
+  "py-023": [
+    {
+      "args": [
+        [
+          [
+            -4
+          ],
+          [],
+          [
+            -1,
+            -9
+          ]
+        ]
+      ],
+      "expected": [
+        -4,
+        -1,
+        -9
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2
+          ],
+          [],
+          [
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            2,
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            10
+          ],
+          [],
+          [
+            -10,
+            10
+          ]
+        ]
+      ],
+      "expected": [
+        10,
+        -10,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            8
+          ],
+          [],
+          []
+        ]
+      ],
+      "expected": [
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0
+          ],
+          [],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            3
+          ],
+          [],
+          [
+            1,
+            2,
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        3,
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            -8
+          ],
+          [],
+          [
+            0,
+            4,
+            4,
+            9
+          ]
+        ]
+      ],
+      "expected": [
+        -8,
+        0,
+        4,
+        4,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            100000
+          ],
+          [],
+          [
+            -100000
+          ]
+        ]
+      ],
+      "expected": [
+        100000,
+        -100000
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  "py-024": [
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": -4
+            }
+          },
+          {
+            "user": {
+              "id": -1
+            }
+          },
+          {
+            "user": {
+              "id": -9
+            }
+          }
+        ]
+      ],
+      "expected": [
+        -4,
+        -1,
+        -9
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 2
+            }
+          },
+          {
+            "user": {
+              "id": 2
+            }
+          }
+        ]
+      ],
+      "expected": [
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 1
+            }
+          },
+          {
+            "user": {
+              "id": 2
+            }
+          },
+          {
+            "user": {
+              "id": 3
+            }
+          },
+          {
+            "user": {
+              "id": 4
+            }
+          }
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 10
+            }
+          },
+          {
+            "user": {
+              "id": -10
+            }
+          },
+          {
+            "user": {
+              "id": 10
+            }
+          }
+        ]
+      ],
+      "expected": [
+        10,
+        -10,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 8
+            }
+          }
+        ]
+      ],
+      "expected": [
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 0
+            }
+          },
+          {
+            "user": {
+              "id": 0
+            }
+          },
+          {
+            "user": {
+              "id": 0
+            }
+          }
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 3
+            }
+          },
+          {
+            "user": {
+              "id": 1
+            }
+          },
+          {
+            "user": {
+              "id": 2
+            }
+          },
+          {
+            "user": {
+              "id": 1
+            }
+          },
+          {
+            "user": {
+              "id": 3
+            }
+          }
+        ]
+      ],
+      "expected": [
+        3,
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 1
+            }
+          },
+          {
+            "user": {
+              "id": 1
+            }
+          },
+          {
+            "user": {
+              "id": 1
+            }
+          },
+          {
+            "user": {
+              "id": 2
+            }
+          },
+          {
+            "user": {
+              "id": 2
+            }
+          }
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": -8
+            }
+          },
+          {
+            "user": {
+              "id": 0
+            }
+          },
+          {
+            "user": {
+              "id": 4
+            }
+          },
+          {
+            "user": {
+              "id": 4
+            }
+          },
+          {
+            "user": {
+              "id": 9
+            }
+          }
+        ]
+      ],
+      "expected": [
+        -8,
+        0,
+        4,
+        4,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {
+            "user": null
+          },
+          {
+            "user": {}
+          },
+          {
+            "user": {
+              "id": null
+            }
+          },
+          {
+            "user": {
+              "id": 100000
+            }
+          },
+          {
+            "user": {
+              "id": -100000
+            }
+          }
+        ]
+      ],
+      "expected": [
+        100000,
+        -100000
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  "py-025": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": [
+        -4,
+        -1,
+        -9
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": [
+        10,
+        -10
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": [
+        -8,
+        0,
+        4,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ]
+      ],
+      "expected": [
+        100000,
+        -100000
+      ]
+    }
+  ],
+  "py-026": [
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": -4
+          },
+          {
+            "city": "Delhi",
+            "value": -1
+          },
+          {
+            "city": "Pune",
+            "value": -9
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": -13,
+        "Delhi": -1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 2
+          },
+          {
+            "city": "Delhi",
+            "value": 2
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 2,
+        "Delhi": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 1
+          },
+          {
+            "city": "Delhi",
+            "value": 2
+          },
+          {
+            "city": "Pune",
+            "value": 3
+          },
+          {
+            "city": "Kochi",
+            "value": 4
+          }
+        ]
+      ],
+      "expected": {
+        "Kochi": 4,
+        "Pune": 4,
+        "Delhi": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 10
+          },
+          {
+            "city": "Delhi",
+            "value": -10
+          },
+          {
+            "city": "Pune",
+            "value": 10
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 20,
+        "Delhi": -10
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 8
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 8
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 0
+          },
+          {
+            "city": "Delhi",
+            "value": 0
+          },
+          {
+            "city": "Pune",
+            "value": 0
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 0,
+        "Delhi": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 3
+          },
+          {
+            "city": "Delhi",
+            "value": 1
+          },
+          {
+            "city": "Pune",
+            "value": 2
+          },
+          {
+            "city": "Kochi",
+            "value": 1
+          },
+          {
+            "city": "Pune",
+            "value": 3
+          }
+        ]
+      ],
+      "expected": {
+        "Kochi": 1,
+        "Pune": 8,
+        "Delhi": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 1
+          },
+          {
+            "city": "Delhi",
+            "value": 1
+          },
+          {
+            "city": "Pune",
+            "value": 1
+          },
+          {
+            "city": "Kochi",
+            "value": 2
+          },
+          {
+            "city": "Pune",
+            "value": 2
+          }
+        ]
+      ],
+      "expected": {
+        "Kochi": 2,
+        "Pune": 4,
+        "Delhi": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": -8
+          },
+          {
+            "city": "Delhi",
+            "value": 0
+          },
+          {
+            "city": "Pune",
+            "value": 4
+          },
+          {
+            "city": "Kochi",
+            "value": 4
+          },
+          {
+            "city": "Pune",
+            "value": 9
+          }
+        ]
+      ],
+      "expected": {
+        "Kochi": 4,
+        "Pune": 5,
+        "Delhi": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 100000
+          },
+          {
+            "city": "Delhi",
+            "value": -100000
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 100000,
+        "Delhi": -100000
+      }
+    }
+  ],
+  "py-027": [
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": -4
+          },
+          {
+            "city": "Delhi",
+            "value": -1
+          },
+          {
+            "city": "Pune",
+            "value": -9
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": -9,
+        "Delhi": -1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 2
+          },
+          {
+            "city": "Delhi",
+            "value": 2
+          }
+        ]
+      ],
+      "expected": {
+        "Delhi": 2,
+        "Pune": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 1
+          },
+          {
+            "city": "Delhi",
+            "value": 2
+          },
+          {
+            "city": "Pune",
+            "value": 3
+          },
+          {
+            "city": "Kochi",
+            "value": 4
+          }
+        ]
+      ],
+      "expected": {
+        "Kochi": 4,
+        "Pune": 3,
+        "Delhi": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 10
+          },
+          {
+            "city": "Delhi",
+            "value": -10
+          },
+          {
+            "city": "Pune",
+            "value": 10
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 10,
+        "Delhi": -10
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 8
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 8
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 0
+          },
+          {
+            "city": "Delhi",
+            "value": 0
+          },
+          {
+            "city": "Pune",
+            "value": 0
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 0,
+        "Delhi": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 3
+          },
+          {
+            "city": "Delhi",
+            "value": 1
+          },
+          {
+            "city": "Pune",
+            "value": 2
+          },
+          {
+            "city": "Kochi",
+            "value": 1
+          },
+          {
+            "city": "Pune",
+            "value": 3
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 3,
+        "Kochi": 1,
+        "Delhi": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 1
+          },
+          {
+            "city": "Delhi",
+            "value": 1
+          },
+          {
+            "city": "Pune",
+            "value": 1
+          },
+          {
+            "city": "Kochi",
+            "value": 2
+          },
+          {
+            "city": "Pune",
+            "value": 2
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 2,
+        "Kochi": 2,
+        "Delhi": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": -8
+          },
+          {
+            "city": "Delhi",
+            "value": 0
+          },
+          {
+            "city": "Pune",
+            "value": 4
+          },
+          {
+            "city": "Kochi",
+            "value": 4
+          },
+          {
+            "city": "Pune",
+            "value": 9
+          }
+        ]
+      ],
+      "expected": {
+        "Pune": 9,
+        "Kochi": 4,
+        "Delhi": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Pune",
+            "value": 100000
+          },
+          {
+            "city": "Delhi",
+            "value": -100000
+          }
+        ]
+      ],
+      "expected": {
+        "Delhi": -100000,
+        "Pune": 100000
+      }
+    }
+  ],
+  "py-028": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ],
+        1
+      ],
+      "expected": [
+        [
+          -4
+        ],
+        [
+          -1
+        ],
+        [
+          -9
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        2
+      ],
+      "expected": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        3
+      ],
+      "expected": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ],
+        1
+      ],
+      "expected": [
+        [
+          10
+        ],
+        [
+          -10
+        ],
+        [
+          10
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        2
+      ],
+      "expected": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        3
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ],
+        1
+      ],
+      "expected": [
+        [
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        2
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ],
+        3
+      ],
+      "expected": [
+        [
+          -8,
+          0,
+          4
+        ],
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          100000,
+          -100000
+        ],
+        1
+      ],
+      "expected": [
+        [
+          100000
+        ],
+        [
+          -100000
+        ]
+      ]
+    }
+  ],
+  "py-029": [
+    {
+      "args": [
+        ","
+      ],
+      "expected": [
+        "",
+        ""
+      ]
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "expected": [
+        "0"
+      ]
+    },
+    {
+      "args": [
+        " A, B"
+      ],
+      "expected": [
+        " A",
+        " B"
+      ]
+    },
+    {
+      "args": [
+        "\"\",\"\""
+      ],
+      "expected": [
+        "",
+        ""
+      ]
+    },
+    {
+      "args": [
+        "a,"
+      ],
+      "expected": [
+        "a",
+        ""
+      ]
+    },
+    {
+      "args": [
+        "\"one,two\""
+      ],
+      "expected": [
+        "one,two"
+      ]
+    },
+    {
+      "args": [
+        "x,y,z"
+      ],
+      "expected": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "args": [
+        ",end"
+      ],
+      "expected": [
+        "",
+        "end"
+      ]
+    },
+    {
+      "args": [
+        "\"  \",3"
+      ],
+      "expected": [
+        "  ",
+        "3"
+      ]
+    }
+  ],
+  "py-030": [
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          -9
+        ]
+      ],
+      "expected": [
+        -8,
+        -7,
+        -6,
+        -5,
+        -3,
+        -2
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          10
+        ]
+      ],
+      "expected": [
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          -8,
+          0,
+          4,
+          4,
+          9
+        ]
+      ],
+      "expected": [
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          2,
+          9,
+          5
+        ]
+      ],
+      "expected": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

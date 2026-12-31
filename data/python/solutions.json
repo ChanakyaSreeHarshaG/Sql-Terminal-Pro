@@ -1,0 +1,302 @@
+{
+  "py-001": {
+    "reference": "def pack(items, size):\n    return [items // size, items % size]\n",
+    "alternative": "def pack(items, size):\n    return list(divmod(items,size))\n",
+    "explanation": "Use floor division for full batches. Use modulo for the items left over.",
+    "complexity": "O(1) time and space",
+    "commonMistakes": [
+      "Using / returns a float",
+      "Counting a partial batch as full"
+    ]
+  },
+  "py-002": {
+    "reference": "def label(x):\n    if x < 10: return \"low\"\n    if x > 30: return \"high\"\n    return \"normal\"\n",
+    "alternative": "def label(x):\n    return \"normal\" if 10<=x<=30 else (\"high\" if x>30 else \"low\")\n",
+    "explanation": "Return early for readings below 10. Then test above 30 and use normal as the fallback.",
+    "complexity": "O(1) time and space",
+    "commonMistakes": [
+      "Excluding 10",
+      "Excluding 30"
+    ]
+  },
+  "py-003": {
+    "reference": "def deposits(xs):\n    total=0\n    for x in xs:\n        if x>0: total+=x\n    return total\n",
+    "alternative": "def deposits(xs):\n    return sum(max(x,0) for x in xs)\n",
+    "explanation": "Visit each amount once. Add an amount only if it is positive.",
+    "complexity": "O(n) time, O(1) space",
+    "commonMistakes": [
+      "Adding withdrawals",
+      "Returning inside the loop"
+    ]
+  },
+  "py-004": {
+    "reference": "def clean(s):\n    return \" \".join(s.split()).lower()\n",
+    "alternative": "def clean(s):\n    import re\n    return re.sub(r\"\\s+\",\" \",s.strip()).lower()\n",
+    "explanation": "Split without a separator to drop empty tokens. Join with one space and lowercase.",
+    "complexity": "O(n) time and space",
+    "commonMistakes": [
+      "Splitting on a literal space",
+      "Missing tabs"
+    ]
+  },
+  "py-005": {
+    "reference": "def sample(xs):\n    return xs[::2]\n",
+    "alternative": "def sample(xs):\n    return [v for i,v in enumerate(xs) if i%2==0]\n",
+    "explanation": "Start at index zero. Advance two positions each time.",
+    "complexity": "O(n) time and output",
+    "commonMistakes": [
+      "Testing even values",
+      "Starting at index 1"
+    ]
+  },
+  "py-006": {
+    "reference": "def append_copy(xs, value):\n    out=xs.copy()\n    out.append(value)\n    return out\n",
+    "alternative": "def append_copy(xs, value):\n    return [*xs,value]\n",
+    "explanation": "Copy the original list first. Append the extra value to the copy and return it.",
+    "complexity": "O(n) time and output",
+    "commonMistakes": [
+      "Returning append()",
+      "Mutating xs through an alias"
+    ]
+  },
+  "py-007": {
+    "reference": "def distinct(xs):\n    return len(set(xs))\n",
+    "alternative": "def distinct(xs):\n    return len(dict.fromkeys(xs))\n",
+    "explanation": "Build a set from the input. Return its size, including zero for an empty set.",
+    "complexity": "O(n) average time, O(u) space for u unique values",
+    "commonMistakes": [
+      "Counting all readings",
+      "Ignoring zero"
+    ]
+  },
+  "py-008": {
+    "reference": "def counts(s):\n    d={}\n    for ch in s: d[ch]=d.get(ch,0)+1\n    return d\n",
+    "alternative": "def counts(s):\n    from collections import Counter\n    return dict(Counter(s))\n",
+    "explanation": "Start unseen keys at zero. Increment the current key on every visit.",
+    "complexity": "O(n) average time, O(u) space",
+    "commonMistakes": [
+      "Overwriting counts",
+      "Ignoring spaces"
+    ]
+  },
+  "py-009": {
+    "reference": "def parse(s):\n    try:\n        return int(s)\n    except ValueError:\n        return None\n",
+    "alternative": "def parse(s):\n    import contextlib\n    with contextlib.suppress(ValueError):\n        return int(s,10)\n    return None\n",
+    "explanation": "Try the conversion once. Catch ValueError and return None.",
+    "complexity": "O(n) for bounded digit lengths, O(n) temporary space",
+    "commonMistakes": [
+      "Converting through float",
+      "Treating zero as missing"
+    ]
+  },
+  "py-010": {
+    "reference": "def scale(xs, factor):\n    return [x*factor for x in xs if x>0]\n",
+    "alternative": "def scale(xs, factor):\n    out=[]\n    for x in xs:\n        if x>0: out.append(factor*x)\n    return out\n",
+    "explanation": "Test the original value. Multiply only after the test succeeds.",
+    "complexity": "O(n) time and output",
+    "commonMistakes": [
+      "Filtering scaled values",
+      "Dropping repeats"
+    ]
+  },
+  "py-011": {
+    "reference": "def strong(s):\n    seen=set()\n    for c in s:\n        if 'A'<=c<='Z': seen.add('upper')\n        if 'a'<=c<='z': seen.add('lower')\n        if '0'<=c<='9': seen.add('digit')\n        if c in '@#$%&!': seen.add('symbol')\n    return len(s)>=8 and len(seen)==4\n",
+    "alternative": "def strong(s):\n    import string\n    groups=[string.ascii_uppercase,string.ascii_lowercase,string.digits,\"@#$%&!\"]\n    return len(s)>=8 and all(any(c in group for c in s) for group in groups)\n",
+    "explanation": "Track which categories appear while scanning. Use character ranges for letters and digits and membership for the symbols.",
+    "complexity": "O(n) time, O(1) space",
+    "commonMistakes": [
+      "Allowing any punctuation as the required symbol",
+      "Rejecting exactly eight characters"
+    ]
+  },
+  "py-012": {
+    "reference": "def unique(s):\n    from collections import Counter\n    f=Counter(s)\n    return next((c for c in s if f[c]==1),None)\n",
+    "alternative": "def unique(s):\n    return next((c for c in s if s.count(c)==1),None)\n",
+    "explanation": "Count all characters before deciding. Scan the original order and return the first count of one.",
+    "complexity": "O(n) average time, O(u) space",
+    "commonMistakes": [
+      "Using a set alone",
+      "Sorting the characters"
+    ]
+  },
+  "py-013": {
+    "reference": "def second(xs):\n    values=sorted(set(xs),reverse=True)\n    return values[1] if len(values)>1 else None\n",
+    "alternative": "def second(xs):\n    return max((v for v in set(xs) if v!=max(xs)),default=None)\n",
+    "explanation": "Remove duplicates before sorting. Take the second value in descending order if available.",
+    "complexity": "O(n + u log u) average time, O(u) space",
+    "commonMistakes": [
+      "Counting ties twice",
+      "Using zero for a missing salary"
+    ]
+  },
+  "py-014": {
+    "reference": "def pair(xs, target):\n    seen=set()\n    for v in xs:\n        if target-v in seen: return True\n        seen.add(v)\n    return False\n",
+    "alternative": "def pair(xs, target):\n    from itertools import combinations\n    return any(a+b==target for a,b in combinations(xs,2))\n",
+    "explanation": "Look for the complement among earlier values. Insert the current value after the lookup to avoid self-pairing.",
+    "complexity": "O(n) average time, O(n) space",
+    "commonMistakes": [
+      "Using one index twice",
+      "Disallowing equal values"
+    ]
+  },
+  "py-015": {
+    "reference": "def mirror(s):\n    i,j=0,len(s)-1\n    while i<j:\n        if s[i]!=s[j]: return False\n        i+=1\n        j-=1\n    return True\n",
+    "alternative": "def mirror(s):\n    return s==s[::-1]\n",
+    "explanation": "Move both ends inward after each match. A mismatch ends the check immediately.",
+    "complexity": "O(n) time, O(1) extra space",
+    "commonMistakes": [
+      "Lowercasing input",
+      "Discarding spaces"
+    ]
+  },
+  "py-016": {
+    "reference": "def peak(xs,k):\n    if not 1<=k<=len(xs): return None\n    total=best=sum(xs[:k])\n    for i in range(k,len(xs)):\n        total+=xs[i]-xs[i-k]\n        best=max(best,total)\n    return best\n",
+    "alternative": "def peak(xs,k):\n    return max((sum(xs[i:i+k]) for i in range(len(xs)-k+1)),default=None) if k>0 else None\n",
+    "explanation": "Start with the first complete window, even when negative. Subtract the outgoing item and add the incoming item before comparing.",
+    "complexity": "O(n) time, O(k) initial slice",
+    "commonMistakes": [
+      "Starting best at zero",
+      "Allowing partial windows"
+    ]
+  },
+  "py-017": {
+    "reference": "def balance(xs):\n    total=sum(xs)\n    left=0\n    for i,x in enumerate(xs):\n        if left==total-left-x: return i\n        left+=x\n    return -1\n",
+    "alternative": "def balance(xs):\n    return next((i for i in range(len(xs)) if sum(xs[:i])==sum(xs[i+1:])),-1)\n",
+    "explanation": "Keep a running left sum and a fixed total. Subtract the current value and left sum from the total to get the right sum.",
+    "complexity": "O(n) time, O(1) space",
+    "commonMistakes": [
+      "Including the current value",
+      "Returning the last match"
+    ]
+  },
+  "py-018": {
+    "reference": "def lower(xs,t):\n    lo,hi=0,len(xs)\n    while lo<hi:\n        mid=(lo+hi)//2\n        if xs[mid]<t: lo=mid+1\n        else: hi=mid\n    return lo\n",
+    "alternative": "def lower(xs,t):\n    from bisect import bisect_left\n    return bisect_left(xs,t)\n",
+    "explanation": "Maintain a half-open search interval. When the middle qualifies, keep that index as a possible boundary.",
+    "complexity": "O(log(n+1)) time, O(1) space",
+    "commonMistakes": [
+      "Skipping equal values",
+      "Returning -1 when absent"
+    ]
+  },
+  "py-019": {
+    "reference": "def valid(s):\n    stack=[]\n    for c in s:\n        if c in '([': stack.append(')' if c=='(' else ']')\n        elif not stack or stack.pop()!=c: return False\n    return not stack\n",
+    "alternative": "def valid(s):\n    while \"()\" in s or \"[]\" in s: s=s.replace(\"()\",\"\").replace(\"[]\",\"\")\n    return not s\n",
+    "explanation": "Push expected closing symbols on a stack. Reject mismatches and check the stack is empty at the end.",
+    "complexity": "O(n) time and space",
+    "commonMistakes": [
+      "Comparing counts only",
+      "Popping an empty stack"
+    ]
+  },
+  "py-020": {
+    "reference": "def streak(days):\n    seen=set(days)\n    best=0\n    for day in seen:\n        if day-1 not in seen:\n            end=day\n            while end in seen: end+=1\n            best=max(best,end-day)\n    return best\n",
+    "alternative": "def streak(days):\n    from itertools import groupby\n    return max((len(list(g)) for _,g in groupby(enumerate(sorted(set(days))),lambda t:t[1]-t[0])),default=0)\n",
+    "explanation": "Store distinct days for fast lookups. Walk forward only from starts and keep the longest length.",
+    "complexity": "O(n) average time and space",
+    "commonMistakes": [
+      "Counting repeated logins",
+      "Assuming sorted input"
+    ]
+  },
+  "py-021": {
+    "reference": "def present(xs):\n    return [x for x in xs if x is not None]\n",
+    "alternative": "def present(xs):\n    return list(filter(lambda x:x is not None,xs))\n",
+    "explanation": "Test identity against None. Append each present value without sorting.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Filtering with bool",
+      "Removing duplicates"
+    ]
+  },
+  "py-022": {
+    "reference": "def cities(names):\n    return [s.strip().lower() for s in names if s.strip()]\n",
+    "alternative": "def cities(names):\n    return list(filter(bool,map(lambda s:s.strip().lower(),names)))\n",
+    "explanation": "Strip the ends before checking emptiness. Lowercase each surviving name.",
+    "complexity": "O(n) time and space in total characters plus names",
+    "commonMistakes": [
+      "Keeping whitespace-only names",
+      "Deduplicating cities"
+    ]
+  },
+  "py-023": {
+    "reference": "def flatten(pages):\n    out=[]\n    for page in pages: out.extend(page)\n    return out\n",
+    "alternative": "def flatten(pages):\n    return [x for page in pages for x in page]\n",
+    "explanation": "Visit each page in sequence. Extend the result by all IDs in that page.",
+    "complexity": "O(p+n) time, O(n) output for p pages",
+    "commonMistakes": [
+      "Stopping at an empty page",
+      "Appending the page as a list"
+    ]
+  },
+  "py-024": {
+    "reference": "def ids(records):\n    out=[]\n    for r in records:\n        value=(r.get('user') or {}).get('id')\n        if value is not None: out.append(value)\n    return out\n",
+    "alternative": "def ids(records):\n    return [r[\"user\"][\"id\"] for r in records if r.get(\"user\") and r[\"user\"].get(\"id\") is not None]\n",
+    "explanation": "Use an empty dictionary when user is missing or null. Read id safely and skip only None.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Calling get on None",
+      "Dropping ID zero"
+    ]
+  },
+  "py-025": {
+    "reference": "def dedup(ids):\n    seen=set()\n    out=[]\n    for x in ids:\n        if x not in seen:\n            out.append(x)\n            seen.add(x)\n    return out\n",
+    "alternative": "def dedup(ids):\n    return list(dict.fromkeys(ids))\n",
+    "explanation": "Use a set to track IDs already emitted. Append an ID only on its first visit.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Sorting output",
+      "Returning the last occurrence"
+    ]
+  },
+  "py-026": {
+    "reference": "def revenue(rows):\n    d={}\n    for row in rows:\n        key=row[\"city\"]\n        d[key]=d.get(key,0)+row[\"value\"]\n    return d\n",
+    "alternative": "def revenue(rows):\n    return {c:sum(r[\"value\"] for r in rows if r[\"city\"]==c) for c in {r[\"city\"] for r in rows}}\n",
+    "explanation": "Initialize each new city at zero. Add the signed value to that city only.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Replacing an earlier sale",
+      "Ignoring refunds"
+    ]
+  },
+  "py-027": {
+    "reference": "def latest(rows):\n    return {r[\"city\"]:r[\"value\"] for r in rows}\n",
+    "alternative": "def latest(rows):\n    d={}\n    for r in reversed(rows): d.setdefault(r[\"city\"],r[\"value\"])\n    return d\n",
+    "explanation": "Process records from oldest to newest. Assign each new value to its city even if it decreases.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Keeping the maximum",
+      "Keeping the first value"
+    ]
+  },
+  "py-028": {
+    "reference": "def batches(xs,k):\n    return [xs[i:i+k] for i in range(0,len(xs),k)]\n",
+    "alternative": "def batches(xs,k):\n    out=[]\n    for i,x in enumerate(xs):\n        if i%k==0: out.append([])\n        out[-1].append(x)\n    return out\n",
+    "explanation": "Advance the start index by k. Slice up to start plus k, retaining the short final slice.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Dropping the last partial batch",
+      "Emitting an empty final batch"
+    ]
+  },
+  "py-029": {
+    "reference": "def fields(line):\n    import csv\n    return next(csv.reader([line]))\n",
+    "alternative": "def fields(line):\n    import csv, io\n    return list(csv.reader(io.StringIO(line)))[0]\n",
+    "explanation": "Use the standard csv reader on a one-line iterable. Read one record and leave the fields as strings.",
+    "complexity": "O(n) expected time, O(n) space",
+    "commonMistakes": [
+      "Splitting on every comma",
+      "Trimming spaces"
+    ]
+  },
+  "py-030": {
+    "reference": "def missing(days):\n    if not days: return []\n    seen=set(days)\n    return [d for d in range(min(days),max(days)+1) if d not in seen]\n",
+    "alternative": "def missing(days):\n    ordered=sorted(set(days))\n    return [v for a,b in zip(ordered,ordered[1:]) for v in range(a+1,b)]\n",
+    "explanation": "Build a set of observed days and handle empty input first. Visit the full inclusive range and emit absent days.",
+    "complexity": "O(n+span) average time and space",
+    "commonMistakes": [
+      "Reporting days outside the range",
+      "Failing on empty input"
+    ]
+  }
+}

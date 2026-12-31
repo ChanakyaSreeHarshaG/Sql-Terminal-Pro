@@ -1,0 +1,21 @@
+Pyodide 0.27.7 — Third-Party Licenses & Notices
+================================================
+
+1. Pyodide
+   License: Mozilla Public License 2.0 (MPL-2.0)
+   Source: https://github.com/pyodide/pyodide/tree/0.27.7
+   Full license text: https://www.mozilla.org/en-US/MPL/2.0/
+
+   Pyodide is self-hosted unmodified under /vendor/pyodide/ for browser-local
+   Python execution inside SOZO Data Lab.
+
+2. CPython Standard Library (python_stdlib.zip)
+   License: Python Software Foundation License Version 2 (PSF-2.0)
+   Source: https://docs.python.org/3.12/license.html
+
+3. Emscripten Runtime Components (pyodide.asm.js / pyodide.asm.wasm)
+   License: MIT / University of Illinois/NCSA Open Source License
+   Source: https://github.com/emscripten-core/emscripten/blob/main/LICENSE
+
+No learner code is transmitted to external servers; Pyodide executes strictly
+inside an isolated browser sandbox.

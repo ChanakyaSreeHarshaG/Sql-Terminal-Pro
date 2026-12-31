@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SOZO Python Sandbox</title>
+</head>
+<body>
+<script>
+'use strict';
+(function () {
+  var PROTOCOL = 'sozo-py-sandbox-v1';
+  var DEFAULT_TIMEOUT_MS = 5000;
+  var INIT_TIMEOUT_MS = 45000;
+  var worker = null;
+  var workerBlobUrl = null;
+  var workerReady = false;
+  var hostOrigin = '';
+  var activeReqId = null;
+  var activeTimer = null;
+
+  function reply(msg) {
+    window.parent.postMessage(Object.assign({ protocol: PROTOCOL }, msg), '*');
+  }
+
+  function terminateWorker() {
+    if (activeTimer) {
+      clearTimeout(activeTimer);
+      activeTimer = null;
+    }
+    if (worker) {
+      try { worker.terminate(); } catch (_e) {}
+      worker = null;
+    }
+    workerReady = false;
+    activeReqId = null;
+  }
+
+  async function spawnWorker(baseUrl) {
+    terminateWorker();
+    if (!workerBlobUrl) {
+      var res = await fetch(baseUrl + '/sandbox/python-worker.js', { mode: 'cors', credentials: 'omit' });
+      if (!res.ok) throw new Error('Unable to load Python worker script (HTTP ' + res.status + ').');
+      var code = await res.text();
+      workerBlobUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    }
+    worker = new Worker(workerBlobUrl);
+    worker.onerror = function (ev) {
+      var rid = activeReqId;
+      terminateWorker();
+      if (rid !== null) {
+        reply({ id: rid, type: 'error', ok: false, error: ev.message || 'Python worker crashed.' });
+      }
+    };
+    worker.onmessage = function (ev) {
+      var data = ev.data;
+      if (!data || typeof data.id !== 'number') return;
+      if (activeTimer) {
+        clearTimeout(activeTimer);
+        activeTimer = null;
+      }
+      var rid = activeReqId;
+      activeReqId = null;
+      if (data.type === 'init') {
+        workerReady = Boolean(data.ok);
+        reply({ id: data.id, type: 'init', ok: Boolean(data.ok), error: data.error });
+        return;
+      }
+      if (data.type === 'eval' && data.id === rid) {
+        reply(data);
+      }
+    };
+  }
+
+  window.addEventListener('message', async function (event) {
+    var msg = event.data;
+    if (!msg || msg.protocol !== PROTOCOL || typeof msg.id !== 'number') return;
+    if (!hostOrigin && event.origin && event.origin !== 'null') {
+      hostOrigin = event.origin;
+    }
+    if (hostOrigin && event.origin !== hostOrigin) return;
+
+    if (msg.type === 'cancel') {
+      var prev = activeReqId;
+      terminateWorker();
+      if (prev !== null) {
+        reply({ id: prev, type: 'eval', ok: false, cancelled: true, error: 'Execution cancelled.' });
+      }
+      reply({ id: msg.id, type: 'cancel', ok: true });
+      return;
+    }
+
+    if (msg.type === 'init') {
+      try {
+        var base = String(msg.baseUrl || hostOrigin || '');
+        if (!/^https?:\/\/[^/]+$/.test(base)) {
+          throw new Error('Invalid sandbox base URL.');
+        }
+        await spawnWorker(base);
+        activeReqId = msg.id;
+        activeTimer = setTimeout(function () {
+          var rid = activeReqId;
+          terminateWorker();
+          reply({ id: rid, type: 'init', ok: false, timedOut: true, error: 'Pyodide initialization timed out.' });
+        }, INIT_TIMEOUT_MS);
+        worker.postMessage({ id: msg.id, type: 'init', baseUrl: base });
+      } catch (err) {
+        terminateWorker();
+        reply({ id: msg.id, type: 'init', ok: false, error: err && err.message ? String(err.message) : 'Sandbox init failed.' });
+      }
+      return;
+    }
+
+    if (msg.type === 'eval') {
+      if (!msg.payload || typeof msg.payload.code !== 'string' || msg.payload.code.length > 50000) {
+        reply({ id: msg.id, type: 'eval', ok: false, error: 'Invalid or oversized Python submission.' });
+        return;
+      }
+      try {
+        if (!worker || !workerReady) {
+          throw new Error('Python runtime is not ready.');
+        }
+        var timeoutMs = typeof msg.timeoutMs === 'number' ? Math.min(10000, Math.max(500, msg.timeoutMs)) : DEFAULT_TIMEOUT_MS;
+        activeReqId = msg.id;
+        activeTimer = setTimeout(function () {
+          var rid = activeReqId;
+          terminateWorker();
+          reply({
+            id: rid,
+            type: 'eval',
+            ok: false,
+            timedOut: true,
+            error: 'Execution exceeded the ' + Math.round(timeoutMs / 1000) + 's limit and was terminated.',
+          });
+        }, timeoutMs);
+        worker.postMessage({ id: msg.id, type: 'eval', payload: msg.payload });
+      } catch (err) {
+        reply({ id: msg.id, type: 'eval', ok: false, error: err && err.message ? String(err.message) : 'Evaluation failed.' });
+      }
+      return;
+    }
+  });
+
+  reply({ id: 0, type: 'ready', ok: true });
+})();
+</script>
+</body>
+</html>
