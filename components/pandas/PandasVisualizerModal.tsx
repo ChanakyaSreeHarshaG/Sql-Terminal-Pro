@@ -319,7 +319,7 @@ export default function PandasVisualizerModal({
               <div className="flex flex-1 items-center justify-center overflow-y-auto px-4">
                 <VizFallbackCard
                   info={{
-                    kind: unsupported.length > 0 ? 'unsupported' : 'error',
+                    kind: unsupported.length > 0 ? 'unsupported_operation' : 'runtime_error',
                     title:
                       sourceMode === 'user'
                         ? 'Learner-code visualization unavailable'

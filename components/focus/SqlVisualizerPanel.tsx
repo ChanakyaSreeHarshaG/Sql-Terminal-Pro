@@ -584,7 +584,7 @@ export default function SqlVisualizerPanel({
             <div className="flex flex-1 items-center justify-center overflow-y-auto px-4">
               <VizFallbackCard
                 info={{
-                  kind: 'unsupported',
+                  kind: 'unsupported_operation',
                   title: plan.reason,
                   message:
                     plan.detail ||

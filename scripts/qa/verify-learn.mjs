@@ -146,14 +146,19 @@ for q in qs:
     r_ok=a_ok=True
     for idx, tc in enumerate(q['tests']):
         o1, out1, ns1 = run(sols[q['id']]['reference'], tc['stdin'], q.get('vfs'))
-        o2, out2, _ = run(sols[q['id']]['alternative'], tc['stdin'], q.get('vfs'))
         if not (o1 and match(out1, tc['expectedOutput'], q['compareMode'])): r_ok=False
         if idx==0 and q.get('requiredVars'):
             for k,v in q['requiredVars'].items():
                 if ns1.get(k)!=v: r_ok=False
-        if not (o2 and match(out2, tc['expectedOutput'], q['compareMode'])): a_ok=False
+        alt_code = sols[q['id']].get('alternative')
+        if alt_code:
+            o2, out2, _ = run(alt_code, tc['stdin'], q.get('vfs'))
+            if not (o2 and match(out2, tc['expectedOutput'], q['compareMode'])): a_ok=False
+        else:
+            # Arrange/single-form exercise with no distinct alternative solution
+            pass
     if r_ok: ref+=1
-    if a_ok: alt+=1
+    if sols[q['id']].get('alternative') and a_ok: alt+=1
     if 'input(' in sols[q['id']]['reference'] and len({t['expectedOutput'] for t in q['tests']})>=2:
         hc_tot+=1
         hc=f"print({q['tests'][0]['expectedOutput']!r})"
