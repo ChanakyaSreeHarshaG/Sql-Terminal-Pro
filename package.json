@@ -12,6 +12,7 @@
     "qa:sql": "node scripts/qa/verify-sql.mjs",
     "qa:python": "node scripts/qa/verify-python.mjs",
     "qa:pandas": "node scripts/qa/verify-pandas.mjs",
+    "qa:learn": "node scripts/qa/verify-learn.mjs",
     "qa:report": "node scripts/qa/build-dashboard.mjs",
     "qa:all": "node scripts/qa/inventory.mjs && node scripts/qa/verify-sql.mjs && node scripts/qa/verify-python.mjs && node scripts/qa/verify-pandas.mjs && node scripts/qa/build-dashboard.mjs"
   },
