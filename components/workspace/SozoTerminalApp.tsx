@@ -2,7 +2,14 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, ChevronDown, ListFilter, PanelLeftOpen } from 'lucide-react';
+import {
+  PYTHON_LEARN_LESSONS,
+  REGISTRY_BY_ID,
+  resolveLegacyHash,
+  SQL_LEARN_LESSONS,
+} from '@/lib/curriculum/registry';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -129,6 +136,7 @@ export default function SqlTerminalFocusPage({
 }: {
   routeOverride?: WorkspaceRouteOverride;
 } = {}) {
+  const router = useRouter();
   // Core curriculum state — seeded directly from routeOverride when rendered by a native Next.js route!
   const initialSqlTrack: 'standard' | 'patterns' = routeOverride?.sqlTrack ?? 'patterns';
   const initialPatternId = routeOverride?.patternId ?? 'all';
@@ -190,12 +198,6 @@ export default function SqlTerminalFocusPage({
   const [interviewLocked, setInterviewLocked] = useState(false);
   const progressOpen = activeNav === 'progress';
   const interviewOpen = activeNav === 'interview';
-  const setProgressOpen = useCallback((v: boolean | ((p: boolean) => boolean)) => {
-    setActiveNav((cur) => {
-      const next = typeof v === 'function' ? v(cur === 'progress') : v;
-      return next ? 'progress' : 'practice';
-    });
-  }, [setActiveNav]);
   const [blankRetryQId, setBlankRetryQId] = useState<string | null>(null);
   const [visualizeOpen, setVisualizeOpen] = useState(false);
   const [visLaunchConfig, setVisLaunchConfig] = useState<{
@@ -364,55 +366,42 @@ export default function SqlTerminalFocusPage({
         };
         refreshShellCounts();
 
-        // Sync hash routes ONLY on root '/' when no native App Router routeOverride is active!
+        // Honor pending blank-retry flag set when navigating from /progress
+        const activeQIdForRetry = activeOverride?.questionId;
+        if (activeQIdForRetry) {
+          try {
+            const pendingRetry = sessionStorage.getItem('sozo_blank_retry_qid');
+            if (pendingRetry === activeQIdForRetry) {
+              sessionStorage.removeItem('sozo_blank_retry_qid');
+              setBlankRetryQId(activeQIdForRetry);
+              setSqlCode('');
+            }
+          } catch { /* noop */ }
+        }
+
+        // Redirect incoming legacy hash routes ONLY on root '/' when no native App Router routeOverride is active!
         if (!activeOverride) {
-          const applyHash = (rawHash: string) => {
-            const h = rawHash.replace(/^#/, '').trim().toLowerCase();
-            if (!h || h === 'home') {
-              refreshShellCounts();
-              setShellView('home');
-              return;
-            }
-            if (h === 'saved') {
-              refreshShellCounts();
-              setShellView('saved');
-              return;
-            }
-            if (h === 'progress') {
-              setActiveNavState('progress');
-              setShellView('workspace');
-              return;
-            }
-            const m = h.match(/^(hub|learn|practice|interview)\/(sql|python|pandas)$/);
-            if (m) {
-              const [, kind, mod] = m;
-              // Never silently open Python Learn for legacy #learn/pandas!
-              if (kind === 'learn' && mod === 'pandas') {
-                setActiveModule('pandas');
-                saveActiveModule('pandas');
-                refreshShellCounts();
-                setShellView('hub');
-                return;
-              }
-              setActiveModule(mod as LabModule);
-              saveActiveModule(mod as LabModule);
-              if (kind === 'hub') {
-                refreshShellCounts();
-                setShellView('hub');
-              } else {
-                setActiveNavState(kind as AppPrimaryNav);
-                setShellView('workspace');
-              }
-            }
-          };
-          applyHash(window.location.hash);
-          window.addEventListener('hashchange', () => applyHash(window.location.hash));
+          const target = window.location.hash ? resolveLegacyHash(window.location.hash) : null;
+          if (target && target !== '/') {
+            router.replace(target);
+          }
         }
       } catch {
         // Ignore corrupt localStorage entries safely
       }
     });
-  }, []);
+  }, [router]);
+
+  // Listen for incoming legacy hash changes ONLY on root '/'
+  useEffect(() => {
+    if (routeOverrideRef.current) return;
+    const onHashChange = () => {
+      const target = window.location.hash ? resolveLegacyHash(window.location.hash) : null;
+      if (target && target !== '/') router.replace(target);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [router]);
 
   // Track mobile viewport + virtual keyboard resize using visualViewport when available
   useEffect(() => {
@@ -1067,34 +1056,17 @@ export default function SqlTerminalFocusPage({
 
   const handleOpenQuestionFromProgress = useCallback(
     (questionId: string, opts?: { blankRetry?: boolean }) => {
-      const inPat = PATTERN_QUESTIONS.findIndex((q) => q.id === questionId);
-      if (inPat !== -1) {
-        setPracticeMode('patterns');
-        setSelectedPatternId('all');
-        setSelectedDifficulty('All');
-        setQuestionIndex(inPat);
-      } else {
-        const inStd = SQL_PRACTICE_QUESTIONS.findIndex((q) => q.id === questionId);
-        if (inStd !== -1) {
-          setPracticeMode('standard');
-          setSelectedPatternId('all');
-          setSelectedDifficulty('All');
-          setQuestionIndex(inStd);
-        }
-      }
-      persistLearning((prev) => ({ ...prev, lastActiveQuestionId: questionId }));
       if (opts?.blankRetry) {
-        setBlankRetryQId(questionId);
-        setSqlCode('');
-        setQueryResult(null);
-        setVerification({ state: 'idle' });
-      } else {
-        setBlankRetryQId(null);
+        try { sessionStorage.setItem('sozo_blank_retry_qid', questionId); } catch { /* noop */ }
       }
-      setProgressOpen(false);
-      if (window.innerWidth < 768) setMobileTab('problem');
+      const entry = REGISTRY_BY_ID.get(questionId);
+      if (entry) {
+        router.push(entry.href);
+        return;
+      }
+      router.push('/sql/practice');
     },
-    [persistLearning, setProgressOpen]
+    [router]
   );
 
   const handleApplyImport = useCallback(
@@ -1269,13 +1241,6 @@ export default function SqlTerminalFocusPage({
     if (window.innerWidth < 768) setMobileTab('editor');
   }, []);
 
-  const handleSwitchModule = useCallback((next: LabModule) => {
-    setActiveModule(next);
-    saveActiveModule(next);
-    setActiveNav((cur) => (cur === 'learn' && next !== 'pandas' ? 'learn' : 'practice'));
-    setIsFocusMode(false);
-  }, [setActiveNav]);
-
   const handlePySolvedChange = useCallback((solved: number, total: number) => {
     setPyProgress({ solved, total });
   }, []);
@@ -1304,25 +1269,12 @@ export default function SqlTerminalFocusPage({
 
   const handleOpenCrossLang = useCallback(
     (mod: LabModule, id: string) => {
-      if (mod === 'python') {
-        savePythonActiveQId(id);
-        setActiveModule('python');
-        saveActiveModule('python');
-        setActiveNav('practice');
-      } else if (mod === 'sql') {
-        setActiveModule('sql');
-        saveActiveModule('sql');
-        setActiveNav('practice');
-        const hitPat = PATTERN_QUESTIONS.findIndex((q) => q.id === id);
-        if (hitPat >= 0) {
-          setPracticeMode('patterns');
-          setSelectedPatternId('all');
-          setSelectedDifficulty('All');
-          setQuestionIndex(hitPat);
-        }
-      }
+      saveActiveModule(mod);
+      if (mod === 'python') savePythonActiveQId(id);
+      const entry = REGISTRY_BY_ID.get(id);
+      router.push(entry ? entry.href : `/${mod}/practice`);
     },
-    [setActiveNav]
+    [router]
   );
 
   const handleNextQuestion = () => {
@@ -1330,10 +1282,9 @@ export default function SqlTerminalFocusPage({
     else handleSwitchMode(practiceMode === 'patterns' ? 'standard' : 'patterns');
   };
 
-  const navigateHash = useCallback((hash: string) => {
-    if (typeof window !== 'undefined' && window.location.hash !== `#${hash}`) {
-      window.location.hash = hash;
-    }
+  const getLessonHref = useCallback((tech: 'sql' | 'python', lessonId: string) => {
+    const list = tech === 'sql' ? SQL_LEARN_LESSONS : PYTHON_LEARN_LESSONS;
+    return list.find((l) => l.id === lessonId)?.href ?? `/${tech}/learn`;
   }, []);
 
   const isBrowseShell = shellView === 'home' || shellView === 'hub' || shellView === 'saved' || (shellView === 'workspace' && activeNav === 'progress');
@@ -1415,21 +1366,19 @@ export default function SqlTerminalFocusPage({
   const openActivityTarget = useCallback(
     (act: MeaningfulActivity) => {
       setLastHashOrigin('home');
-      setActiveModule(act.tech);
       saveActiveModule(act.tech);
+      const entry = REGISTRY_BY_ID.get(act.exerciseId);
+      if (entry) {
+        router.push(entry.href);
+        return;
+      }
       if (act.kind === 'learn' && act.tech !== 'pandas') {
-        setActiveNav('learn');
-        setShellView('workspace');
-        navigateHash(`learn/${act.tech}`);
+        router.push(`/${act.tech}/learn`);
       } else {
-        if (act.tech === 'sql') handleOpenQuestionFromProgress(act.exerciseId);
-        else if (act.tech === 'python') savePythonActiveQId(act.exerciseId);
-        setActiveNav('practice');
-        setShellView('workspace');
-        navigateHash(`practice/${act.tech}`);
+        router.push(`/${act.tech}/practice`);
       }
     },
-    [setActiveNav, handleOpenQuestionFromProgress, navigateHash]
+    [router]
   );
 
   const resumeTarget = useMemo(() => {
@@ -1454,12 +1403,8 @@ export default function SqlTerminalFocusPage({
           ctaLabel: 'Resume exercise',
           onClick: () => {
             setLastHashOrigin('home');
-            setActiveModule('sql');
             saveActiveModule('sql');
-            setActiveNav('practice');
-            setShellView('workspace');
             handleOpenQuestionFromProgress(hit.id);
-            navigateHash('practice/sql');
           },
         };
       }
@@ -1471,14 +1416,11 @@ export default function SqlTerminalFocusPage({
       ctaLabel: isReturningUser ? 'Resume lesson' : 'Start learning',
       onClick: () => {
         setLastHashOrigin('home');
-        setActiveModule('python');
         saveActiveModule('python');
-        setActiveNav('learn');
-        setShellView('workspace');
-        navigateHash('learn/python');
+        router.push('/python/learn');
       },
     };
-  }, [lastActivity, learningStore.lastActiveQuestionId, isReturningUser, setActiveNav, handleOpenQuestionFromProgress, navigateHash, openActivityTarget]);
+  }, [lastActivity, learningStore.lastActiveQuestionId, isReturningUser, handleOpenQuestionFromProgress, router, openActivityTarget]);
 
   return (
     <div
@@ -1518,11 +1460,9 @@ export default function SqlTerminalFocusPage({
               type="button"
               onClick={() => {
                 if (lastHashOrigin === 'hub') {
-                  setShellView('hub');
-                  navigateHash(`hub/${activeModule}`);
+                  router.push(`/${activeModule}`);
                 } else {
-                  setShellView('home');
-                  navigateHash('home');
+                  router.push('/');
                 }
               }}
               aria-label={lastHashOrigin === 'hub' ? `${activeModule.toUpperCase()} hub` : 'Home'}
@@ -1680,10 +1620,10 @@ export default function SqlTerminalFocusPage({
               setIsFocusMode(false);
               setActiveNav('practice');
             }}
-            onOpenLearn={() => { setActiveNav('learn'); navigateHash(`learn/${activeModule === 'sql' ? 'sql' : 'python'}`); }}
-            onOpenPractice={() => { setActiveNav('practice'); navigateHash(`practice/${activeModule}`); }}
-            onOpenInterview={() => { setActiveNav('interview'); navigateHash(`interview/${activeModule}`); }}
-            onOpenProgress={() => { setActiveNav('progress'); navigateHash('progress'); }}
+            onOpenLearn={() => router.push(`/${activeModule === 'sql' ? 'sql' : 'python'}/learn`)}
+            onOpenPractice={() => router.push(`/${activeModule}/practice`)}
+            onOpenInterview={() => router.push(`/${activeModule}/interview`)}
+            onOpenProgress={() => router.push('/progress')}
             onReportProblem={
               activeModule === 'sql' && activeNav === 'practice' && !interviewLocked && currentQuestion
                 ? () => setSqlReportOpen(true)
@@ -1771,11 +1711,9 @@ export default function SqlTerminalFocusPage({
           recentActivity={recentActivityList}
           onResumeActivity={openActivityTarget}
           onOpenHub={(mod) => {
-            setActiveModule(mod);
             saveActiveModule(mod);
             setLastHashOrigin('hub');
-            setShellView('hub');
-            navigateHash(`hub/${mod}`);
+            router.push(`/${mod}`);
           }}
         />
       ) : shellView === 'hub' ? (
@@ -1807,7 +1745,10 @@ export default function SqlTerminalFocusPage({
                     meta: 'Pandas / DataFrame fundamentals',
                     completed: false,
                     cta: 'Start Practice',
-                    onClick: () => { setLastHashOrigin('hub'); setActiveNav('practice'); setShellView('workspace'); navigateHash('practice/pandas'); },
+                    onClick: () => {
+                      setLastHashOrigin('hub');
+                      router.push(REGISTRY_BY_ID.get('pd-001')?.href ?? '/pandas/practice');
+                    },
                   }
                 : {
                     label: 'Recommended start',
@@ -1815,7 +1756,10 @@ export default function SqlTerminalFocusPage({
                     meta: activeModule === 'python' ? 'Python / Lesson 01' : 'SQL / Lesson 01',
                     completed: false,
                     cta: 'Start learning',
-                    onClick: () => { setLastHashOrigin('hub'); setActiveNav('learn'); setShellView('workspace'); navigateHash(`learn/${activeModule}`); },
+                    onClick: () => {
+                      setLastHashOrigin('hub');
+                      router.push(`/${activeModule}/learn`);
+                    },
                   }
           }
           recentItems={recentActivityList.filter((a) => a.tech === activeModule)}
@@ -1836,53 +1780,42 @@ export default function SqlTerminalFocusPage({
               id: next.id,
               order: next.order,
               title: next.title,
-              onClick: () => { setLastHashOrigin('hub'); setActiveNav('learn'); setShellView('workspace'); navigateHash(`learn/${activeModule}`); },
+              onClick: () => {
+                setLastHashOrigin('hub');
+                router.push(getLessonHref(activeModule, next.id));
+              },
             };
           })()}
-          onGoHome={() => { setShellView('home'); navigateHash('home'); }}
-          onGoSaved={() => { setShellView('saved'); navigateHash('saved'); }}
-          onGoProgress={() => { setActiveNav('progress'); setShellView('workspace'); navigateHash('progress'); }}
+          onGoHome={() => router.push('/')}
+          onGoSaved={() => router.push('/saved')}
+          onGoProgress={() => router.push('/progress')}
           onResumeActivity={openActivityTarget}
           onChangeTech={(t) => {
-            setActiveModule(t);
             saveActiveModule(t);
-            navigateHash(`hub/${t}`);
+            router.push(`/${t}`);
           }}
           onOpenLearn={() => {
             setLastHashOrigin('hub');
-            setActiveNav('learn');
-            setShellView('workspace');
-            navigateHash(`learn/${activeModule === 'sql' ? 'sql' : 'python'}`);
+            router.push(`/${activeModule === 'sql' ? 'sql' : 'python'}/learn`);
           }}
           onOpenPractice={() => {
             setLastHashOrigin('hub');
-            setActiveNav('practice');
-            setShellView('workspace');
-            navigateHash(`practice/${activeModule}`);
+            router.push(`/${activeModule}/practice`);
           }}
           onOpenInterview={() => {
             setLastHashOrigin('hub');
-            setActiveNav('interview');
-            setShellView('workspace');
-            navigateHash(`interview/${activeModule}`);
+            router.push(`/${activeModule}/interview`);
           }}
         />
       ) : shellView === 'saved' ? (
         <SozoSavedView
           items={savedItemsList}
-          onGoHome={() => { setShellView('home'); navigateHash('home'); }}
+          onGoHome={() => router.push('/')}
           onOpen={(it) => {
-            setActiveModule(it.tech);
             saveActiveModule(it.tech);
             setLastHashOrigin('home');
-            if (it.tech === 'sql') {
-              handleOpenQuestionFromProgress(it.id);
-            } else if (it.tech === 'python') {
-              savePythonActiveQId(it.id);
-            }
-            setActiveNav('practice');
-            setShellView('workspace');
-            navigateHash(`practice/${it.tech}`);
+            const entry = REGISTRY_BY_ID.get(it.id);
+            router.push(entry ? entry.href : `/${it.tech}/practice`);
           }}
         />
       ) : activeNav === 'learn' ? (
@@ -1894,8 +1827,8 @@ export default function SqlTerminalFocusPage({
           fontSize={fontSize}
           wordWrap={wordWrap}
           onOpenPractice={(mod) => {
-            handleSwitchModule(mod);
-            setActiveNav('practice');
+            saveActiveModule(mod);
+            router.push(`/${mod}/practice`);
           }}
         />
       ) : activeModule === 'python' && activeNav === 'practice' ? (
@@ -1941,12 +1874,26 @@ export default function SqlTerminalFocusPage({
           onToggleWordWrap={handleToggleWordWrap}
           onActiveLockChange={setInterviewLocked}
           onPracticeQuestion={(qid) => {
-            setActiveNav('practice');
-            handleOpenQuestionFromProgress(qid);
+            const entry = REGISTRY_BY_ID.get(qid);
+            router.push(entry ? entry.href : '/sql/practice');
           }}
           onOpenVisualizeFromReplay={(sql, qid) => {
+            const inPat = PATTERN_QUESTIONS.findIndex((q) => q.id === qid);
+            if (inPat !== -1) {
+              setPracticeMode('patterns');
+              setSelectedPatternId('all');
+              setSelectedDifficulty('All');
+              setQuestionIndex(inPat);
+            } else {
+              const inStd = SQL_PRACTICE_QUESTIONS.findIndex((q) => q.id === qid);
+              if (inStd !== -1) {
+                setPracticeMode('standard');
+                setSelectedPatternId('all');
+                setSelectedDifficulty('All');
+                setQuestionIndex(inStd);
+              }
+            }
             setActiveNav('practice');
-            handleOpenQuestionFromProgress(qid);
             handleSqlChange(sql);
             setVisLaunchConfig((c) => ({ mode: 'query', exampleId: undefined, nonce: c.nonce + 1 }));
             setVisualizeOpen(true);
@@ -1963,12 +1910,12 @@ export default function SqlTerminalFocusPage({
           wordWrapPref={userWordWrapPref}
           storageError={storageError}
           corruptedWarning={corruptedWarning}
-          onBack={() => setProgressOpen(false)}
-          onOpenPythonLab={() => handleSwitchModule('python')}
-          onOpenPandasLab={() => handleSwitchModule('pandas')}
+          onBack={() => router.push('/')}
+          onOpenPythonLab={() => router.push('/python/practice')}
+          onOpenPandasLab={() => router.push('/pandas/practice')}
           onOpenLearn={(tech) => {
-            handleSwitchModule(tech);
-            setActiveNav('learn');
+            saveActiveModule(tech);
+            router.push(`/${tech}/learn`);
           }}
           onOpenQuestion={handleOpenQuestionFromProgress}
           onPostponeRevision={(qid, days) => {
