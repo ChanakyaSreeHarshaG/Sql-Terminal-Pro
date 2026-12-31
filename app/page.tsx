@@ -1338,7 +1338,7 @@ export default function SqlTerminalFocusPage() {
         {/* Right: Single progress counter + thin bar + settings */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {!interviewLocked && (
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2.5 xl:flex">
             <span
               className="font-mono text-[12px] tabular-nums"
               style={{ color: 'var(--text-secondary)' }}

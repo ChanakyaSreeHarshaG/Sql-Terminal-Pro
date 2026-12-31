@@ -1613,13 +1613,13 @@
         "args": [
           0
         ],
-        "expected": 32.0
+        "expected": 32
       },
       {
         "args": [
           100
         ],
-        "expected": 212.0
+        "expected": 212
       },
       {
         "args": [
@@ -5978,23 +5978,23 @@
       {
         "args": [
           "3.14",
-          0.0
+          0
         ],
         "expected": 3.14
       },
       {
         "args": [
           "abc",
-          -1.0
+          -1
         ],
-        "expected": -1.0
+        "expected": -1
       },
       {
         "args": [
           "nan",
-          0.0
+          0
         ],
-        "expected": 0.0
+        "expected": 0
       }
     ],
     "hints": [
@@ -6519,7 +6519,7 @@
           "weather_readings.csv",
           "Delhi"
         ],
-        "expected": 19.0
+        "expected": 19
       },
       {
         "args": [
@@ -8158,7 +8158,7 @@
           ],
           1
         ],
-        "expected": 5.0
+        "expected": 5
       },
       {
         "args": [
@@ -13414,13 +13414,13 @@
         "args": [
           "order_id,city,amount\nO1,Mumbai,-10\nO2,Chennai,100"
         ],
-        "expected": 100.0
+        "expected": 100
       },
       {
         "args": [
           "order_id,city,amount"
         ],
-        "expected": 0.0
+        "expected": 0
       }
     ],
     "hints": [
@@ -13953,7 +13953,7 @@
             "city": "Pune",
             "sku": "A",
             "qty": 2,
-            "line_total": 101.0
+            "line_total": 101
           }
         ]
       },
@@ -14384,7 +14384,8 @@
     ],
     "hints": [
       "Only transient server/rate-limit codes (429, 500, 502, 503, 504) should be retried.",
-      "Use strict `<` on attempt < max_attempts."
+      "Use strict `<` on attempt < max_attempts.",
+      "Watch out for this pitfall: Retrying 400/404 client errors."
     ]
   },
   {
@@ -14534,7 +14535,8 @@
     ],
     "hints": [
       "Guard count <= 0 to return [].",
-      "Double delay each step while capping at max_ms."
+      "Double delay each step while capping at max_ms.",
+      "Watch out for this pitfall: Forgetting to cap delays at max_ms."
     ]
   },
   {
@@ -14617,7 +14619,8 @@
     ],
     "hints": [
       "Initialize each endpoint bucket with all three zero counters.",
-      "Classify status codes by 2xx / 4xx / 5xx range."
+      "Classify status codes by 2xx / 4xx / 5xx range.",
+      "Watch out for this pitfall: Omitting zero-count error keys from endpoint dicts."
     ]
   },
   {
@@ -14746,7 +14749,7 @@
             "id": "U2",
             "name": "Rohan",
             "order_count": 0,
-            "spend": 0.0
+            "spend": 0
           }
         ]
       },
@@ -14765,7 +14768,7 @@
             "id": "U1",
             "name": "Asha",
             "order_count": 0,
-            "spend": 0.0
+            "spend": 0
           }
         ]
       },
@@ -14822,7 +14825,7 @@
         "args": [
           "INR 450"
         ],
-        "expected": 450.0
+        "expected": 450
       },
       {
         "args": [
@@ -14894,7 +14897,8 @@
     ],
     "hints": [
       "Filter to non-blank strings first.",
-      "Use `\" \".join(n.split())` to collapse tabs and repeated spaces."
+      "Use `\" \".join(n.split())` to collapse tabs and repeated spaces.",
+      "Watch out for this pitfall: Using strip() alone which preserves internal double spaces."
     ]
   },
   {
@@ -14942,7 +14946,8 @@
     ],
     "hints": [
       "Check whitespace and exact count of \"@\".",
-      "Split domain on \".\" and verify every label is non-empty."
+      "Split domain on \".\" and verify every label is non-empty.",
+      "Watch out for this pitfall: Accepting \"a@b..c\" or \"@domain.in\"."
     ]
   },
   {
@@ -14990,7 +14995,8 @@
     ],
     "hints": [
       "Keep only digit characters.",
-      "Handle the 3 documented lengths: 10, 11 (leading 0), and 12 (leading 91)."
+      "Handle the 3 documented lengths: 10, 11 (leading 0), and 12 (leading 91).",
+      "Watch out for this pitfall: Accepting arbitrary 11- or 12-digit numbers that do not start with 0 or 91."
     ]
   },
   {
@@ -15054,7 +15060,8 @@
     ],
     "hints": [
       "Normalize key with `\" \".join(c.split()).lower()` before dictionary lookup.",
-      "Fallback to title-cased trimmed string."
+      "Fallback to title-cased trimmed string.",
+      "Watch out for this pitfall: Forgetting double spaces inside \"New   Delhi\"."
     ]
   },
   {
@@ -15102,7 +15109,8 @@
     ],
     "hints": [
       "Check string membership in explicit truthy/falsy sets.",
-      "Never use bool(\"false\") since any non-empty string is truthy in Python!"
+      "Never use bool(\"false\") since any non-empty string is truthy in Python!",
+      "Watch out for this pitfall: Calling bool(raw) directly on strings."
     ]
   },
   {
@@ -15144,7 +15152,7 @@
             ],
             "price": [
               "float",
-              0.0
+              0
             ],
             "city": [
               "str",
@@ -15154,7 +15162,7 @@
         ],
         "expected": {
           "qty": 5,
-          "price": 0.0,
+          "price": 0,
           "city": "Pune"
         }
       },
@@ -15191,7 +15199,8 @@
     ],
     "hints": [
       "Iterate over schema keys so missing fields receive defaults and extra fields are ignored.",
-      "Treat None and \"\" as missing, NOT 0!"
+      "Treat None and \"\" as missing, NOT 0!",
+      "Watch out for this pitfall: Dropping 0 because it is falsy."
     ]
   },
   {
@@ -15259,7 +15268,8 @@
     ],
     "hints": [
       "Check `v is not None` so 0 and False update `last`.",
-      "Build a new list without mutating the input."
+      "Build a new list without mutating the input.",
+      "Watch out for this pitfall: Using `if v:` which ignores 0 and False."
     ]
   },
   {
@@ -15327,7 +15337,8 @@
     ],
     "hints": [
       "Traverse right-to-left keeping track of the next non-None value.",
-      "Check `is not None` explicitly."
+      "Check `is not None` explicitly.",
+      "Watch out for this pitfall: Skipping trailing Nones instead of preserving them."
     ]
   },
   {
@@ -15365,7 +15376,7 @@
         ],
         "expected": [
           10,
-          20.0,
+          20,
           20,
           30
         ]
@@ -15391,7 +15402,8 @@
     ],
     "hints": [
       "Compute the mean strictly over non-None entries.",
-      "Guard division by zero when no non-None entries exist."
+      "Guard division by zero when no non-None entries exist.",
+      "Watch out for this pitfall: Dividing by len(vals) instead of count of non-None entries."
     ]
   },
   {
@@ -15479,7 +15491,8 @@
     ],
     "hints": [
       "Use `>=` so ties keep the later event in arrival order.",
-      "Sort final output by id."
+      "Sort final output by id.",
+      "Watch out for this pitfall: Blindly overwriting with dict comprehension regardless of version."
     ]
   },
   {
@@ -15561,7 +15574,8 @@
     ],
     "hints": [
       "Initialize all column counts to 0.",
-      "Do NOT count 0 or False as missing!"
+      "Do NOT count 0 or False as missing!",
+      "Watch out for this pitfall: Using `if not r.get(c)` which wrongly flags 0 and False as null."
     ]
   },
   {
@@ -15657,7 +15671,8 @@
     ],
     "hints": [
       "Build a hashable tuple from all key_cols.",
-      "Use a seen set to preserve first occurrence order."
+      "Use a seen set to preserve first occurrence order.",
+      "Watch out for this pitfall: Only checking the first key column."
     ]
   },
   {
@@ -15744,7 +15759,8 @@
     ],
     "hints": [
       "Count non-null values strictly across the provided columns list.",
-      "Treat 0 and False as valid present values."
+      "Treat 0 and False as valid present values.",
+      "Watch out for this pitfall: Checking len(r) instead of counting non-null values in columns."
     ]
   },
   {
@@ -15792,7 +15808,8 @@
     ],
     "hints": [
       "Try datetime.strptime across the three documented formats in order.",
-      "Return .strftime(\"%Y-%m-%d\") on first match, else None."
+      "Return .strftime(\"%Y-%m-%d\") on first match, else None.",
+      "Watch out for this pitfall: Accepting invalid calendar dates like 32/01/2026."
     ]
   },
   {
@@ -15843,7 +15860,8 @@
     ],
     "hints": [
       "Parse with date.fromisoformat() to handle month, year, and leap-year boundaries.",
-      "Clamp early deliveries to 0."
+      "Clamp early deliveries to 0.",
+      "Watch out for this pitfall: Subtracting day-of-month integers directly."
     ]
   },
   {
@@ -15888,8 +15906,8 @@
           ]
         ],
         "expected": {
-          "2026-01": 100.0,
-          "2026-02": 100.0
+          "2026-01": 100,
+          "2026-02": 100
         }
       },
       {
@@ -15902,7 +15920,7 @@
           ]
         ],
         "expected": {
-          "2026-12": 10.0
+          "2026-12": 10
         }
       },
       {
@@ -15914,7 +15932,8 @@
     ],
     "hints": [
       "Extract YYYY-MM with `date[:7]` (ISO strings sort chronologically).",
-      "Accumulate totals and round to 2 decimals."
+      "Accumulate totals and round to 2 decimals.",
+      "Watch out for this pitfall: Rounding each addition prematurely instead of rounding the final sum."
     ]
   },
   {
@@ -15971,7 +15990,8 @@
     ],
     "hints": [
       "Deduplicate parsed dates into a set first.",
-      "Start counting a streak only when `d - 1 day` is not in the set."
+      "Start counting a streak only when `d - 1 day` is not in the set.",
+      "Watch out for this pitfall: Forgetting to deduplicate same-day events."
     ]
   },
   {
@@ -16019,7 +16039,8 @@
     ],
     "hints": [
       "Strip trailing \"Z\" before parsing.",
-      "Add timedelta(hours=5, minutes=30) so day/month/year rollovers are exact."
+      "Add timedelta(hours=5, minutes=30) so day/month/year rollovers are exact.",
+      "Watch out for this pitfall: Adding 5 hours 30 minutes to the string manually and missing date rollovers."
     ]
   },
   {
@@ -16067,7 +16088,8 @@
     ],
     "hints": [
       "April starts FY(year+1)-Q1.",
-      "Jan–Mar belong to Q4 of the current calendar year FY."
+      "Jan–Mar belong to Q4 of the current calendar year FY.",
+      "Watch out for this pitfall: Using calendar quarters (Jan-Mar = Q1) instead of April-March."
     ]
   },
   {
@@ -16130,7 +16152,8 @@
     ],
     "hints": [
       "Iterate day by day with timedelta(days=1) from start to end inclusive.",
-      "Use a set for O(1) lookup against observed dates."
+      "Use a set for O(1) lookup against observed dates.",
+      "Watch out for this pitfall: Excluding end_date by using < instead of <=."
     ]
   },
   {
@@ -16165,8 +16188,8 @@
           }
         ],
         "expected": {
-          "A": 25.0,
-          "B": 75.0
+          "A": 25,
+          "B": 75
         }
       },
       {
@@ -16177,8 +16200,8 @@
           }
         ],
         "expected": {
-          "A": 0.0,
-          "B": 0.0
+          "A": 0,
+          "B": 0
         }
       },
       {
@@ -16190,7 +16213,8 @@
     ],
     "hints": [
       "Guard total == 0 to avoid ZeroDivisionError.",
-      "Multiply ratio by 100 before rounding to 2 decimals."
+      "Multiply ratio by 100 before rounding to 2 decimals.",
+      "Watch out for this pitfall: Forgetting to multiply by 100."
     ]
   },
   {
@@ -16308,10 +16332,10 @@
           ]
         ],
         "expected": [
-          100.0,
-          150.0,
-          125.0,
-          135.0
+          100,
+          150,
+          125,
+          135
         ]
       },
       {
@@ -16333,7 +16357,8 @@
     ],
     "hints": [
       "Maintain a running accumulator variable.",
-      "Round each pushed value to 2 decimals."
+      "Round each pushed value to 2 decimals.",
+      "Watch out for this pitfall: Re-summing prefixes inside the loop in O(n^2)."
     ]
   },
   {
@@ -16404,7 +16429,8 @@
     ],
     "hints": [
       "Group into sets of customer_ids per city.",
-      "Convert each set to its length."
+      "Convert each set to its length.",
+      "Watch out for this pitfall: Counting total orders instead of distinct customers."
     ]
   },
   {
@@ -16444,7 +16470,7 @@
             }
           ]
         ],
-        "expected": 175.0
+        "expected": 175
       },
       {
         "args": [
@@ -16466,7 +16492,8 @@
     ],
     "hints": [
       "Multiply each price by its quantity before summing.",
-      "Return None when total quantity equals 0."
+      "Return None when total quantity equals 0.",
+      "Watch out for this pitfall: Computing an unweighted arithmetic mean of prices."
     ]
   },
   {
@@ -16535,7 +16562,8 @@
     ],
     "hints": [
       "Skip negative values.",
-      "Check boundary values 500 (medium) and 2000 (large) carefully."
+      "Check boundary values 500 (medium) and 2000 (large) carefully.",
+      "Watch out for this pitfall: Placing 500 in small or 2000 in medium."
     ]
   },
   {
@@ -16612,7 +16640,8 @@
     ],
     "hints": [
       "Use nested dictionaries (or defaultdict(Counter)).",
-      "Increment count for each (city, status) pair."
+      "Increment count for each (city, status) pair.",
+      "Watch out for this pitfall: Overwriting prior counts instead of incrementing."
     ]
   },
   {
@@ -16715,7 +16744,8 @@
     ],
     "hints": [
       "Guard `isinstance(amt, bool)` because bool subclasses int in Python!",
-      "Keep rejected rows untouched for dead-letter auditing."
+      "Keep rejected rows untouched for dead-letter auditing.",
+      "Watch out for this pitfall: Accepting True as amount=1."
     ]
   },
   {
@@ -16785,7 +16815,8 @@
     ],
     "hints": [
       "Use strict `>` against last_watermark.",
-      "Sort by `(updated_at, id)` for deterministic batch order."
+      "Sort by `(updated_at, id)` for deterministic batch order.",
+      "Watch out for this pitfall: Using >= which re-ingests the exact watermark boundary record."
     ]
   },
   {
@@ -16835,7 +16866,7 @@
         ],
         "expected": {
           "net_revenue_by_region": {
-            "HYD": 100.0
+            "HYD": 100
           },
           "accepted_count": 1,
           "rejected_count": 2
@@ -16967,7 +16998,8 @@
     ],
     "hints": [
       "Copy existing dictionary and nested row dicts before applying updates.",
-      "Overwrite matching IDs and insert new IDs."
+      "Overwrite matching IDs and insert new IDs.",
+      "Watch out for this pitfall: Mutating the caller’s existing dimension dictionary in place."
     ]
   },
   {
@@ -17005,8 +17037,8 @@
           "input": 100,
           "accepted": 95,
           "rejected": 5,
-          "accept_rate": 95.0,
-          "rows_per_sec": 200.0
+          "accept_rate": 95,
+          "rows_per_sec": 200
         }
       },
       {
@@ -17020,8 +17052,8 @@
           "input": 0,
           "accepted": 0,
           "rejected": 0,
-          "accept_rate": 0.0,
-          "rows_per_sec": 0.0
+          "accept_rate": 0,
+          "rows_per_sec": 0
         }
       },
       {
@@ -17035,14 +17067,15 @@
           "input": 50,
           "accepted": 50,
           "rejected": 0,
-          "accept_rate": 100.0,
-          "rows_per_sec": 0.0
+          "accept_rate": 100,
+          "rows_per_sec": 0
         }
       }
     ],
     "hints": [
       "Convert duration_ms to seconds before computing rows_per_sec.",
-      "Guard both denominators against 0."
+      "Guard both denominators against 0.",
+      "Watch out for this pitfall: Computing rows per millisecond instead of rows per second."
     ]
   },
   {
@@ -17114,7 +17147,9 @@
       }
     ],
     "hints": [
-      "Use `rename_map.get(k, k)` inside a dict comprehension for each row."
+      "Use `rename_map.get(k, k)` inside a dict comprehension for each row.",
+      "Handle empty, missing, or boundary inputs explicitly before returning.",
+      "Watch out for this pitfall: Dropping unmapped columns accidentally."
     ]
   },
   {
@@ -17206,7 +17241,8 @@
     ],
     "hints": [
       "Compare key sets for inserted (`new - old`) and deleted (`old - new`).",
-      "Compare dict equality on shared keys for updated."
+      "Compare dict equality on shared keys for updated.",
+      "Watch out for this pitfall: Forgetting to sort output ID lists."
     ]
   },
   {
@@ -17251,14 +17287,14 @@
           ],
           "c"
         ],
-        "expected": 50.0
+        "expected": 50
       },
       {
         "args": [
           [],
           "c"
         ],
-        "expected": 0.0
+        "expected": 0
       },
       {
         "args": [
@@ -17269,12 +17305,13 @@
           ],
           "c"
         ],
-        "expected": 100.0
+        "expected": 100
       }
     ],
     "hints": [
       "Guard empty rows -> 0.0.",
-      "Treat 0 and False as present!"
+      "Treat 0 and False as present!",
+      "Watch out for this pitfall: Flagging 0 or False as incomplete."
     ]
   },
   {
@@ -17354,7 +17391,8 @@
     ],
     "hints": [
       "Convert parent_ids to a set for O(1) lookup.",
-      "Exclude None foreign keys and deduplicate before sorting."
+      "Exclude None foreign keys and deduplicate before sorting.",
+      "Watch out for this pitfall: Returning duplicate orphan keys."
     ]
   },
   {
@@ -17418,7 +17456,8 @@
     ],
     "hints": [
       "Ignore None values.",
-      "Bounds low and high are inclusive — only `< low` or `> high` violate the check."
+      "Bounds low and high are inclusive — only `< low` or `> high` violate the check.",
+      "Watch out for this pitfall: Treating exact boundary values as out of range."
     ]
   },
   {
@@ -17454,7 +17493,7 @@
             "T3"
           ]
         ],
-        "expected": 25.0
+        "expected": 25
       },
       {
         "args": [
@@ -17463,18 +17502,19 @@
             "T2"
           ]
         ],
-        "expected": 0.0
+        "expected": 0
       },
       {
         "args": [
           []
         ],
-        "expected": 0.0
+        "expected": 0
       }
     ],
     "hints": [
       "Extra duplicates = len(values) - len(set(values)).",
-      "Guard empty list -> 0.0."
+      "Guard empty list -> 0.0.",
+      "Watch out for this pitfall: Returning unique% instead of duplicate%."
     ]
   },
   {
@@ -17554,7 +17594,8 @@
     ],
     "hints": [
       "Compare `set(r.keys()) != set(expected_cols)` so both missing AND unexpected extra keys are flagged.",
-      "Key order does not matter in a schema set check."
+      "Key order does not matter in a schema set check.",
+      "Watch out for this pitfall: Only checking for missing columns and ignoring extra columns."
     ]
   },
   {
@@ -17609,7 +17650,8 @@
     ],
     "hints": [
       "Allow equal adjacent timestamps (`>=`).",
-      "Handle 0 and 1 elements as True."
+      "Handle 0 and 1 elements as True.",
+      "Watch out for this pitfall: Using strict `>` instead of `>=`."
     ]
   },
   {
@@ -17659,7 +17701,7 @@
         "expected": {
           "passed": 0,
           "failed": [],
-          "score_pct": 100.0
+          "score_pct": 100
         }
       },
       {
@@ -17675,13 +17717,14 @@
             "a",
             "b"
           ],
-          "score_pct": 0.0
+          "score_pct": 0
         }
       }
     ],
     "hints": [
       "Sort failed rule names for deterministic reporting.",
-      "Empty checks dictionary scores 100.0."
+      "Empty checks dictionary scores 100.0.",
+      "Watch out for this pitfall: Dividing by zero on an empty checks dict."
     ]
   },
   {
@@ -17747,7 +17790,8 @@
     ],
     "hints": [
       "Split each line on whitespace and check parts[2].",
-      "Always include INFO, WARN, and ERROR keys initialized to 0."
+      "Always include INFO, WARN, and ERROR keys initialized to 0.",
+      "Watch out for this pitfall: Crashing on malformed lines with fewer than 3 tokens."
     ]
   },
   {
@@ -17794,7 +17838,7 @@
             }
           ]
         ],
-        "expected": 150.0
+        "expected": 150
       },
       {
         "args": [
@@ -17817,7 +17861,8 @@
     ],
     "hints": [
       "Filter strictly on `status < 500`.",
-      "Return None when the filtered list is empty."
+      "Return None when the filtered list is empty.",
+      "Watch out for this pitfall: Including 5xx statuses or crashing when all requests failed."
     ]
   },
   {
@@ -17874,7 +17919,8 @@
     ],
     "hints": [
       "Slice the first 13 chars \"YYYY-MM-DD HH\" from valid lines.",
-      "Sort the resulting dictionary by hour key."
+      "Sort the resulting dictionary by hour key.",
+      "Watch out for this pitfall: Bucketing by day (10 chars) instead of hour (13 chars)."
     ]
   },
   {
@@ -17933,7 +17979,8 @@
     ],
     "hints": [
       "Use `.split(None, 3)` so the message stays intact even when it contains spaces.",
-      "Count only lines where parts[2] == \"ERROR\"."
+      "Count only lines where parts[2] == \"ERROR\".",
+      "Watch out for this pitfall: Counting INFO/WARN lines that happen to mention the same text."
     ]
   },
   {
@@ -18002,7 +18049,8 @@
     ],
     "hints": [
       "Include both 4xx and 5xx (`status >= 400`).",
-      "Skip missing or blank request_id values."
+      "Skip missing or blank request_id values.",
+      "Watch out for this pitfall: Only filtering status >= 500 and missing 4xx failures."
     ]
   },
   {
@@ -18087,7 +18135,8 @@
     ],
     "hints": [
       "Keep strictly `seq > already_processed_seq`.",
-      "If no new records remain, retain already_processed_seq unchanged as new_checkpoint."
+      "If no new records remain, retain already_processed_seq unchanged as new_checkpoint.",
+      "Watch out for this pitfall: Resetting checkpoint to 0 when no new records arrive."
     ]
   },
   {
@@ -18145,7 +18194,8 @@
     ],
     "hints": [
       "Use divmod(total_records, batch_size).",
-      "Append the remainder only when it is non-zero."
+      "Append the remainder only when it is non-zero.",
+      "Watch out for this pitfall: Dropping the final partial batch or appending a trailing 0."
     ]
   }
 ]
