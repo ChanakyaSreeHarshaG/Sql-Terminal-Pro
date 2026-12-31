@@ -89,6 +89,13 @@ export function SqlPracticeLanding() {
         <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
           Choose how you want to strengthen your SQL skills.
         </p>
+        <p className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+          New to SQL? Start with{' '}
+          <Link href="/sql/learn" className="underline underline-offset-2" style={{ color: 'var(--accent)' }}>
+            guided Learn lessons
+          </Link>
+          . Build independence in Core SQL, or drill multi-step query thinking in Interview Patterns.
+        </p>
       </header>
 
       <section aria-label="SQL practice tracks" className="grid grid-cols-1 gap-5 md:grid-cols-2">

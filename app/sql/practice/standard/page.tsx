@@ -26,6 +26,7 @@ export default function SqlStandardLibraryPage() {
         exercises={items}
         solvedStorageKey="sql_terminal_solved_ids"
         bookmarkStorageKey="sql_terminal_bookmarks"
+        useSkillGroups
       />
     </div>
   );

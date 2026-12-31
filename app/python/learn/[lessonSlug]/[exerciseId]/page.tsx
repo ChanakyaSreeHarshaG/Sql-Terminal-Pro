@@ -16,7 +16,7 @@ export default async function PythonLearnExercisePage({ params }: { params: Prom
   const { lessonSlug, exerciseId } = await params;
   const les = resolveLessonBySlug('python', lessonSlug);
   const ex = REGISTRY_BY_ID.get(exerciseId);
-  if (!les || !ex || ex.tech !== 'python' || ex.mode !== 'learn') notFound();
+  if (!les || !ex || ex.tech !== 'python' || ex.mode !== 'learn' || ex.lessonSlug !== les.slug) notFound();
   return (
     <SozoTerminalApp
       routeOverride={{
@@ -25,7 +25,8 @@ export default async function PythonLearnExercisePage({ params }: { params: Prom
         nav: 'learn',
         lessonId: les.id,
         questionId: ex.id,
-        backToListHref: '/python/learn',
+        backToListHref: les.href,
+        backToListLabel: 'Python Learn',
       }}
     />
   );

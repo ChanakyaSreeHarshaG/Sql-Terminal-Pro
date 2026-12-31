@@ -25,6 +25,7 @@ export default async function SqlStandardExercisePage({ params }: { params: Prom
         sqlTrack: 'standard',
         questionId: ex.id,
         backToListHref: '/sql/practice/standard',
+        backToListLabel: 'Core SQL',
       }}
     />
   );

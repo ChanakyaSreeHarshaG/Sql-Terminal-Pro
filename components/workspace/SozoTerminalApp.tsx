@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, BarChart3, Bookmark, ChevronDown, Home, Menu, Moon, PanelLeftOpen, Sun } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ListFilter, PanelLeftOpen } from 'lucide-react';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -27,6 +27,7 @@ import { CURRICULUM_COUNTS, loadLastActivity, type MeaningfulActivity } from '@/
 import { loadLastPrimaryNav, saveLastPrimaryNav } from '@/lib/learn/storage';
 import type { AppPrimaryNav } from '@/lib/learn/types';
 import { SozoLogoMark } from '@/components/shell/SozoBrandMarks';
+import SozoAppHeader from '@/components/routing/SozoAppHeader';
 import SozoHomeView from '@/components/shell/SozoHomeView';
 import { SozoHubView, SozoSavedView, type SavedBookmarkItem } from '@/components/shell/SozoHubView';
 import ReportProblemDialog from '@/components/feedback/ReportProblemDialog';
@@ -119,6 +120,7 @@ export interface WorkspaceRouteOverride {
   questionId?: string;
   lessonId?: string;
   backToListHref?: string;
+  backToListLabel?: string;
 }
 
 export default function SqlTerminalFocusPage({
@@ -170,7 +172,6 @@ export default function SqlTerminalFocusPage({
   });
   const [activeNav, setActiveNavState] = useState<AppPrimaryNav>(routeOverride?.nav ?? 'practice');
   const [shellView, setShellView] = useState<'home' | 'hub' | 'saved' | 'workspace'>(routeOverride?.shellView ?? 'home');
-  const [mobileBrowseMenu, setMobileBrowseMenu] = useState(false);
   const [sqlReportOpen, setSqlReportOpen] = useState(false);
   const [learnSolvedIds, setLearnSolvedIds] = useState<Set<string>>(new Set());
   const [pySolvedReal, setPySolvedReal] = useState<number>(0);
@@ -243,6 +244,9 @@ export default function SqlTerminalFocusPage({
   const dbRef = useRef<(SqliteLikeDb & { run: (sql: string) => void; close?: () => void }) | null>(null);
   const workerClientRef = useRef<SqlWorkerClient | null>(null);
   const savedCodeRef = useRef<Record<string, string>>({});
+  const initialSqlTrackRef = useRef(initialSqlTrack);
+  const routeOverrideRef = useRef(routeOverride);
+  const themeHydratedRef = useRef(false);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
   const questionsBtnRef = useRef<HTMLButtonElement>(null);
@@ -262,8 +266,10 @@ export default function SqlTerminalFocusPage({
           const parsed = JSON.parse(savedCode);
           setSavedUserCode(parsed);
           savedCodeRef.current = parsed;
-          const initialPool = initialSqlTrack === 'standard' ? SQL_PRACTICE_QUESTIONS : PATTERN_QUESTIONS;
-          const initialQ = (routeOverride?.questionId && initialPool.find((q) => q.id === routeOverride.questionId)) || initialPool[0];
+          const initialTrackVal = initialSqlTrackRef.current;
+          const initialOverride = routeOverrideRef.current;
+          const initialPool = initialTrackVal === 'standard' ? SQL_PRACTICE_QUESTIONS : PATTERN_QUESTIONS;
+          const initialQ = (initialOverride?.questionId && initialPool.find((q) => q.id === initialOverride.questionId)) || initialPool[0];
           if (initialQ && typeof parsed[initialQ.id] === 'string' && parsed[initialQ.id].trim()) {
             setSqlCode(parsed[initialQ.id]);
           }
@@ -276,6 +282,7 @@ export default function SqlTerminalFocusPage({
         if (savedTheme === 'light' || savedTheme === 'dark') {
           setTheme(savedTheme);
         }
+        themeHydratedRef.current = true;
 
         const savedFont = Number(localStorage.getItem('sql_terminal_font_size'));
         if ([14, 15, 16, 17, 18].includes(savedFont)) setFontSize(savedFont);
@@ -302,19 +309,20 @@ export default function SqlTerminalFocusPage({
         if (corrupted) setCorruptedWarning(true);
 
         // Honor native App Router routeOverride (fixes refresh/draft/track reset bug!)
-        if (routeOverride) {
-          if (routeOverride.module) {
-            setActiveModule(routeOverride.module);
-            saveActiveModule(routeOverride.module);
+        const activeOverride = routeOverrideRef.current;
+        if (activeOverride) {
+          if (activeOverride.module) {
+            setActiveModule(activeOverride.module);
+            saveActiveModule(activeOverride.module);
           }
-          if (routeOverride.module === 'python' && routeOverride.questionId) {
-            savePythonActiveQId(routeOverride.questionId);
+          if (activeOverride.module === 'python' && activeOverride.questionId) {
+            savePythonActiveQId(activeOverride.questionId);
           }
-          if (routeOverride.module === 'pandas' && routeOverride.questionId) {
-            try { localStorage.setItem('sozo_pandas_active_qid_v1', routeOverride.questionId); } catch { /* noop */ }
+          if (activeOverride.module === 'pandas' && activeOverride.questionId) {
+            try { localStorage.setItem('sozo_pandas_active_qid_v1', activeOverride.questionId); } catch { /* noop */ }
           }
-          if (routeOverride.nav) setActiveNavState(routeOverride.nav);
-          setShellView(routeOverride.shellView);
+          if (activeOverride.nav) setActiveNavState(activeOverride.nav);
+          setShellView(activeOverride.shellView);
         } else {
           // Restore last active SOZO Data Lab module (existing SQL users always default to 'sql')
           setActiveModule(loadActiveModule());
@@ -356,7 +364,7 @@ export default function SqlTerminalFocusPage({
         refreshShellCounts();
 
         // Sync hash routes ONLY on root '/' when no native App Router routeOverride is active!
-        if (!routeOverride) {
+        if (!activeOverride) {
           const applyHash = (rawHash: string) => {
             const h = rawHash.replace(/^#/, '').trim().toLowerCase();
             if (!h || h === 'home') {
@@ -425,8 +433,9 @@ export default function SqlTerminalFocusPage({
     };
   }, []);
 
-  // Apply theme attribute cleanly
+  // Apply theme attribute cleanly (never overwrite stored light theme before hydration!)
   useEffect(() => {
+    if (!themeHydratedRef.current) return;
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
     try {
@@ -434,6 +443,7 @@ export default function SqlTerminalFocusPage({
     } catch {
       // noop
     }
+    window.dispatchEvent(new CustomEvent('sozo-theme-change', { detail: theme }));
   }, [theme]);
 
   // Persist font size, word wrap, and panel dimensions
@@ -1468,101 +1478,9 @@ export default function SqlTerminalFocusPage({
         color: 'var(--text-primary)',
       }}
     >
-      {/* GLOBAL CLEAN BROWSE HEADER (Home | Progress | Saved) — matches SOZO-Home.png! */}
+      {/* Unified browsing header (Home, Hubs, Libraries, Progress, Saved, Settings, Search) */}
       {isBrowseShell ? (
-        <header
-          className="relative flex h-[64px] shrink-0 items-center justify-between border-b px-4 sm:px-7"
-          style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)' }}
-        >
-          <button
-            type="button"
-            onClick={() => { setShellView('home'); navigateHash('home'); setMobileBrowseMenu(false); }}
-            className="flex shrink-0 items-center gap-2.5 text-[16px] font-semibold tracking-[-0.02em] cursor-pointer"
-          >
-            <SozoLogoMark size={26} />
-            <span>
-              <strong className="font-bold">SOZO</strong>{' '}
-              <span className="font-normal" style={{ color: 'var(--text-secondary)' }}>Data Lab</span>
-            </span>
-          </button>
-
-          <nav aria-label="Global navigation" className="hidden md:flex items-center gap-1 h-full">
-            {[
-              { id: 'home', label: 'Home', icon: Home, active: shellView === 'home' || shellView === 'hub', onClick: () => { setShellView('home'); navigateHash('home'); } },
-              { id: 'progress', label: 'Progress', icon: BarChart3, active: shellView === 'workspace' && activeNav === 'progress', onClick: () => { setActiveNav('progress'); setShellView('workspace'); navigateHash('progress'); } },
-              { id: 'saved', label: 'Saved', icon: Bookmark, active: shellView === 'saved', onClick: () => { setShellView('saved'); navigateHash('saved'); } },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={item.active ? 'page' : undefined}
-                  onClick={item.onClick}
-                  className="relative flex h-full items-center gap-1.5 px-4 text-[13.5px] font-medium transition-colors cursor-pointer"
-                  style={{ color: item.active ? 'var(--text-primary)' : 'var(--text-secondary)' }}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span>{item.label}</span>
-                  {item.active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-3 bottom-0 h-[2px]"
-                      style={{ backgroundColor: 'var(--accent)' }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="ide-icon-btn grid h-9 w-9 place-items-center rounded-[6px] cursor-pointer"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            {shellView !== 'hub' && (
-            <button
-              type="button"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileBrowseMenu}
-              onClick={() => setMobileBrowseMenu((v) => !v)}
-              className="ide-icon-btn grid h-9 w-9 place-items-center rounded-[6px] md:hidden cursor-pointer"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              <Menu className="h-4.5 w-4.5" />
-            </button>
-            )}
-          </div>
-
-          {mobileBrowseMenu && (
-            <div
-              className="absolute left-0 right-0 top-[64px] z-50 flex flex-wrap justify-center gap-2 border-b p-3 md:hidden"
-              style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}
-            >
-              {[
-                { label: 'Home', onClick: () => { setShellView('home'); navigateHash('home'); setMobileBrowseMenu(false); } },
-                { label: 'Progress', onClick: () => { setActiveNav('progress'); setShellView('workspace'); navigateHash('progress'); setMobileBrowseMenu(false); } },
-                { label: 'Saved', onClick: () => { setShellView('saved'); navigateHash('saved'); setMobileBrowseMenu(false); } },
-              ].map((it) => (
-                <button
-                  key={it.label}
-                  type="button"
-                  onClick={it.onClick}
-                  className="rounded-[5px] border px-3 py-1.5 text-[13px] font-medium cursor-pointer"
-                  style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-                >
-                  {it.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </header>
+        <SozoAppHeader onThemeChange={(next) => { themeHydratedRef.current = true; setTheme(next); }} />
       ) : (
       /* Compact 54px Distraction-Free Workspace Header */
       <header
@@ -1572,26 +1490,38 @@ export default function SqlTerminalFocusPage({
           borderColor: 'var(--border)',
         }}
       >
-        {/* Left: Back to Hub/Home + Logo + Module selector */}
+        {/* Left: ONE contextual Back link + Logo + Context Pill + Quick switch */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              if (lastHashOrigin === 'hub') {
-                setShellView('hub');
-                navigateHash(`hub/${activeModule}`);
-              } else {
-                setShellView('home');
-                navigateHash('home');
-              }
-            }}
-            aria-label="Back to overview"
-            className="ide-icon-btn inline-flex h-8 items-center gap-1 rounded-[5px] border px-2 text-[12px] font-medium cursor-pointer"
-            style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Back</span>
-          </button>
+          {routeOverride?.backToListHref ? (
+            <a
+              href={routeOverride.backToListHref}
+              aria-label={`Back to ${routeOverride.backToListLabel || 'question list'}`}
+              className="ide-icon-btn inline-flex h-8 shrink-0 items-center gap-1 rounded-[5px] border px-2.5 text-[12px] font-medium"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="truncate max-w-[120px]">{routeOverride.backToListLabel || 'List'}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                if (lastHashOrigin === 'hub') {
+                  setShellView('hub');
+                  navigateHash(`hub/${activeModule}`);
+                } else {
+                  setShellView('home');
+                  navigateHash('home');
+                }
+              }}
+              aria-label={lastHashOrigin === 'hub' ? `Back to ${activeModule} hub` : 'Back to overview'}
+              className="ide-icon-btn inline-flex h-8 shrink-0 items-center gap-1 rounded-[5px] border px-2 text-[12px] font-medium cursor-pointer"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{lastHashOrigin === 'hub' ? activeModule.toUpperCase() : 'Home'}</span>
+            </button>
+          )}
           <div className="flex shrink-0 items-center gap-2">
             <SozoLogoMark size={20} />
             <span className="hidden truncate text-[14.5px] font-semibold tracking-[-0.02em] sm:inline sm:text-[15px]">
@@ -1601,23 +1531,13 @@ export default function SqlTerminalFocusPage({
 
           {/* Compact Context Pill (Level 3 focused workspace — no redundant global selectors!) */}
           <span
-            className="rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase"
+            className="hidden sm:inline-flex rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase"
             style={{ backgroundColor: 'var(--bg-app)', borderColor: 'var(--border)', color: 'var(--accent)' }}
           >
             {activeModule} · {activeNav}
           </span>
 
-          {/* Contextual Back-to-Questions link on native routes, or Track Dropdown on legacy root */}
-          {activeModule === 'sql' && activeNav === 'practice' && routeOverride?.backToListHref && (
-            <a
-              href={routeOverride.backToListHref}
-              className="ide-icon-btn hidden sm:inline-flex h-[30px] items-center gap-1 rounded-[5px] border px-2.5 text-[12px] font-medium"
-              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Questions</span>
-            </a>
-          )}
+          {/* Track Dropdown on legacy root only (native routes have deterministic parent list) */}
           {activeModule === 'sql' && activeNav === 'practice' && !routeOverride?.backToListHref && (
           <div ref={trackMenuRef} className="relative hidden sm:block">
             <button
@@ -1666,19 +1586,19 @@ export default function SqlTerminalFocusPage({
           </div>
           )}
 
-          {/* Questions Drawer Button (SQL Practice only; Learn & Python use their own drawers) */}
+          {/* Distinct Quick switch drawer trigger (SQL Practice only) */}
           {activeModule === 'sql' && activeNav === 'practice' && (
             <button
               ref={questionsBtnRef}
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Open questions"
-              className="ide-icon-btn inline-flex h-[36px] md:h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-              style={{ color: 'var(--text-secondary)' }}
-              title="Open question navigator (Ctrl+K)"
+              aria-label="Quick switch exercise"
+              className="ide-icon-btn inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 text-[12px] font-medium cursor-pointer"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-app)', color: 'var(--text-secondary)' }}
+              title="Quick switch exercise inside this track"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Questions</span>
+              <ListFilter className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Quick switch</span>
             </button>
           )}
 

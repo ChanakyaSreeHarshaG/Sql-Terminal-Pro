@@ -16,7 +16,7 @@ export default async function SqlPatternExercisePage({ params }: { params: Promi
   const { patternSlug, exerciseId } = await params;
   const pat = resolvePatternBySlug(patternSlug);
   const ex = REGISTRY_BY_ID.get(exerciseId);
-  if (!pat || !ex || ex.tech !== 'sql' || ex.track !== 'patterns') notFound();
+  if (!pat || !ex || ex.tech !== 'sql' || ex.track !== 'patterns' || ex.patternSlug !== pat.slug) notFound();
   return (
     <SozoTerminalApp
       routeOverride={{
@@ -27,6 +27,7 @@ export default async function SqlPatternExercisePage({ params }: { params: Promi
         patternId: pat.id,
         questionId: ex.id,
         backToListHref: pat.href,
+        backToListLabel: `Pattern ${pat.number}`,
       }}
     />
   );

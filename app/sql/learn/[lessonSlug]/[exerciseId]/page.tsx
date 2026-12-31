@@ -16,7 +16,7 @@ export default async function SqlLearnExercisePage({ params }: { params: Promise
   const { lessonSlug, exerciseId } = await params;
   const lesson = resolveLessonBySlug('sql', lessonSlug);
   const ex = REGISTRY_BY_ID.get(exerciseId);
-  if (!lesson || !ex || ex.tech !== 'sql' || ex.mode !== 'learn') notFound();
+  if (!lesson || !ex || ex.tech !== 'sql' || ex.mode !== 'learn' || ex.lessonSlug !== lesson.slug) notFound();
   return (
     <SozoTerminalApp
       routeOverride={{
@@ -25,7 +25,8 @@ export default async function SqlLearnExercisePage({ params }: { params: Promise
         nav: 'learn',
         lessonId: lesson.id,
         questionId: ex.id,
-        backToListHref: '/sql/learn',
+        backToListHref: lesson.href,
+        backToListLabel: 'SQL Learn',
       }}
     />
   );

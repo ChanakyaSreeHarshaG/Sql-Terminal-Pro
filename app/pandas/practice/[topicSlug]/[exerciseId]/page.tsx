@@ -16,7 +16,7 @@ export default async function PandasExercisePage({ params }: { params: Promise<{
   const { topicSlug, exerciseId } = await params;
   const topic = resolvePandasTopicBySlug(topicSlug);
   const ex = REGISTRY_BY_ID.get(exerciseId);
-  if (!topic || !ex || ex.tech !== 'pandas') notFound();
+  if (!topic || !ex || ex.tech !== 'pandas' || ex.topicSlug !== topic.slug) notFound();
   return (
     <SozoTerminalApp
       routeOverride={{
@@ -25,6 +25,7 @@ export default async function PandasExercisePage({ params }: { params: Promise<{
         nav: 'practice',
         questionId: ex.id,
         backToListHref: topic.href,
+        backToListLabel: topic.name,
       }}
     />
   );

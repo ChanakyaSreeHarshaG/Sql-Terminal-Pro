@@ -32,6 +32,8 @@ export interface RegistryExercise {
   title: string;
   topic: string;
   topicSlug: string;
+  skillGroup?: string;
+  skillGroupSlug?: string;
   difficulty: Difficulty;
   database?: string;
   lessonId?: string;
@@ -40,6 +42,109 @@ export interface RegistryExercise {
   patternSlug?: string;
   href: string;
   order: number;
+}
+
+export const CORE_SQL_SKILL_GROUPS: ReadonlyArray<{
+  slug: string;
+  name: string;
+  topics: readonly string[];
+}> = [
+  {
+    slug: 'filtering-sorting',
+    name: 'Filtering & Sorting',
+    topics: [
+      'Filtering',
+      'Complex Filtering',
+      'Multi-condition',
+      'Pattern Matching',
+      'Ranges',
+      'Set Filtering',
+      'Distinct Values',
+      'NULL Handling',
+      'Sorting',
+      'Sorting & Limits',
+      'Custom Sorting',
+      'Filtering & Multi-sorting',
+      'Sorting by Length',
+    ],
+  },
+  {
+    slug: 'joins-relationships',
+    name: 'Joins & Relationships',
+    topics: [
+      'Joins',
+      '3-Table Joins & Distinct',
+      'Multi-table Joins',
+      'Self Joins',
+      'Anti-joins',
+      'Joins & Aggregations',
+      'Joins & Limits',
+      'Fan-Out Prevention',
+    ],
+  },
+  {
+    slug: 'aggregation-grouping',
+    name: 'Aggregation & Grouping',
+    topics: [
+      'Aggregation',
+      'Aggregation & Filtering',
+      'Aggregation & HAVING',
+      'HAVING with Filtered Counts',
+      'Conditional Aggregation',
+      'Average Calculations',
+      'Min/Max with Grouping',
+      'Floor Division Grouping',
+      'Share of Total Percentage',
+      'Ratio Calculation',
+    ],
+  },
+  {
+    slug: 'strings-text',
+    name: 'Strings & Text',
+    topics: ['String Functions', 'String Construction', 'String Length'],
+  },
+  {
+    slug: 'dates-time',
+    name: 'Dates & Time',
+    topics: [
+      'Date Functions',
+      'Date Filtering',
+      'Date Aggregation',
+      'Date Grouping & Rollup',
+      'Stay Length Calculation',
+    ],
+  },
+  {
+    slug: 'subqueries-sets',
+    name: 'Subqueries & Sets',
+    topics: ['Subqueries', 'Subqueries & IN', 'Subqueries & Ordering', 'Set Operations'],
+  },
+  {
+    slug: 'window-functions',
+    name: 'Window Functions',
+    topics: [
+      'Window Functions (LAG)',
+      'Window Functions (LEAD)',
+      'Window Ranking',
+      'Window Running Totals',
+    ],
+  },
+  {
+    slug: 'ctes-logic',
+    name: 'CTEs & Conditional Logic',
+    topics: ['Recursive CTEs', 'Conditional Logic', 'Mathematical Formula & Boolean'],
+  },
+];
+
+const CORE_TOPIC_TO_GROUP = new Map<string, { slug: string; name: string }>();
+for (const g of CORE_SQL_SKILL_GROUPS) {
+  for (const t of g.topics) {
+    CORE_TOPIC_TO_GROUP.set(t, { slug: g.slug, name: g.name });
+  }
+}
+
+export function getCoreSqlSkillGroup(topic: string): { slug: string; name: string } {
+  return CORE_TOPIC_TO_GROUP.get(topic) ?? { slug: 'other', name: 'General SQL' };
 }
 
 export interface RegistryTopicSummary {
@@ -207,6 +312,7 @@ const _allExercises: RegistryExercise[] = [];
 
 // 2. Core SQL Practice / Standard (72)
 SQL_PRACTICE_QUESTIONS.forEach((q, idx) => {
+  const grp = getCoreSqlSkillGroup(q.category);
   _allExercises.push({
     id: q.id,
     tech: 'sql',
@@ -215,6 +321,8 @@ SQL_PRACTICE_QUESTIONS.forEach((q, idx) => {
     title: q.title,
     topic: q.category,
     topicSlug: slugify(q.category),
+    skillGroup: grp.name,
+    skillGroupSlug: grp.slug,
     difficulty: q.difficulty,
     database: q.database,
     href: `/sql/practice/standard/${q.id}`,

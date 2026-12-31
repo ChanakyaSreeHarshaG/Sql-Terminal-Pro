@@ -7,7 +7,11 @@ import { BarChart3, Bookmark, Home, Menu, Moon, Search, Settings, Sun, X } from 
 import { SozoLogoMark } from '@/components/shell/SozoBrandMarks';
 import GlobalSearchModal from './GlobalSearchModal';
 
-export default function SozoAppHeader() {
+export default function SozoAppHeader({
+  onThemeChange,
+}: {
+  onThemeChange?: (next: 'dark' | 'light') => void;
+} = {}) {
   const pathname = usePathname() || '/';
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -20,6 +24,12 @@ export default function SozoAppHeader() {
       document.documentElement.setAttribute('data-theme', saved);
       document.documentElement.classList.toggle('dark', saved === 'dark');
     }
+    const onThemeEvent = (ev: Event) => {
+      const next = (ev as CustomEvent<'dark' | 'light'>).detail;
+      if (next === 'light' || next === 'dark') setTheme(next);
+    };
+    window.addEventListener('sozo-theme-change', onThemeEvent);
+    return () => window.removeEventListener('sozo-theme-change', onThemeEvent);
   }, []);
 
   useEffect(() => {
@@ -42,6 +52,8 @@ export default function SozoAppHeader() {
     document.documentElement.setAttribute('data-theme', next);
     document.documentElement.classList.toggle('dark', next === 'dark');
     try { localStorage.setItem('sql_terminal_theme', next); } catch { /* noop */ }
+    onThemeChange?.(next);
+    window.dispatchEvent(new CustomEvent('sozo-theme-change', { detail: next }));
   };
 
   const navItems = [
