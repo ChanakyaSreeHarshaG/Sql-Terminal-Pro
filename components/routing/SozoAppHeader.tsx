@@ -66,7 +66,7 @@ export default function SozoAppHeader({
   return (
     <>
       <header
-        className="sticky top-0 z-40 flex h-[60px] shrink-0 items-center justify-between gap-4 border-b px-4 sm:px-6"
+        className="sticky top-0 z-40 flex h-[60px] [@media(max-height:480px)]:h-[46px] shrink-0 items-center justify-between gap-4 border-b px-4 sm:px-6"
         style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}
       >
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[15.5px] font-semibold tracking-[-0.02em]">

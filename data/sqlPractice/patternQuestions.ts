@@ -498,11 +498,11 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     database: 'enterprise',
     difficulty: 'Medium',
     category: 'Pattern 5: Self Joins',
-    title: 'Employees Earning More Than Their Manager',
-    description: 'Find all employees who earn a higher salary than their direct manager. Show employee_name, employee_salary, manager_name, manager_salary.',
-    hint: 'JOIN employees e with employees m ON e.manager_id = m.emp_id WHERE e.salary > m.salary.',
-    starterSql: "SELECT e.first_name || ' ' || e.last_name AS employee_name, e.salary AS employee_salary,\n  m.first_name || ' ' || m.last_name AS manager_name, m.salary AS manager_salary\nFROM employees e\nJOIN employees m ON e.manager_id = m.emp_id\nWHERE e.salary > m.salary;",
-    solutionSql: "SELECT e.first_name || ' ' || e.last_name AS employee_name, e.salary AS employee_salary,\n  m.first_name || ' ' || m.last_name AS manager_name, m.salary AS manager_salary\nFROM employees e\nJOIN employees m ON e.manager_id = m.emp_id\nWHERE e.salary > m.salary;"
+    title: 'Employees Earning Above Manager (With Gap & %)',
+    description: 'Find all employees who earn strictly more than their direct manager. Return employee_name, employee_salary, manager_name, manager_salary, salary_above_manager (e.salary - m.salary), and pct_above_manager (rounded to 2 decimals). Rows may appear in any order.',
+    hint: 'JOIN employees e with employees m ON e.manager_id = m.emp_id WHERE e.salary > m.salary AND m.salary > 0, then compute gap and ROUND(((e.salary - m.salary) * 100.0) / m.salary, 2).',
+    starterSql: "SELECT e.first_name || ' ' || e.last_name AS employee_name, e.salary AS employee_salary,\n  m.first_name || ' ' || m.last_name AS manager_name, m.salary AS manager_salary,\n  (e.salary - m.salary) AS salary_above_manager,\n  ROUND(((e.salary - m.salary) * 100.0) / m.salary, 2) AS pct_above_manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.emp_id\nWHERE e.salary > m.salary AND m.salary > 0;",
+    solutionSql: "SELECT e.first_name || ' ' || e.last_name AS employee_name, e.salary AS employee_salary,\n  m.first_name || ' ' || m.last_name AS manager_name, m.salary AS manager_salary,\n  (e.salary - m.salary) AS salary_above_manager,\n  ROUND(((e.salary - m.salary) * 100.0) / m.salary, 2) AS pct_above_manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.emp_id\nWHERE e.salary > m.salary AND m.salary > 0;"
   },
   {
     id: 'pat-5-2',
@@ -542,11 +542,11 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     database: 'enterprise',
     difficulty: 'Medium',
     category: 'Pattern 5: Self Joins',
-    title: 'Direct Report Count per Manager',
-    description: 'For each manager, show their emp_id, name, and total count of direct reports who report to them.',
-    hint: 'JOIN employees e ON m.emp_id = e.manager_id GROUP BY m.emp_id.',
-    starterSql: "SELECT m.emp_id, m.first_name || ' ' || m.last_name AS manager_name,\n  COUNT(e.emp_id) AS direct_reports\nFROM employees m\nJOIN employees e ON m.emp_id = e.manager_id\nGROUP BY m.emp_id\nORDER BY direct_reports DESC;",
-    solutionSql: "SELECT m.emp_id, m.first_name || ' ' || m.last_name AS manager_name,\n  COUNT(e.emp_id) AS direct_reports\nFROM employees m\nJOIN employees e ON m.emp_id = e.manager_id\nGROUP BY m.emp_id\nORDER BY direct_reports DESC;"
+    title: 'Span of Control Across All Employees (Incl. 0 Reports)',
+    description: "For every employee in the company (including individual contributors with 0 direct reports), return emp_id, full_name, direct_reports count, and is_manager ('Yes' if direct_reports > 0, else 'No'). Rows may appear in any order.",
+    hint: "Use LEFT JOIN employees e ON m.emp_id = e.manager_id, COUNT(e.emp_id) (NOT COUNT(*)), and CASE WHEN COUNT(e.emp_id) > 0 THEN 'Yes' ELSE 'No' END.",
+    starterSql: "SELECT m.emp_id, m.first_name || ' ' || m.last_name AS full_name,\n  COUNT(e.emp_id) AS direct_reports,\n  CASE WHEN COUNT(e.emp_id) > 0 THEN 'Yes' ELSE 'No' END AS is_manager\nFROM employees m\nLEFT JOIN employees e ON m.emp_id = e.manager_id\nGROUP BY m.emp_id, m.first_name, m.last_name;",
+    solutionSql: "SELECT m.emp_id, m.first_name || ' ' || m.last_name AS full_name,\n  COUNT(e.emp_id) AS direct_reports,\n  CASE WHEN COUNT(e.emp_id) > 0 THEN 'Yes' ELSE 'No' END AS is_manager\nFROM employees m\nLEFT JOIN employees e ON m.emp_id = e.manager_id\nGROUP BY m.emp_id, m.first_name, m.last_name;"
   },
   {
     id: 'pat-5-6',
@@ -645,11 +645,11 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     database: 'enterprise',
     difficulty: 'Medium',
     category: 'Pattern 6: Running Totals & Moving Averages',
-    title: 'Cumulative Department Payroll',
-    description: 'Calculate the running cumulative salary total within each department, ordered by hire date.',
-    hint: 'SUM(salary) OVER (PARTITION BY dept_id ORDER BY hire_date ASC) AS running_dept_payroll.',
-    starterSql: "SELECT dept_id, first_name, hire_date, salary,\n  SUM(salary) OVER (PARTITION BY dept_id ORDER BY hire_date ASC) AS running_dept_payroll\nFROM employees\nORDER BY dept_id, hire_date ASC;",
-    solutionSql: "SELECT dept_id, first_name, hire_date, salary,\n  SUM(salary) OVER (PARTITION BY dept_id ORDER BY hire_date ASC) AS running_dept_payroll\nFROM employees\nORDER BY dept_id, hire_date ASC;"
+    title: 'Cumulative Department Payroll (Strict Row-by-Row ROWS Frame)',
+    description: 'Calculate the strict row-by-row running cumulative salary total within each department, ordered by hire_date ASC with emp_id ASC as a deterministic tie-breaker for same-day hires (for example, Jeff and Sanjay share 2017-06-01). Use ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW so tied dates accumulate sequentially instead of sharing a RANGE total. Return dept_id, emp_id, first_name, hire_date, salary, and running_dept_payroll, ordered by dept_id, hire_date ASC, emp_id ASC.',
+    hint: 'SUM(salary) OVER (PARTITION BY dept_id ORDER BY hire_date ASC, emp_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_dept_payroll.',
+    starterSql: "SELECT dept_id, emp_id, first_name, hire_date, salary,\n  SUM(salary) OVER (PARTITION BY dept_id ORDER BY hire_date ASC, emp_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_dept_payroll\nFROM employees\nORDER BY dept_id, hire_date ASC, emp_id ASC;",
+    solutionSql: "SELECT dept_id, emp_id, first_name, hire_date, salary,\n  SUM(salary) OVER (PARTITION BY dept_id ORDER BY hire_date ASC, emp_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_dept_payroll\nFROM employees\nORDER BY dept_id, hire_date ASC, emp_id ASC;"
   },
   {
     id: 'pat-6-5',
@@ -1237,11 +1237,11 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     database: 'enterprise',
     difficulty: 'Hard',
     category: 'Pattern 11: Percentage / Ratio Calculations',
-    title: 'Individual Salary as Share of Department Payroll',
-    description: 'Show each employee salary as a percentage of their own department total payroll using window functions.',
-    hint: 'ROUND(100.0 * salary / SUM(salary) OVER (PARTITION BY dept_id), 2) AS salary_share_pct.',
-    starterSql: "SELECT dept_id, first_name, salary,\n  ROUND(100.0 * salary / SUM(salary) OVER (PARTITION BY dept_id), 2) AS salary_share_pct\nFROM employees\nORDER BY dept_id, salary DESC;",
-    solutionSql: "SELECT dept_id, first_name, salary,\n  ROUND(100.0 * salary / SUM(salary) OVER (PARTITION BY dept_id), 2) AS salary_share_pct\nFROM employees\nORDER BY dept_id, salary DESC;"
+    title: 'Salary Share: Department vs Company Payroll',
+    description: 'Compare each employee salary against both their own department total payroll and the entire company total payroll using window functions. Return dept_id, first_name, salary, dept_share_pct (rounded to 2 decimals), and company_share_pct (rounded to 2 decimals). Rows may appear in any order.',
+    hint: 'Combine SUM(salary) OVER (PARTITION BY dept_id) with SUM(salary) OVER () in the same SELECT.',
+    starterSql: "SELECT dept_id, first_name, salary,\n  ROUND(100.0 * salary / SUM(salary) OVER (PARTITION BY dept_id), 2) AS dept_share_pct,\n  ROUND(100.0 * salary / SUM(salary) OVER (), 2) AS company_share_pct\nFROM employees;",
+    solutionSql: "SELECT dept_id, first_name, salary,\n  ROUND(100.0 * salary / SUM(salary) OVER (PARTITION BY dept_id), 2) AS dept_share_pct,\n  ROUND(100.0 * salary / SUM(salary) OVER (), 2) AS company_share_pct\nFROM employees;"
   },
   {
     id: 'pat-11-7',
@@ -1982,11 +1982,11 @@ export const PATTERN_QUESTIONS: SqlQuestion[] = [
     database: 'enterprise',
     difficulty: 'Hard',
     category: 'Pattern 18: Recursive CTEs',
-    title: 'Top-Down Organizational Hierarchy Depth',
-    description: 'Use a RECURSIVE CTE to calculate the hierarchy level (1 for top leaders with manager_id IS NULL, 2 for direct reports, 3 for sub-reports) for every employee.',
-    hint: 'WITH RECURSIVE Org AS (SELECT emp_id, first_name, manager_id, 1 AS level FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.emp_id, e.first_name, e.manager_id, o.level + 1 FROM employees e JOIN Org o ON e.manager_id = o.emp_id).',
-    starterSql: "WITH RECURSIVE Org AS (\n  SELECT emp_id, first_name, manager_id, 1 AS level\n  FROM employees\n  WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.emp_id, e.first_name, e.manager_id, o.level + 1\n  FROM employees e\n  JOIN Org o ON e.manager_id = o.emp_id\n)\nSELECT emp_id, first_name, manager_id, level\nFROM Org\nORDER BY level, emp_id;",
-    solutionSql: "WITH RECURSIVE Org AS (\n  SELECT emp_id, first_name, manager_id, 1 AS level\n  FROM employees\n  WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.emp_id, e.first_name, e.manager_id, o.level + 1\n  FROM employees e\n  JOIN Org o ON e.manager_id = o.emp_id\n)\nSELECT emp_id, first_name, manager_id, level\nFROM Org\nORDER BY level, emp_id;"
+    title: 'Org Hierarchy Depth and Full Reporting Path',
+    description: "Use a RECURSIVE CTE to calculate both the hierarchy level (1 for top leaders with manager_id IS NULL, 2 for direct reports, etc.) AND the full reporting chain string (e.g. 'Satya -> Sundar -> Jeff') for every employee. Return emp_id, first_name, manager_id, level, and reporting_path. Rows may appear in any order.",
+    hint: "Anchor with first_name AS reporting_path, and in the recursive step concatenate o.reporting_path || ' -> ' || e.first_name.",
+    starterSql: "WITH RECURSIVE Org AS (\n  SELECT emp_id, first_name, manager_id, 1 AS level, first_name AS reporting_path\n  FROM employees\n  WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.emp_id, e.first_name, e.manager_id, o.level + 1, o.reporting_path || ' -> ' || e.first_name\n  FROM employees e\n  JOIN Org o ON e.manager_id = o.emp_id\n)\nSELECT emp_id, first_name, manager_id, level, reporting_path\nFROM Org;",
+    solutionSql: "WITH RECURSIVE Org AS (\n  SELECT emp_id, first_name, manager_id, 1 AS level, first_name AS reporting_path\n  FROM employees\n  WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.emp_id, e.first_name, e.manager_id, o.level + 1, o.reporting_path || ' -> ' || e.first_name\n  FROM employees e\n  JOIN Org o ON e.manager_id = o.emp_id\n)\nSELECT emp_id, first_name, manager_id, level, reporting_path\nFROM Org;"
   },
   {
     id: 'pat-18-2',

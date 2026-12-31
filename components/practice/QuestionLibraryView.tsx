@@ -233,8 +233,8 @@ export default function QuestionLibraryView({
   const totalDone = exercises.filter((e) => solved.has(e.id)).length;
 
   return (
-    <main className="mx-auto w-full max-w-[1080px] flex-1 space-y-4 sm:space-y-6 px-4 py-4 sm:py-8 sm:px-8">
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+    <main className="mx-auto w-full max-w-[1080px] flex-1 space-y-4 sm:space-y-6 [@media(max-height:480px)]:space-y-2 px-4 py-4 sm:py-8 [@media(max-height:480px)]:py-2 sm:px-8">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12.5px] [@media(max-height:480px)]:text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
         {breadcrumbs.map((bc, idx) => (
           <React.Fragment key={bc.label}>
             {idx > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
@@ -247,10 +247,10 @@ export default function QuestionLibraryView({
         ))}
       </nav>
 
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-1.5">
-          <h1 className="text-[26px] font-semibold tracking-[-0.025em]">{title}</h1>
-          <p className="text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>{subtitle}</p>
+      <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end [@media(max-height:480px)]:gap-2">
+        <div className="space-y-1 [@media(max-height:480px)]:space-y-0">
+          <h1 className="text-[24px] sm:text-[26px] [@media(max-height:480px)]:text-[20px] font-semibold tracking-[-0.025em]">{title}</h1>
+          <p className="text-[13px] sm:text-[13.5px] [@media(max-height:480px)]:hidden" style={{ color: 'var(--text-secondary)' }}>{subtitle}</p>
         </div>
         <div className="w-full shrink-0 space-y-1 sm:w-[210px]">
           <div className="flex justify-between font-mono text-[11.5px] tabular-nums">
@@ -276,7 +276,7 @@ export default function QuestionLibraryView({
       )}
 
       {/* Responsive Search + Collapsible Mobile Filters Toolbar */}
-      <div className="space-y-3">
+      <div className="space-y-2 sm:space-y-3 [@media(max-height:480px)]:space-y-1.5">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative min-w-[180px] flex-1 sm:max-w-[280px]">
             <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
