@@ -148,21 +148,33 @@
     "examples": [
       {
         "args": [
-          "banana"
+          "  Hello   World  "
         ],
-        "expected": "banana"
+        "expected": "hello world"
       },
       {
         "args": [
-          "Data Lab"
+          "DATA   LAB"
         ],
         "expected": "data lab"
       },
       {
         "args": [
-          "aabb"
+          "  Python  "
         ],
-        "expected": "aabb"
+        "expected": "python"
+      },
+      {
+        "args": [
+          "One\tTwo"
+        ],
+        "expected": "one two"
+      },
+      {
+        "args": [
+          "     "
+        ],
+        "expected": ""
       }
     ],
     "hints": [
@@ -6325,15 +6337,15 @@
       },
       {
         "args": [
-          "orders.json"
+          "orders_alt.json"
         ],
-        "expected": 1700
+        "expected": 500
       },
       {
         "args": [
-          "orders.json"
+          "orders_empty.json"
         ],
-        "expected": 1700
+        "expected": 0
       }
     ],
     "hints": [
@@ -6469,15 +6481,15 @@
       },
       {
         "args": [
-          "transactions.txt"
+          "transactions_alt.txt"
         ],
-        "expected": 310
+        "expected": 400
       },
       {
         "args": [
-          "transactions.txt"
+          "transactions_empty.txt"
         ],
-        "expected": 310
+        "expected": 0
       }
     ],
     "hints": [

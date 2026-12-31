@@ -16,7 +16,7 @@
     "prerequisites": [],
     "whatIsIt": "A database stores organized data in tables. Each table has rows (individual records) and columns (attributes like name or salary).",
     "whyUseIt": "Instead of messy spreadsheets, relational tables keep data clean, linked, and fast to query with SQL.",
-    "syntax": "SELECT *\nFROM employees;",
+    "syntax": "SELECT *\nFROM table_name;",
     "workedExample": {
       "code": "SELECT *\nFROM employees;",
       "expectedOutput": "All 8 employees rows and all 6 columns.",
@@ -199,7 +199,7 @@
     ],
     "whatIsIt": "SELECT DISTINCT removes duplicate rows from the query result.",
     "whyUseIt": "Use it when you want a unique list of departments, cities, or categories.",
-    "syntax": "SELECT DISTINCT department\nFROM employees;",
+    "syntax": "SELECT DISTINCT column_name\nFROM table_name;",
     "workedExample": {
       "code": "SELECT DISTINCT department\nFROM employees;",
       "expectedOutput": "Unique departments (no repeats).",
@@ -491,7 +491,7 @@
     ],
     "whatIsIt": "ORDER BY sorts results (ASC low-to-high, DESC high-to-low). LIMIT keeps only the top N rows.",
     "whyUseIt": "Rankings, leaderboards, and top-spender reports depend on sorting plus limiting.",
-    "syntax": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;",
+    "syntax": "SELECT column_list\nFROM table_name\nORDER BY column_name ASC|DESC\nLIMIT row_count;",
     "workedExample": {
       "code": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;",
       "expectedOutput": "Top 3 highest-paid employees.",
@@ -673,7 +673,7 @@
     ],
     "whatIsIt": "HAVING filters groups AFTER GROUP BY calculates aggregates.",
     "whyUseIt": "Use HAVING for rules like “departments with at least 2 employees” or “categories above 30,000 in sales”.",
-    "syntax": "SELECT department, COUNT(*) AS cnt\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 2;",
+    "syntax": "SELECT group_col, AGG(col)\nFROM table_name\nGROUP BY group_col\nHAVING AGG(col) condition;",
     "workedExample": {
       "code": "SELECT department, COUNT(*) AS cnt\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 2;",
       "expectedOutput": "Departments having 2 or more employees.",
@@ -732,7 +732,7 @@
     ],
     "whatIsIt": "INNER JOIN combines rows from two tables where a matching key (like department_name or employee_id) exists in BOTH tables.",
     "whyUseIt": "Primary keys (PK) and foreign keys (FK) avoid duplicating data across tables; JOIN reconnects them.",
-    "syntax": "SELECT e.name, d.location\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.department_name;",
+    "syntax": "SELECT a.col, b.col\nFROM table_a a\nINNER JOIN table_b b\n  ON a.key = b.key;",
     "workedExample": {
       "code": "SELECT e.name, d.location\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.department_name;",
       "expectedOutput": "Employees matched with their department office.",
@@ -794,7 +794,7 @@
     ],
     "whatIsIt": "LEFT JOIN keeps ALL rows from the left table and attaches matching rows from the right table (filling unmatched right columns with NULL).",
     "whyUseIt": "Find missing records — like employees with no orders or departments with zero staff.",
-    "syntax": "SELECT d.department_name, e.name\nFROM departments d\nLEFT JOIN employees e\n  ON d.department_name = e.department;",
+    "syntax": "SELECT a.col, b.col\nFROM left_table a\nLEFT JOIN right_table b\n  ON a.key = b.key;",
     "workedExample": {
       "code": "SELECT d.department_name, e.name\nFROM departments d\nLEFT JOIN employees e\n  ON d.department_name = e.department;",
       "expectedOutput": "All departments including Operations (NULL name).",
@@ -851,7 +851,7 @@
     ],
     "whatIsIt": "Chain multiple JOIN clauses to connect three or more related tables in one query.",
     "whyUseIt": "Real analytics queries link customers, orders, staff, and departments together.",
-    "syntax": "SELECT o.order_id, e.name, d.location\nFROM orders o\nJOIN employees e ON o.employee_id = e.employee_id\nJOIN departments d ON e.department = d.department_name;",
+    "syntax": "SELECT a.col, b.col, c.col\nFROM table_a a\nJOIN table_b b ON a.k1 = b.k1\nJOIN table_c c ON b.k2 = c.k2;",
     "workedExample": {
       "code": "SELECT o.order_id, e.name, d.location\nFROM orders o\nJOIN employees e ON o.employee_id = e.employee_id\nJOIN departments d ON e.department = d.department_name;",
       "expectedOutput": "Orders enriched with employee name and department city.",
@@ -912,7 +912,7 @@
     ],
     "whatIsIt": "CASE WHEN ... THEN ... ELSE ... END adds conditional labels inside a query (like SQL’s if/elif/else).",
     "whyUseIt": "Group salaries into bands, flag high-value orders, or build conditional counts cleanly.",
-    "syntax": "SELECT name, CASE WHEN salary >= 45000 THEN 'High' ELSE 'Standard' END AS band\nFROM employees;",
+    "syntax": "SELECT col,\n  CASE WHEN cond THEN value_1 ELSE value_2 END AS label\nFROM table_name;",
     "workedExample": {
       "code": "SELECT name, CASE WHEN salary >= 45000 THEN 'High' ELSE 'Standard' END AS band\nFROM employees;",
       "expectedOutput": "Employees tagged High or Standard.",
@@ -970,7 +970,7 @@
     ],
     "whatIsIt": "A subquery is a SELECT query wrapped inside parentheses inside another query.",
     "whyUseIt": "Compare every row against a dynamic benchmark like the average salary without hardcoding numbers.",
-    "syntax": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
+    "syntax": "SELECT column_list\nFROM table_name\nWHERE col > (SELECT AGG(col) FROM table_name);",
     "workedExample": {
       "code": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
       "expectedOutput": "Employees earning above company average.",
@@ -1140,7 +1140,7 @@
     ],
     "whatIsIt": "Combine filtering, joins, grouping, and CASE to answer practical business questions end to end.",
     "whyUseIt": "Data analysts turn raw tables into concise, trustworthy business answers.",
-    "syntax": "WITH paid AS (\n  SELECT * FROM orders WHERE status = 'Completed'\n)\nSELECT e.department, SUM(p.amount) AS revenue\nFROM paid p\nJOIN employees e ON p.employee_id = e.employee_id\nGROUP BY e.department\nORDER BY revenue DESC;",
+    "syntax": "WITH step_name AS (\n  SELECT ... FROM source_table WHERE condition\n)\nSELECT group_col, SUM(metric)\nFROM step_name\nGROUP BY group_col\nORDER BY metric DESC;",
     "workedExample": {
       "code": "WITH paid AS (\n  SELECT * FROM orders WHERE status = 'Completed'\n)\nSELECT e.department, SUM(p.amount) AS revenue\nFROM paid p\nJOIN employees e ON p.employee_id = e.employee_id\nGROUP BY e.department\nORDER BY revenue DESC;",
       "expectedOutput": "Completed revenue ranked by department.",

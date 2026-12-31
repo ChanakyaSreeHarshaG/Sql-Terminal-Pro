@@ -4,11 +4,11 @@
   "commit": "cc86257",
   "totals": {
     "total": 672,
-    "verified": 598,
-    "needsReview": 74,
+    "verified": 600,
+    "needsReview": 72,
     "failed": 0,
     "pending": 0,
-    "interviewEligible": 598
+    "interviewEligible": 600
   },
   "entries": {
     "hosp-easy-1": {
@@ -3497,11 +3497,11 @@
     "py-f-086": {
       "id": "py-f-086",
       "tech": "python",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "d85239756f72da3b",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:04:29.464Z",
+      "interviewEligible": true
     },
     "py-f-087": {
       "id": "py-f-087",
@@ -3524,11 +3524,11 @@
     "py-f-089": {
       "id": "py-f-089",
       "tech": "python",
-      "status": "NEEDS_REVIEW",
+      "status": "VERIFIED",
       "contentHash": "a2c4614837ee97bf",
       "lastVerifiedCommit": "cc86257",
-      "lastVerifiedAt": "2026-12-31T11:10:03.764Z",
-      "interviewEligible": false
+      "lastVerifiedAt": "2026-12-31T13:04:29.464Z",
+      "interviewEligible": true
     },
     "py-f-090": {
       "id": "py-f-090",
