@@ -585,8 +585,8 @@
     "reference": "def matrix_sum(grid):\n    total = 0\n    for row in grid:\n        for v in row:\n            total += v\n    return total\n",
     "alternative": "def matrix_sum(grid):\n    return sum(sum(r) for r in grid)\n",
     "explanation": "Nested loops handle both rectangular and ragged 2D lists seamlessly.",
-    "complexity": "Time O(r\u00b7c), Space O(1)",
-    "timeComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(1)",
+    "timeComplexity": "O(r·c)",
     "spaceComplexity": "O(1)",
     "commonMistakes": [
       "Assuming fixed column count",
@@ -691,8 +691,8 @@
     "reference": "def count_overlaps(text, sub):\n    cnt = 0\n    for i in range(len(text) - len(sub) + 1):\n        if text[i:i+len(sub)] == sub: cnt += 1\n    return cnt\n",
     "alternative": "def count_overlaps(text, sub):\n    cnt = pos = 0\n    while True:\n        pos = text.find(sub, pos)\n        if pos == -1: break\n        cnt += 1\n        pos += 1\n    return cnt\n",
     "explanation": "Scanning every start index (or advancing find() by +1) catches overlapping occurrences.",
-    "complexity": "Time O(n\u00b7m), Space O(1)",
-    "timeComplexity": "O(n\u00b7m)",
+    "complexity": "Time O(n·m), Space O(1)",
+    "timeComplexity": "O(n·m)",
     "spaceComplexity": "O(1)",
     "commonMistakes": [
       "Using text.count(sub) which skips overlaps"
@@ -719,7 +719,7 @@
     "spaceComplexity": "O(1)",
     "commonMistakes": [
       "Returning True for ''",
-      "Accepting '\u00b2' via isdigit()"
+      "Accepting '²' via isdigit()"
     ]
   },
   "py-f-037": {
@@ -773,9 +773,9 @@
     "reference": "def update_cell_copy(grid, r, c, val):\n    out = [row[:] for row in grid]\n    out[r][c] = val\n    return out\n",
     "alternative": "def update_cell_copy(grid, r, c, val):\n    import copy\n    out = copy.deepcopy(grid)\n    out[r][c] = val\n    return out\n",
     "explanation": "Shallow copies share inner row references; slicing each inner row creates independent row lists.",
-    "complexity": "Time O(r\u00b7c), Space O(r\u00b7c)",
-    "timeComplexity": "O(r\u00b7c)",
-    "spaceComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(r·c)",
+    "timeComplexity": "O(r·c)",
+    "spaceComplexity": "O(r·c)",
     "commonMistakes": [
       "Using shallow grid.copy() which mutates input rows"
     ]
@@ -1190,8 +1190,8 @@
     "reference": "def flat_positives(grid):\n    return [v for row in grid for v in row if v > 0]\n",
     "alternative": "def flat_positives(grid):\n    out = []\n    for row in grid:\n        for v in row:\n            if v > 0: out.append(v)\n    return out\n",
     "explanation": "Nested list comprehension clauses mirror standard outer-then-inner loop ordering.",
-    "complexity": "Time O(r\u00b7c), Space O(k)",
-    "timeComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(k)",
+    "timeComplexity": "O(r·c)",
     "spaceComplexity": "O(k)",
     "commonMistakes": [
       "Including 0 with >= 0",
@@ -1202,9 +1202,9 @@
     "reference": "def mult_table(n):\n    return [[(i + 1) * (j + 1) for j in range(n)] for i in range(n)]\n",
     "alternative": "def mult_table(n):\n    return [[r * c for c in range(1, n + 1)] for r in range(1, n + 1)]\n",
     "explanation": "Nested comprehension builds distinct rows without aliasing.",
-    "complexity": "Time O(n\u00b2), Space O(n\u00b2)",
-    "timeComplexity": "O(n\u00b2)",
-    "spaceComplexity": "O(n\u00b2)",
+    "complexity": "Time O(n²), Space O(n²)",
+    "timeComplexity": "O(n²)",
+    "spaceComplexity": "O(n²)",
     "commonMistakes": [
       "Using 0-based i*j instead of (i+1)*(j+1)"
     ]
@@ -1450,9 +1450,9 @@
     "reference": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n    return sorted([sorted(g) for g in groups.values()], key=lambda g: g[0])\n",
     "alternative": "def group_anagrams(words):\n    from collections import defaultdict\n    g = defaultdict(list)\n    for w in words:\n        g[''.join(sorted(w))].append(w)\n    res = [sorted(v) for v in g.values()]\n    res.sort(key=lambda x: x[0])\n    return res\n",
     "explanation": "Sorting characters maps every anagram to the exact same hashable key.",
-    "complexity": "Time O(n\u00b7k log k), Space O(n\u00b7k)",
-    "timeComplexity": "O(n\u00b7k log k)",
-    "spaceComplexity": "O(n\u00b7k)",
+    "complexity": "Time O(n·k log k), Space O(n·k)",
+    "timeComplexity": "O(n·k log k)",
+    "spaceComplexity": "O(n·k)",
     "commonMistakes": [
       "Not grouping or not sorting output deterministically"
     ]
@@ -1626,8 +1626,8 @@
     "reference": "def three_sum(nums):\n    a = sorted(nums); res = []\n    for i in range(len(a) - 2):\n        if i > 0 and a[i] == a[i - 1]: continue\n        l, r = i + 1, len(a) - 1\n        while l < r:\n            s = a[i] + a[l] + a[r]\n            if s == 0:\n                res.append([a[i], a[l], a[r]])\n                l += 1; r -= 1\n                while l < r and a[l] == a[l - 1]: l += 1\n                while l < r and a[r] == a[r + 1]: r -= 1\n            elif s < 0: l += 1\n            else: r -= 1\n    return res\n",
     "alternative": "def three_sum(nums):\n    a = sorted(nums); seen = set()\n    for i in range(len(a)):\n        for j in range(i + 1, len(a)):\n            for k in range(j + 1, len(a)):\n                if a[i] + a[j] + a[k] == 0: seen.add((a[i], a[j], a[k]))\n    return [list(t) for t in sorted(seen)]\n",
     "explanation": "Sorting + two pointers reduces 3Sum from cubic to quadratic while deduplicating cleanly.",
-    "complexity": "Time O(n\u00b2), Space O(1)",
-    "timeComplexity": "O(n\u00b2)",
+    "complexity": "Time O(n²), Space O(1)",
+    "timeComplexity": "O(n²)",
     "spaceComplexity": "O(1)",
     "commonMistakes": [
       "Emitting duplicate triplets"
@@ -1703,8 +1703,8 @@
     "reference": "def find_anagrams(s, p):\n    from collections import Counter\n    m, n = len(p), len(s)\n    if m > n: return []\n    need = Counter(p); win = Counter(s[:m]); out = [0] if win == need else []\n    for i in range(m, n):\n        win[s[i]] += 1\n        drop = s[i - m]\n        win[drop] -= 1\n        if win[drop] == 0: del win[drop]\n        if win == need: out.append(i - m + 1)\n    return out\n",
     "alternative": "def find_anagrams(s, p):\n    t = sorted(p); m = len(p)\n    return [i for i in range(len(s) - m + 1) if sorted(s[i:i+m]) == t]\n",
     "explanation": "Deleting zero entries from the sliding Counter ensures exact map comparison.",
-    "complexity": "Time O(n\u00b7k), Space O(k)",
-    "timeComplexity": "O(n\u00b7k)",
+    "complexity": "Time O(n·k), Space O(k)",
+    "timeComplexity": "O(n·k)",
     "spaceComplexity": "O(k)",
     "commonMistakes": [
       "Only matching exact substring p instead of anagrams"
@@ -2045,8 +2045,8 @@
     "reference": "def rec_reverse(s):\n    if len(s) <= 1: return s\n    return rec_reverse(s[1:]) + s[0]\n",
     "alternative": "def rec_reverse(s):\n    return s[::-1]\n",
     "explanation": "Placing s[0] after rec_reverse(s[1:]) unwinds characters in reversed order.",
-    "complexity": "Time O(n\u00b2), Space O(n)",
-    "timeComplexity": "O(n\u00b2)",
+    "complexity": "Time O(n²), Space O(n)",
+    "timeComplexity": "O(n²)",
     "spaceComplexity": "O(n)",
     "commonMistakes": [
       "Putting s[0] before recursive result"
@@ -2089,8 +2089,8 @@
     "reference": "def gen_parens(n):\n    res = []\n    def bt(s, o, c):\n        if len(s) == 2 * n: res.append(s); return\n        if o < n: bt(s + '(', o + 1, c)\n        if c < o: bt(s + ')', o, c + 1)\n    bt('', 0, 0)\n    return sorted(res)\n",
     "alternative": "def gen_parens(n):\n    out = []\n    def go(cur, left, right):\n        if left == 0 and right == 0: out.append(cur); return\n        if left > 0: go(cur + '(', left - 1, right)\n        if right > left: go(cur + ')', left, right - 1)\n    go('', n, n)\n    return sorted(out)\n",
     "explanation": "Backtracking with open/close invariants generates exclusively valid strings.",
-    "complexity": "Time O(4^n/\u221an), Space O(n)",
-    "timeComplexity": "O(4^n/\u221an)",
+    "complexity": "Time O(4^n/√n), Space O(n)",
+    "timeComplexity": "O(4^n/√n)",
     "spaceComplexity": "O(n)",
     "commonMistakes": [
       "Only generating '()' * n"
@@ -2100,9 +2100,9 @@
     "reference": "def power_set(nums):\n    res = []\n    def bt(i, cur):\n        if i == len(nums): res.append(cur[:]); return\n        bt(i + 1, cur)\n        cur.append(nums[i]); bt(i + 1, cur); cur.pop()\n    bt(0, [])\n    return sorted(res, key=lambda s: (len(s), s))\n",
     "alternative": "def power_set(nums):\n    out = [[]]\n    for x in nums:\n        out += [s + [x] for s in out]\n    return sorted(out, key=lambda s: (len(s), s))\n",
     "explanation": "Include/exclude recursion visits all 2^n subsets cleanly.",
-    "complexity": "Time O(n\u00b72^n), Space O(n\u00b72^n)",
-    "timeComplexity": "O(n\u00b72^n)",
-    "spaceComplexity": "O(n\u00b72^n)",
+    "complexity": "Time O(n·2^n), Space O(n·2^n)",
+    "timeComplexity": "O(n·2^n)",
+    "spaceComplexity": "O(n·2^n)",
     "commonMistakes": [
       "Forgetting cur[:] copy and returning empty lists"
     ]
@@ -2111,8 +2111,8 @@
     "reference": "def perms(nums):\n    res = []\n    arr = sorted(nums)\n    used = [False] * len(arr)\n    def bt(cur):\n        if len(cur) == len(arr): res.append(cur[:]); return\n        for i in range(len(arr)):\n            if not used[i]:\n                used[i] = True; cur.append(arr[i])\n                bt(cur)\n                cur.pop(); used[i] = False\n    bt([])\n    return res\n",
     "alternative": "def perms(nums):\n    import itertools\n    return [list(p) for p in sorted(itertools.permutations(nums))]\n",
     "explanation": "Backtracking explores all n! arrangements cleanly.",
-    "complexity": "Time O(n\u00b7n!), Space O(n)",
-    "timeComplexity": "O(n\u00b7n!)",
+    "complexity": "Time O(n·n!), Space O(n)",
+    "timeComplexity": "O(n·n!)",
     "spaceComplexity": "O(n)",
     "commonMistakes": [
       "Only returning the sorted list"
@@ -2122,9 +2122,9 @@
     "reference": "def transpose(grid):\n    if not grid or not grid[0]: return []\n    return [[grid[r][c] for r in range(len(grid))] for c in range(len(grid[0]))]\n",
     "alternative": "def transpose(grid):\n    return [list(col) for col in zip(*grid)]\n",
     "explanation": "Row/column inversion handles both square and rectangular matrices.",
-    "complexity": "Time O(r\u00b7c), Space O(r\u00b7c)",
-    "timeComplexity": "O(r\u00b7c)",
-    "spaceComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(r·c)",
+    "timeComplexity": "O(r·c)",
+    "spaceComplexity": "O(r·c)",
     "commonMistakes": [
       "Returning unchanged matrix"
     ]
@@ -2144,8 +2144,8 @@
     "reference": "def row_sums(grid):\n    return [sum(r) for r in grid]\n",
     "alternative": "def row_sums(grid):\n    out = []\n    for r in grid:\n        s = 0\n        for v in r: s += v\n        out.append(s)\n    return out\n",
     "explanation": "List comprehension applies sum() cleanly to each row.",
-    "complexity": "Time O(r\u00b7c), Space O(r)",
-    "timeComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(r)",
+    "timeComplexity": "O(r·c)",
     "spaceComplexity": "O(r)",
     "commonMistakes": [
       "Summing entire matrix into 1 value"
@@ -2155,9 +2155,9 @@
     "reference": "def rotate_90(mat):\n    return [list(reversed(col)) for col in zip(*mat)]\n",
     "alternative": "def rotate_90(mat):\n    n = len(mat)\n    return [[mat[n - 1 - r][c] for r in range(n)] for c in range(n)]\n",
     "explanation": "Reversing transposed columns rotates squarely without altering input rows.",
-    "complexity": "Time O(n\u00b2), Space O(n\u00b2)",
-    "timeComplexity": "O(n\u00b2)",
-    "spaceComplexity": "O(n\u00b2)",
+    "complexity": "Time O(n²), Space O(n²)",
+    "timeComplexity": "O(n²)",
+    "spaceComplexity": "O(n²)",
     "commonMistakes": [
       "Transposing without reversing rows"
     ]
@@ -2166,8 +2166,8 @@
     "reference": "def spiral_order(mat):\n    if not mat or not mat[0]: return []\n    t, b, l, r = 0, len(mat) - 1, 0, len(mat[0]) - 1; out = []\n    while t <= b and l <= r:\n        for c in range(l, r + 1): out.append(mat[t][c])\n        t += 1\n        for row in range(t, b + 1): out.append(mat[row][r])\n        r -= 1\n        if t <= b:\n            for c in range(r, l - 1, -1): out.append(mat[b][c])\n            b -= 1\n        if l <= r:\n            for row in range(b, t - 1, -1): out.append(mat[row][l])\n            l += 1\n    return out\n",
     "alternative": "def spiral_order(mat):\n    a = [row[:] for row in mat]; out = []\n    while a:\n        out += a.pop(0)\n        if a and a[0]: a = [list(col) for col in zip(*a)][::-1]\n    return out\n",
     "explanation": "Shrinking four edges strictly once avoids duplicating cells on thin matrices.",
-    "complexity": "Time O(r\u00b7c), Space O(1)",
-    "timeComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(1)",
+    "timeComplexity": "O(r·c)",
     "spaceComplexity": "O(1)",
     "commonMistakes": [
       "Returning plain row-major flatten"
@@ -2177,8 +2177,8 @@
     "reference": "def zero_matrix(mat):\n    if not mat: return []\n    zr = {r for r in range(len(mat)) for c in range(len(mat[0])) if mat[r][c] == 0}\n    zc = {c for r in range(len(mat)) for c in range(len(mat[0])) if mat[r][c] == 0}\n    return [[0 if (r in zr or c in zc) else mat[r][c] for c in range(len(mat[0]))] for r in range(len(mat))]\n",
     "alternative": "def zero_matrix(mat):\n    if not mat: return []\n    rows, cols = set(), set()\n    for r, row in enumerate(mat):\n        for c, v in enumerate(row):\n            if v == 0: rows.add(r); cols.add(c)\n    return [[0 if r in rows or c in cols else v for c, v in enumerate(row)] for r, row in enumerate(mat)]\n",
     "explanation": "Separating detection from zeroing prevents newly placed zeros from cascading.",
-    "complexity": "Time O(r\u00b7c), Space O(r+c)",
-    "timeComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(r+c)",
+    "timeComplexity": "O(r·c)",
     "spaceComplexity": "O(r+c)",
     "commonMistakes": [
       "Zeroing everything"
@@ -2188,9 +2188,9 @@
     "reference": "def count_islands(grid):\n    if not grid or not grid[0]: return 0\n    R, C = len(grid), len(grid[0]); seen = set(); ans = 0\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 1 and (r, c) not in seen:\n                ans += 1; st = [(r, c)]; seen.add((r, c))\n                while st:\n                    x, y = st.pop()\n                    for nx, ny in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):\n                        if 0 <= nx < R and 0 <= ny < C and grid[nx][ny] == 1 and (nx, ny) not in seen:\n                            seen.add((nx, ny)); st.append((nx, ny))\n    return ans\n",
     "alternative": "def count_islands(grid):\n    if not grid or not grid[0]: return 0\n    from collections import deque\n    R, C = len(grid), len(grid[0]); seen = set(); cnt = 0\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 1 and (r, c) not in seen:\n                cnt += 1; q = deque([(r, c)]); seen.add((r, c))\n                while q:\n                    x, y = q.popleft()\n                    for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):\n                        nx, ny = x + dx, y + dy\n                        if 0 <= nx < R and 0 <= ny < C and grid[nx][ny] == 1 and (nx, ny) not in seen:\n                            seen.add((nx, ny)); q.append((nx, ny))\n    return cnt\n",
     "explanation": "Iterative DFS/BFS marks each island completely without risking recursion limits or mutating input.",
-    "complexity": "Time O(r\u00b7c), Space O(r\u00b7c)",
-    "timeComplexity": "O(r\u00b7c)",
-    "spaceComplexity": "O(r\u00b7c)",
+    "complexity": "Time O(r·c), Space O(r·c)",
+    "timeComplexity": "O(r·c)",
+    "spaceComplexity": "O(r·c)",
     "commonMistakes": [
       "Counting total 1s instead of connected components"
     ]
@@ -2507,8 +2507,8 @@
     "reference": "def coin_change(coins, amount):\n    dp = [amount + 1] * (amount + 1); dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]: dp[a] = dp[a - c] + 1\n    return -1 if dp[amount] > amount else dp[amount]\n",
     "alternative": "def coin_change(coins, amount):\n    dp = {0: 0}\n    for a in range(1, amount + 1):\n        vals = [dp[a - c] + 1 for c in coins if a - c in dp]\n        if vals: dp[a] = min(vals)\n    return dp.get(amount, -1)\n",
     "explanation": "Bottom-up DP explores every coin transition optimally.",
-    "complexity": "Time O(amount\u00b7c), Space O(amount)",
-    "timeComplexity": "O(amount\u00b7c)",
+    "complexity": "Time O(amount·c), Space O(amount)",
+    "timeComplexity": "O(amount·c)",
     "spaceComplexity": "O(amount)",
     "commonMistakes": [
       "Using greedy largest coin first"
@@ -2518,8 +2518,8 @@
     "reference": "def unique_paths(m, n):\n    row = [1] * n\n    for _ in range(1, m):\n        for c in range(1, n): row[c] += row[c - 1]\n    return row[-1]\n",
     "alternative": "def unique_paths(m, n):\n    import math\n    return math.comb(m + n - 2, m - 1)\n",
     "explanation": "1D DP updates each cell in place as left + above.",
-    "complexity": "Time O(m\u00b7n), Space O(n)",
-    "timeComplexity": "O(m\u00b7n)",
+    "complexity": "Time O(m·n), Space O(n)",
+    "timeComplexity": "O(m·n)",
     "spaceComplexity": "O(n)",
     "commonMistakes": [
       "Multiplying m * n instead of summing paths"
@@ -2540,11 +2540,665 @@
     "reference": "def edit_distance(a, b):\n    m, n = len(a), len(b)\n    dp = list(range(n + 1))\n    for i in range(1, m + 1):\n        prev = dp[0]; dp[0] = i\n        for j in range(1, n + 1):\n            tmp = dp[j]\n            if a[i - 1] == b[j - 1]: dp[j] = prev\n            else: dp[j] = 1 + min(prev, dp[j], dp[j - 1])\n            prev = tmp\n    return dp[n]\n",
     "alternative": "def edit_distance(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1): dp[i][0] = i\n    for j in range(n + 1): dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]: dp[i][j] = dp[i - 1][j - 1]\n            else: dp[i][j] = 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]\n",
     "explanation": "Classic Levenshtein DP handles insertions, deletions, and replacements symmetrically.",
-    "complexity": "Time O(m\u00b7n), Space O(n)",
-    "timeComplexity": "O(m\u00b7n)",
+    "complexity": "Time O(m·n), Space O(n)",
+    "timeComplexity": "O(m·n)",
     "spaceComplexity": "O(n)",
     "commonMistakes": [
       "Only subtracting string lengths"
+    ]
+  },
+  "py-de-001": {
+    "reference": "def missing_headers(header_line, required):\n    cols = {c.strip() for c in header_line.split(\",\") if c.strip()}\n    return sorted(r for r in required if r not in cols)\n",
+    "alternative": "def missing_headers(header_line, required):\n    import csv, io\n    row = next(csv.reader(io.StringIO(header_line)), [])\n    cols = set(c.strip() for c in row)\n    return sorted(set(required) - cols)\n",
+    "explanation": "Using a set of stripped column names avoids whitespace mismatches and gives O(n + m) validation.",
+    "complexity": "Time O(n + m) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to strip spaces after commas.",
+      "Not sorting the returned list."
+    ]
+  },
+  "py-de-002": {
+    "reference": "def csv_total_revenue(csv_text):\n    import csv, io\n    total = 0.0\n    reader = csv.DictReader(io.StringIO(csv_text.strip()))\n    for row in reader:\n        if not row or not row.get(\"amount\"):\n            continue\n        try:\n            amt = float(row[\"amount\"].strip())\n            if amt >= 0:\n                total += amt\n        except ValueError:\n            continue\n    return round(total, 2)\n",
+    "alternative": "def csv_total_revenue(csv_text):\n    lines = [ln for ln in csv_text.strip().splitlines() if ln.strip()]\n    if len(lines) <= 1:\n        return 0.0\n    total = 0.0\n    for ln in lines[1:]:\n        parts = ln.split(\",\")\n        if len(parts) < 3:\n            continue\n        try:\n            val = float(parts[2].strip())\n        except ValueError:\n            continue\n        if val >= 0:\n            total += val\n    return round(total, 2)\n",
+    "explanation": "Defensive parsing prevents a single corrupted row from halting a revenue aggregation job.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Crashing on malformed amount strings.",
+      "Including negative refund rows in gross revenue."
+    ]
+  },
+  "py-de-003": {
+    "reference": "def partition_csv_rows(rows, k):\n    import csv, io\n    valid, bad = [], []\n    for raw in rows:\n        s = raw.strip()\n        if not s:\n            continue\n        parsed = next(csv.reader(io.StringIO(s)), [])\n        if len(parsed) == k:\n            valid.append(s)\n        else:\n            bad.append(s)\n    return {\"valid\": valid, \"malformed\": bad}\n",
+    "alternative": "def partition_csv_rows(rows, k):\n    import csv, io\n    out = {\"valid\": [], \"malformed\": []}\n    for raw in rows:\n        s = raw.strip()\n        if not s:\n            continue\n        bucket = \"valid\" if len(next(csv.reader(io.StringIO(s)))) == k else \"malformed\"\n        out[bucket].append(s)\n    return out\n",
+    "explanation": "Using csv.reader avoids falsely flagging rows like \"Chennai, TN\" as malformed.",
+    "complexity": "Time O(n * m) · Space O(n)",
+    "commonMistakes": [
+      "Splitting naively on \",\" and breaking quoted values.",
+      "Keeping blank lines inside malformed."
+    ]
+  },
+  "py-de-004": {
+    "reference": "def merge_csv_feeds(feeds):\n    import csv, io\n    by_id = {}\n    for text in feeds:\n        if not text.strip():\n            continue\n        for row in csv.DictReader(io.StringIO(text.strip())):\n            rid = row[\"id\"].strip()\n            by_id[rid] = {\"id\": rid, \"name\": row[\"name\"].strip(), \"city\": row[\"city\"].strip()}\n    return [by_id[k] for k in sorted(by_id)]\n",
+    "alternative": "def merge_csv_feeds(feeds):\n    import csv, io\n    merged = {}\n    for feed in feeds:\n        lines = feed.strip()\n        if not lines:\n            continue\n        for r in csv.DictReader(io.StringIO(lines)):\n            clean = {k.strip(): v.strip() for k, v in r.items()}\n            merged[clean[\"id\"]] = clean\n    return sorted(merged.values(), key=lambda x: x[\"id\"])\n",
+    "explanation": "Last-write-wins merging keyed by primary ID is a standard incremental CSV ingestion pattern.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Returning duplicates across feeds.",
+      "Forgetting to handle empty feed strings."
+    ]
+  },
+  "py-de-005": {
+    "reference": "def duplicate_csv_txn_ids(csv_text):\n    import csv, io\n    from collections import Counter\n    if not csv_text.strip():\n        return []\n    counts = Counter(r[\"txn_id\"].strip() for r in csv.DictReader(io.StringIO(csv_text.strip())) if r.get(\"txn_id\"))\n    return sorted(k for k, v in counts.items() if v > 1)\n",
+    "alternative": "def duplicate_csv_txn_ids(csv_text):\n    import csv, io\n    if not csv_text.strip():\n        return []\n    seen, dups = set(), set()\n    for r in csv.DictReader(io.StringIO(csv_text.strip())):\n        tid = (r.get(\"txn_id\") or \"\").strip()\n        if not tid:\n            continue\n        if tid in seen:\n            dups.add(tid)\n        seen.add(tid)\n    return sorted(dups)\n",
+    "explanation": "Tracking counts with Counter or seen/dups sets prevents repeating the same duplicate ID multiple times.",
+    "complexity": "Time O(n log k) · Space O(n)",
+    "commonMistakes": [
+      "Returning a triplicate ID twice.",
+      "Forgetting to trim whitespace around txn_id."
+    ]
+  },
+  "py-de-006": {
+    "reference": "def normalize_headers(headers):\n    import re\n    out = []\n    for h in headers:\n        s = re.sub(r\"[\\s-]+\", \"_\", h.strip().lower())\n        s = re.sub(r\"_+\", \"_\", s).strip(\"_\")\n        out.append(s)\n    return out\n",
+    "alternative": "def normalize_headers(headers):\n    out = []\n    for h in headers:\n        cleaned = h.strip().lower().replace(\"-\", \" \").replace(\"_\", \" \")\n        out.append(\"_\".join(cleaned.split()))\n    return out\n",
+    "explanation": "Consistent snake_case headers avoid downstream SQL and warehouse schema errors.",
+    "complexity": "Time O(n * m) · Space O(n * m)",
+    "commonMistakes": [
+      "Leaving double underscores when multiple spaces appear.",
+      "Forgetting hyphens."
+    ]
+  },
+  "py-de-007": {
+    "reference": "def dicts_to_csv(rows, columns):\n    import csv, io\n    buf = io.StringIO()\n    w = csv.writer(buf, lineterminator=\"\\n\")\n    w.writerow(columns)\n    for r in rows:\n        w.writerow([\"\" if r.get(c) is None else r.get(c) for c in columns])\n    return buf.getvalue().rstrip(\"\\n\")\n",
+    "alternative": "def dicts_to_csv(rows, columns):\n    import csv, io\n    buf = io.StringIO()\n    w = csv.DictWriter(buf, fieldnames=columns, extrasaction=\"ignore\", restval=\"\", lineterminator=\"\\n\")\n    w.writeheader()\n    for r in rows:\n        w.writerow({c: \"\" if r.get(c) is None else r.get(c) for c in columns})\n    return buf.getvalue().rstrip(\"\\n\")\n",
+    "explanation": "Using csv.writer handles commas and quotes safely per RFC 4180.",
+    "complexity": "Time O(n * k) · Space O(n * k)",
+    "commonMistakes": [
+      "Using default CRLF line endings instead of \\n.",
+      "Converting None to the literal text \"None\"."
+    ]
+  },
+  "py-de-008": {
+    "reference": "def extract_cities(orders):\n    out = []\n    for o in orders:\n        cust = o.get(\"customer\") if isinstance(o, dict) else None\n        addr = cust.get(\"address\") if isinstance(cust, dict) else None\n        city = addr.get(\"city\") if isinstance(addr, dict) else None\n        out.append(city.strip() if isinstance(city, str) and city.strip() else \"UNKNOWN\")\n    return out\n",
+    "alternative": "def extract_cities(orders):\n    def get_city(o):\n        try:\n            c = o[\"customer\"][\"address\"][\"city\"]\n            return c.strip() if isinstance(c, str) and c.strip() else \"UNKNOWN\"\n        except (KeyError, TypeError):\n            return \"UNKNOWN\"\n    return [get_city(o) for o in orders]\n",
+    "explanation": "Safe nested traversal avoids KeyError/TypeError crashes on partially populated JSON events.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Chaining o[\"customer\"][\"address\"][\"city\"] without null guards."
+    ]
+  },
+  "py-de-009": {
+    "reference": "def flatten_dict(obj):\n    out = {}\n    def _walk(prefix, val):\n        if isinstance(val, dict) and val:\n            for k, v in val.items():\n                _walk(f\"{prefix}.{k}\" if prefix else str(k), v)\n        else:\n            out[prefix] = val\n    if not obj:\n        return {}\n    _walk(\"\", obj)\n    return out\n",
+    "alternative": "def flatten_dict(obj):\n    if not obj:\n        return {}\n    out = {}\n    stack = [(\"\", obj)]\n    while stack:\n        prefix, cur = stack.pop()\n        if isinstance(cur, dict) and cur:\n            for k, v in reversed(list(cur.items())):\n                stack.append((f\"{prefix}.{k}\" if prefix else str(k), v))\n        else:\n            out[prefix] = cur\n    return out\n",
+    "explanation": "Recursive flattening turns hierarchical API JSON payloads into warehouse-ready flat columns.",
+    "complexity": "Time O(k) · Space O(k)",
+    "commonMistakes": [
+      "Only flattening one nesting level.",
+      "Dropping empty nested dicts or leaf lists."
+    ]
+  },
+  "py-de-010": {
+    "reference": "def explode_order_items(orders):\n    rows = []\n    for o in orders:\n        for it in o.get(\"items\") or []:\n            rows.append({\n                \"order_id\": o[\"order_id\"],\n                \"city\": o[\"city\"],\n                \"sku\": it[\"sku\"],\n                \"qty\": it[\"qty\"],\n                \"line_total\": round(it[\"qty\"] * it[\"price\"], 2),\n            })\n    return rows\n",
+    "alternative": "def explode_order_items(orders):\n    return [\n        {\"order_id\": o[\"order_id\"], \"city\": o[\"city\"], \"sku\": it[\"sku\"], \"qty\": it[\"qty\"], \"line_total\": round(it[\"qty\"] * it[\"price\"], 2)}\n        for o in orders for it in (o.get(\"items\") or [])\n    ]\n",
+    "explanation": "Exploding nested arrays normalizes document payloads into relational fact-table rows.",
+    "complexity": "Time O(total items) · Space O(total items)",
+    "commonMistakes": [
+      "Crashing when items is None.",
+      "Forgetting line_total rounding."
+    ]
+  },
+  "py-de-011": {
+    "reference": "def get_by_path(data, path, default=None):\n    cur = data\n    if not path:\n        return default\n    for part in path.split(\".\"):\n        if not isinstance(cur, dict) or part not in cur:\n            return default\n        cur = cur[part]\n    return cur\n",
+    "alternative": "def get_by_path(data, path, default=None):\n    if not path:\n        return default\n    cur = data\n    for part in path.split(\".\"):\n        try:\n            if not isinstance(cur, dict):\n                return default\n            cur = cur[part]\n        except KeyError:\n            return default\n    return cur\n",
+    "explanation": "Membership checks preserve legitimate falsy leaf values like 0, False, empty string, and None.",
+    "complexity": "Time O(depth) · Space O(depth)",
+    "commonMistakes": [
+      "Using `or default` which clobbers 0, False, \"\", and None."
+    ]
+  },
+  "py-de-012": {
+    "reference": "def unique_tags(products):\n    tags = set()\n    for p in products:\n        for t in (p.get(\"tags\") or []):\n            if isinstance(t, str) and t.strip():\n                tags.add(t.strip().lower())\n    return sorted(tags)\n",
+    "alternative": "def unique_tags(products):\n    return sorted({t.strip().lower() for p in products for t in (p.get(\"tags\") or []) if isinstance(t, str) and t.strip()})\n",
+    "explanation": "Set comprehension with normalization deduplicates taxonomy tags deterministically.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to lowercase or strip whitespace.",
+      "Not returning sorted output."
+    ]
+  },
+  "py-de-013": {
+    "reference": "def unify_user_schema(records):\n    out = []\n    for r in records:\n        if \"user_id\" in r:\n            out.append({\"id\": r[\"user_id\"], \"name\": r.get(\"full_name\", \"\").strip()})\n        else:\n            full = f\"{r.get('first', '').strip()} {r.get('last', '').strip()}\".strip()\n            out.append({\"id\": r[\"id\"], \"name\": full})\n    return out\n",
+    "alternative": "def unify_user_schema(records):\n    def norm(r):\n        uid = r[\"user_id\"] if \"user_id\" in r else r[\"id\"]\n        name = r.get(\"full_name\") if \"user_id\" in r else f\"{r.get('first','')} {r.get('last','')}\"\n        return {\"id\": uid, \"name\": \" \".join((name or \"\").split())}\n    return [norm(r) for r in records]\n",
+    "explanation": "Schema evolution adapters isolate downstream analytics from upstream payload version changes.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Leaving leading or trailing spaces when first or last is blank."
+    ]
+  },
+  "py-de-014": {
+    "reference": "def count_json_leaves(obj):\n    if isinstance(obj, dict):\n        return sum(count_json_leaves(v) for v in obj.values())\n    if isinstance(obj, list):\n        return sum(count_json_leaves(x) for x in obj)\n    return 1\n",
+    "alternative": "def count_json_leaves(obj):\n    total, stack = 0, [obj]\n    while stack:\n        cur = stack.pop()\n        if isinstance(cur, dict):\n            stack.extend(cur.values())\n        elif isinstance(cur, list):\n            stack.extend(cur)\n        else:\n            total += 1\n    return total\n",
+    "explanation": "Recursive container traversal measures payload density for ingestion monitoring.",
+    "complexity": "Time O(nodes) · Space O(depth)",
+    "commonMistakes": [
+      "Counting empty dicts/lists as 1 leaf instead of 0."
+    ]
+  },
+  "py-de-015": {
+    "reference": "def collect_ok_data(responses):\n    out = []\n    for r in responses:\n        st = r.get(\"status\", 0)\n        if isinstance(st, int) and 200 <= st <= 299 and isinstance(r.get(\"data\"), list):\n            out.extend(r[\"data\"])\n    return out\n",
+    "alternative": "def collect_ok_data(responses):\n    return [item for r in responses if 200 <= r.get(\"status\", 0) < 300 for item in (r.get(\"data\") or [])]\n",
+    "explanation": "Checking the full 2xx success range handles 201 Created and 202 Accepted API responses cleanly.",
+    "complexity": "Time O(total items) · Space O(total items)",
+    "commonMistakes": [
+      "Only accepting status == 200.",
+      "Crashing on 204 responses where data is None."
+    ]
+  },
+  "py-de-016": {
+    "reference": "def should_retry(status, attempt, max_attempts):\n    return status in {429, 500, 502, 503, 504} and attempt < max_attempts\n",
+    "alternative": "def should_retry(status, attempt, max_attempts):\n    retryable = (429, 500, 502, 503, 504)\n    if attempt >= max_attempts:\n        return False\n    return status in retryable\n",
+    "explanation": "Retrying 4xx client errors wastes quota; transient 429/5xx codes are safe to retry within budget.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Retrying 400/404 client errors.",
+      "Using <= instead of < for max_attempts."
+    ]
+  },
+  "py-de-017": {
+    "reference": "def dedupe_pages(pages):\n    seen, out = set(), []\n    for p in sorted(pages, key=lambda x: x[\"page\"]):\n        for rec in p.get(\"records\") or []:\n            rid = rec[\"id\"]\n            if rid not in seen:\n                seen.add(rid)\n                out.append(rec)\n    return out\n",
+    "alternative": "def dedupe_pages(pages):\n    by_id = {}\n    for p in sorted(pages, key=lambda x: x[\"page\"]):\n        for rec in p.get(\"records\") or []:\n            by_id.setdefault(rec[\"id\"], rec)\n    return list(by_id.values())\n",
+    "explanation": "Out-of-order paginated API fetches can duplicate records across page boundaries.",
+    "complexity": "Time O(p log p + n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to sort pages by page number before deduplicating."
+    ]
+  },
+  "py-de-018": {
+    "reference": "def backoff_schedule(base_ms, max_ms, count):\n    if count <= 0:\n        return []\n    return [min(max_ms, base_ms * (2 ** i)) for i in range(count)]\n",
+    "alternative": "def backoff_schedule(base_ms, max_ms, count):\n    out, cur = [], base_ms\n    for _ in range(max(0, count)):\n        out.append(min(cur, max_ms))\n        cur = min(cur * 2, max_ms)\n    return out\n",
+    "explanation": "Capped exponential backoff prevents thundering-herd retries during API outages.",
+    "complexity": "Time O(count) · Space O(count)",
+    "commonMistakes": [
+      "Forgetting to cap delays at max_ms."
+    ]
+  },
+  "py-de-019": {
+    "reference": "def endpoint_status_summary(logs):\n    out = {}\n    for row in logs:\n        ep = row[\"endpoint\"]\n        st = row[\"status\"]\n        bucket = out.setdefault(ep, {\"ok\": 0, \"client_err\": 0, \"server_err\": 0})\n        if 200 <= st < 300: bucket[\"ok\"] += 1\n        elif 400 <= st < 500: bucket[\"client_err\"] += 1\n        elif 500 <= st < 600: bucket[\"server_err\"] += 1\n    return out\n",
+    "alternative": "def endpoint_status_summary(logs):\n    res = {}\n    for r in logs:\n        ep, st = r[\"endpoint\"], r[\"status\"]\n        if ep not in res:\n            res[ep] = {\"ok\": 0, \"client_err\": 0, \"server_err\": 0}\n        key = \"ok\" if 200 <= st <= 299 else \"client_err\" if 400 <= st <= 499 else \"server_err\" if 500 <= st <= 599 else None\n        if key:\n            res[ep][key] += 1\n    return res\n",
+    "explanation": "Classifying API status buckets powers SLA and alerting dashboards.",
+    "complexity": "Time O(n) · Space O(e)",
+    "commonMistakes": [
+      "Omitting zero-count error keys from endpoint dicts."
+    ]
+  },
+  "py-de-020": {
+    "reference": "def rate_limit_remaining(timestamps, now_ts, window_sec, limit):\n    start = now_ts - window_sec + 1\n    used = sum(1 for t in timestamps if start <= t <= now_ts)\n    return max(0, limit - used)\n",
+    "alternative": "def rate_limit_remaining(timestamps, now_ts, window_sec, limit):\n    import bisect\n    start = now_ts - window_sec + 1\n    lo = bisect.bisect_left(timestamps, start)\n    hi = bisect.bisect_right(timestamps, now_ts)\n    return max(0, limit - (hi - lo))\n",
+    "explanation": "Sliding-window counting ensures older expired calls do not block current API quota.",
+    "complexity": "Time O(log n) with bisect · Space O(1)",
+    "commonMistakes": [
+      "Forgetting to exclude timestamps outside the window.",
+      "Returning negative values when limit is exceeded."
+    ]
+  },
+  "py-de-021": {
+    "reference": "def join_api_endpoints(users, orders):\n    agg = {}\n    for o in orders:\n        uid = o[\"user_id\"]\n        c, s = agg.get(uid, (0, 0.0))\n        agg[uid] = (c + 1, s + o[\"total\"])\n    out = []\n    for u in sorted(users, key=lambda x: x[\"id\"]):\n        c, s = agg.get(u[\"id\"], (0, 0.0))\n        out.append({\"id\": u[\"id\"], \"name\": u[\"name\"], \"order_count\": c, \"spend\": round(s, 2)})\n    return out\n",
+    "alternative": "def join_api_endpoints(users, orders):\n    from collections import defaultdict\n    totals = defaultdict(list)\n    for o in orders:\n        totals[o[\"user_id\"]].append(o[\"total\"])\n    return [\n        {\"id\": u[\"id\"], \"name\": u[\"name\"], \"order_count\": len(totals[u[\"id\"]]), \"spend\": round(sum(totals[u[\"id\"]]), 2)}\n        for u in sorted(users, key=lambda x: x[\"id\"])\n    ]\n",
+    "explanation": "Pre-aggregating orders gives O(u + o) left-join performance instead of O(u * o) nested loops.",
+    "complexity": "Time O(u log u + o) · Space O(u)",
+    "commonMistakes": [
+      "Dropping users who have zero orders.",
+      "Including orphan orders whose user_id is missing."
+    ]
+  },
+  "py-de-022": {
+    "reference": "def parse_inr(raw):\n    if not isinstance(raw, str):\n        return None\n    cleaned = raw.strip().replace(\"₹\", \"\").replace(\"INR\", \"\").replace(\"inr\", \"\").replace(\"Rs.\", \"\").replace(\"Rs\", \"\").replace(\",\", \"\").strip()\n    if not cleaned:\n        return None\n    try:\n        return round(float(cleaned), 2)\n    except ValueError:\n        return None\n",
+    "alternative": "def parse_inr(raw):\n    import re\n    if not isinstance(raw, str):\n        return None\n    s = re.sub(r\"(?i)^(₹|inr|rs\\.?)\", \"\", raw.strip()).replace(\",\", \"\").strip()\n    try:\n        return round(float(s), 2) if s else None\n    except ValueError:\n        return None\n",
+    "explanation": "Indian number formatting uses lakh/crore comma positions (1,25,000); removing commas parses both styles safely.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Only removing \"$\" or ignoring Indian comma groupings.",
+      "Crashing on None or \"N/A\"."
+    ]
+  },
+  "py-de-023": {
+    "reference": "def clean_names(names):\n    return [\" \".join(n.split()).title() for n in names if isinstance(n, str) and n.strip()]\n",
+    "alternative": "def clean_names(names):\n    out = []\n    for n in names:\n        if isinstance(n, str):\n            parts = n.split()\n            if parts:\n                out.append(\" \".join(p.capitalize() for p in parts))\n    return out\n",
+    "explanation": "split() without arguments handles spaces, tabs, and newlines uniformly.",
+    "complexity": "Time O(total chars) · Space O(total chars)",
+    "commonMistakes": [
+      "Using strip() alone which preserves internal double spaces."
+    ]
+  },
+  "py-de-024": {
+    "reference": "def is_valid_email(s):\n    if not isinstance(s, str):\n        return False\n    e = s.strip()\n    if not e or \" \" in e or e.count(\"@\") != 1:\n        return False\n    local, domain = e.split(\"@\")\n    if not local or not domain or \".\" not in domain:\n        return False\n    parts = domain.split(\".\")\n    return all(len(p) > 0 for p in parts)\n",
+    "alternative": "def is_valid_email(s):\n    import re\n    if not isinstance(s, str):\n        return False\n    return bool(re.fullmatch(r\"[^\\s@]+@[^\\s@.]+(?:\\.[^\\s@.]+)+\", s.strip()))\n",
+    "explanation": "Basic structural validation catches common ingestion typos without rejecting valid regional domains.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Accepting \"a@b..c\" or \"@domain.in\"."
+    ]
+  },
+  "py-de-025": {
+    "reference": "def normalize_in_phone(raw):\n    if not isinstance(raw, str):\n        return None\n    d = \"\".join(ch for ch in raw if ch.isdigit())\n    if len(d) == 10:\n        return f\"+91-{d}\"\n    if len(d) == 12 and d.startswith(\"91\"):\n        return f\"+91-{d[2:]}\"\n    if len(d) == 11 and d.startswith(\"0\"):\n        return f\"+91-{d[1:]}\"\n    return None\n",
+    "alternative": "def normalize_in_phone(raw):\n    import re\n    if not isinstance(raw, str):\n        return None\n    d = re.sub(r\"\\D\", \"\", raw)\n    if len(d) == 10: return \"+91-\" + d\n    if len(d) == 12 and d[:2] == \"91\": return \"+91-\" + d[2:]\n    if len(d) == 11 and d[0] == \"0\": return \"+91-\" + d[1:]\n    return None\n",
+    "explanation": "Normalizing contact numbers before deduplication improves customer entity resolution.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Accepting arbitrary 11- or 12-digit numbers that do not start with 0 or 91."
+    ]
+  },
+  "py-de-026": {
+    "reference": "def canonical_cities(cities):\n    alias = {\"blr\": \"Bengaluru\", \"bangalore\": \"Bengaluru\", \"hyd\": \"Hyderabad\", \"bom\": \"Mumbai\", \"bombay\": \"Mumbai\", \"maa\": \"Chennai\", \"madras\": \"Chennai\", \"del\": \"Delhi\", \"new delhi\": \"Delhi\", \"pnq\": \"Pune\"}\n    return [alias.get(\" \".join(c.split()).lower(), \" \".join(c.split()).title()) for c in cities]\n",
+    "alternative": "def canonical_cities(cities):\n    m = {\"blr\": \"Bengaluru\", \"bangalore\": \"Bengaluru\", \"hyd\": \"Hyderabad\", \"bom\": \"Mumbai\", \"bombay\": \"Mumbai\", \"maa\": \"Chennai\", \"madras\": \"Chennai\", \"del\": \"Delhi\", \"new delhi\": \"Delhi\", \"pnq\": \"Pune\"}\n    out = []\n    for c in cities:\n        k = \" \".join(c.lower().split())\n        out.append(m[k] if k in m else k.title())\n    return out\n",
+    "explanation": "Alias lookup dictionaries prevent split regional revenue across \"BLR\", \"Bangalore\", and \"Bengaluru\".",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting double spaces inside \"New   Delhi\"."
+    ]
+  },
+  "py-de-027": {
+    "reference": "def parse_bool_flag(raw):\n    if isinstance(raw, bool): return raw\n    if not isinstance(raw, str): return None\n    s = raw.strip().lower()\n    if s in {\"true\", \"1\", \"yes\", \"y\", \"t\"}: return True\n    if s in {\"false\", \"0\", \"no\", \"n\", \"f\"}: return False\n    return None\n",
+    "alternative": "def parse_bool_flag(raw):\n    if isinstance(raw, bool): return raw\n    if not isinstance(raw, str): return None\n    table = {\"true\": True, \"1\": True, \"yes\": True, \"y\": True, \"t\": True, \"false\": False, \"0\": False, \"no\": False, \"n\": False, \"f\": False}\n    return table.get(raw.strip().lower())\n",
+    "explanation": "Explicit token tables prevent the classic Python bug where `bool(\"false\")` evaluates to True.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Calling bool(raw) directly on strings."
+    ]
+  },
+  "py-de-028": {
+    "reference": "def coerce_record(record, schema):\n    out = {}\n    for k, (tname, default) in schema.items():\n        val = record.get(k)\n        if val is None or val == \"\":\n            out[k] = default\n            continue\n        try:\n            if tname == \"int\": out[k] = int(val)\n            elif tname == \"float\": out[k] = float(val)\n            else: out[k] = str(val).strip()\n        except (ValueError, TypeError):\n            out[k] = default\n    return out\n",
+    "alternative": "def coerce_record(record, schema):\n    casters = {\"int\": int, \"float\": float, \"str\": lambda x: str(x).strip()}\n    out = {}\n    for k, (tname, default) in schema.items():\n        val = record.get(k)\n        if val in (None, \"\"):\n            out[k] = default\n        else:\n            try: out[k] = casters[tname](val)\n            except (ValueError, TypeError): out[k] = default\n    return out\n",
+    "explanation": "Schema-driven coercion produces strongly typed Silver-layer records from raw string payloads.",
+    "complexity": "Time O(k) · Space O(k)",
+    "commonMistakes": [
+      "Dropping 0 because it is falsy.",
+      "Crashing when int(\"3.5\") raises ValueError."
+    ]
+  },
+  "py-de-029": {
+    "reference": "def forward_fill(vals):\n    out, last = [], None\n    for v in vals:\n        if v is not None:\n            last = v\n        out.append(last)\n    return out\n",
+    "alternative": "def forward_fill(vals):\n    out = list(vals)\n    for i in range(1, len(out)):\n        if out[i] is None:\n            out[i] = out[i - 1]\n    return out\n",
+    "explanation": "Forward-fill propagates last known sensor readings or exchange rates across missing ticks.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Using `if v:` which ignores 0 and False.",
+      "Mutating input list in place."
+    ]
+  },
+  "py-de-030": {
+    "reference": "def backward_fill(vals):\n    out = [None] * len(vals)\n    nxt = None\n    for i in range(len(vals) - 1, -1, -1):\n        if vals[i] is not None:\n            nxt = vals[i]\n        out[i] = nxt\n    return out\n",
+    "alternative": "def backward_fill(vals):\n    rev, last = [], None\n    for v in reversed(vals):\n        if v is not None:\n            last = v\n        rev.append(last)\n    rev.reverse()\n    return rev\n",
+    "explanation": "Backward-fill backfills missing initial states using the earliest subsequent observation.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Skipping trailing Nones instead of preserving them."
+    ]
+  },
+  "py-de-031": {
+    "reference": "def fill_with_mean(vals):\n    nums = [v for v in vals if v is not None]\n    if not nums:\n        return list(vals)\n    avg = round(sum(nums) / len(nums), 2)\n    return [avg if v is None else v for v in vals]\n",
+    "alternative": "def fill_with_mean(vals):\n    total = count = 0\n    for v in vals:\n        if v is not None:\n            total += v\n            count += 1\n    if count == 0:\n        return list(vals)\n    m = round(total / count, 2)\n    return [m if v is None else v for v in vals]\n",
+    "explanation": "Computing the denominator from valid entries only prevents downward bias caused by missing rows.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Dividing by len(vals) instead of count of non-None entries."
+    ]
+  },
+  "py-de-032": {
+    "reference": "def keep_latest_version(events):\n    best = {}\n    for e in events:\n        k = e[\"id\"]\n        if k not in best or e[\"version\"] >= best[k][\"version\"]:\n            best[k] = e\n    return [best[k] for k in sorted(best)]\n",
+    "alternative": "def keep_latest_version(events):\n    sorted_ev = sorted(events, key=lambda x: (x[\"id\"], x[\"version\"]))\n    best = {}\n    for e in sorted_ev:\n        best[e[\"id\"]] = e\n    return [best[k] for k in sorted(best)]\n",
+    "explanation": "Version-aware deduplication is essential for change-data-capture (CDC) streams.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Blindly overwriting with dict comprehension regardless of version."
+    ]
+  },
+  "py-de-033": {
+    "reference": "def null_counts(rows, columns):\n    out = {c: 0 for c in columns}\n    for r in rows:\n        for c in columns:\n            v = r.get(c)\n            if v is None or (isinstance(v, str) and not v.strip()):\n                out[c] += 1\n    return out\n",
+    "alternative": "def null_counts(rows, columns):\n    return {c: sum(1 for r in rows if r.get(c) is None or (isinstance(r.get(c), str) and r.get(c).strip() == \"\")) for c in columns}\n",
+    "explanation": "Null profiling highlights unreliable fields before downstream modeling.",
+    "complexity": "Time O(rows * cols) · Space O(cols)",
+    "commonMistakes": [
+      "Using `if not r.get(c)` which wrongly flags 0 and False as null."
+    ]
+  },
+  "py-de-034": {
+    "reference": "def dedupe_by_keys(rows, key_cols):\n    seen, out = set(), []\n    for r in rows:\n        k = tuple(r.get(c) for c in key_cols)\n        if k not in seen:\n            seen.add(k)\n            out.append(r)\n    return out\n",
+    "alternative": "def dedupe_by_keys(rows, key_cols):\n    seen = {}\n    for r in rows:\n        k = tuple(r.get(c) for c in key_cols)\n        seen.setdefault(k, r)\n    return list(seen.values())\n",
+    "explanation": "Composite-key deduplication enforces natural uniqueness across multi-column grain tables.",
+    "complexity": "Time O(n * k) · Space O(n)",
+    "commonMistakes": [
+      "Only checking the first key column.",
+      "Overwriting with the last row instead of keeping the first."
+    ]
+  },
+  "py-de-035": {
+    "reference": "def filter_sparse_rows(rows, columns, min_non_null):\n    out = []\n    for r in rows:\n        present = sum(1 for c in columns if r.get(c) is not None and not (isinstance(r.get(c), str) and not r.get(c).strip()))\n        if present >= min_non_null:\n            out.append(r)\n    return out\n",
+    "alternative": "def filter_sparse_rows(rows, columns, min_non_null):\n    def ok(r):\n        cnt = 0\n        for c in columns:\n            v = r.get(c)\n            if v is not None and not (isinstance(v, str) and v.strip() == \"\"):\n                cnt += 1\n        return cnt >= min_non_null\n    return [r for r in rows if ok(r)]\n",
+    "explanation": "Sparse-row thresholds prevent mostly-empty records from polluting Gold-layer metrics.",
+    "complexity": "Time O(rows * cols) · Space O(rows)",
+    "commonMistakes": [
+      "Checking len(r) instead of counting non-null values in columns."
+    ]
+  },
+  "py-de-036": {
+    "reference": "def normalize_date(raw):\n    from datetime import datetime\n    if not isinstance(raw, str): return None\n    s = raw.strip()\n    for fmt in (\"%Y-%m-%d\", \"%d/%m/%Y\", \"%d-%b-%Y\"):\n        try:\n            return datetime.strptime(s, fmt).strftime(\"%Y-%m-%d\")\n        except ValueError:\n            continue\n    return None\n",
+    "alternative": "def normalize_date(raw):\n    from datetime import datetime\n    if not isinstance(raw, str): return None\n    s = raw.strip()\n    fmts = [\"%Y-%m-%d\", \"%d/%m/%Y\", \"%d-%b-%Y\"]\n    for f in fmts:\n        try: return datetime.strptime(s, f).date().isoformat()\n        except ValueError: pass\n    return None\n",
+    "explanation": "Multi-format date parsers harmonize feeds from Indian ERPs (DD/MM/YYYY) and ISO systems.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Accepting invalid calendar dates like 32/01/2026."
+    ]
+  },
+  "py-de-037": {
+    "reference": "def delivery_delay_days(promised, delivered):\n    from datetime import date\n    d1 = date.fromisoformat(promised)\n    d2 = date.fromisoformat(delivered)\n    return max(0, (d2 - d1).days)\n",
+    "alternative": "def delivery_delay_days(promised, delivered):\n    from datetime import datetime\n    diff = (datetime.strptime(delivered, \"%Y-%m-%d\") - datetime.strptime(promised, \"%Y-%m-%d\")).days\n    return diff if diff > 0 else 0\n",
+    "explanation": "Using datetime.date avoids off-by-one bugs across leap years and month lengths.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Subtracting day-of-month integers directly.",
+      "Returning negative delays for early deliveries."
+    ]
+  },
+  "py-de-038": {
+    "reference": "def monthly_revenue(orders):\n    totals = {}\n    for o in orders:\n        m = o[\"date\"][:7]\n        totals[m] = totals.get(m, 0.0) + o[\"amount\"]\n    return {k: round(totals[k], 2) for k in sorted(totals)}\n",
+    "alternative": "def monthly_revenue(orders):\n    from collections import defaultdict\n    d = defaultdict(float)\n    for o in orders:\n        d[o[\"date\"][:7]] += o[\"amount\"]\n    return dict(sorted((k, round(v, 2)) for k, v in d.items()))\n",
+    "explanation": "ISO-8601 month prefixes sort identically lexicographically and chronologically.",
+    "complexity": "Time O(n log m) · Space O(m)",
+    "commonMistakes": [
+      "Rounding each addition prematurely instead of rounding the final sum."
+    ]
+  },
+  "py-de-039": {
+    "reference": "def longest_active_streak(days):\n    from datetime import date, timedelta\n    uniq = {date.fromisoformat(d) for d in days}\n    best = 0\n    for d in uniq:\n        if d - timedelta(days=1) not in uniq:\n            cur, length = d, 1\n            while cur + timedelta(days=1) in uniq:\n                cur += timedelta(days=1)\n                length += 1\n            if length > best: best = length\n    return best\n",
+    "alternative": "def longest_active_streak(days):\n    from datetime import date\n    ds = sorted({date.fromisoformat(d) for d in days})\n    if not ds: return 0\n    best = cur = 1\n    for i in range(1, len(ds)):\n        cur = cur + 1 if (ds[i] - ds[i - 1]).days == 1 else 1\n        if cur > best: best = cur\n    return best\n",
+    "explanation": "Hash-set streak detection runs in O(n) while handling duplicates, month ends, and leap years.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to deduplicate same-day events."
+    ]
+  },
+  "py-de-040": {
+    "reference": "def utc_to_ist(ts):\n    from datetime import datetime, timedelta\n    s = ts.strip().rstrip(\"Z\")\n    dt = datetime.fromisoformat(s) + timedelta(hours=5, minutes=30)\n    return dt.strftime(\"%Y-%m-%d %H:%M:%S\")\n",
+    "alternative": "def utc_to_ist(ts):\n    from datetime import datetime, timedelta\n    clean = ts.strip()[:-1] if ts.strip().endswith(\"Z\") else ts.strip()\n    return (datetime.strptime(clean, \"%Y-%m-%dT%H:%M:%S\") + timedelta(minutes=330)).strftime(\"%Y-%m-%d %H:%M:%S\")\n",
+    "explanation": "IST is UTC+05:30 with no daylight saving shifts; timedelta handles midnight and year rollovers cleanly.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Adding 5 hours 30 minutes to the string manually and missing date rollovers."
+    ]
+  },
+  "py-de-041": {
+    "reference": "def indian_fy_quarter(iso_date):\n    y, m, _ = map(int, iso_date.split(\"-\"))\n    if m >= 4:\n        fy = (y + 1) % 100\n        q = (m - 4) // 3 + 1\n    else:\n        fy = y % 100\n        q = 4\n    return f\"FY{fy:02d}-Q{q}\"\n",
+    "alternative": "def indian_fy_quarter(iso_date):\n    from datetime import date\n    d = date.fromisoformat(iso_date)\n    fy_year = d.year + 1 if d.month >= 4 else d.year\n    q = {4:1,5:1,6:1,7:2,8:2,9:2,10:3,11:3,12:3,1:4,2:4,3:4}[d.month]\n    return f\"FY{fy_year % 100:02d}-Q{q}\"\n",
+    "explanation": "Indian corporate reporting runs April 1 to March 31, making calendar-quarter helpers incorrect.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Using calendar quarters (Jan-Mar = Q1) instead of April-March."
+    ]
+  },
+  "py-de-042": {
+    "reference": "def missing_dates(start_date, end_date, observed):\n    from datetime import date, timedelta\n    s, e = date.fromisoformat(start_date), date.fromisoformat(end_date)\n    obs = set(observed)\n    out, cur = [], s\n    while cur <= e:\n        iso = cur.isoformat()\n        if iso not in obs:\n            out.append(iso)\n        cur += timedelta(days=1)\n    return out\n",
+    "alternative": "def missing_dates(start_date, end_date, observed):\n    from datetime import date, timedelta\n    s, e = date.fromisoformat(start_date), date.fromisoformat(end_date)\n    obs = set(observed)\n    return [(s + timedelta(days=i)).isoformat() for i in range((e - s).days + 1) if (s + timedelta(days=i)).isoformat() not in obs]\n",
+    "explanation": "Date-spine gap detection catches missed daily batch loads immediately.",
+    "complexity": "Time O(days) · Space O(days)",
+    "commonMistakes": [
+      "Excluding end_date by using < instead of <=."
+    ]
+  },
+  "py-de-043": {
+    "reference": "def category_shares(totals):\n    s = sum(totals.values())\n    if s == 0:\n        return {k: 0.0 for k in totals}\n    return {k: round((v / s) * 100, 2) for k, v in totals.items()}\n",
+    "alternative": "def category_shares(totals):\n    total = float(sum(totals.values()))\n    return {k: round((v * 100.0) / total, 2) if total else 0.0 for k, v in totals.items()}\n",
+    "explanation": "Revenue share normalization lets business teams compare unequal regions accurately.",
+    "complexity": "Time O(k) · Space O(k)",
+    "commonMistakes": [
+      "Forgetting to multiply by 100.",
+      "Crashing on zero total."
+    ]
+  },
+  "py-de-044": {
+    "reference": "def top_n_per_region(sales, n):\n    agg = {}\n    for s in sales:\n        r = agg.setdefault(s[\"region\"], {})\n        r[s[\"product\"]] = r.get(s[\"product\"], 0.0) + s[\"revenue\"]\n    return {\n        reg: [p for p, _ in sorted(prods.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]\n        for reg, prods in agg.items()\n    }\n",
+    "alternative": "def top_n_per_region(sales, n):\n    from collections import defaultdict\n    agg = defaultdict(lambda: defaultdict(float))\n    for s in sales:\n        agg[s[\"region\"]][s[\"product\"]] += s[\"revenue\"]\n    out = {}\n    for reg, pm in agg.items():\n        ranked = sorted(pm.keys(), key=lambda p: (-pm[p], p))\n        out[reg] = ranked[:max(0, n)]\n    return out\n",
+    "explanation": "Aggregating before ranking handles repeated transactions for the same SKU.",
+    "complexity": "Time O(n + k log k) · Space O(k)",
+    "commonMistakes": [
+      "Ranking individual sale rows instead of summed product totals."
+    ]
+  },
+  "py-de-045": {
+    "reference": "def running_total(amounts):\n    out, acc = [], 0.0\n    for a in amounts:\n        acc += a\n        out.append(round(acc, 2))\n    return out\n",
+    "alternative": "def running_total(amounts):\n    from itertools import accumulate\n    return [round(x, 2) for x in accumulate(amounts)]\n",
+    "explanation": "Running totals compute cumulative cash flow and YTD revenue curves in O(n).",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Re-summing prefixes inside the loop in O(n^2)."
+    ]
+  },
+  "py-de-046": {
+    "reference": "def unique_customers_by_city(orders):\n    seen = {}\n    for o in orders:\n        seen.setdefault(o[\"city\"], set()).add(o[\"customer_id\"])\n    return {c: len(s) for c, s in seen.items()}\n",
+    "alternative": "def unique_customers_by_city(orders):\n    from collections import defaultdict\n    m = defaultdict(set)\n    for o in orders:\n        m[o[\"city\"]].add(o[\"customer_id\"])\n    return {k: len(v) for k, v in m.items()}\n",
+    "explanation": "Using per-group sets computes exact COUNT(DISTINCT customer_id) in linear time.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Counting total orders instead of distinct customers."
+    ]
+  },
+  "py-de-047": {
+    "reference": "def weighted_avg_price(items):\n    total_q = sum(i[\"qty\"] for i in items)\n    if total_q == 0: return None\n    return round(sum(i[\"qty\"] * i[\"price\"] for i in items) / total_q, 2)\n",
+    "alternative": "def weighted_avg_price(items):\n    num = den = 0.0\n    for it in items:\n        num += it[\"qty\"] * it[\"price\"]\n        den += it[\"qty\"]\n    return round(num / den, 2) if den else None\n",
+    "explanation": "Weighted averages avoid distortion from small-volume high-price orders.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Computing an unweighted arithmetic mean of prices."
+    ]
+  },
+  "py-de-048": {
+    "reference": "def bucket_orders(amounts):\n    out = {\"small\": 0, \"medium\": 0, \"large\": 0}\n    for a in amounts:\n        if a < 0: continue\n        if a < 500: out[\"small\"] += 1\n        elif a < 2000: out[\"medium\"] += 1\n        else: out[\"large\"] += 1\n    return out\n",
+    "alternative": "def bucket_orders(amounts):\n    valid = [a for a in amounts if a >= 0]\n    return {\n        \"small\": sum(1 for a in valid if a < 500),\n        \"medium\": sum(1 for a in valid if 500 <= a < 2000),\n        \"large\": sum(1 for a in valid if a >= 2000),\n    }\n",
+    "explanation": "Fixed-tier histograms summarize order-value distributions cleanly.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Placing 500 in small or 2000 in medium.",
+      "Counting negative refunds."
+    ]
+  },
+  "py-de-049": {
+    "reference": "def pivot_city_status(orders):\n    out = {}\n    for o in orders:\n        row = out.setdefault(o[\"city\"], {})\n        st = o[\"status\"]\n        row[st] = row.get(st, 0) + 1\n    return out\n",
+    "alternative": "def pivot_city_status(orders):\n    from collections import Counter, defaultdict\n    groups = defaultdict(Counter)\n    for o in orders:\n        groups[o[\"city\"]][o[\"status\"]] += 1\n    return {c: dict(cnt) for c, cnt in groups.items()}\n",
+    "explanation": "Cross-tabulating categorical pairs mirrors SQL conditional aggregation and Pandas crosstab.",
+    "complexity": "Time O(n) · Space O(c * s)",
+    "commonMistakes": [
+      "Overwriting prior counts instead of incrementing."
+    ]
+  },
+  "py-de-050": {
+    "reference": "def split_etl_batch(rows):\n    acc, rej = [], []\n    for r in rows:\n        rid, amt, reg = r.get(\"id\"), r.get(\"amount\"), r.get(\"region\")\n        ok_id = isinstance(rid, str) and bool(rid.strip())\n        ok_amt = (not isinstance(amt, bool)) and isinstance(amt, (int, float)) and amt > 0\n        ok_reg = isinstance(reg, str) and bool(reg.strip())\n        if ok_id and ok_amt and ok_reg:\n            acc.append({\"id\": rid.strip(), \"amount\": amt, \"region\": reg.strip().title()})\n        else:\n            rej.append(r)\n    return {\"accepted\": acc, \"rejected\": rej}\n",
+    "alternative": "def split_etl_batch(rows):\n    out = {\"accepted\": [], \"rejected\": []}\n    for r in rows:\n        try:\n            if not isinstance(r[\"id\"], str) or not r[\"id\"].strip(): raise ValueError\n            if isinstance(r[\"amount\"], bool) or not isinstance(r[\"amount\"], (int, float)) or r[\"amount\"] <= 0: raise ValueError\n            if not isinstance(r[\"region\"], str) or not r[\"region\"].strip(): raise ValueError\n            out[\"accepted\"].append({\"id\": r[\"id\"].strip(), \"amount\": r[\"amount\"], \"region\": r[\"region\"].strip().title()})\n        except (KeyError, ValueError, TypeError):\n            out[\"rejected\"].append(r)\n    return out\n",
+    "explanation": "Dead-letter quarantine keeps pipelines running while preserving bad records for investigation.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Accepting True as amount=1.",
+      "Dropping rejected rows silently."
+    ]
+  },
+  "py-de-051": {
+    "reference": "def incremental_extract(events, last_watermark):\n    fresh = [e for e in events if e[\"updated_at\"] > last_watermark]\n    return sorted(fresh, key=lambda x: (x[\"updated_at\"], x[\"id\"]))\n",
+    "alternative": "def incremental_extract(events, last_watermark):\n    out = []\n    for e in sorted(events, key=lambda x: (x[\"updated_at\"], x[\"id\"])):\n        if e[\"updated_at\"] > last_watermark:\n            out.append(e)\n    return out\n",
+    "explanation": "High-watermark extraction processes only newly updated rows in Bronze→Silver jobs.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Using >= which re-ingests the exact watermark boundary record."
+    ]
+  },
+  "py-de-052": {
+    "reference": "def bronze_to_gold_pipeline(records):\n    seen = set()\n    rev = {}\n    acc = rej = 0\n    for r in records:\n        tid = r.get(\"txn_id\")\n        if tid in seen:\n            rej += 1\n            continue\n        amt = r.get(\"amount\")\n        reg = r.get(\"region\")\n        if not tid or isinstance(amt, bool) or not isinstance(amt, (int, float)) or amt <= 0 or not isinstance(reg, str) or not reg.strip():\n            rej += 1\n            continue\n        seen.add(tid)\n        norm_reg = reg.strip().upper()\n        rev[norm_reg] = rev.get(norm_reg, 0.0) + amt\n        acc += 1\n    return {\"net_revenue_by_region\": {k: round(rev[k], 2) for k in sorted(rev)}, \"accepted_count\": acc, \"rejected_count\": rej}\n",
+    "alternative": "def bronze_to_gold_pipeline(records):\n    from collections import defaultdict\n    seen, totals, ok, bad = set(), defaultdict(float), 0, 0\n    for r in records:\n        tid, amt, reg = r.get(\"txn_id\"), r.get(\"amount\"), r.get(\"region\")\n        valid = bool(tid) and tid not in seen and not isinstance(amt, bool) and isinstance(amt, (int, float)) and amt > 0 and isinstance(reg, str) and bool(reg.strip())\n        if not valid:\n            bad += 1\n            continue\n        seen.add(tid)\n        totals[reg.strip().upper()] += amt\n        ok += 1\n    return {\"net_revenue_by_region\": {k: round(v, 2) for k, v in sorted(totals.items())}, \"accepted_count\": ok, \"rejected_count\": bad}\n",
+    "explanation": "Medallion-style Bronze→Silver→Gold transformation combines deduplication, validation, and regional aggregation in one pipeline.",
+    "complexity": "Time O(n log r) · Space O(n)",
+    "commonMistakes": [
+      "Adding invalid txn_id to seen before checking amount.",
+      "Counting duplicates outside rejected_count."
+    ]
+  },
+  "py-de-053": {
+    "reference": "def scd1_upsert(existing, updates):\n    out = {k: dict(v) for k, v in existing.items()}\n    for u in updates:\n        out[u[\"id\"]] = dict(u)\n    return out\n",
+    "alternative": "def scd1_upsert(existing, updates):\n    import copy\n    res = copy.deepcopy(existing)\n    for row in updates:\n        res[row[\"id\"]] = dict(row)\n    return res\n",
+    "explanation": "SCD Type-1 maintains only the current attribute state without historical versioning.",
+    "complexity": "Time O(e + u) · Space O(e + u)",
+    "commonMistakes": [
+      "Mutating the caller’s existing dimension dictionary in place."
+    ]
+  },
+  "py-de-054": {
+    "reference": "def pipeline_metrics(total_in, accepted, rejected, duration_ms):\n    rate = round((accepted / total_in) * 100, 2) if total_in > 0 else 0.0\n    rps = round(total_in / (duration_ms / 1000.0), 2) if duration_ms > 0 else 0.0\n    return {\"input\": total_in, \"accepted\": accepted, \"rejected\": rejected, \"accept_rate\": rate, \"rows_per_sec\": rps}\n",
+    "alternative": "def pipeline_metrics(total_in, accepted, rejected, duration_ms):\n    return {\n        \"input\": total_in,\n        \"accepted\": accepted,\n        \"rejected\": rejected,\n        \"accept_rate\": 0.0 if total_in <= 0 else round(accepted * 100 / total_in, 2),\n        \"rows_per_sec\": 0.0 if duration_ms <= 0 else round(total_in * 1000 / duration_ms, 2),\n    }\n",
+    "explanation": "Structured pipeline telemetry surfaces throughput and data-quality regressions immediately.",
+    "complexity": "Time O(1) · Space O(1)",
+    "commonMistakes": [
+      "Computing rows per millisecond instead of rows per second."
+    ]
+  },
+  "py-de-055": {
+    "reference": "def rename_columns(rows, rename_map):\n    return [{rename_map.get(k, k): v for k, v in r.items()} for r in rows]\n",
+    "alternative": "def rename_columns(rows, rename_map):\n    out = []\n    for r in rows:\n        nr = {}\n        for k, v in r.items():\n            nr[rename_map[k] if k in rename_map else k] = v\n        out.append(nr)\n    return out\n",
+    "explanation": "Mapping source column names to canonical warehouse names isolates downstream queries from vendor renames.",
+    "complexity": "Time O(rows * cols) · Space O(rows * cols)",
+    "commonMistakes": [
+      "Dropping unmapped columns accidentally."
+    ]
+  },
+  "py-de-056": {
+    "reference": "def diff_snapshots(old_rows, new_rows):\n    old_k, new_k = set(old_rows), set(new_rows)\n    return {\n        \"inserted\": sorted(new_k - old_k),\n        \"updated\": sorted(k for k in (old_k & new_k) if old_rows[k] != new_rows[k]),\n        \"deleted\": sorted(old_k - new_k),\n    }\n",
+    "alternative": "def diff_snapshots(old_rows, new_rows):\n    ins = sorted(k for k in new_rows if k not in old_rows)\n    upd = sorted(k for k in new_rows if k in old_rows and new_rows[k] != old_rows[k])\n    dlt = sorted(k for k in old_rows if k not in new_rows)\n    return {\"inserted\": ins, \"updated\": upd, \"deleted\": dlt}\n",
+    "explanation": "Snapshot diffing identifies CDC events when source systems lack native change logs.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Forgetting to sort output ID lists."
+    ]
+  },
+  "py-de-057": {
+    "reference": "def completeness_pct(rows, column):\n    if not rows: return 0.0\n    present = sum(1 for r in rows if r.get(column) is not None and not (isinstance(r.get(column), str) and not r.get(column).strip()))\n    return round((present / len(rows)) * 100, 2)\n",
+    "alternative": "def completeness_pct(rows, column):\n    if not rows: return 0.0\n    ok = 0\n    for r in rows:\n        v = r.get(column)\n        if v is None: continue\n        if isinstance(v, str) and not v.strip(): continue\n        ok += 1\n    return round(ok * 100.0 / len(rows), 2)\n",
+    "explanation": "Completeness is a core dimension of automated data-quality scorecards.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Flagging 0 or False as incomplete."
+    ]
+  },
+  "py-de-058": {
+    "reference": "def orphan_foreign_keys(child_rows, fk_col, parent_ids):\n    valid = set(parent_ids)\n    return sorted({r.get(fk_col) for r in child_rows if r.get(fk_col) is not None and r.get(fk_col) not in valid})\n",
+    "alternative": "def orphan_foreign_keys(child_rows, fk_col, parent_ids):\n    valid = set(parent_ids)\n    bad = set()\n    for r in child_rows:\n        fk = r.get(fk_col)\n        if fk is not None and fk not in valid:\n            bad.add(fk)\n    return sorted(bad)\n",
+    "explanation": "Referential-integrity checks catch broken joins before BI dashboards publish incomplete revenue.",
+    "complexity": "Time O(n + p + k log k) · Space O(p + k)",
+    "commonMistakes": [
+      "Returning duplicate orphan keys.",
+      "Treating None foreign keys as orphans."
+    ]
+  },
+  "py-de-059": {
+    "reference": "def out_of_range_count(values, low, high):\n    return sum(1 for v in values if v is not None and (not isinstance(v, bool)) and (v < low or v > high))\n",
+    "alternative": "def out_of_range_count(values, low, high):\n    bad = 0\n    for v in values:\n        if v is None or isinstance(v, bool): continue\n        if not (low <= v <= high):\n            bad += 1\n    return bad\n",
+    "explanation": "Range assertions catch impossible sensor temperatures, ages, or negative quantities.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Treating exact boundary values as out of range."
+    ]
+  },
+  "py-de-060": {
+    "reference": "def duplicate_pct(values):\n    if not values: return 0.0\n    return round(((len(values) - len(set(values))) / len(values)) * 100, 2)\n",
+    "alternative": "def duplicate_pct(values):\n    n = len(values)\n    if n == 0: return 0.0\n    dups = n - len(set(values))\n    return round(dups * 100.0 / n, 2)\n",
+    "explanation": "Monitoring duplicate percentage reveals retry storms or broken idempotency keys.",
+    "complexity": "Time O(n) · Space O(n)",
+    "commonMistakes": [
+      "Returning unique% instead of duplicate%."
+    ]
+  },
+  "py-de-061": {
+    "reference": "def schema_violation_indices(rows, expected_cols):\n    target = set(expected_cols)\n    return [i for i, r in enumerate(rows) if set(r.keys()) != target]\n",
+    "alternative": "def schema_violation_indices(rows, expected_cols):\n    target = set(expected_cols)\n    bad = []\n    for idx, row in enumerate(rows):\n        if not (set(row) == target):\n            bad.append(idx)\n    return bad\n",
+    "explanation": "Strict schema checks catch silent upstream column additions as well as dropped fields.",
+    "complexity": "Time O(rows * cols) · Space O(cols)",
+    "commonMistakes": [
+      "Only checking for missing columns and ignoring extra columns."
+    ]
+  },
+  "py-de-062": {
+    "reference": "def is_monotonic_ts(timestamps):\n    return all(timestamps[i] >= timestamps[i - 1] for i in range(1, len(timestamps)))\n",
+    "alternative": "def is_monotonic_ts(timestamps):\n    return timestamps == sorted(timestamps)\n",
+    "explanation": "Late-arriving out-of-order events break streaming window aggregations if undetected.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Using strict `>` instead of `>=`."
+    ]
+  },
+  "py-de-063": {
+    "reference": "def dq_scorecard(checks):\n    failed = sorted(k for k, v in checks.items() if not v)\n    passed = len(checks) - len(failed)\n    score = round((passed / len(checks)) * 100, 2) if checks else 100.0\n    return {\"passed\": passed, \"failed\": failed, \"score_pct\": score}\n",
+    "alternative": "def dq_scorecard(checks):\n    if not checks:\n        return {\"passed\": 0, \"failed\": [], \"score_pct\": 100.0}\n    ok = sum(1 for v in checks.values() if v)\n    bad = sorted(k for k, v in checks.items() if not v)\n    return {\"passed\": ok, \"failed\": bad, \"score_pct\": round(ok * 100.0 / len(checks), 2)}\n",
+    "explanation": "A compact pass/fail scorecard gates downstream Gold-table publishing.",
+    "complexity": "Time O(k log k) · Space O(k)",
+    "commonMistakes": [
+      "Dividing by zero on an empty checks dict."
+    ]
+  },
+  "py-de-064": {
+    "reference": "def count_log_levels(lines):\n    out = {\"INFO\": 0, \"WARN\": 0, \"ERROR\": 0}\n    for ln in lines:\n        parts = ln.split()\n        if len(parts) >= 3 and parts[2] in out:\n            out[parts[2]] += 1\n    return out\n",
+    "alternative": "def count_log_levels(lines):\n    from collections import Counter\n    c = Counter(ln.split()[2] for ln in lines if len(ln.split()) >= 3)\n    return {lvl: c.get(lvl, 0) for lvl in (\"INFO\", \"WARN\", \"ERROR\")}\n",
+    "explanation": "Severity counters give quick operational health checks over raw application logs.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Crashing on malformed lines with fewer than 3 tokens."
+    ]
+  },
+  "py-de-065": {
+    "reference": "def avg_non_5xx_latency(logs):\n    vals = [r[\"latency_ms\"] for r in logs if r[\"status\"] < 500]\n    return round(sum(vals) / len(vals), 2) if vals else None\n",
+    "alternative": "def avg_non_5xx_latency(logs):\n    tot = cnt = 0\n    for r in logs:\n        if r[\"status\"] < 500:\n            tot += r[\"latency_ms\"]\n            cnt += 1\n    return round(tot / cnt, 2) if cnt else None\n",
+    "explanation": "Excluding 5xx timeouts prevents failing requests from masking normal latency trends.",
+    "complexity": "Time O(n) · Space O(1)",
+    "commonMistakes": [
+      "Including 5xx statuses or crashing when all requests failed."
+    ]
+  },
+  "py-de-066": {
+    "reference": "def events_by_hour(lines):\n    counts = {}\n    for ln in lines:\n        s = ln.strip()\n        if len(s) >= 13 and s[10] == \" \":\n            hr = s[:13]\n            counts[hr] = counts.get(hr, 0) + 1\n    return {k: counts[k] for k in sorted(counts)}\n",
+    "alternative": "def events_by_hour(lines):\n    from collections import Counter\n    c = Counter(ln.strip()[:13] for ln in lines if len(ln.strip()) >= 13 and ln.strip()[10] == \" \")\n    return dict(sorted(c.items()))\n",
+    "explanation": "Hourly bucketing highlights traffic spikes and incident onset windows.",
+    "complexity": "Time O(n log h) · Space O(h)",
+    "commonMistakes": [
+      "Bucketing by day (10 chars) instead of hour (13 chars)."
+    ]
+  },
+  "py-de-067": {
+    "reference": "def repeated_errors(lines, min_count):\n    from collections import Counter\n    c = Counter()\n    for ln in lines:\n        parts = ln.strip().split(None, 3)\n        if len(parts) == 4 and parts[2] == \"ERROR\":\n            c[parts[3].strip()] += 1\n    return sorted(m for m, n in c.items() if n >= min_count)\n",
+    "alternative": "def repeated_errors(lines, min_count):\n    counts = {}\n    for ln in lines:\n        parts = ln.strip().split(\" \", 3)\n        if len(parts) == 4 and parts[2] == \"ERROR\":\n            msg = parts[3].strip()\n            counts[msg] = counts.get(msg, 0) + 1\n    return sorted(k for k, v in counts.items() if v >= min_count)\n",
+    "explanation": "Grouping recurring error signatures cuts incident alert noise dramatically.",
+    "complexity": "Time O(n log k) · Space O(k)",
+    "commonMistakes": [
+      "Counting INFO/WARN lines that happen to mention the same text."
+    ]
+  },
+  "py-de-068": {
+    "reference": "def failed_request_ids(logs):\n    return [r[\"request_id\"] for r in logs if r.get(\"status\", 0) >= 400 and r.get(\"request_id\")]\n",
+    "alternative": "def failed_request_ids(logs):\n    out = []\n    for r in logs:\n        rid = r.get(\"request_id\")\n        if rid and r.get(\"status\", 0) >= 400:\n            out.append(rid)\n    return out\n",
+    "explanation": "Extracting failed request IDs lets engineers trace broken calls across distributed logs.",
+    "complexity": "Time O(n) · Space O(f)",
+    "commonMistakes": [
+      "Only filtering status >= 500 and missing 4xx failures."
+    ]
+  },
+  "py-de-069": {
+    "reference": "def next_batch_checkpoint(records, already_processed_seq):\n    pending = sorted([r for r in records if r[\"seq\"] > already_processed_seq], key=lambda x: x[\"seq\"])\n    ckpt = pending[-1][\"seq\"] if pending else already_processed_seq\n    return {\"to_process\": pending, \"new_checkpoint\": ckpt}\n",
+    "alternative": "def next_batch_checkpoint(records, already_processed_seq):\n    pending = [r for r in records if r[\"seq\"] > already_processed_seq]\n    pending.sort(key=lambda r: r[\"seq\"])\n    return {\"to_process\": pending, \"new_checkpoint\": max((r[\"seq\"] for r in pending), default=already_processed_seq)}\n",
+    "explanation": "Offset checkpoints enable crash-safe resumable batch processing without double-counting.",
+    "complexity": "Time O(n log n) · Space O(n)",
+    "commonMistakes": [
+      "Resetting checkpoint to 0 when no new records arrive."
+    ]
+  },
+  "py-de-070": {
+    "reference": "def batch_sizes(total_records, batch_size):\n    if total_records <= 0:\n        return []\n    full, rem = divmod(total_records, batch_size)\n    return [batch_size] * full + ([rem] if rem else [])\n",
+    "alternative": "def batch_sizes(total_records, batch_size):\n    out, left = [], total_records\n    while left > 0:\n        take = min(batch_size, left)\n        out.append(take)\n        left -= take\n    return out\n",
+    "explanation": "Pre-computing exact batch shapes simplifies progress tracking and API bulk-insert sizing.",
+    "complexity": "Time O(batches) · Space O(batches)",
+    "commonMistakes": [
+      "Dropping the final partial batch or appending a trailing 0."
     ]
   }
 }

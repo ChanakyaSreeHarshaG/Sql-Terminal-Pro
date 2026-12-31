@@ -21996,5 +21996,7980 @@
       ],
       "expected": 3
     }
+  ],
+  "py-de-001": [
+    {
+      "args": [
+        "a,b,c",
+        [
+          "c",
+          "a"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        " a , b ",
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "id,amt",
+        [
+          "id",
+          "amt",
+          "dt"
+        ]
+      ],
+      "expected": [
+        "dt"
+      ]
+    },
+    {
+      "args": [
+        "id,amt,dt",
+        [
+          "dt"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "Order_ID",
+        [
+          "order_id"
+        ]
+      ],
+      "expected": [
+        "order_id"
+      ]
+    },
+    {
+      "args": [
+        "x",
+        [
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "expected": [
+        "y",
+        "z"
+      ]
+    },
+    {
+      "args": [
+        "p,q",
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "m,n",
+        [
+          "n",
+          "m",
+          "a"
+        ]
+      ],
+      "expected": [
+        "a"
+      ]
+    }
+  ],
+  "py-de-002": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Bengaluru,999.99"
+      ],
+      "expected": 999.99
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Delhi,0\nO2,Delhi,0"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Pune,12.345\nO2,Pune,12.345"
+      ],
+      "expected": 24.69
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Mumbai,"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Chennai,150\n\nO2,Hyderabad,250"
+      ],
+      "expected": 400.0
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Delhi,-5\nO2,Delhi,-10"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        "order_id,city,amount\nO1,Pune,1000\nO2,Pune,abc\nO3,Pune,500"
+      ],
+      "expected": 1500.0
+    }
+  ],
+  "py-de-003": [
+    {
+      "args": [
+        [
+          "a,b,c",
+          "d,e,f"
+        ],
+        3
+      ],
+      "expected": {
+        "valid": [
+          "a,b,c",
+          "d,e,f"
+        ],
+        "malformed": []
+      }
+    },
+    {
+      "args": [
+        [
+          "a,\"b,c\",d"
+        ],
+        3
+      ],
+      "expected": {
+        "valid": [
+          "a,\"b,c\",d"
+        ],
+        "malformed": []
+      }
+    },
+    {
+      "args": [
+        [
+          "a,b,c,d"
+        ],
+        3
+      ],
+      "expected": {
+        "valid": [],
+        "malformed": [
+          "a,b,c,d"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        1
+      ],
+      "expected": {
+        "valid": [
+          "x"
+        ],
+        "malformed": []
+      }
+    },
+    {
+      "args": [
+        [
+          "x,y"
+        ],
+        1
+      ],
+      "expected": {
+        "valid": [],
+        "malformed": [
+          "x,y"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          "  p,q  "
+        ],
+        2
+      ],
+      "expected": {
+        "valid": [
+          "p,q"
+        ],
+        "malformed": []
+      }
+    },
+    {
+      "args": [
+        [
+          "1,\"2,3\""
+        ],
+        2
+      ],
+      "expected": {
+        "valid": [
+          "1,\"2,3\""
+        ],
+        "malformed": []
+      }
+    },
+    {
+      "args": [
+        [
+          "a,b",
+          "c,d,e",
+          ""
+        ],
+        2
+      ],
+      "expected": {
+        "valid": [
+          "a,b"
+        ],
+        "malformed": [
+          "c,d,e"
+        ]
+      }
+    }
+  ],
+  "py-de-004": [
+    {
+      "args": [
+        [
+          "id,name,city\nC2,B,Delhi",
+          "id,name,city\nC1,A,Mumbai"
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C1",
+          "name": "A",
+          "city": "Mumbai"
+        },
+        {
+          "id": "C2",
+          "name": "B",
+          "city": "Delhi"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "id,name,city\nC1,A,Pune",
+          "id,name,city\nC1,A,Chennai",
+          "id,name,city\nC1,A,Delhi"
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C1",
+          "name": "A",
+          "city": "Delhi"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "id,name,city\nC3,Z,Pune"
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C3",
+          "name": "Z",
+          "city": "Pune"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "id,name,city\nC1, X , Hyderabad "
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C1",
+          "name": "X",
+          "city": "Hyderabad"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "id,name,city",
+          "id,name,city\nC5,Meera,Mumbai"
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C5",
+          "name": "Meera",
+          "city": "Mumbai"
+        }
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          "id,name,city\nC1,A,M",
+          "",
+          "id,name,city\nC2,B,D"
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C1",
+          "name": "A",
+          "city": "M"
+        },
+        {
+          "id": "C2",
+          "name": "B",
+          "city": "D"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "id,name,city\nC9,K,B\nC2,M,H"
+        ]
+      ],
+      "expected": [
+        {
+          "id": "C2",
+          "name": "M",
+          "city": "H"
+        },
+        {
+          "id": "C9",
+          "name": "K",
+          "city": "B"
+        }
+      ]
+    }
+  ],
+  "py-de-005": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "txn_id,amt\nT5,1\nT5,2\nT5,3"
+      ],
+      "expected": [
+        "T5"
+      ]
+    },
+    {
+      "args": [
+        "txn_id,amt\n T1 ,1\nT1,2"
+      ],
+      "expected": [
+        "T1"
+      ]
+    },
+    {
+      "args": [
+        "txn_id,amt\nA,1\nB,2\nA,3\nC,4\nA,5"
+      ],
+      "expected": [
+        "A"
+      ]
+    },
+    {
+      "args": [
+        "txn_id,amt\n,1\n,2"
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "txn_id,amt\nX1,10"
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "txn_id,amt\nZ,1\nA,2\nZ,3\nA,4"
+      ],
+      "expected": [
+        "A",
+        "Z"
+      ]
+    },
+    {
+      "args": [
+        "txn_id,amt\nK9,5\nK2,5\nK9,5"
+      ],
+      "expected": [
+        "K9"
+      ]
+    }
+  ],
+  "py-de-006": [
+    {
+      "args": [
+        [
+          "User--ID"
+        ]
+      ],
+      "expected": [
+        "user_id"
+      ]
+    },
+    {
+      "args": [
+        [
+          "  A  B  "
+        ]
+      ],
+      "expected": [
+        "a_b"
+      ]
+    },
+    {
+      "args": [
+        [
+          "Sale_Price"
+        ]
+      ],
+      "expected": [
+        "sale_price"
+      ]
+    },
+    {
+      "args": [
+        [
+          "First-Name Last"
+        ]
+      ],
+      "expected": [
+        "first_name_last"
+      ]
+    },
+    {
+      "args": [
+        [
+          "__id__"
+        ]
+      ],
+      "expected": [
+        "id"
+      ]
+    },
+    {
+      "args": [
+        [
+          "ZIP"
+        ]
+      ],
+      "expected": [
+        "zip"
+      ]
+    },
+    {
+      "args": [
+        [
+          "a",
+          "A"
+        ]
+      ],
+      "expected": [
+        "a",
+        "a"
+      ]
+    },
+    {
+      "args": [
+        [
+          "INR Revenue"
+        ]
+      ],
+      "expected": [
+        "inr_revenue"
+      ]
+    }
+  ],
+  "py-de-007": [
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": null
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": "a,b\n1,"
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "extra": 9
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": "a\n1"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": 0,
+            "ok": true
+          }
+        ],
+        [
+          "id",
+          "ok"
+        ]
+      ],
+      "expected": "id,ok\n0,True"
+    },
+    {
+      "args": [
+        [
+          {
+            "t": "he said \"hi\""
+          }
+        ],
+        [
+          "t"
+        ]
+      ],
+      "expected": "t\n\"he said \"\"hi\"\"\""
+    },
+    {
+      "args": [
+        [
+          {
+            "b": 2,
+            "a": 1
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": "a,b\n1,2"
+    },
+    {
+      "args": [
+        [
+          {}
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "expected": "x,y\n,"
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": "a\n1\n2"
+    },
+    {
+      "args": [
+        [
+          {
+            "k": ""
+          }
+        ],
+        [
+          "k"
+        ]
+      ],
+      "expected": "k\n\"\""
+    }
+  ],
+  "py-de-008": [
+    {
+      "args": [
+        [
+          {
+            "customer": {
+              "address": {
+                "city": "Pune"
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "Pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "customer": {}
+          }
+        ]
+      ],
+      "expected": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "customer": {
+              "address": {}
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "customer": {
+              "address": null
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "customer": {
+              "address": {
+                "city": null
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "customer": {
+              "address": {
+                "city": " Bengaluru "
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "Bengaluru"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "customer": "bad"
+          }
+        ]
+      ],
+      "expected": [
+        "UNKNOWN"
+      ]
+    },
+    {
+      "args": [
+        [
+          {},
+          {}
+        ]
+      ],
+      "expected": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ]
+    }
+  ],
+  "py-de-009": [
+    {
+      "args": [
+        {
+          "x": {
+            "y": null
+          }
+        }
+      ],
+      "expected": {
+        "x.y": null
+      }
+    },
+    {
+      "args": [
+        {
+          "a": {
+            "b": {
+              "c": {
+                "d": 4
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "a.b.c.d": 4
+      }
+    },
+    {
+      "args": [
+        {
+          "k": true
+        }
+      ],
+      "expected": {
+        "k": true
+      }
+    },
+    {
+      "args": [
+        {
+          "a": 1,
+          "b": 2
+        }
+      ],
+      "expected": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "args": [
+        {
+          "user": {
+            "id": 7,
+            "city": "Delhi"
+          }
+        }
+      ],
+      "expected": {
+        "user.id": 7,
+        "user.city": "Delhi"
+      }
+    },
+    {
+      "args": [
+        {
+          "empty": {}
+        }
+      ],
+      "expected": {
+        "empty": {}
+      }
+    },
+    {
+      "args": [
+        {
+          "nums": [
+            1,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "nums": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "a": {
+            "b": 0
+          }
+        }
+      ],
+      "expected": {
+        "a.b": 0
+      }
+    }
+  ],
+  "py-de-010": [
+    {
+      "args": [
+        [
+          {
+            "order_id": "O1",
+            "city": "Hyderabad",
+            "items": [
+              {
+                "sku": "X",
+                "qty": 1,
+                "price": 10
+              },
+              {
+                "sku": "Y",
+                "qty": 3,
+                "price": 20
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "O1",
+          "city": "Hyderabad",
+          "sku": "X",
+          "qty": 1,
+          "line_total": 10
+        },
+        {
+          "order_id": "O1",
+          "city": "Hyderabad",
+          "sku": "Y",
+          "qty": 3,
+          "line_total": 60
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "O1",
+            "city": "Mumbai",
+            "items": null
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "O1",
+            "city": "Chennai",
+            "items": [
+              {
+                "sku": "Z",
+                "qty": 0,
+                "price": 99
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "O1",
+          "city": "Chennai",
+          "sku": "Z",
+          "qty": 0,
+          "line_total": 0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "A",
+            "city": "D",
+            "items": [
+              {
+                "sku": "S1",
+                "qty": 2,
+                "price": 1.15
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "A",
+          "city": "D",
+          "sku": "S1",
+          "qty": 2,
+          "line_total": 2.3
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "O1",
+            "city": "H",
+            "items": []
+          },
+          {
+            "order_id": "O2",
+            "city": "B",
+            "items": [
+              {
+                "sku": "K",
+                "qty": 1,
+                "price": 5
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "O2",
+          "city": "B",
+          "sku": "K",
+          "qty": 1,
+          "line_total": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "O9",
+            "city": "Pune",
+            "items": [
+              {
+                "sku": "P",
+                "qty": 4,
+                "price": 12.5
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "O9",
+          "city": "Pune",
+          "sku": "P",
+          "qty": 4,
+          "line_total": 50.0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "O3",
+            "city": "Delhi",
+            "items": [
+              {
+                "sku": "M",
+                "qty": 1,
+                "price": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "O3",
+          "city": "Delhi",
+          "sku": "M",
+          "qty": 1,
+          "line_total": 0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "order_id": "O1",
+            "city": "C",
+            "items": [
+              {
+                "sku": "A",
+                "qty": 1,
+                "price": 1
+              }
+            ]
+          },
+          {
+            "order_id": "O2",
+            "city": "C",
+            "items": [
+              {
+                "sku": "B",
+                "qty": 2,
+                "price": 2
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "order_id": "O1",
+          "city": "C",
+          "sku": "A",
+          "qty": 1,
+          "line_total": 1
+        },
+        {
+          "order_id": "O2",
+          "city": "C",
+          "sku": "B",
+          "qty": 2,
+          "line_total": 4
+        }
+      ]
+    }
+  ],
+  "py-de-011": [
+    {
+      "args": [
+        {
+          "a": null
+        },
+        "a.b",
+        9
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        {
+          "a": false
+        },
+        "a",
+        true
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        {
+          "a": {
+            "b": ""
+          }
+        },
+        "a.b",
+        "x"
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        {
+          "k": 1
+        },
+        "k",
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        {
+          "k": 1
+        },
+        "k.sub",
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        {
+          "a": [
+            1,
+            2
+          ]
+        },
+        "a.0",
+        null
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        {
+          "x": {
+            "y": {
+              "z": 42
+            }
+          }
+        },
+        "x.y.z",
+        0
+      ],
+      "expected": 42
+    },
+    {
+      "args": [
+        {
+          "x": {
+            "y": null
+          }
+        },
+        "x.y",
+        "d"
+      ],
+      "expected": null
+    }
+  ],
+  "py-de-012": [
+    {
+      "args": [
+        [
+          {
+            "tags": null
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": [
+              "A",
+              "a",
+              "B"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": [
+              123,
+              "ok"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "ok"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": [
+              " z ",
+              "a"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "a",
+        "z"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": []
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": [
+              "x"
+            ]
+          },
+          {
+            "tags": [
+              "x"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "x"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": [
+              "Chennai",
+              "HYD"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "chennai",
+        "hyd"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "tags": [
+              "one"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "one"
+      ]
+    }
+  ],
+  "py-de-013": [
+    {
+      "args": [
+        [
+          {
+            "user_id": "U1",
+            "full_name": " Kabir "
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "Kabir"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U1",
+            "first": "",
+            "last": "Sen"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "Sen"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "A",
+            "first": "Diya",
+            "last": "Nair"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "A",
+          "name": "Diya Nair"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "user_id": "X",
+            "full_name": ""
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "X",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "B",
+            "first": "Sam",
+            "last": "K"
+          },
+          {
+            "user_id": "C",
+            "full_name": "Nia P"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "B",
+          "name": "Sam K"
+        },
+        {
+          "id": "C",
+          "name": "Nia P"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "Z",
+            "first": " T ",
+            "last": " V "
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "Z",
+          "name": "T V"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "user_id": "1",
+            "full_name": "A"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "1",
+          "name": "A"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "2",
+            "first": "A",
+            "last": "B"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "2",
+          "name": "A B"
+        }
+      ]
+    }
+  ],
+  "py-de-014": [
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          null,
+          true,
+          "x"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        {
+          "a": {},
+          "b": []
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        {
+          "x": [
+            {
+              "y": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        null
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        "hi"
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            [
+              2
+            ]
+          ]
+        ]
+      ],
+      "expected": 2
+    }
+  ],
+  "py-de-015": [
+    {
+      "args": [
+        [
+          {
+            "status": 404,
+            "data": [
+              1
+            ]
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 299,
+            "data": [
+              "ok"
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        "ok"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 300,
+            "data": [
+              "no"
+            ]
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 199,
+            "data": [
+              "no"
+            ]
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 200,
+            "data": []
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 200,
+            "data": [
+              {
+                "id": 1
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 429,
+            "data": [
+              5
+            ]
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "status": 202,
+            "data": [
+              7,
+              8
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        7,
+        8
+      ]
+    }
+  ],
+  "py-de-016": [
+    {
+      "args": [
+        200,
+        1,
+        3
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        400,
+        1,
+        3
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        401,
+        1,
+        5
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        500,
+        2,
+        3
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        502,
+        1,
+        2
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        504,
+        4,
+        4
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        429,
+        0,
+        1
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        503,
+        1,
+        1
+      ],
+      "expected": false
+    }
+  ],
+  "py-de-017": [
+    {
+      "args": [
+        [
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": 1
+              },
+              {
+                "id": 1
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 3,
+            "records": [
+              {
+                "id": "c"
+              }
+            ]
+          },
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": "a"
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "records": [
+              {
+                "id": "b"
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        },
+        {
+          "id": "c"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 1,
+            "records": null
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 2,
+            "records": [
+              {
+                "id": 2,
+                "x": "new"
+              }
+            ]
+          },
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": 2,
+                "x": "old"
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": 2,
+          "x": "old"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": "x"
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "x"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 2,
+            "records": [
+              {
+                "id": 1
+              },
+              {
+                "id": 2
+              }
+            ]
+          },
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": 2
+              },
+              {
+                "id": 3
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": 0
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": 0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "page": 1,
+            "records": [
+              {
+                "id": "k1"
+              }
+            ]
+          },
+          {
+            "page": 2,
+            "records": [
+              {
+                "id": "k2"
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "k1"
+        },
+        {
+          "id": "k2"
+        }
+      ]
+    }
+  ],
+  "py-de-018": [
+    {
+      "args": [
+        50,
+        400,
+        5
+      ],
+      "expected": [
+        50,
+        100,
+        200,
+        400,
+        400
+      ]
+    },
+    {
+      "args": [
+        100,
+        1000,
+        -2
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        1,
+        10,
+        6
+      ],
+      "expected": [
+        1,
+        2,
+        4,
+        8,
+        10,
+        10
+      ]
+    },
+    {
+      "args": [
+        250,
+        1000,
+        3
+      ],
+      "expected": [
+        250,
+        500,
+        1000
+      ]
+    },
+    {
+      "args": [
+        500,
+        600,
+        2
+      ],
+      "expected": [
+        500,
+        600
+      ]
+    },
+    {
+      "args": [
+        10,
+        100,
+        1
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "args": [
+        1000,
+        2000,
+        3
+      ],
+      "expected": [
+        1000,
+        2000,
+        2000
+      ]
+    },
+    {
+      "args": [
+        0,
+        500,
+        3
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "py-de-019": [
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/a",
+            "status": 302
+          }
+        ]
+      ],
+      "expected": {
+        "/a": {
+          "ok": 0,
+          "client_err": 0,
+          "server_err": 0
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/a",
+            "status": 429
+          }
+        ]
+      ],
+      "expected": {
+        "/a": {
+          "ok": 0,
+          "client_err": 1,
+          "server_err": 0
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/a",
+            "status": 500
+          },
+          {
+            "endpoint": "/a",
+            "status": 502
+          }
+        ]
+      ],
+      "expected": {
+        "/a": {
+          "ok": 0,
+          "client_err": 0,
+          "server_err": 2
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/x",
+            "status": 201
+          },
+          {
+            "endpoint": "/x",
+            "status": 200
+          }
+        ]
+      ],
+      "expected": {
+        "/x": {
+          "ok": 2,
+          "client_err": 0,
+          "server_err": 0
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/p",
+            "status": 400
+          },
+          {
+            "endpoint": "/p",
+            "status": 401
+          }
+        ]
+      ],
+      "expected": {
+        "/p": {
+          "ok": 0,
+          "client_err": 2,
+          "server_err": 0
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/z",
+            "status": 299
+          }
+        ]
+      ],
+      "expected": {
+        "/z": {
+          "ok": 1,
+          "client_err": 0,
+          "server_err": 0
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/m",
+            "status": 199
+          }
+        ]
+      ],
+      "expected": {
+        "/m": {
+          "ok": 0,
+          "client_err": 0,
+          "server_err": 0
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "endpoint": "/a",
+            "status": 200
+          },
+          {
+            "endpoint": "/b",
+            "status": 500
+          }
+        ]
+      ],
+      "expected": {
+        "/a": {
+          "ok": 1,
+          "client_err": 0,
+          "server_err": 0
+        },
+        "/b": {
+          "ok": 0,
+          "client_err": 0,
+          "server_err": 1
+        }
+      }
+    }
+  ],
+  "py-de-020": [
+    {
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        30,
+        10,
+        3
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          100
+        ],
+        100,
+        1,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          99
+        ],
+        100,
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          5
+        ],
+        5,
+        1,
+        5
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          5
+        ],
+        5,
+        1,
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        100,
+        5,
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          10,
+          11,
+          12,
+          20
+        ],
+        15,
+        6,
+        4
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0,
+        5,
+        1
+      ],
+      "expected": 0
+    }
+  ],
+  "py-de-021": [
+    {
+      "args": [
+        [
+          {
+            "id": "U2",
+            "name": "B"
+          },
+          {
+            "id": "U1",
+            "name": "A"
+          }
+        ],
+        [
+          {
+            "user_id": "U2",
+            "total": 100
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "A",
+          "order_count": 0,
+          "spend": 0.0
+        },
+        {
+          "id": "U2",
+          "name": "B",
+          "order_count": 1,
+          "spend": 100.0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U1",
+            "name": "A"
+          }
+        ],
+        [
+          {
+            "user_id": "U9",
+            "total": 999
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "A",
+          "order_count": 0,
+          "spend": 0.0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U1",
+            "name": "A"
+          }
+        ],
+        [
+          {
+            "user_id": "U1",
+            "total": 0
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "A",
+          "order_count": 1,
+          "spend": 0.0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U1",
+            "name": "A"
+          }
+        ],
+        [
+          {
+            "user_id": "U1",
+            "total": 1.1
+          },
+          {
+            "user_id": "U1",
+            "total": 2.2
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "A",
+          "order_count": 2,
+          "spend": 3.3
+        }
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U3",
+            "name": "C"
+          }
+        ],
+        [
+          {
+            "user_id": "U3",
+            "total": 50
+          },
+          {
+            "user_id": "U3",
+            "total": 50
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U3",
+          "name": "C",
+          "order_count": 2,
+          "spend": 100.0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U1",
+            "name": "A"
+          },
+          {
+            "id": "U2",
+            "name": "B"
+          }
+        ],
+        [
+          {
+            "user_id": "U2",
+            "total": 10
+          },
+          {
+            "user_id": "U1",
+            "total": 20
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "A",
+          "order_count": 1,
+          "spend": 20.0
+        },
+        {
+          "id": "U2",
+          "name": "B",
+          "order_count": 1,
+          "spend": 10.0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "U1",
+            "name": "A"
+          }
+        ],
+        [
+          {
+            "user_id": "U1",
+            "total": 7.5
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "U1",
+          "name": "A",
+          "order_count": 1,
+          "spend": 7.5
+        }
+      ]
+    }
+  ],
+  "py-de-022": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "   "
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "Rs. 999"
+      ],
+      "expected": 999.0
+    },
+    {
+      "args": [
+        "-500"
+      ],
+      "expected": -500.0
+    },
+    {
+      "args": [
+        "₹0"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        "1,000"
+      ],
+      "expected": 1000.0
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "expected": null
+    }
+  ],
+  "py-de-023": [
+    {
+      "args": [
+        [
+          "a   b   c"
+        ]
+      ],
+      "expected": [
+        "A B C"
+      ]
+    },
+    {
+      "args": [
+        [
+          ""
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          null,
+          ""
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          "KABIR"
+        ]
+      ],
+      "expected": [
+        "Kabir"
+      ]
+    },
+    {
+      "args": [
+        [
+          "diya\tsen"
+        ]
+      ],
+      "expected": [
+        "Diya Sen"
+      ]
+    },
+    {
+      "args": [
+        [
+          "x y"
+        ]
+      ],
+      "expected": [
+        "X Y"
+      ]
+    },
+    {
+      "args": [
+        [
+          "  single  "
+        ]
+      ],
+      "expected": [
+        "Single"
+      ]
+    },
+    {
+      "args": [
+        [
+          "ananya  nair",
+          "arjun  das"
+        ]
+      ],
+      "expected": [
+        "Ananya Nair",
+        "Arjun Das"
+      ]
+    }
+  ],
+  "py-de-024": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "a@b"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "a b@c.com"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "@domain.in"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "a@domain."
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "  rohan@work.co.in  "
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "a@b..c"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        null
+      ],
+      "expected": false
+    }
+  ],
+  "py-de-025": [
+    {
+      "args": [
+        "09876543210"
+      ],
+      "expected": "+91-9876543210"
+    },
+    {
+      "args": [
+        "(91) 9123456789"
+      ],
+      "expected": "+91-9123456789"
+    },
+    {
+      "args": [
+        "19876543210"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "9876543210123"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "0000000000"
+      ],
+      "expected": "+91-0000000000"
+    },
+    {
+      "args": [
+        "91 90000 11111"
+      ],
+      "expected": "+91-9000011111"
+    }
+  ],
+  "py-de-026": [
+    {
+      "args": [
+        [
+          "bangalore"
+        ]
+      ],
+      "expected": [
+        "Bengaluru"
+      ]
+    },
+    {
+      "args": [
+        [
+          " pnq "
+        ]
+      ],
+      "expected": [
+        "Pune"
+      ]
+    },
+    {
+      "args": [
+        [
+          "maa"
+        ]
+      ],
+      "expected": [
+        "Chennai"
+      ]
+    },
+    {
+      "args": [
+        [
+          "del"
+        ]
+      ],
+      "expected": [
+        "Delhi"
+      ]
+    },
+    {
+      "args": [
+        [
+          "bom"
+        ]
+      ],
+      "expected": [
+        "Mumbai"
+      ]
+    },
+    {
+      "args": [
+        [
+          "kolkata"
+        ]
+      ],
+      "expected": [
+        "Kolkata"
+      ]
+    },
+    {
+      "args": [
+        [
+          "  new   delhi "
+        ]
+      ],
+      "expected": [
+        "Delhi"
+      ]
+    },
+    {
+      "args": [
+        [
+          "HYD",
+          "Hyd"
+        ]
+      ],
+      "expected": [
+        "Hyderabad",
+        "Hyderabad"
+      ]
+    }
+  ],
+  "py-de-027": [
+    {
+      "args": [
+        "true"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "False"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Y"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "n"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "T"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "F"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "1"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": null
+    }
+  ],
+  "py-de-028": [
+    {
+      "args": [
+        {
+          "x": "3.5"
+        },
+        {
+          "x": [
+            "float",
+            0.0
+          ]
+        }
+      ],
+      "expected": {
+        "x": 3.5
+      }
+    },
+    {
+      "args": [
+        {
+          "x": "3.5"
+        },
+        {
+          "x": [
+            "int",
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "x": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "x": null
+        },
+        {
+          "x": [
+            "str",
+            "NA"
+          ]
+        }
+      ],
+      "expected": {
+        "x": "NA"
+      }
+    },
+    {
+      "args": [
+        {
+          "x": 0
+        },
+        {
+          "x": [
+            "int",
+            9
+          ]
+        }
+      ],
+      "expected": {
+        "x": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "x": "  hi  "
+        },
+        {
+          "x": [
+            "str",
+            ""
+          ]
+        }
+      ],
+      "expected": {
+        "x": "hi"
+      }
+    },
+    {
+      "args": [
+        {
+          "x": "abc"
+        },
+        {
+          "x": [
+            "float",
+            1.5
+          ]
+        }
+      ],
+      "expected": {
+        "x": 1.5
+      }
+    },
+    {
+      "args": [
+        {
+          "extra": 1,
+          "a": "2"
+        },
+        {
+          "a": [
+            "int",
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "a": 2
+      }
+    },
+    {
+      "args": [
+        {
+          "a": 7
+        },
+        {
+          "a": [
+            "float",
+            0.0
+          ]
+        }
+      ],
+      "expected": {
+        "a": 7.0
+      }
+    }
+  ],
+  "py-de-029": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          null
+        ]
+      ],
+      "expected": [
+        5,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          false,
+          null,
+          true,
+          null
+        ]
+      ],
+      "expected": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "args": [
+        [
+          "a",
+          null,
+          "b"
+        ]
+      ],
+      "expected": [
+        "a",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          "x"
+        ]
+      ],
+      "expected": [
+        null,
+        "x"
+      ]
+    },
+    {
+      "args": [
+        [
+          null
+        ]
+      ],
+      "expected": [
+        null
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          null,
+          0,
+          null
+        ]
+      ],
+      "expected": [
+        3,
+        3,
+        0,
+        0
+      ]
+    }
+  ],
+  "py-de-030": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expected": [
+        false,
+        false
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          "a",
+          null
+        ]
+      ],
+      "expected": [
+        "a",
+        "a",
+        null
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          null
+        ]
+      ],
+      "expected": [
+        null
+      ]
+    },
+    {
+      "args": [
+        [
+          "x",
+          null,
+          "y"
+        ]
+      ],
+      "expected": [
+        "x",
+        "y",
+        "y"
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          null,
+          9
+        ]
+      ],
+      "expected": [
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "py-de-031": [
+    {
+      "args": [
+        [
+          0,
+          null,
+          10
+        ]
+      ],
+      "expected": [
+        0,
+        5.0,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": [
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          null
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        1.5
+      ]
+    },
+    {
+      "args": [
+        [
+          -5,
+          null,
+          5
+        ]
+      ],
+      "expected": [
+        -5,
+        0.0,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          20
+        ]
+      ],
+      "expected": [
+        10,
+        20
+      ]
+    },
+    {
+      "args": [
+        [
+          null,
+          4,
+          null,
+          6
+        ]
+      ],
+      "expected": [
+        5.0,
+        4,
+        5.0,
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          100,
+          null
+        ]
+      ],
+      "expected": [
+        100,
+        100.0
+      ]
+    },
+    {
+      "args": [
+        [
+          1.5,
+          2.5,
+          null
+        ]
+      ],
+      "expected": [
+        1.5,
+        2.5,
+        2.0
+      ]
+    }
+  ],
+  "py-de-032": [
+    {
+      "args": [
+        [
+          {
+            "id": "A",
+            "version": 1,
+            "value": "v1"
+          },
+          {
+            "id": "A",
+            "version": 1,
+            "value": "v1b"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "A",
+          "version": 1,
+          "value": "v1b"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "X",
+            "version": 5,
+            "value": "z"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "X",
+          "version": 5,
+          "value": "z"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "2",
+            "version": 1,
+            "value": "a"
+          },
+          {
+            "id": "1",
+            "version": 3,
+            "value": "b"
+          },
+          {
+            "id": "1",
+            "version": 2,
+            "value": "c"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "1",
+          "version": 3,
+          "value": "b"
+        },
+        {
+          "id": "2",
+          "version": 1,
+          "value": "a"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "A",
+            "version": 0,
+            "value": "zero"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "A",
+          "version": 0,
+          "value": "zero"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "A",
+            "version": 3,
+            "value": "3"
+          },
+          {
+            "id": "A",
+            "version": 1,
+            "value": "1"
+          },
+          {
+            "id": "A",
+            "version": 2,
+            "value": "2"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "A",
+          "version": 3,
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "K",
+            "version": 10,
+            "value": "ten"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "K",
+          "version": 10,
+          "value": "ten"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "P",
+            "version": 1,
+            "value": "p"
+          },
+          {
+            "id": "Q",
+            "version": 2,
+            "value": "q"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "P",
+          "version": 1,
+          "value": "p"
+        },
+        {
+          "id": "Q",
+          "version": 2,
+          "value": "q"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "M",
+            "version": 4,
+            "value": "old"
+          },
+          {
+            "id": "M",
+            "version": 5,
+            "value": "new"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "M",
+          "version": 5,
+          "value": "new"
+        }
+      ]
+    }
+  ],
+  "py-de-033": [
+    {
+      "args": [
+        [
+          {
+            "a": ""
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": {
+        "a": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "a": "ok"
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": {
+        "a": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "a": null
+          },
+          {
+            "a": null
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": {
+        "a": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "x": 5
+          }
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "expected": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 0,
+            "b": false
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": {
+        "a": 0,
+        "b": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          }
+        ],
+        []
+      ],
+      "expected": {}
+    },
+    {
+      "args": [
+        [
+          {
+            "a": " "
+          },
+          {
+            "a": "\t"
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": {
+        "a": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "b": 2
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": {
+        "a": 1,
+        "b": 1
+      }
+    }
+  ],
+  "py-de-034": [
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 1,
+            "b": 3
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        {
+          "a": 1,
+          "b": 2
+        },
+        {
+          "a": 1,
+          "b": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 1,
+            "b": 3
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        {
+          "a": 1,
+          "b": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": null,
+            "b": 1
+          },
+          {
+            "a": null,
+            "b": 1
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        {
+          "a": null,
+          "b": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "x": 1
+          }
+        ],
+        [
+          "missing"
+        ]
+      ],
+      "expected": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "v": "first"
+          },
+          {
+            "a": 1,
+            "v": "second"
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        {
+          "a": 1,
+          "v": "first"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": "x"
+          },
+          {
+            "a": 2,
+            "b": "x"
+          }
+        ],
+        [
+          "b"
+        ]
+      ],
+      "expected": [
+        {
+          "a": 1,
+          "b": "x"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        {
+          "a": 1,
+          "b": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 2
+          },
+          {
+            "a": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        {
+          "a": 2
+        },
+        {
+          "a": 1
+        }
+      ]
+    }
+  ],
+  "py-de-035": [
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        [
+          "a",
+          "b"
+        ],
+        3
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": "",
+            "b": null
+          }
+        ],
+        [
+          "a",
+          "b"
+        ],
+        0
+      ],
+      "expected": [
+        {
+          "a": "",
+          "b": null
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": false,
+            "b": 0
+          }
+        ],
+        [
+          "a",
+          "b"
+        ],
+        2
+      ],
+      "expected": [
+        {
+          "a": false,
+          "b": 0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "extra": 9
+          }
+        ],
+        [
+          "a",
+          "b"
+        ],
+        2
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": "ok"
+          }
+        ],
+        [
+          "a"
+        ],
+        1
+      ],
+      "expected": [
+        {
+          "a": "ok"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": null
+          }
+        ],
+        [
+          "a"
+        ],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": " ",
+            "b": "x"
+          }
+        ],
+        [
+          "a",
+          "b"
+        ],
+        2
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": null,
+            "b": null
+          }
+        ],
+        [
+          "a",
+          "b"
+        ],
+        1
+      ],
+      "expected": [
+        {
+          "a": 1,
+          "b": 2
+        }
+      ]
+    }
+  ],
+  "py-de-036": [
+    {
+      "args": [
+        "bad-date"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "32/01/2026"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "2026/03/15"
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        "01/12/2025"
+      ],
+      "expected": "2025-12-01"
+    },
+    {
+      "args": [
+        "28-Feb-2026"
+      ],
+      "expected": "2026-02-28"
+    },
+    {
+      "args": [
+        " 2026-12-31 "
+      ],
+      "expected": "2026-12-31"
+    }
+  ],
+  "py-de-037": [
+    {
+      "args": [
+        "2026-01-30",
+        "2026-02-02"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "2025-12-31",
+        "2026-01-01"
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        "2024-02-28",
+        "2024-03-01"
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        "2026-02-28",
+        "2026-03-01"
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        "2026-06-10",
+        "2026-06-20"
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        "2026-06-20",
+        "2026-06-10"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "2026-03-01",
+        "2026-03-02"
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        "2026-01-01",
+        "2026-01-01"
+      ],
+      "expected": 0
+    }
+  ],
+  "py-de-038": [
+    {
+      "args": [
+        [
+          {
+            "date": "2026-03-01",
+            "amount": 10.1
+          },
+          {
+            "date": "2026-03-02",
+            "amount": 20.2
+          }
+        ]
+      ],
+      "expected": {
+        "2026-03": 30.3
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2025-12-01",
+            "amount": 5
+          },
+          {
+            "date": "2026-01-01",
+            "amount": 5
+          }
+        ]
+      ],
+      "expected": {
+        "2025-12": 5.0,
+        "2026-01": 5.0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2026-04-05",
+            "amount": 0
+          }
+        ]
+      ],
+      "expected": {
+        "2026-04": 0.0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2026-01-01",
+            "amount": 100
+          },
+          {
+            "date": "2026-01-02",
+            "amount": -25
+          }
+        ]
+      ],
+      "expected": {
+        "2026-01": 75.0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2026-07-11",
+            "amount": 7.5
+          }
+        ]
+      ],
+      "expected": {
+        "2026-07": 7.5
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2026-09-01",
+            "amount": 1
+          },
+          {
+            "date": "2026-08-01",
+            "amount": 2
+          }
+        ]
+      ],
+      "expected": {
+        "2026-08": 2.0,
+        "2026-09": 1.0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2026-01-31",
+            "amount": 99.99
+          }
+        ]
+      ],
+      "expected": {
+        "2026-01": 99.99
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "date": "2026-06-06",
+            "amount": 50
+          },
+          {
+            "date": "2026-06-16",
+            "amount": 50
+          }
+        ]
+      ],
+      "expected": {
+        "2026-06": 100.0
+      }
+    }
+  ],
+  "py-de-039": [
+    {
+      "args": [
+        [
+          "2026-01-31",
+          "2026-02-01",
+          "2026-02-02"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          "2025-12-30",
+          "2025-12-31",
+          "2026-01-01"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          "2024-02-28",
+          "2024-02-29",
+          "2024-03-01"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          "2026-02-28",
+          "2026-03-01"
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          "2026-05-10"
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          "2026-05-10",
+          "2026-05-10"
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          "2026-01-01",
+          "2026-01-02",
+          "2026-01-05",
+          "2026-01-06",
+          "2026-01-07"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          "2026-03-02",
+          "2026-03-04",
+          "2026-03-06"
+        ]
+      ],
+      "expected": 1
+    }
+  ],
+  "py-de-040": [
+    {
+      "args": [
+        "2026-06-15T18:30:00Z"
+      ],
+      "expected": "2026-06-16 00:00:00"
+    },
+    {
+      "args": [
+        "2026-02-28T20:00:00"
+      ],
+      "expected": "2026-03-01 01:30:00"
+    },
+    {
+      "args": [
+        "2024-02-28T20:00:00"
+      ],
+      "expected": "2024-02-29 01:30:00"
+    },
+    {
+      "args": [
+        "2026-03-10T10:15:30Z"
+      ],
+      "expected": "2026-03-10 15:45:30"
+    },
+    {
+      "args": [
+        "2026-03-10T00:00:01"
+      ],
+      "expected": "2026-03-10 05:30:01"
+    },
+    {
+      "args": [
+        "2026-07-04T23:59:59Z"
+      ],
+      "expected": "2026-07-05 05:29:59"
+    },
+    {
+      "args": [
+        "2026-05-05T12:00:00"
+      ],
+      "expected": "2026-05-05 17:30:00"
+    },
+    {
+      "args": [
+        "2026-09-30T19:00:00Z"
+      ],
+      "expected": "2026-10-01 00:30:00"
+    }
+  ],
+  "py-de-041": [
+    {
+      "args": [
+        "2026-01-01"
+      ],
+      "expected": "FY26-Q4"
+    },
+    {
+      "args": [
+        "2026-06-30"
+      ],
+      "expected": "FY27-Q1"
+    },
+    {
+      "args": [
+        "2026-07-01"
+      ],
+      "expected": "FY27-Q2"
+    },
+    {
+      "args": [
+        "2026-09-30"
+      ],
+      "expected": "FY27-Q2"
+    },
+    {
+      "args": [
+        "2026-12-31"
+      ],
+      "expected": "FY27-Q3"
+    },
+    {
+      "args": [
+        "2025-04-10"
+      ],
+      "expected": "FY26-Q1"
+    },
+    {
+      "args": [
+        "2025-02-28"
+      ],
+      "expected": "FY25-Q4"
+    },
+    {
+      "args": [
+        "2027-03-15"
+      ],
+      "expected": "FY27-Q4"
+    }
+  ],
+  "py-de-042": [
+    {
+      "args": [
+        "2026-01-30",
+        "2026-02-02",
+        [
+          "2026-01-31"
+        ]
+      ],
+      "expected": [
+        "2026-01-30",
+        "2026-02-01",
+        "2026-02-02"
+      ]
+    },
+    {
+      "args": [
+        "2024-02-28",
+        "2024-03-01",
+        [
+          "2024-02-28",
+          "2024-03-01"
+        ]
+      ],
+      "expected": [
+        "2024-02-29"
+      ]
+    },
+    {
+      "args": [
+        "2026-02-28",
+        "2026-03-01",
+        []
+      ],
+      "expected": [
+        "2026-02-28",
+        "2026-03-01"
+      ]
+    },
+    {
+      "args": [
+        "2026-05-01",
+        "2026-05-01",
+        []
+      ],
+      "expected": [
+        "2026-05-01"
+      ]
+    },
+    {
+      "args": [
+        "2026-05-01",
+        "2026-05-01",
+        [
+          "2026-05-01"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "2026-12-31",
+        "2027-01-02",
+        [
+          "2027-01-01"
+        ]
+      ],
+      "expected": [
+        "2026-12-31",
+        "2027-01-02"
+      ]
+    },
+    {
+      "args": [
+        "2026-03-01",
+        "2026-03-03",
+        [
+          "2026-03-01",
+          "2026-03-02",
+          "2026-03-03"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "2026-03-01",
+        "2026-03-03",
+        [
+          "2026-03-02"
+        ]
+      ],
+      "expected": [
+        "2026-03-01",
+        "2026-03-03"
+      ]
+    }
+  ],
+  "py-de-043": [
+    {
+      "args": [
+        {
+          "X": 10
+        }
+      ],
+      "expected": {
+        "X": 100.0
+      }
+    },
+    {
+      "args": [
+        {
+          "A": 1,
+          "B": 2
+        }
+      ],
+      "expected": {
+        "A": 33.33,
+        "B": 66.67
+      }
+    },
+    {
+      "args": [
+        {
+          "P": 50,
+          "Q": 50
+        }
+      ],
+      "expected": {
+        "P": 50.0,
+        "Q": 50.0
+      }
+    },
+    {
+      "args": [
+        {
+          "A": 10,
+          "B": 20,
+          "C": 70
+        }
+      ],
+      "expected": {
+        "A": 10.0,
+        "B": 20.0,
+        "C": 70.0
+      }
+    },
+    {
+      "args": [
+        {
+          "A": 33,
+          "B": 33,
+          "C": 34
+        }
+      ],
+      "expected": {
+        "A": 33.0,
+        "B": 33.0,
+        "C": 34.0
+      }
+    },
+    {
+      "args": [
+        {
+          "A": 0,
+          "B": 100
+        }
+      ],
+      "expected": {
+        "A": 0.0,
+        "B": 100.0
+      }
+    },
+    {
+      "args": [
+        {
+          "A": 2.5,
+          "B": 7.5
+        }
+      ],
+      "expected": {
+        "A": 25.0,
+        "B": 75.0
+      }
+    },
+    {
+      "args": [
+        {
+          "A": 1,
+          "B": 1,
+          "C": 1,
+          "D": 1
+        }
+      ],
+      "expected": {
+        "A": 25.0,
+        "B": 25.0,
+        "C": 25.0,
+        "D": 25.0
+      }
+    }
+  ],
+  "py-de-044": [
+    {
+      "args": [
+        [
+          {
+            "region": "N",
+            "product": "P1",
+            "revenue": 10
+          },
+          {
+            "region": "N",
+            "product": "P1",
+            "revenue": 20
+          },
+          {
+            "region": "N",
+            "product": "P2",
+            "revenue": 25
+          }
+        ],
+        1
+      ],
+      "expected": {
+        "N": [
+          "P1"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "S",
+            "product": "A",
+            "revenue": 10
+          },
+          {
+            "region": "N",
+            "product": "B",
+            "revenue": 20
+          }
+        ],
+        2
+      ],
+      "expected": {
+        "S": [
+          "A"
+        ],
+        "N": [
+          "B"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "E",
+            "product": "Z",
+            "revenue": 1
+          },
+          {
+            "region": "E",
+            "product": "A",
+            "revenue": 1
+          }
+        ],
+        2
+      ],
+      "expected": {
+        "E": [
+          "A",
+          "Z"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "W",
+            "product": "P",
+            "revenue": 5
+          }
+        ],
+        5
+      ],
+      "expected": {
+        "W": [
+          "P"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "S",
+            "product": "A",
+            "revenue": 100
+          },
+          {
+            "region": "S",
+            "product": "B",
+            "revenue": 200
+          },
+          {
+            "region": "S",
+            "product": "C",
+            "revenue": 150
+          }
+        ],
+        2
+      ],
+      "expected": {
+        "S": [
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "S",
+            "product": "X",
+            "revenue": 0
+          }
+        ],
+        1
+      ],
+      "expected": {
+        "S": [
+          "X"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "N",
+            "product": "A",
+            "revenue": 5
+          },
+          {
+            "region": "N",
+            "product": "A",
+            "revenue": 5
+          },
+          {
+            "region": "N",
+            "product": "B",
+            "revenue": 9
+          }
+        ],
+        1
+      ],
+      "expected": {
+        "N": [
+          "A"
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "region": "C",
+            "product": "K",
+            "revenue": 3
+          }
+        ],
+        1
+      ],
+      "expected": {
+        "C": [
+          "K"
+        ]
+      }
+    }
+  ],
+  "py-de-045": [
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "args": [
+        [
+          -10,
+          -20
+        ]
+      ],
+      "expected": [
+        -10.0,
+        -30.0
+      ]
+    },
+    {
+      "args": [
+        [
+          1.1,
+          2.2,
+          3.3
+        ]
+      ],
+      "expected": [
+        1.1,
+        3.3,
+        6.6
+      ]
+    },
+    {
+      "args": [
+        [
+          100
+        ]
+      ],
+      "expected": [
+        100.0
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -10,
+          5
+        ]
+      ],
+      "expected": [
+        10.0,
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "args": [
+        [
+          0.1,
+          0.2
+        ]
+      ],
+      "expected": [
+        0.1,
+        0.3
+      ]
+    },
+    {
+      "args": [
+        [
+          50,
+          25,
+          25
+        ]
+      ],
+      "expected": [
+        50.0,
+        75.0,
+        100.0
+      ]
+    }
+  ],
+  "py-de-046": [
+    {
+      "args": [
+        [
+          {
+            "city": "A",
+            "customer_id": 1
+          },
+          {
+            "city": "A",
+            "customer_id": 2
+          }
+        ]
+      ],
+      "expected": {
+        "A": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "B",
+            "customer_id": 1
+          },
+          {
+            "city": "B",
+            "customer_id": 1
+          }
+        ]
+      ],
+      "expected": {
+        "B": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "X",
+            "customer_id": "a"
+          },
+          {
+            "city": "Y",
+            "customer_id": "b"
+          }
+        ]
+      ],
+      "expected": {
+        "X": 1,
+        "Y": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "M",
+            "customer_id": 0
+          }
+        ]
+      ],
+      "expected": {
+        "M": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "C",
+            "customer_id": "1"
+          },
+          {
+            "city": "C",
+            "customer_id": "2"
+          },
+          {
+            "city": "C",
+            "customer_id": "3"
+          }
+        ]
+      ],
+      "expected": {
+        "C": 3
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "P",
+            "customer_id": "u1"
+          }
+        ]
+      ],
+      "expected": {
+        "P": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "H",
+            "customer_id": "u1"
+          },
+          {
+            "city": "B",
+            "customer_id": "u1"
+          },
+          {
+            "city": "H",
+            "customer_id": "u2"
+          }
+        ]
+      ],
+      "expected": {
+        "H": 2,
+        "B": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "K",
+            "customer_id": "z"
+          }
+        ]
+      ],
+      "expected": {
+        "K": 1
+      }
+    }
+  ],
+  "py-de-047": [
+    {
+      "args": [
+        [
+          {
+            "qty": 1,
+            "price": 50
+          }
+        ]
+      ],
+      "expected": 50.0
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 2,
+            "price": 10
+          },
+          {
+            "qty": 2,
+            "price": 20
+          }
+        ]
+      ],
+      "expected": 15.0
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 5,
+            "price": 0
+          }
+        ]
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 1,
+            "price": 1.5
+          },
+          {
+            "qty": 3,
+            "price": 2.5
+          }
+        ]
+      ],
+      "expected": 2.25
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 100,
+            "price": 9.99
+          }
+        ]
+      ],
+      "expected": 9.99
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 0,
+            "price": 0
+          }
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 4,
+            "price": 25
+          },
+          {
+            "qty": 1,
+            "price": 100
+          }
+        ]
+      ],
+      "expected": 40.0
+    },
+    {
+      "args": [
+        [
+          {
+            "qty": 3,
+            "price": 10
+          }
+        ]
+      ],
+      "expected": 10.0
+    }
+  ],
+  "py-de-048": [
+    {
+      "args": [
+        [
+          -10,
+          -20
+        ]
+      ],
+      "expected": {
+        "small": 0,
+        "medium": 0,
+        "large": 0
+      }
+    },
+    {
+      "args": [
+        [
+          2500,
+          5000
+        ]
+      ],
+      "expected": {
+        "small": 0,
+        "medium": 0,
+        "large": 2
+      }
+    },
+    {
+      "args": [
+        [
+          500
+        ]
+      ],
+      "expected": {
+        "small": 0,
+        "medium": 1,
+        "large": 0
+      }
+    },
+    {
+      "args": [
+        [
+          1999
+        ]
+      ],
+      "expected": {
+        "small": 0,
+        "medium": 1,
+        "large": 0
+      }
+    },
+    {
+      "args": [
+        [
+          2000
+        ]
+      ],
+      "expected": {
+        "small": 0,
+        "medium": 0,
+        "large": 1
+      }
+    },
+    {
+      "args": [
+        [
+          499
+        ]
+      ],
+      "expected": {
+        "small": 1,
+        "medium": 0,
+        "large": 0
+      }
+    },
+    {
+      "args": [
+        [
+          10,
+          600,
+          3000
+        ]
+      ],
+      "expected": {
+        "small": 1,
+        "medium": 1,
+        "large": 1
+      }
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": {
+        "small": 1,
+        "medium": 0,
+        "large": 0
+      }
+    }
+  ],
+  "py-de-049": [
+    {
+      "args": [
+        [
+          {
+            "city": "A",
+            "status": "ok"
+          },
+          {
+            "city": "A",
+            "status": "err"
+          }
+        ]
+      ],
+      "expected": {
+        "A": {
+          "ok": 1,
+          "err": 1
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "B",
+            "status": "ok"
+          }
+        ]
+      ],
+      "expected": {
+        "B": {
+          "ok": 1
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "C",
+            "status": "x"
+          },
+          {
+            "city": "C",
+            "status": "x"
+          },
+          {
+            "city": "C",
+            "status": "x"
+          }
+        ]
+      ],
+      "expected": {
+        "C": {
+          "x": 3
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "H",
+            "status": "p"
+          },
+          {
+            "city": "P",
+            "status": "p"
+          }
+        ]
+      ],
+      "expected": {
+        "H": {
+          "p": 1
+        },
+        "P": {
+          "p": 1
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "M",
+            "status": "cancelled"
+          }
+        ]
+      ],
+      "expected": {
+        "M": {
+          "cancelled": 1
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "Z",
+            "status": "a"
+          },
+          {
+            "city": "Z",
+            "status": "b"
+          }
+        ]
+      ],
+      "expected": {
+        "Z": {
+          "a": 1,
+          "b": 1
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "D",
+            "status": "done"
+          },
+          {
+            "city": "D",
+            "status": "done"
+          }
+        ]
+      ],
+      "expected": {
+        "D": {
+          "done": 2
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "city": "S",
+            "status": "new"
+          }
+        ]
+      ],
+      "expected": {
+        "S": {
+          "new": 1
+        }
+      }
+    }
+  ],
+  "py-de-050": [
+    {
+      "args": [
+        [
+          {
+            "id": "T1",
+            "amount": 0,
+            "region": "east"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [],
+        "rejected": [
+          {
+            "id": "T1",
+            "amount": 0,
+            "region": "east"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "T1",
+            "amount": "100",
+            "region": "east"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [],
+        "rejected": [
+          {
+            "id": "T1",
+            "amount": "100",
+            "region": "east"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "T1",
+            "amount": 10.5,
+            "region": "NORTH"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [
+          {
+            "id": "T1",
+            "amount": 10.5,
+            "region": "North"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "amount": 50,
+            "region": "west"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [],
+        "rejected": [
+          {
+            "amount": 50,
+            "region": "west"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": null,
+            "amount": 50,
+            "region": "west"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [],
+        "rejected": [
+          {
+            "id": null,
+            "amount": 50,
+            "region": "west"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "T9",
+            "amount": 1,
+            "region": "  "
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [],
+        "rejected": [
+          {
+            "id": "T9",
+            "amount": 1,
+            "region": "  "
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": " T2 ",
+            "amount": 200,
+            "region": "south"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [
+          {
+            "id": "T2",
+            "amount": 200,
+            "region": "South"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "A",
+            "amount": 5,
+            "region": "x"
+          },
+          {
+            "id": "B",
+            "amount": 6,
+            "region": "y"
+          }
+        ]
+      ],
+      "expected": {
+        "accepted": [
+          {
+            "id": "A",
+            "amount": 5,
+            "region": "X"
+          },
+          {
+            "id": "B",
+            "amount": 6,
+            "region": "Y"
+          }
+        ],
+        "rejected": []
+      }
+    }
+  ],
+  "py-de-051": [
+    {
+      "args": [
+        [
+          {
+            "id": "b",
+            "updated_at": "2026-02-01"
+          },
+          {
+            "id": "a",
+            "updated_at": "2026-02-01"
+          }
+        ],
+        "2026-01-01"
+      ],
+      "expected": [
+        {
+          "id": "a",
+          "updated_at": "2026-02-01"
+        },
+        {
+          "id": "b",
+          "updated_at": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "1",
+            "updated_at": "2026-01-01"
+          }
+        ],
+        "2026-01-01"
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "3",
+            "updated_at": "2026-05-01"
+          }
+        ],
+        ""
+      ],
+      "expected": [
+        {
+          "id": "3",
+          "updated_at": "2026-05-01"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "1",
+            "updated_at": "2026-01-10"
+          },
+          {
+            "id": "2",
+            "updated_at": "2026-01-09"
+          }
+        ],
+        "2026-01-01"
+      ],
+      "expected": [
+        {
+          "id": "2",
+          "updated_at": "2026-01-09"
+        },
+        {
+          "id": "1",
+          "updated_at": "2026-01-10"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a",
+            "updated_at": "2026-01-02"
+          }
+        ],
+        "2026-01-01"
+      ],
+      "expected": [
+        {
+          "id": "a",
+          "updated_at": "2026-01-02"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "x",
+            "updated_at": "2026-01-01T10:00:01"
+          }
+        ],
+        "2026-01-01T10:00:00"
+      ],
+      "expected": [
+        {
+          "id": "x",
+          "updated_at": "2026-01-01T10:00:01"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "1",
+            "updated_at": "2026-12-31"
+          }
+        ],
+        "2026-12-30"
+      ],
+      "expected": [
+        {
+          "id": "1",
+          "updated_at": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "z",
+            "updated_at": "2026-03-01"
+          },
+          {
+            "id": "a",
+            "updated_at": "2026-03-01"
+          }
+        ],
+        "2026-02-28"
+      ],
+      "expected": [
+        {
+          "id": "a",
+          "updated_at": "2026-03-01"
+        },
+        {
+          "id": "z",
+          "updated_at": "2026-03-01"
+        }
+      ]
+    }
+  ],
+  "py-de-052": [
+    {
+      "args": [
+        [
+          {
+            "txn_id": "A",
+            "region": "s",
+            "amount": 10
+          },
+          {
+            "txn_id": "B",
+            "region": "S",
+            "amount": 20
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {
+          "S": 30.0
+        },
+        "accepted_count": 2,
+        "rejected_count": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "",
+            "region": "N",
+            "amount": 50
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {},
+        "accepted_count": 0,
+        "rejected_count": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "A",
+            "region": "N",
+            "amount": 0
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {},
+        "accepted_count": 0,
+        "rejected_count": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "A",
+            "region": "  ",
+            "amount": 10
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {},
+        "accepted_count": 0,
+        "rejected_count": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "A",
+            "region": "W",
+            "amount": "bad"
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {},
+        "accepted_count": 0,
+        "rejected_count": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "A",
+            "region": "W",
+            "amount": true
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {},
+        "accepted_count": 0,
+        "rejected_count": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "T1",
+            "region": "south",
+            "amount": 1.1
+          },
+          {
+            "txn_id": "T2",
+            "region": "north",
+            "amount": 2.2
+          },
+          {
+            "txn_id": "T3",
+            "region": "south",
+            "amount": 3.3
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {
+          "NORTH": 2.2,
+          "SOUTH": 4.4
+        },
+        "accepted_count": 3,
+        "rejected_count": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "txn_id": "X",
+            "region": "E",
+            "amount": 100
+          },
+          {
+            "txn_id": "X",
+            "region": "W",
+            "amount": 999
+          }
+        ]
+      ],
+      "expected": {
+        "net_revenue_by_region": {
+          "E": 100.0
+        },
+        "accepted_count": 1,
+        "rejected_count": 1
+      }
+    }
+  ],
+  "py-de-053": [
+    {
+      "args": [
+        {},
+        []
+      ],
+      "expected": {}
+    },
+    {
+      "args": [
+        {
+          "A": {
+            "id": "A",
+            "v": 1
+          }
+        },
+        [
+          {
+            "id": "A",
+            "v": 2
+          },
+          {
+            "id": "A",
+            "v": 3
+          }
+        ]
+      ],
+      "expected": {
+        "A": {
+          "id": "A",
+          "v": 3
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "1": {
+            "id": "1",
+            "x": 0
+          }
+        },
+        [
+          {
+            "id": "2",
+            "x": 5
+          }
+        ]
+      ],
+      "expected": {
+        "1": {
+          "id": "1",
+          "x": 0
+        },
+        "2": {
+          "id": "2",
+          "x": 5
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "K": {
+            "id": "K",
+            "n": "old"
+          }
+        },
+        [
+          {
+            "id": "K",
+            "n": "new"
+          }
+        ]
+      ],
+      "expected": {
+        "K": {
+          "id": "K",
+          "n": "new"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "A": {
+            "id": "A",
+            "s": 1
+          },
+          "B": {
+            "id": "B",
+            "s": 2
+          }
+        },
+        [
+          {
+            "id": "B",
+            "s": 9
+          }
+        ]
+      ],
+      "expected": {
+        "A": {
+          "id": "A",
+          "s": 1
+        },
+        "B": {
+          "id": "B",
+          "s": 9
+        }
+      }
+    },
+    {
+      "args": [
+        {},
+        [
+          {
+            "id": "X",
+            "v": true
+          }
+        ]
+      ],
+      "expected": {
+        "X": {
+          "id": "X",
+          "v": true
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "P": {
+            "id": "P",
+            "c": "BLR"
+          }
+        },
+        []
+      ],
+      "expected": {
+        "P": {
+          "id": "P",
+          "c": "BLR"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "A": {
+            "id": "A",
+            "v": 1
+          }
+        },
+        [
+          {
+            "id": "B",
+            "v": 2
+          },
+          {
+            "id": "C",
+            "v": 3
+          }
+        ]
+      ],
+      "expected": {
+        "A": {
+          "id": "A",
+          "v": 1
+        },
+        "B": {
+          "id": "B",
+          "v": 2
+        },
+        "C": {
+          "id": "C",
+          "v": 3
+        }
+      }
+    }
+  ],
+  "py-de-054": [
+    {
+      "args": [
+        200,
+        150,
+        50,
+        1000
+      ],
+      "expected": {
+        "input": 200,
+        "accepted": 150,
+        "rejected": 50,
+        "accept_rate": 75.0,
+        "rows_per_sec": 200.0
+      }
+    },
+    {
+      "args": [
+        10,
+        0,
+        10,
+        250
+      ],
+      "expected": {
+        "input": 10,
+        "accepted": 0,
+        "rejected": 10,
+        "accept_rate": 0.0,
+        "rows_per_sec": 40.0
+      }
+    },
+    {
+      "args": [
+        1,
+        1,
+        0,
+        100
+      ],
+      "expected": {
+        "input": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "accept_rate": 100.0,
+        "rows_per_sec": 10.0
+      }
+    },
+    {
+      "args": [
+        3,
+        1,
+        2,
+        1000
+      ],
+      "expected": {
+        "input": 3,
+        "accepted": 1,
+        "rejected": 2,
+        "accept_rate": 33.33,
+        "rows_per_sec": 3.0
+      }
+    },
+    {
+      "args": [
+        1000,
+        999,
+        1,
+        2000
+      ],
+      "expected": {
+        "input": 1000,
+        "accepted": 999,
+        "rejected": 1,
+        "accept_rate": 99.9,
+        "rows_per_sec": 500.0
+      }
+    },
+    {
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "input": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "accept_rate": 0.0,
+        "rows_per_sec": 0.0
+      }
+    },
+    {
+      "args": [
+        40,
+        20,
+        20,
+        400
+      ],
+      "expected": {
+        "input": 40,
+        "accepted": 20,
+        "rejected": 20,
+        "accept_rate": 50.0,
+        "rows_per_sec": 100.0
+      }
+    },
+    {
+      "args": [
+        75,
+        60,
+        15,
+        500
+      ],
+      "expected": {
+        "input": 75,
+        "accepted": 60,
+        "rejected": 15,
+        "accept_rate": 80.0,
+        "rows_per_sec": 150.0
+      }
+    }
+  ],
+  "py-de-055": [
+    {
+      "args": [
+        [
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        {
+          "x": "X",
+          "y": "Y"
+        }
+      ],
+      "expected": [
+        {
+          "X": 1,
+          "Y": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "x": 1
+          }
+        ],
+        {
+          "z": "Z"
+        }
+      ],
+      "expected": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": null
+          }
+        ],
+        {
+          "a": "b"
+        }
+      ],
+      "expected": [
+        {
+          "b": null
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        {
+          "a": "id"
+        }
+      ],
+      "expected": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {}
+        ],
+        {
+          "a": "b"
+        }
+      ],
+      "expected": [
+        {}
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "k": 0
+          }
+        ],
+        {
+          "k": "zero"
+        }
+      ],
+      "expected": [
+        {
+          "zero": 0
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "p": 1,
+            "q": 2
+          }
+        ],
+        {
+          "q": "qty"
+        }
+      ],
+      "expected": [
+        {
+          "p": 1,
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "old": "v"
+          }
+        ],
+        {
+          "old": "new"
+        }
+      ],
+      "expected": [
+        {
+          "new": "v"
+        }
+      ]
+    }
+  ],
+  "py-de-056": [
+    {
+      "args": [
+        {},
+        {
+          "1": {
+            "x": 1
+          }
+        }
+      ],
+      "expected": {
+        "inserted": [
+          "1"
+        ],
+        "updated": [],
+        "deleted": []
+      }
+    },
+    {
+      "args": [
+        {
+          "1": {
+            "x": 1
+          }
+        },
+        {}
+      ],
+      "expected": {
+        "inserted": [],
+        "updated": [],
+        "deleted": [
+          "1"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "A": {
+            "x": 1
+          }
+        },
+        {
+          "A": {
+            "x": 2
+          }
+        }
+      ],
+      "expected": {
+        "inserted": [],
+        "updated": [
+          "A"
+        ],
+        "deleted": []
+      }
+    },
+    {
+      "args": [
+        {
+          "A": {
+            "x": 1
+          },
+          "B": {
+            "y": 2
+          }
+        },
+        {
+          "A": {
+            "x": 1
+          },
+          "B": {
+            "y": 2
+          }
+        }
+      ],
+      "expected": {
+        "inserted": [],
+        "updated": [],
+        "deleted": []
+      }
+    },
+    {
+      "args": [
+        {
+          "1": {},
+          "2": {}
+        },
+        {
+          "2": {},
+          "3": {}
+        }
+      ],
+      "expected": {
+        "inserted": [
+          "3"
+        ],
+        "updated": [],
+        "deleted": [
+          "1"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "k": {
+            "a": 1,
+            "b": 2
+          }
+        },
+        {
+          "k": {
+            "b": 2,
+            "a": 1
+          }
+        }
+      ],
+      "expected": {
+        "inserted": [],
+        "updated": [],
+        "deleted": []
+      }
+    },
+    {
+      "args": [
+        {
+          "x": {
+            "v": null
+          }
+        },
+        {
+          "x": {
+            "v": 0
+          }
+        }
+      ],
+      "expected": {
+        "inserted": [],
+        "updated": [
+          "x"
+        ],
+        "deleted": []
+      }
+    },
+    {
+      "args": [
+        {
+          "z": {
+            "a": 1
+          },
+          "a": {
+            "a": 1
+          }
+        },
+        {
+          "m": {
+            "a": 1
+          }
+        }
+      ],
+      "expected": {
+        "inserted": [
+          "m"
+        ],
+        "updated": [],
+        "deleted": [
+          "a",
+          "z"
+        ]
+      }
+    }
+  ],
+  "py-de-057": [
+    {
+      "args": [
+        [
+          {
+            "c": false
+          }
+        ],
+        "c"
+      ],
+      "expected": 100.0
+    },
+    {
+      "args": [
+        [
+          {
+            "c": ""
+          }
+        ],
+        "c"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          {
+            "other": 1
+          }
+        ],
+        "c"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": null
+          }
+        ],
+        "c"
+      ],
+      "expected": 66.67
+    },
+    {
+      "args": [
+        [
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          }
+        ],
+        "c"
+      ],
+      "expected": 100.0
+    },
+    {
+      "args": [
+        [
+          {
+            "c": null
+          },
+          {
+            "c": null
+          }
+        ],
+        "c"
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          {
+            "c": 0
+          },
+          {
+            "c": 0
+          }
+        ],
+        "c"
+      ],
+      "expected": 100.0
+    },
+    {
+      "args": [
+        [
+          {
+            "c": "a"
+          },
+          {
+            "c": "b"
+          },
+          {
+            "c": "c"
+          },
+          {
+            "c": ""
+          }
+        ],
+        "c"
+      ],
+      "expected": 75.0
+    }
+  ],
+  "py-de-058": [
+    {
+      "args": [
+        [
+          {
+            "cid": "X"
+          }
+        ],
+        "cid",
+        []
+      ],
+      "expected": [
+        "X"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "cid": "B"
+          },
+          {
+            "cid": "A"
+          }
+        ],
+        "cid",
+        []
+      ],
+      "expected": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "cid": 0
+          }
+        ],
+        "cid",
+        [
+          1
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "cid": 0
+          }
+        ],
+        "cid",
+        [
+          0
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "other": 1
+          }
+        ],
+        "cid",
+        [
+          "A"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "cid": "Z"
+          },
+          {
+            "cid": "M"
+          }
+        ],
+        "cid",
+        [
+          "A"
+        ]
+      ],
+      "expected": [
+        "M",
+        "Z"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "cid": "C1"
+          },
+          {
+            "cid": "C2"
+          }
+        ],
+        "cid",
+        [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "cid": "C5"
+          }
+        ],
+        "cid",
+        [
+          "C1"
+        ]
+      ],
+      "expected": [
+        "C5"
+      ]
+    }
+  ],
+  "py-de-059": [
+    {
+      "args": [
+        [
+          -5,
+          5
+        ],
+        0,
+        10
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          10.1,
+          9.9
+        ],
+        10,
+        10
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          null,
+          null
+        ],
+        0,
+        5
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        1,
+        3
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        2,
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          -10,
+          -5,
+          0
+        ],
+        -5,
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          100,
+          101
+        ],
+        0,
+        100
+      ],
+      "expected": 1
+    }
+  ],
+  "py-de-060": [
+    {
+      "args": [
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      "expected": 66.67
+    },
+    {
+      "args": [
+        [
+          "A"
+        ]
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      "expected": 50.0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "expected": 50.0
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": 50.0
+    },
+    {
+      "args": [
+        [
+          "x",
+          "y",
+          "x"
+        ]
+      ],
+      "expected": 33.33
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "expected": 20.0
+    }
+  ],
+  "py-de-061": [
+    {
+      "args": [
+        [
+          {}
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          {}
+        ],
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "b": 1
+          },
+          {
+            "a": 2
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "y",
+          "x"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1
+          },
+          {
+            "a": 1,
+            "z": 2
+          }
+        ],
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "a": 1,
+            "b": 2
+          },
+          {
+            "a": 3,
+            "b": 4
+          }
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": []
+    }
+  ],
+  "py-de-062": [
+    {
+      "args": [
+        [
+          "2026-01-01"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "2026-01-01",
+          "2026-01-02",
+          "2026-01-03"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "2026-01-01",
+          "2026-01-03",
+          "2026-01-02"
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          "2026-01-01",
+          "2026-01-01"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "2025-12-31",
+          "2026-01-01"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "2026-01-01T10:00:01",
+          "2026-01-01T10:00:00"
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "2026-02-01",
+          "2026-03-01",
+          "2026-03-01"
+        ]
+      ],
+      "expected": true
+    }
+  ],
+  "py-de-063": [
+    {
+      "args": [
+        {
+          "a": true
+        }
+      ],
+      "expected": {
+        "passed": 1,
+        "failed": [],
+        "score_pct": 100.0
+      }
+    },
+    {
+      "args": [
+        {
+          "z": false,
+          "a": false
+        }
+      ],
+      "expected": {
+        "passed": 0,
+        "failed": [
+          "a",
+          "z"
+        ],
+        "score_pct": 0.0
+      }
+    },
+    {
+      "args": [
+        {
+          "r1": true,
+          "r2": true,
+          "r3": false
+        }
+      ],
+      "expected": {
+        "passed": 2,
+        "failed": [
+          "r3"
+        ],
+        "score_pct": 66.67
+      }
+    },
+    {
+      "args": [
+        {
+          "x": true,
+          "y": false
+        }
+      ],
+      "expected": {
+        "passed": 1,
+        "failed": [
+          "y"
+        ],
+        "score_pct": 50.0
+      }
+    },
+    {
+      "args": [
+        {
+          "k1": true,
+          "k2": true
+        }
+      ],
+      "expected": {
+        "passed": 2,
+        "failed": [],
+        "score_pct": 100.0
+      }
+    },
+    {
+      "args": [
+        {
+          "a": false,
+          "b": true,
+          "c": false
+        }
+      ],
+      "expected": {
+        "passed": 1,
+        "failed": [
+          "a",
+          "c"
+        ],
+        "score_pct": 33.33
+      }
+    },
+    {
+      "args": [
+        {
+          "only": false
+        }
+      ],
+      "expected": {
+        "passed": 0,
+        "failed": [
+          "only"
+        ],
+        "score_pct": 0.0
+      }
+    },
+    {
+      "args": [
+        {
+          "p": true,
+          "q": true,
+          "r": true,
+          "s": false
+        }
+      ],
+      "expected": {
+        "passed": 3,
+        "failed": [
+          "s"
+        ],
+        "score_pct": 75.0
+      }
+    }
+  ],
+  "py-de-064": [
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:00 WARN slow"
+        ]
+      ],
+      "expected": {
+        "INFO": 0,
+        "WARN": 1,
+        "ERROR": 0
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:00 DEBUG x"
+        ]
+      ],
+      "expected": {
+        "INFO": 0,
+        "WARN": 0,
+        "ERROR": 0
+      }
+    },
+    {
+      "args": [
+        [
+          ""
+        ]
+      ],
+      "expected": {
+        "INFO": 0,
+        "WARN": 0,
+        "ERROR": 0
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:00 INFO a",
+          "2026-12-01 09:00:01 WARN b",
+          "2026-12-01 09:00:02 ERROR c"
+        ]
+      ],
+      "expected": {
+        "INFO": 1,
+        "WARN": 1,
+        "ERROR": 1
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:00 INFO a",
+          "2026-12-01 09:00:01 INFO b"
+        ]
+      ],
+      "expected": {
+        "INFO": 2,
+        "WARN": 0,
+        "ERROR": 0
+      }
+    },
+    {
+      "args": [
+        [
+          "short line"
+        ]
+      ],
+      "expected": {
+        "INFO": 0,
+        "WARN": 0,
+        "ERROR": 0
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:00 ERROR timeout"
+        ]
+      ],
+      "expected": {
+        "INFO": 0,
+        "WARN": 0,
+        "ERROR": 1
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:00 INFO ok",
+          "bad"
+        ]
+      ],
+      "expected": {
+        "INFO": 1,
+        "WARN": 0,
+        "ERROR": 0
+      }
+    }
+  ],
+  "py-de-065": [
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 0,
+            "status": 200
+          }
+        ]
+      ],
+      "expected": 0.0
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 10,
+            "status": 200
+          },
+          {
+            "path": "/",
+            "latency_ms": 20,
+            "status": 201
+          }
+        ]
+      ],
+      "expected": 15.0
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 50,
+            "status": 499
+          }
+        ]
+      ],
+      "expected": 50.0
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 50,
+            "status": 500
+          }
+        ]
+      ],
+      "expected": null
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 30,
+            "status": 200
+          },
+          {
+            "path": "/",
+            "latency_ms": 60,
+            "status": 200
+          },
+          {
+            "path": "/",
+            "latency_ms": 90,
+            "status": 200
+          }
+        ]
+      ],
+      "expected": 60.0
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 15,
+            "status": 301
+          }
+        ]
+      ],
+      "expected": 15.0
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 1,
+            "status": 200
+          },
+          {
+            "path": "/",
+            "latency_ms": 2,
+            "status": 200
+          }
+        ]
+      ],
+      "expected": 1.5
+    },
+    {
+      "args": [
+        [
+          {
+            "path": "/",
+            "latency_ms": 999,
+            "status": 502
+          }
+        ]
+      ],
+      "expected": null
+    }
+  ],
+  "py-de-066": [
+    {
+      "args": [
+        [
+          "2026-12-01 00:00:00 INFO x"
+        ]
+      ],
+      "expected": {
+        "2026-12-01 00": 1
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 23:59:59 INFO x"
+        ]
+      ],
+      "expected": {
+        "2026-12-01 23": 1
+      }
+    },
+    {
+      "args": [
+        [
+          ""
+        ]
+      ],
+      "expected": {}
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 12:00:00 INFO a",
+          "2026-12-02 12:00:00 INFO b"
+        ]
+      ],
+      "expected": {
+        "2026-12-01 12": 1,
+        "2026-12-02 12": 1
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 10:01:00 INFO a",
+          "2026-12-01 10:02:00 INFO b",
+          "2026-12-01 10:03:00 INFO c"
+        ]
+      ],
+      "expected": {
+        "2026-12-01 10": 3
+      }
+    },
+    {
+      "args": [
+        [
+          "too short"
+        ]
+      ],
+      "expected": {}
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 07:00:00 INFO a",
+          "2026-12-01 06:00:00 INFO b"
+        ]
+      ],
+      "expected": {
+        "2026-12-01 06": 1,
+        "2026-12-01 07": 1
+      }
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 15:30:00 WARN x"
+        ]
+      ],
+      "expected": {
+        "2026-12-01 15": 1
+      }
+    }
+  ],
+  "py-de-067": [
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 ERROR B",
+          "2026-12-01 09:00:02 ERROR A",
+          "2026-12-01 09:00:03 ERROR B",
+          "2026-12-01 09:00:04 ERROR A"
+        ],
+        2
+      ],
+      "expected": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 WARN X",
+          "2026-12-01 09:00:02 WARN X"
+        ],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          "bad line"
+        ],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 ERROR disk full"
+        ],
+        1
+      ],
+      "expected": [
+        "disk full"
+      ]
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 ERROR a",
+          "2026-12-01 09:00:02 ERROR a",
+          "2026-12-01 09:00:03 ERROR a"
+        ],
+        3
+      ],
+      "expected": [
+        "a"
+      ]
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 ERROR a",
+          "2026-12-01 09:00:02 ERROR a"
+        ],
+        3
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 ERROR  spaces "
+        ],
+        1
+      ],
+      "expected": [
+        "spaces"
+      ]
+    },
+    {
+      "args": [
+        [
+          "2026-12-01 09:00:01 ERROR m1",
+          "2026-12-01 09:00:02 INFO m2"
+        ],
+        1
+      ],
+      "expected": [
+        "m1"
+      ]
+    }
+  ],
+  "py-de-068": [
+    {
+      "args": [
+        [
+          {
+            "request_id": "R1",
+            "status": 399
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "R1",
+            "status": 400
+          }
+        ]
+      ],
+      "expected": [
+        "R1"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "",
+            "status": 502
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "A",
+            "status": 429
+          },
+          {
+            "request_id": "B",
+            "status": 200
+          }
+        ]
+      ],
+      "expected": [
+        "A"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "X",
+            "status": 503
+          }
+        ]
+      ],
+      "expected": [
+        "X"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "Z",
+            "status": 401
+          },
+          {
+            "request_id": "Y",
+            "status": 403
+          }
+        ]
+      ],
+      "expected": [
+        "Z",
+        "Y"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "M",
+            "status": 204
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          {
+            "request_id": "K",
+            "status": 504
+          }
+        ]
+      ],
+      "expected": [
+        "K"
+      ]
+    }
+  ],
+  "py-de-069": [
+    {
+      "args": [
+        [
+          {
+            "seq": 3
+          }
+        ],
+        3
+      ],
+      "expected": {
+        "to_process": [],
+        "new_checkpoint": 3
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 4
+          }
+        ],
+        3
+      ],
+      "expected": {
+        "to_process": [
+          {
+            "seq": 4
+          }
+        ],
+        "new_checkpoint": 4
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 10
+          },
+          {
+            "seq": 7
+          },
+          {
+            "seq": 8
+          }
+        ],
+        6
+      ],
+      "expected": {
+        "to_process": [
+          {
+            "seq": 7
+          },
+          {
+            "seq": 8
+          },
+          {
+            "seq": 10
+          }
+        ],
+        "new_checkpoint": 10
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 1
+          }
+        ],
+        0
+      ],
+      "expected": {
+        "to_process": [
+          {
+            "seq": 1
+          }
+        ],
+        "new_checkpoint": 1
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 100
+          }
+        ],
+        99
+      ],
+      "expected": {
+        "to_process": [
+          {
+            "seq": 100
+          }
+        ],
+        "new_checkpoint": 100
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 0
+          }
+        ],
+        -1
+      ],
+      "expected": {
+        "to_process": [
+          {
+            "seq": 0
+          }
+        ],
+        "new_checkpoint": 0
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 2
+          },
+          {
+            "seq": 1
+          }
+        ],
+        0
+      ],
+      "expected": {
+        "to_process": [
+          {
+            "seq": 1
+          },
+          {
+            "seq": 2
+          }
+        ],
+        "new_checkpoint": 2
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "seq": 5
+          },
+          {
+            "seq": 6
+          }
+        ],
+        6
+      ],
+      "expected": {
+        "to_process": [],
+        "new_checkpoint": 6
+      }
+    }
+  ],
+  "py-de-070": [
+    {
+      "args": [
+        1,
+        10
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        5,
+        1
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        13,
+        5
+      ],
+      "expected": [
+        5,
+        5,
+        3
+      ]
+    },
+    {
+      "args": [
+        100,
+        30
+      ],
+      "expected": [
+        30,
+        30,
+        30,
+        10
+      ]
+    },
+    {
+      "args": [
+        -3,
+        5
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        7,
+        7
+      ],
+      "expected": [
+        7
+      ]
+    },
+    {
+      "args": [
+        9,
+        4
+      ],
+      "expected": [
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "args": [
+        25,
+        10
+      ],
+      "expected": [
+        10,
+        10,
+        5
+      ]
+    }
   ]
 }

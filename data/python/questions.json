@@ -13311,5 +13311,4841 @@
     ],
     "level": 3,
     "comparePolicy": "numeric"
+  },
+  {
+    "id": "py-de-001",
+    "title": "Validate CSV header columns",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "CSV",
+      "Schema validation"
+    ],
+    "task": "Given a CSV header string and a list of required column names, return a sorted list of missing required column names (case-sensitive, stripped of surrounding spaces).",
+    "function": "missing_headers",
+    "starter": "def missing_headers(header_line, required):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "order_id, city, amount",
+          [
+            "order_id",
+            "amount",
+            "region"
+          ]
+        ],
+        "expected": [
+          "region"
+        ]
+      },
+      {
+        "args": [
+          "id,name",
+          [
+            "id",
+            "name"
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "",
+          [
+            "id",
+            "city"
+          ]
+        ],
+        "expected": [
+          "city",
+          "id"
+        ]
+      }
+    ],
+    "hints": [
+      "Split the header line and strip whitespace around each column name.",
+      "Convert present columns into a set for O(1) lookup.",
+      "Return missing required columns sorted alphabetically."
+    ]
+  },
+  {
+    "id": "py-de-002",
+    "title": "Sum valid CSV revenue column",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "CSV",
+      "ETL",
+      "Data cleaning"
+    ],
+    "task": "Given a multi-line CSV text with columns order_id,city,amount, return the rounded (2 decimals) sum of valid non-negative float amounts, ignoring malformed or negative rows and empty lines.",
+    "function": "csv_total_revenue",
+    "starter": "def csv_total_revenue(csv_text):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "order_id,city,amount\nO1,Hyderabad,450.5\nO2,Pune,bad\nO3,Delhi,200"
+        ],
+        "expected": 650.5
+      },
+      {
+        "args": [
+          "order_id,city,amount\nO1,Mumbai,-10\nO2,Chennai,100"
+        ],
+        "expected": 100.0
+      },
+      {
+        "args": [
+          "order_id,city,amount"
+        ],
+        "expected": 0.0
+      }
+    ],
+    "hints": [
+      "Use csv.DictReader with io.StringIO.",
+      "Wrap float parsing in try/except ValueError.",
+      "Skip negative amounts and round final sum to 2 decimals."
+    ]
+  },
+  {
+    "id": "py-de-003",
+    "title": "Separate valid and malformed CSV rows",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "CSV",
+      "Data quality"
+    ],
+    "task": "Given a list of CSV row strings (excluding header) and expected column count k, return a dict {\"valid\": [...], \"malformed\": [...]} where each entry is the original row stripped. Blank rows are skipped.",
+    "function": "partition_csv_rows",
+    "starter": "def partition_csv_rows(rows, k):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "1,Hyderabad,100",
+            "2,\"Chennai, TN\",250",
+            "3,Delhi"
+          ],
+          3
+        ],
+        "expected": {
+          "valid": [
+            "1,Hyderabad,100",
+            "2,\"Chennai, TN\",250"
+          ],
+          "malformed": [
+            "3,Delhi"
+          ]
+        }
+      },
+      {
+        "args": [
+          [
+            "",
+            "  ",
+            "a,b"
+          ],
+          2
+        ],
+        "expected": {
+          "valid": [
+            "a,b"
+          ],
+          "malformed": []
+        }
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": {
+          "valid": [],
+          "malformed": []
+        }
+      }
+    ],
+    "hints": [
+      "Use csv.reader so commas inside quoted fields are NOT treated as delimiters.",
+      "Strip rows and ignore empty ones.",
+      "Compare parsed field length against k."
+    ]
+  },
+  {
+    "id": "py-de-004",
+    "title": "Combine multiple CSV feeds deduplicated",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "CSV",
+      "ETL",
+      "Deduplication"
+    ],
+    "task": "Given a list of CSV strings sharing header id,name,city, return a list of dicts sorted by id ascending, deduplicating by id where later CSV feeds overwrite earlier ones.",
+    "function": "merge_csv_feeds",
+    "starter": "def merge_csv_feeds(feeds):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "id,name,city\nC1,Asha,Hyderabad\nC2,Rohan,Pune",
+            "id,name,city\nC1,Asha Rao,Bengaluru"
+          ]
+        ],
+        "expected": [
+          {
+            "id": "C1",
+            "name": "Asha Rao",
+            "city": "Bengaluru"
+          },
+          {
+            "id": "C2",
+            "name": "Rohan",
+            "city": "Pune"
+          }
+        ]
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            "id,name,city"
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Keep a dictionary keyed by trimmed id.",
+      "Process feeds in order so later feeds naturally overwrite earlier entries.",
+      "Return records sorted by id."
+    ]
+  },
+  {
+    "id": "py-de-005",
+    "title": "Find duplicate transaction IDs in CSV",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "CSV",
+      "Data quality",
+      "Deduplication"
+    ],
+    "task": "Given a CSV text with a txn_id column, return a sorted list of distinct txn_id values that appear more than once (whitespace-trimmed).",
+    "function": "duplicate_csv_txn_ids",
+    "starter": "def duplicate_csv_txn_ids(csv_text):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "txn_id,amt\nT1,100\nT2,200\nT1,100\nT3,50\nT2,200"
+        ],
+        "expected": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "args": [
+          "txn_id,amt\nT1,10\nT2,20"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "txn_id,amt"
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Read txn_id values using csv.DictReader.",
+      "Count occurrences or track seen vs duplicate sets.",
+      "Ignore blank IDs and return sorted unique duplicates."
+    ]
+  },
+  {
+    "id": "py-de-006",
+    "title": "Normalize CSV column names to snake_case",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "CSV",
+      "Data cleaning"
+    ],
+    "task": "Given a list of raw CSV column header strings, normalize each by stripping spaces, lowercasing, replacing spaces and hyphens with underscores, and collapsing repeated underscores.",
+    "function": "normalize_headers",
+    "starter": "def normalize_headers(headers):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "Order ID",
+            " Customer-Name ",
+            "TOTAL  Amount"
+          ]
+        ],
+        "expected": [
+          "order_id",
+          "customer_name",
+          "total_amount"
+        ]
+      },
+      {
+        "args": [
+          [
+            "city",
+            "state"
+          ]
+        ],
+        "expected": [
+          "city",
+          "state"
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Strip leading/trailing spaces and lowercase first.",
+      "Turn spaces and hyphens into underscores.",
+      "Collapse consecutive underscores into a single one."
+    ]
+  },
+  {
+    "id": "py-de-007",
+    "title": "Serialize dicts to canonical CSV string",
+    "track": "Data engineering",
+    "topic": "CSV processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply csv processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "CSV",
+      "ETL"
+    ],
+    "task": "Given a list of dicts and an ordered list of columns, produce a CSV string with Unix newlines (\\n), header first, missing keys rendered as empty strings, and proper quoting via csv.writer.",
+    "function": "dicts_to_csv",
+    "starter": "def dicts_to_csv(rows, columns):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "id": 1,
+              "city": "Hyderabad, TS"
+            }
+          ],
+          [
+            "id",
+            "city"
+          ]
+        ],
+        "expected": "id,city\n1,\"Hyderabad, TS\""
+      },
+      {
+        "args": [
+          [
+            {
+              "id": 2
+            }
+          ],
+          [
+            "id",
+            "amt"
+          ]
+        ],
+        "expected": "id,amt\n2,"
+      },
+      {
+        "args": [
+          [],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": "a,b"
+      }
+    ],
+    "hints": [
+      "Use csv.writer with lineterminator=\"\\n\".",
+      "Map None and missing keys to \"\".",
+      "Strip the single trailing newline for clean equality."
+    ]
+  },
+  {
+    "id": "py-de-008",
+    "title": "Extract customer shipping cities",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "JSON",
+      "Null safety"
+    ],
+    "task": "Given a list of order JSON dicts with optional nested customer -> address -> city, return a list of city strings in order, using \"UNKNOWN\" whenever any intermediate key is missing or None/empty.",
+    "function": "extract_cities",
+    "starter": "def extract_cities(orders):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "customer": {
+                "address": {
+                  "city": "Hyderabad"
+                }
+              }
+            },
+            {
+              "customer": null
+            },
+            {}
+          ]
+        ],
+        "expected": [
+          "Hyderabad",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "customer": {
+                "address": {
+                  "city": "  "
+                }
+              }
+            }
+          ]
+        ],
+        "expected": [
+          "UNKNOWN"
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Guard every level with isinstance(..., dict) or catch (KeyError, TypeError).",
+      "Treat blank strings and None as \"UNKNOWN\".",
+      "Strip surrounding whitespace on valid cities."
+    ]
+  },
+  {
+    "id": "py-de-009",
+    "title": "Flatten nested dict keys with dots",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "JSON",
+      "Recursion",
+      "ETL"
+    ],
+    "task": "Flatten a nested dictionary into a single-level dict joining nested keys with \".\". Empty nested dicts are represented as {}. Lists are kept as leaf values without further expansion.",
+    "function": "flatten_dict",
+    "starter": "def flatten_dict(obj):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 1,
+            "b": {
+              "c": 2,
+              "d": {
+                "e": 3
+              }
+            }
+          }
+        ],
+        "expected": {
+          "a": 1,
+          "b.c": 2,
+          "b.d.e": 3
+        }
+      },
+      {
+        "args": [
+          {
+            "tags": [
+              "x",
+              "y"
+            ],
+            "m": {}
+          }
+        ],
+        "expected": {
+          "tags": [
+            "x",
+            "y"
+          ],
+          "m": {}
+        }
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Recurse (or use an explicit stack) only when a value is a non-empty dict.",
+      "Join keys with \".\" once a prefix exists.",
+      "Preserve lists and empty dicts as leaf values."
+    ]
+  },
+  {
+    "id": "py-de-010",
+    "title": "Explode nested order items into rows",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "JSON",
+      "Normalization",
+      "ETL"
+    ],
+    "task": "Given a list of orders each with order_id, city, and items (list of {sku, qty, price}), return flat row dicts {order_id, city, sku, qty, line_total} preserving order.",
+    "function": "explode_order_items",
+    "starter": "def explode_order_items(orders):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "order_id": "O1",
+              "city": "Pune",
+              "items": [
+                {
+                  "sku": "A",
+                  "qty": 2,
+                  "price": 50.5
+                }
+              ]
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "order_id": "O1",
+            "city": "Pune",
+            "sku": "A",
+            "qty": 2,
+            "line_total": 101.0
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "order_id": "O2",
+              "city": "Delhi",
+              "items": []
+            }
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Iterate each order and then its items list (guarding None).",
+      "Multiply qty * price and round to 2 decimals.",
+      "Produce one flat dictionary per item."
+    ]
+  },
+  {
+    "id": "py-de-011",
+    "title": "Safe dotted path lookup",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "JSON",
+      "Null safety"
+    ],
+    "task": "Given a nested dict and a dotted path string (e.g. \"a.b.c\"), return the value at that path or the provided default if any segment is missing or traverses a non-dict.",
+    "function": "get_by_path",
+    "starter": "def get_by_path(data, path, default=None):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "a": {
+              "b": {
+                "c": 0
+              }
+            }
+          },
+          "a.b.c",
+          -1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          {
+            "a": {
+              "b": 5
+            }
+          },
+          "a.x.c",
+          "NA"
+        ],
+        "expected": "NA"
+      },
+      {
+        "args": [
+          {},
+          "",
+          "fallback"
+        ],
+        "expected": "fallback"
+      }
+    ],
+    "hints": [
+      "Check key membership (`part not in cur`) rather than truthiness so 0, False, \"\", and None return accurately.",
+      "Guard non-dict intermediate values.",
+      "Return default on empty path."
+    ]
+  },
+  {
+    "id": "py-de-012",
+    "title": "Collect unique tags across JSON records",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "JSON",
+      "Sets",
+      "Data cleaning"
+    ],
+    "task": "Given a list of product dicts each optionally containing a \"tags\" list of strings, return a sorted list of unique non-empty lowercased tags.",
+    "function": "unique_tags",
+    "starter": "def unique_tags(products):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "tags": [
+                "Audio",
+                "wireless"
+              ]
+            },
+            {
+              "tags": [
+                "audio",
+                "  ",
+                "Sale"
+              ]
+            }
+          ]
+        ],
+        "expected": [
+          "audio",
+          "sale",
+          "wireless"
+        ]
+      },
+      {
+        "args": [
+          [
+            {}
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Guard missing or None tags lists.",
+      "Skip non-string or blank tag entries.",
+      "Normalize with strip().lower() and return sorted unique list."
+    ]
+  },
+  {
+    "id": "py-de-013",
+    "title": "Coalesce schema versions into unified records",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "JSON",
+      "Schema evolution",
+      "ETL"
+    ],
+    "task": "Given mixed v1 records ({user_id, full_name}) and v2 records ({id, first, last}), return unified dicts {id, name} preserving input order.",
+    "function": "unify_user_schema",
+    "starter": "def unify_user_schema(records):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "user_id": "U1",
+              "full_name": "Asha Rao"
+            },
+            {
+              "id": "U2",
+              "first": "Rohan",
+              "last": "Iyer"
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "id": "U1",
+            "name": "Asha Rao"
+          },
+          {
+            "id": "U2",
+            "name": "Rohan Iyer"
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": "U3",
+              "first": "Meera",
+              "last": ""
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "id": "U3",
+            "name": "Meera"
+          }
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Branch on whether \"user_id\" is present to detect v1 vs v2.",
+      "Trim extra whitespace when first or last name is empty.",
+      "Keep original record order."
+    ]
+  },
+  {
+    "id": "py-de-014",
+    "title": "Count total JSON leaf keys",
+    "track": "Data engineering",
+    "topic": "JSON and nested data",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply json and nested data patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "JSON",
+      "Recursion"
+    ],
+    "task": "Given a JSON-like nested dict/list structure, return the total count of scalar leaf values (int, float, str, bool, None) contained anywhere inside it.",
+    "function": "count_json_leaves",
+    "starter": "def count_json_leaves(obj):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "a": 1,
+            "b": [
+              2,
+              {
+                "c": 3
+              }
+            ]
+          }
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          42
+        ],
+        "expected": 1
+      }
+    ],
+    "hints": [
+      "Treat dicts and lists as containers whose children must be summed.",
+      "Empty containers contribute 0 leaves.",
+      "Any scalar value counts as 1 leaf."
+    ]
+  },
+  {
+    "id": "py-de-015",
+    "title": "Extract successful API data payloads",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "API",
+      "HTTP status"
+    ],
+    "task": "Given a list of mock API response dicts {status, data}, collect all items from \"data\" lists for responses where status is in 200..299 inclusive.",
+    "function": "collect_ok_data",
+    "starter": "def collect_ok_data(responses):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "status": 200,
+              "data": [
+                1,
+                2
+              ]
+            },
+            {
+              "status": 500,
+              "data": [
+                9
+              ]
+            },
+            {
+              "status": 201,
+              "data": [
+                3
+              ]
+            }
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "status": 204,
+              "data": null
+            }
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Accept any 2xx status code (200..299).",
+      "Guard missing or None data fields.",
+      "Use extend to flatten response arrays."
+    ]
+  },
+  {
+    "id": "py-de-016",
+    "title": "Decide retryable HTTP status codes",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "API",
+      "Reliability",
+      "Retry logic"
+    ],
+    "task": "Given an HTTP status code integer and current attempt number (1-indexed) with max_attempts, return True if the request should be retried (status in {429, 500, 502, 503, 504} AND attempt < max_attempts).",
+    "function": "should_retry",
+    "starter": "def should_retry(status, attempt, max_attempts):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          429,
+          1,
+          3
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          503,
+          3,
+          3
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          404,
+          1,
+          3
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Only transient server/rate-limit codes (429, 500, 502, 503, 504) should be retried.",
+      "Use strict `<` on attempt < max_attempts."
+    ]
+  },
+  {
+    "id": "py-de-017",
+    "title": "Deduplicate paginated API records",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "API",
+      "Pagination",
+      "Deduplication"
+    ],
+    "task": "Given a list of page dicts {page, records} where each record has an \"id\" key, return unique records keeping the first occurrence seen in ascending page order.",
+    "function": "dedupe_pages",
+    "starter": "def dedupe_pages(pages):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "page": 2,
+              "records": [
+                {
+                  "id": "A",
+                  "v": 2
+                },
+                {
+                  "id": "B",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "page": 1,
+              "records": [
+                {
+                  "id": "A",
+                  "v": 1
+                }
+              ]
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "id": "A",
+            "v": 1
+          },
+          {
+            "id": "B",
+            "v": 1
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "page": 1,
+              "records": []
+            }
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Sort pages by their page number first.",
+      "Track seen record IDs with a set.",
+      "Keep only the first occurrence of each ID."
+    ]
+  },
+  {
+    "id": "py-de-018",
+    "title": "Compute exponential backoff delays",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "API",
+      "Retry logic"
+    ],
+    "task": "Given base_ms, max_ms, and count of retries, return a list of backoff delays [min(max_ms, base_ms * 2**i) for i in range(count)]. Return [] if count <= 0.",
+    "function": "backoff_schedule",
+    "starter": "def backoff_schedule(base_ms, max_ms, count):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          100,
+          500,
+          4
+        ],
+        "expected": [
+          100,
+          200,
+          400,
+          500
+        ]
+      },
+      {
+        "args": [
+          200,
+          200,
+          3
+        ],
+        "expected": [
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "args": [
+          100,
+          1000,
+          0
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Guard count <= 0 to return [].",
+      "Double delay each step while capping at max_ms."
+    ]
+  },
+  {
+    "id": "py-de-019",
+    "title": "Summarize endpoint status counts",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "API",
+      "Aggregation"
+    ],
+    "task": "Given a list of request log dicts {endpoint, status}, return a dict mapping each endpoint to {\"ok\": count_2xx, \"client_err\": count_4xx, \"server_err\": count_5xx}.",
+    "function": "endpoint_status_summary",
+    "starter": "def endpoint_status_summary(logs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "endpoint": "/orders",
+              "status": 200
+            },
+            {
+              "endpoint": "/orders",
+              "status": 503
+            },
+            {
+              "endpoint": "/users",
+              "status": 404
+            }
+          ]
+        ],
+        "expected": {
+          "/orders": {
+            "ok": 1,
+            "client_err": 0,
+            "server_err": 1
+          },
+          "/users": {
+            "ok": 0,
+            "client_err": 1,
+            "server_err": 0
+          }
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "endpoint": "/health",
+              "status": 204
+            }
+          ]
+        ],
+        "expected": {
+          "/health": {
+            "ok": 1,
+            "client_err": 0,
+            "server_err": 0
+          }
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Initialize each endpoint bucket with all three zero counters.",
+      "Classify status codes by 2xx / 4xx / 5xx range."
+    ]
+  },
+  {
+    "id": "py-de-020",
+    "title": "Check rate limit window remaining",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "API",
+      "Rate limiting"
+    ],
+    "task": "Given a sorted list of request timestamps (epoch seconds), current time now_ts, window_sec, and limit, return how many additional requests are allowed in [now_ts - window_sec + 1, now_ts]. Never return below 0.",
+    "function": "rate_limit_remaining",
+    "starter": "def rate_limit_remaining(timestamps, now_ts, window_sec, limit):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            12,
+            15
+          ],
+          15,
+          5,
+          5
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          4,
+          10,
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [],
+          100,
+          60,
+          10
+        ],
+        "expected": 10
+      }
+    ],
+    "hints": [
+      "Compute window start as now_ts - window_sec + 1.",
+      "Count timestamps inside [start, now_ts] inclusive.",
+      "Clamp remaining quota at 0 with max(0, ...)."
+    ]
+  },
+  {
+    "id": "py-de-021",
+    "title": "Join responses from two mock endpoints",
+    "track": "Data engineering",
+    "topic": "API response processing",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply api response processing patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "API",
+      "Joins",
+      "Aggregation"
+    ],
+    "task": "Given users ([{id, name}]) and orders ([{user_id, total}]), return a list sorted by user id of {id, name, order_count, spend} including users with zero orders.",
+    "function": "join_api_endpoints",
+    "starter": "def join_api_endpoints(users, orders):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "id": "U1",
+              "name": "Asha"
+            },
+            {
+              "id": "U2",
+              "name": "Rohan"
+            }
+          ],
+          [
+            {
+              "user_id": "U1",
+              "total": 250
+            },
+            {
+              "user_id": "U1",
+              "total": 50.5
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "id": "U1",
+            "name": "Asha",
+            "order_count": 2,
+            "spend": 300.5
+          },
+          {
+            "id": "U2",
+            "name": "Rohan",
+            "order_count": 0,
+            "spend": 0.0
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": "U1",
+              "name": "Asha"
+            }
+          ],
+          []
+        ],
+        "expected": [
+          {
+            "id": "U1",
+            "name": "Asha",
+            "order_count": 0,
+            "spend": 0.0
+          }
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            {
+              "user_id": "U9",
+              "total": 10
+            }
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Pre-aggregate orders keyed by user_id before looping over users.",
+      "Use a left-join style lookup defaulting to (0, 0.0).",
+      "Sort output by user id."
+    ]
+  },
+  {
+    "id": "py-de-022",
+    "title": "Parse INR currency strings",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Parsing"
+    ],
+    "task": "Given a messy INR price string like \"₹ 1,25,000.50\" or \"INR 450\", return its float value rounded to 2 decimals, or None if invalid/blank.",
+    "function": "parse_inr",
+    "starter": "def parse_inr(raw):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "₹ 1,25,000.50"
+        ],
+        "expected": 125000.5
+      },
+      {
+        "args": [
+          "INR 450"
+        ],
+        "expected": 450.0
+      },
+      {
+        "args": [
+          "N/A"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Strip known INR symbols/prefixes and remove commas.",
+      "Wrap float() in try/except ValueError.",
+      "Return None for non-strings or blanks."
+    ]
+  },
+  {
+    "id": "py-de-023",
+    "title": "Collapse whitespace and title-case names",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Strings"
+    ],
+    "task": "Given a list of messy customer names, return names with internal whitespace collapsed to one space, trimmed, and title-cased. Drop blank or None entries.",
+    "function": "clean_names",
+    "starter": "def clean_names(names):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "  asha   rao ",
+            null,
+            "   ",
+            "ROHAN iyer"
+          ]
+        ],
+        "expected": [
+          "Asha Rao",
+          "Rohan Iyer"
+        ]
+      },
+      {
+        "args": [
+          [
+            "meera"
+          ]
+        ],
+        "expected": [
+          "Meera"
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Filter to non-blank strings first.",
+      "Use `\" \".join(n.split())` to collapse tabs and repeated spaces."
+    ]
+  },
+  {
+    "id": "py-de-024",
+    "title": "Validate email-like strings",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Validation"
+    ],
+    "task": "Given a string, return True if stripped it has no spaces, contains exactly one \"@\", a non-empty local part, and a domain containing at least one \".\" with non-empty parts around it.",
+    "function": "is_valid_email",
+    "starter": "def is_valid_email(s):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "asha@sozo.in"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "bad@@mail.com"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "user@.com"
+        ],
+        "expected": false
+      }
+    ],
+    "hints": [
+      "Check whitespace and exact count of \"@\".",
+      "Split domain on \".\" and verify every label is non-empty."
+    ]
+  },
+  {
+    "id": "py-de-025",
+    "title": "Standardize Indian phone numbers",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Strings"
+    ],
+    "task": "Extract digits from a raw phone string. If 10 digits, return \"+91-\" + digits. If 12 digits starting with \"91\", return \"+91-\" + last 10. If 11 digits starting with \"0\", return \"+91-\" + last 10. Otherwise return None.",
+    "function": "normalize_in_phone",
+    "starter": "def normalize_in_phone(raw):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "98765 43210"
+        ],
+        "expected": "+91-9876543210"
+      },
+      {
+        "args": [
+          "+91-98765-43210"
+        ],
+        "expected": "+91-9876543210"
+      },
+      {
+        "args": [
+          "12345"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Keep only digit characters.",
+      "Handle the 3 documented lengths: 10, 11 (leading 0), and 12 (leading 91)."
+    ]
+  },
+  {
+    "id": "py-de-026",
+    "title": "Map city aliases to canonical names",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Dictionaries"
+    ],
+    "task": "Given a list of raw city strings, map known aliases (case-insensitive, trimmed): \"blr\"/\"bangalore\" -> \"Bengaluru\", \"hyd\" -> \"Hyderabad\", \"bom\"/\"bombay\" -> \"Mumbai\", \"maa\"/\"madras\" -> \"Chennai\", \"del\"/\"new delhi\" -> \"Delhi\", \"pnq\" -> \"Pune\". Others become title-cased trimmed.",
+    "function": "canonical_cities",
+    "starter": "def canonical_cities(cities):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "BLR",
+            "hyd",
+            "New Delhi",
+            "jaipur"
+          ]
+        ],
+        "expected": [
+          "Bengaluru",
+          "Hyderabad",
+          "Delhi",
+          "Jaipur"
+        ]
+      },
+      {
+        "args": [
+          [
+            "madras",
+            "Bombay"
+          ]
+        ],
+        "expected": [
+          "Chennai",
+          "Mumbai"
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Normalize key with `\" \".join(c.split()).lower()` before dictionary lookup.",
+      "Fallback to title-cased trimmed string."
+    ]
+  },
+  {
+    "id": "py-de-027",
+    "title": "Parse booleans from messy CSV flags",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Booleans"
+    ],
+    "task": "Convert a string flag to Python bool: {\"true\",\"1\",\"yes\",\"y\",\"t\"} -> True, {\"false\",\"0\",\"no\",\"n\",\"f\"} -> False (case-insensitive, stripped). Return None for anything else.",
+    "function": "parse_bool_flag",
+    "starter": "def parse_bool_flag(raw):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "YES"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          " 0 "
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "maybe"
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Check string membership in explicit truthy/falsy sets.",
+      "Never use bool(\"false\") since any non-empty string is truthy in Python!"
+    ]
+  },
+  {
+    "id": "py-de-028",
+    "title": "Coerce record fields with fallback defaults",
+    "track": "Data engineering",
+    "topic": "Data cleaning",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply data cleaning patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data cleaning",
+      "Schema enforcement",
+      "ETL"
+    ],
+    "task": "Given a dict record and a defaults dict mapping field -> (type_name, default) where type_name is \"int\", \"float\", or \"str\", return a new dict converting each field safely.",
+    "function": "coerce_record",
+    "starter": "def coerce_record(record, schema):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "qty": "5",
+            "price": "bad",
+            "city": " Pune "
+          },
+          {
+            "qty": [
+              "int",
+              0
+            ],
+            "price": [
+              "float",
+              0.0
+            ],
+            "city": [
+              "str",
+              "NA"
+            ]
+          }
+        ],
+        "expected": {
+          "qty": 5,
+          "price": 0.0,
+          "city": "Pune"
+        }
+      },
+      {
+        "args": [
+          {},
+          {
+            "qty": [
+              "int",
+              1
+            ]
+          }
+        ],
+        "expected": {
+          "qty": 1
+        }
+      },
+      {
+        "args": [
+          {
+            "qty": ""
+          },
+          {
+            "qty": [
+              "int",
+              -1
+            ]
+          }
+        ],
+        "expected": {
+          "qty": -1
+        }
+      }
+    ],
+    "hints": [
+      "Iterate over schema keys so missing fields receive defaults and extra fields are ignored.",
+      "Treat None and \"\" as missing, NOT 0!"
+    ]
+  },
+  {
+    "id": "py-de-029",
+    "title": "Forward-fill None values",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Missing values",
+      "Imputation"
+    ],
+    "task": "Return a new list replacing each None with the most recent non-None value to its left. Leading Nones remain None.",
+    "function": "forward_fill",
+    "starter": "def forward_fill(vals):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            null,
+            10,
+            null,
+            null,
+            20,
+            null
+          ]
+        ],
+        "expected": [
+          null,
+          10,
+          10,
+          10,
+          20,
+          20
+        ]
+      },
+      {
+        "args": [
+          [
+            null,
+            null
+          ]
+        ],
+        "expected": [
+          null,
+          null
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Check `v is not None` so 0 and False update `last`.",
+      "Build a new list without mutating the input."
+    ]
+  },
+  {
+    "id": "py-de-030",
+    "title": "Backward-fill None values",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Missing values",
+      "Imputation"
+    ],
+    "task": "Return a new list replacing each None with the next non-None value to its right. Trailing Nones remain None.",
+    "function": "backward_fill",
+    "starter": "def backward_fill(vals):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            null,
+            null,
+            5,
+            null,
+            8,
+            null
+          ]
+        ],
+        "expected": [
+          5,
+          5,
+          5,
+          8,
+          8,
+          null
+        ]
+      },
+      {
+        "args": [
+          [
+            null,
+            null
+          ]
+        ],
+        "expected": [
+          null,
+          null
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Traverse right-to-left keeping track of the next non-None value.",
+      "Check `is not None` explicitly."
+    ]
+  },
+  {
+    "id": "py-de-031",
+    "title": "Impute missing numbers with mean",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Missing values",
+      "Statistics"
+    ],
+    "task": "Given a list of floats/ints and Nones, return a new list replacing None with the rounded (2 decimals) mean of non-None values. If all are None or empty, return a copy unchanged.",
+    "function": "fill_with_mean",
+    "starter": "def fill_with_mean(vals):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            null,
+            20,
+            30
+          ]
+        ],
+        "expected": [
+          10,
+          20.0,
+          20,
+          30
+        ]
+      },
+      {
+        "args": [
+          [
+            null,
+            null
+          ]
+        ],
+        "expected": [
+          null,
+          null
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Compute the mean strictly over non-None entries.",
+      "Guard division by zero when no non-None entries exist."
+    ]
+  },
+  {
+    "id": "py-de-032",
+    "title": "Deduplicate records keeping latest version",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Deduplication",
+      "CDC",
+      "ETL"
+    ],
+    "task": "Given event dicts {id, version, value}, keep the record with the highest integer version per id. Return list sorted by id ascending.",
+    "function": "keep_latest_version",
+    "starter": "def keep_latest_version(events):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "id": "A",
+              "version": 2,
+              "value": "new"
+            },
+            {
+              "id": "A",
+              "version": 1,
+              "value": "old"
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "id": "A",
+            "version": 2,
+            "value": "new"
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": "B",
+              "version": 1,
+              "value": "x"
+            },
+            {
+              "id": "A",
+              "version": 1,
+              "value": "y"
+            }
+          ]
+        ],
+        "expected": [
+          {
+            "id": "A",
+            "version": 1,
+            "value": "y"
+          },
+          {
+            "id": "B",
+            "version": 1,
+            "value": "x"
+          }
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Use `>=` so ties keep the later event in arrival order.",
+      "Sort final output by id."
+    ]
+  },
+  {
+    "id": "py-de-033",
+    "title": "Count missing values per column",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Missing values",
+      "Data quality"
+    ],
+    "task": "Given a list of row dicts and a list of column names, return a dict mapping each column name to the count of rows where it is missing, None, or blank string.",
+    "function": "null_counts",
+    "starter": "def null_counts(rows, columns):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "a": 1,
+              "b": null
+            },
+            {
+              "a": 0,
+              "b": "  "
+            }
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "expected": {
+          "a": 0,
+          "b": 2,
+          "c": 2
+        }
+      },
+      {
+        "args": [
+          [],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": {
+          "a": 0,
+          "b": 0
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "a": false
+            }
+          ],
+          [
+            "a"
+          ]
+        ],
+        "expected": {
+          "a": 0
+        }
+      }
+    ],
+    "hints": [
+      "Initialize all column counts to 0.",
+      "Do NOT count 0 or False as missing!"
+    ]
+  },
+  {
+    "id": "py-de-034",
+    "title": "Remove duplicate rows by composite key",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Deduplication",
+      "Tuples"
+    ],
+    "task": "Given a list of row dicts and a list of key column names, return a deduplicated list preserving the first occurrence of each composite key tuple.",
+    "function": "dedupe_by_keys",
+    "starter": "def dedupe_by_keys(rows, key_cols):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "c": "HYD",
+              "d": "1",
+              "v": 10
+            },
+            {
+              "c": "HYD",
+              "d": "1",
+              "v": 20
+            },
+            {
+              "c": "HYD",
+              "d": "2",
+              "v": 30
+            }
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "expected": [
+          {
+            "c": "HYD",
+            "d": "1",
+            "v": 10
+          },
+          {
+            "c": "HYD",
+            "d": "2",
+            "v": 30
+          }
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            "c"
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 1
+            },
+            {
+              "a": 1
+            }
+          ],
+          [
+            "a"
+          ]
+        ],
+        "expected": [
+          {
+            "a": 1
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Build a hashable tuple from all key_cols.",
+      "Use a seen set to preserve first occurrence order."
+    ]
+  },
+  {
+    "id": "py-de-035",
+    "title": "Drop rows with too many missing values",
+    "track": "Data engineering",
+    "topic": "Missing values and duplicates",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply missing values and duplicates patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Missing values",
+      "Data quality"
+    ],
+    "task": "Given a list of row dicts, required columns, and min_non_null count, keep only rows having at least min_non_null columns that are neither missing nor None nor blank string.",
+    "function": "filter_sparse_rows",
+    "starter": "def filter_sparse_rows(rows, columns, min_non_null):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "a": 1,
+              "b": null,
+              "c": "x"
+            },
+            {
+              "a": null,
+              "b": "  ",
+              "c": 2
+            }
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          2
+        ],
+        "expected": [
+          {
+            "a": 1,
+            "b": null,
+            "c": "x"
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 0
+            }
+          ],
+          [
+            "a"
+          ],
+          1
+        ],
+        "expected": [
+          {
+            "a": 0
+          }
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            "a"
+          ],
+          1
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Count non-null values strictly across the provided columns list.",
+      "Treat 0 and False as valid present values."
+    ]
+  },
+  {
+    "id": "py-de-036",
+    "title": "Parse multiple date formats to ISO",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dates",
+      "Data cleaning"
+    ],
+    "task": "Given a date string matching \"%Y-%m-%d\", \"%d/%m/%Y\", or \"%d-%b-%Y\" (e.g. \"05-Jan-2026\"), return \"YYYY-MM-DD\" or None if unrecognized.",
+    "function": "normalize_date",
+    "starter": "def normalize_date(raw):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "2026-03-15"
+        ],
+        "expected": "2026-03-15"
+      },
+      {
+        "args": [
+          "15/03/2026"
+        ],
+        "expected": "2026-03-15"
+      },
+      {
+        "args": [
+          "05-Jan-2026"
+        ],
+        "expected": "2026-01-05"
+      }
+    ],
+    "hints": [
+      "Try datetime.strptime across the three documented formats in order.",
+      "Return .strftime(\"%Y-%m-%d\") on first match, else None."
+    ]
+  },
+  {
+    "id": "py-de-037",
+    "title": "Calculate delivery delay in days",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Dates",
+      "Logistics"
+    ],
+    "task": "Given promised and delivered date strings in \"YYYY-MM-DD\", return max(0, (delivered - promised).days).",
+    "function": "delivery_delay_days",
+    "starter": "def delivery_delay_days(promised, delivered):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "2026-05-01",
+          "2026-05-04"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "2026-05-05",
+          "2026-05-02"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "2026-05-01",
+          "2026-05-01"
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Parse with date.fromisoformat() to handle month, year, and leap-year boundaries.",
+      "Clamp early deliveries to 0."
+    ]
+  },
+  {
+    "id": "py-de-038",
+    "title": "Aggregate revenue by YYYY-MM",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Dates",
+      "Aggregation"
+    ],
+    "task": "Given order dicts {date: \"YYYY-MM-DD\", amount}, return a dict sorted by month key mapping \"YYYY-MM\" to rounded (2 decimals) total revenue.",
+    "function": "monthly_revenue",
+    "starter": "def monthly_revenue(orders):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "date": "2026-02-01",
+              "amount": 100
+            },
+            {
+              "date": "2026-01-15",
+              "amount": 50.5
+            },
+            {
+              "date": "2026-01-20",
+              "amount": 49.5
+            }
+          ]
+        ],
+        "expected": {
+          "2026-01": 100.0,
+          "2026-02": 100.0
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "date": "2026-12-31",
+              "amount": 10
+            }
+          ]
+        ],
+        "expected": {
+          "2026-12": 10.0
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Extract YYYY-MM with `date[:7]` (ISO strings sort chronologically).",
+      "Accumulate totals and round to 2 decimals."
+    ]
+  },
+  {
+    "id": "py-de-039",
+    "title": "Longest streak of consecutive active days",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Dates",
+      "Sets",
+      "Streaks"
+    ],
+    "task": "Given a list of \"YYYY-MM-DD\" strings (may contain duplicates and be unsorted), return the length of the longest streak of consecutive calendar days.",
+    "function": "longest_active_streak",
+    "starter": "def longest_active_streak(days):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "2026-01-01",
+            "2026-01-03",
+            "2026-01-02",
+            "2026-01-02"
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            "2026-01-01",
+            "2026-01-05"
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Deduplicate parsed dates into a set first.",
+      "Start counting a streak only when `d - 1 day` is not in the set."
+    ]
+  },
+  {
+    "id": "py-de-040",
+    "title": "Convert UTC ISO timestamp to IST",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Dates",
+      "Timezones"
+    ],
+    "task": "Given a naive or Z-suffixed UTC timestamp \"YYYY-MM-DDTHH:MM:SS\" (optional trailing \"Z\"), add +05:30 (IST) and return \"YYYY-MM-DD HH:MM:SS\".",
+    "function": "utc_to_ist",
+    "starter": "def utc_to_ist(ts):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "2026-01-01T00:00:00Z"
+        ],
+        "expected": "2026-01-01 05:30:00"
+      },
+      {
+        "args": [
+          "2026-01-01T20:00:00"
+        ],
+        "expected": "2026-01-02 01:30:00"
+      },
+      {
+        "args": [
+          "2026-12-31T23:00:00Z"
+        ],
+        "expected": "2027-01-01 04:30:00"
+      }
+    ],
+    "hints": [
+      "Strip trailing \"Z\" before parsing.",
+      "Add timedelta(hours=5, minutes=30) so day/month/year rollovers are exact."
+    ]
+  },
+  {
+    "id": "py-de-041",
+    "title": "Extract fiscal quarter (India Apr-Mar)",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Dates",
+      "Finance"
+    ],
+    "task": "Given an ISO date \"YYYY-MM-DD\", return Indian fiscal year quarter like \"FY27-Q1\" (Apr-Jun = Q1, Jul-Sep = Q2, Oct-Dec = Q3, Jan-Mar = Q4; FY ends in March of the named year).",
+    "function": "indian_fy_quarter",
+    "starter": "def indian_fy_quarter(iso_date):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "2026-04-01"
+        ],
+        "expected": "FY27-Q1"
+      },
+      {
+        "args": [
+          "2026-03-31"
+        ],
+        "expected": "FY26-Q4"
+      },
+      {
+        "args": [
+          "2026-10-15"
+        ],
+        "expected": "FY27-Q3"
+      }
+    ],
+    "hints": [
+      "April starts FY(year+1)-Q1.",
+      "Jan–Mar belong to Q4 of the current calendar year FY."
+    ]
+  },
+  {
+    "id": "py-de-042",
+    "title": "Find missing dates in daily series",
+    "track": "Data engineering",
+    "topic": "Date and time transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply date and time transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Dates",
+      "Data quality"
+    ],
+    "task": "Given start_date, end_date (\"YYYY-MM-DD\", inclusive), and a list of observed date strings, return a sorted list of missing dates in the range.",
+    "function": "missing_dates",
+    "starter": "def missing_dates(start_date, end_date, observed):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          "2026-01-01",
+          "2026-01-04",
+          [
+            "2026-01-01",
+            "2026-01-03"
+          ]
+        ],
+        "expected": [
+          "2026-01-02",
+          "2026-01-04"
+        ]
+      },
+      {
+        "args": [
+          "2026-01-01",
+          "2026-01-02",
+          [
+            "2026-01-01",
+            "2026-01-02"
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "2026-01-05",
+          "2026-01-03",
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Iterate day by day with timedelta(days=1) from start to end inclusive.",
+      "Use a set for O(1) lookup against observed dates."
+    ]
+  },
+  {
+    "id": "py-de-043",
+    "title": "Percentage share by category",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Aggregation",
+      "Ratios"
+    ],
+    "task": "Given a dict mapping category -> positive numeric amount, return a dict mapping each category to its percentage share (0–100) rounded to 2 decimals. If empty or sum is 0, return {k: 0.0}.",
+    "function": "category_shares",
+    "starter": "def category_shares(totals):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "A": 25,
+            "B": 75
+          }
+        ],
+        "expected": {
+          "A": 25.0,
+          "B": 75.0
+        }
+      },
+      {
+        "args": [
+          {
+            "A": 0,
+            "B": 0
+          }
+        ],
+        "expected": {
+          "A": 0.0,
+          "B": 0.0
+        }
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Guard total == 0 to avoid ZeroDivisionError.",
+      "Multiply ratio by 100 before rounding to 2 decimals."
+    ]
+  },
+  {
+    "id": "py-de-044",
+    "title": "Top-N products by revenue per region",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Aggregation",
+      "Ranking"
+    ],
+    "task": "Given sale dicts {region, product, revenue} and integer n, return a dict region -> list of top n product names ordered by total revenue descending, ties broken alphabetically by product name.",
+    "function": "top_n_per_region",
+    "starter": "def top_n_per_region(sales, n):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "region": "South",
+              "product": "B",
+              "revenue": 50
+            },
+            {
+              "region": "South",
+              "product": "A",
+              "revenue": 50
+            },
+            {
+              "region": "South",
+              "product": "C",
+              "revenue": 10
+            }
+          ],
+          2
+        ],
+        "expected": {
+          "South": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          [
+            {
+              "region": "West",
+              "product": "X",
+              "revenue": 5
+            }
+          ],
+          0
+        ],
+        "expected": {
+          "West": []
+        }
+      }
+    ],
+    "hints": [
+      "Sum revenue per (region, product) first.",
+      "Sort each region using key `(-revenue, product)`.",
+      "Slice [:n] per region."
+    ]
+  },
+  {
+    "id": "py-de-045",
+    "title": "Running cumulative sum of amounts",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Aggregation",
+      "Prefix sum"
+    ],
+    "task": "Given a list of numbers, return the running cumulative sum list rounded to 2 decimals at each step.",
+    "function": "running_total",
+    "starter": "def running_total(amounts):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            100,
+            50,
+            -25,
+            10
+          ]
+        ],
+        "expected": [
+          100.0,
+          150.0,
+          125.0,
+          135.0
+        ]
+      },
+      {
+        "args": [
+          [
+            5.5
+          ]
+        ],
+        "expected": [
+          5.5
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Maintain a running accumulator variable.",
+      "Round each pushed value to 2 decimals."
+    ]
+  },
+  {
+    "id": "py-de-046",
+    "title": "Distinct customer count per city",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Aggregation",
+      "Sets"
+    ],
+    "task": "Given order dicts {city, customer_id}, return a dict mapping each city to its count of unique customer_ids.",
+    "function": "unique_customers_by_city",
+    "starter": "def unique_customers_by_city(orders):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "city": "Hyderabad",
+              "customer_id": "C1"
+            },
+            {
+              "city": "Hyderabad",
+              "customer_id": "C1"
+            },
+            {
+              "city": "Pune",
+              "customer_id": "C1"
+            }
+          ]
+        ],
+        "expected": {
+          "Hyderabad": 1,
+          "Pune": 1
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Delhi",
+              "customer_id": "C2"
+            }
+          ]
+        ],
+        "expected": {
+          "Delhi": 1
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Group into sets of customer_ids per city.",
+      "Convert each set to its length."
+    ]
+  },
+  {
+    "id": "py-de-047",
+    "title": "Compute weighted average price",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Aggregation",
+      "Metrics"
+    ],
+    "task": "Given item dicts {qty, price}, return sum(qty * price) / sum(qty) rounded to 2 decimals, or None if total quantity is 0.",
+    "function": "weighted_avg_price",
+    "starter": "def weighted_avg_price(items):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "qty": 10,
+              "price": 100
+            },
+            {
+              "qty": 30,
+              "price": 200
+            }
+          ]
+        ],
+        "expected": 175.0
+      },
+      {
+        "args": [
+          [
+            {
+              "qty": 0,
+              "price": 500
+            }
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Multiply each price by its quantity before summing.",
+      "Return None when total quantity equals 0."
+    ]
+  },
+  {
+    "id": "py-de-048",
+    "title": "Bucket amounts into INR tiers",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Aggregation",
+      "Binning"
+    ],
+    "task": "Given a list of order amounts, return counts dict {\"small\": <500, \"medium\": 500..1999, \"large\": >=2000} ignoring negative values.",
+    "function": "bucket_orders",
+    "starter": "def bucket_orders(amounts):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            100,
+            500,
+            1999,
+            2000,
+            -50
+          ]
+        ],
+        "expected": {
+          "small": 1,
+          "medium": 2,
+          "large": 1
+        }
+      },
+      {
+        "args": [
+          [
+            0,
+            499.99
+          ]
+        ],
+        "expected": {
+          "small": 2,
+          "medium": 0,
+          "large": 0
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {
+          "small": 0,
+          "medium": 0,
+          "large": 0
+        }
+      }
+    ],
+    "hints": [
+      "Skip negative values.",
+      "Check boundary values 500 (medium) and 2000 (large) carefully."
+    ]
+  },
+  {
+    "id": "py-de-049",
+    "title": "Pivot row dicts into city x status matrix",
+    "track": "Data engineering",
+    "topic": "Aggregation and grouping",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply aggregation and grouping patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Aggregation",
+      "Pivoting"
+    ],
+    "task": "Given order dicts {city, status}, return a nested dict city -> {status: count} containing only statuses observed for that city.",
+    "function": "pivot_city_status",
+    "starter": "def pivot_city_status(orders):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "city": "Hyderabad",
+              "status": "done"
+            },
+            {
+              "city": "Hyderabad",
+              "status": "done"
+            },
+            {
+              "city": "Pune",
+              "status": "failed"
+            }
+          ]
+        ],
+        "expected": {
+          "Hyderabad": {
+            "done": 2
+          },
+          "Pune": {
+            "failed": 1
+          }
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "city": "Delhi",
+              "status": "open"
+            }
+          ]
+        ],
+        "expected": {
+          "Delhi": {
+            "open": 1
+          }
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Use nested dictionaries (or defaultdict(Counter)).",
+      "Increment count for each (city, status) pair."
+    ]
+  },
+  {
+    "id": "py-de-050",
+    "title": "Split accepted and rejected ETL rows",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "Dead-letter queue",
+      "Validation"
+    ],
+    "task": "Given raw transaction dicts {id, amount, region}, accept rows where id is non-empty str, amount is numeric > 0, and region is non-empty str. Return {\"accepted\": [...], \"rejected\": [...]} with normalized region (stripped title-case) on accepted rows.",
+    "function": "split_etl_batch",
+    "starter": "def split_etl_batch(rows):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "id": "T1",
+              "amount": 100,
+              "region": " south "
+            },
+            {
+              "id": "",
+              "amount": 50,
+              "region": "west"
+            },
+            {
+              "id": "T2",
+              "amount": -5,
+              "region": "east"
+            }
+          ]
+        ],
+        "expected": {
+          "accepted": [
+            {
+              "id": "T1",
+              "amount": 100,
+              "region": "South"
+            }
+          ],
+          "rejected": [
+            {
+              "id": "",
+              "amount": 50,
+              "region": "west"
+            },
+            {
+              "id": "T2",
+              "amount": -5,
+              "region": "east"
+            }
+          ]
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "id": "T3",
+              "amount": true,
+              "region": "north"
+            }
+          ]
+        ],
+        "expected": {
+          "accepted": [],
+          "rejected": [
+            {
+              "id": "T3",
+              "amount": true,
+              "region": "north"
+            }
+          ]
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {
+          "accepted": [],
+          "rejected": []
+        }
+      }
+    ],
+    "hints": [
+      "Guard `isinstance(amt, bool)` because bool subclasses int in Python!",
+      "Keep rejected rows untouched for dead-letter auditing."
+    ]
+  },
+  {
+    "id": "py-de-051",
+    "title": "Incremental watermark filter",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "Incremental load"
+    ],
+    "task": "Given event dicts {id, updated_at} (ISO timestamp strings) and last_watermark string, return events strictly newer than last_watermark sorted by (updated_at, id).",
+    "function": "incremental_extract",
+    "starter": "def incremental_extract(events, last_watermark):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "id": "2",
+              "updated_at": "2026-01-02T00:00:00"
+            },
+            {
+              "id": "1",
+              "updated_at": "2026-01-01T00:00:00"
+            }
+          ],
+          "2026-01-01T00:00:00"
+        ],
+        "expected": [
+          {
+            "id": "2",
+            "updated_at": "2026-01-02T00:00:00"
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "id": "1",
+              "updated_at": "2026-01-03"
+            }
+          ],
+          "2026-01-05"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          "2026-01-01"
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Use strict `>` against last_watermark.",
+      "Sort by `(updated_at, id)` for deterministic batch order."
+    ]
+  },
+  {
+    "id": "py-de-052",
+    "title": "End-to-end Bronze to Gold summary",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "Medallion architecture",
+      "Data quality"
+    ],
+    "task": "Given raw daily e-commerce transaction dicts {txn_id, region, amount}, remove duplicate txn_ids (keep first), reject non-positive or non-numeric amounts, normalize region to upper-case stripped, and return {\"net_revenue_by_region\": dict, \"accepted_count\": int, \"rejected_count\": int}.",
+    "function": "bronze_to_gold_pipeline",
+    "starter": "def bronze_to_gold_pipeline(records):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "txn_id": "T1",
+              "region": " hyd ",
+              "amount": 100
+            },
+            {
+              "txn_id": "T1",
+              "region": "hyd",
+              "amount": 100
+            },
+            {
+              "txn_id": "T2",
+              "region": "BLR",
+              "amount": -5
+            }
+          ]
+        ],
+        "expected": {
+          "net_revenue_by_region": {
+            "HYD": 100.0
+          },
+          "accepted_count": 1,
+          "rejected_count": 2
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "txn_id": "T1",
+              "region": "DEL",
+              "amount": 250.5
+            }
+          ]
+        ],
+        "expected": {
+          "net_revenue_by_region": {
+            "DEL": 250.5
+          },
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {
+          "net_revenue_by_region": {},
+          "accepted_count": 0,
+          "rejected_count": 0
+        }
+      }
+    ],
+    "hints": [
+      "Validate duplicate txn_id, numeric > 0 amount, and non-blank region.",
+      "Add accepted rows to seen and aggregate normalized uppercase region.",
+      "Count both duplicates and invalid rows in rejected_count."
+    ]
+  },
+  {
+    "id": "py-de-053",
+    "title": "Apply SCD Type-1 upsert to dimension table",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "Data warehousing"
+    ],
+    "task": "Given existing dim dict {id: row_dict} and incoming update list of row dicts (each with \"id\"), return a NEW dict with updates inserted/overwritten without mutating existing.",
+    "function": "scd1_upsert",
+    "starter": "def scd1_upsert(existing, updates):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "C1": {
+              "id": "C1",
+              "city": "Pune"
+            }
+          },
+          [
+            {
+              "id": "C1",
+              "city": "Mumbai"
+            },
+            {
+              "id": "C2",
+              "city": "Delhi"
+            }
+          ]
+        ],
+        "expected": {
+          "C1": {
+            "id": "C1",
+            "city": "Mumbai"
+          },
+          "C2": {
+            "id": "C2",
+            "city": "Delhi"
+          }
+        }
+      },
+      {
+        "args": [
+          {},
+          [
+            {
+              "id": "C1",
+              "city": "Hyd"
+            }
+          ]
+        ],
+        "expected": {
+          "C1": {
+            "id": "C1",
+            "city": "Hyd"
+          }
+        }
+      },
+      {
+        "args": [
+          {
+            "C1": {
+              "id": "C1",
+              "city": "A"
+            }
+          },
+          []
+        ],
+        "expected": {
+          "C1": {
+            "id": "C1",
+            "city": "A"
+          }
+        }
+      }
+    ],
+    "hints": [
+      "Copy existing dictionary and nested row dicts before applying updates.",
+      "Overwrite matching IDs and insert new IDs."
+    ]
+  },
+  {
+    "id": "py-de-054",
+    "title": "Compute batch pipeline execution metrics",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "Observability"
+    ],
+    "task": "Given total_in, accepted, rejected, and duration_ms, return {\"input\": total_in, \"accepted\": accepted, \"rejected\": rejected, \"accept_rate\": pct_rounded_2, \"rows_per_sec\": rps_rounded_2}. Handle zero total_in or duration_ms as 0.0.",
+    "function": "pipeline_metrics",
+    "starter": "def pipeline_metrics(total_in, accepted, rejected, duration_ms):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          100,
+          95,
+          5,
+          500
+        ],
+        "expected": {
+          "input": 100,
+          "accepted": 95,
+          "rejected": 5,
+          "accept_rate": 95.0,
+          "rows_per_sec": 200.0
+        }
+      },
+      {
+        "args": [
+          0,
+          0,
+          0,
+          100
+        ],
+        "expected": {
+          "input": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "accept_rate": 0.0,
+          "rows_per_sec": 0.0
+        }
+      },
+      {
+        "args": [
+          50,
+          50,
+          0,
+          0
+        ],
+        "expected": {
+          "input": 50,
+          "accepted": 50,
+          "rejected": 0,
+          "accept_rate": 100.0,
+          "rows_per_sec": 0.0
+        }
+      }
+    ],
+    "hints": [
+      "Convert duration_ms to seconds before computing rows_per_sec.",
+      "Guard both denominators against 0."
+    ]
+  },
+  {
+    "id": "py-de-055",
+    "title": "Rename columns using a mapping dict",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "Dictionaries"
+    ],
+    "task": "Given a list of row dicts and rename_map ({old_key: new_key}), return new row dicts with mapped keys renamed and unmapped keys kept as-is.",
+    "function": "rename_columns",
+    "starter": "def rename_columns(rows, rename_map):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "cust_id": 1,
+              "amt": 50
+            }
+          ],
+          {
+            "cust_id": "customer_id"
+          }
+        ],
+        "expected": [
+          {
+            "customer_id": 1,
+            "amt": 50
+          }
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "a": 1
+            }
+          ],
+          {}
+        ],
+        "expected": [
+          {
+            "a": 1
+          }
+        ]
+      },
+      {
+        "args": [
+          [],
+          {
+            "a": "b"
+          }
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Use `rename_map.get(k, k)` inside a dict comprehension for each row."
+    ]
+  },
+  {
+    "id": "py-de-056",
+    "title": "Select changed records between snapshots",
+    "track": "Data engineering",
+    "topic": "ETL transformations",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply etl transformations patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "ETL",
+      "CDC",
+      "Sets"
+    ],
+    "task": "Given old_rows and new_rows dicts keyed by id -> row_dict, return {\"inserted\": sorted_ids, \"updated\": sorted_ids, \"deleted\": sorted_ids}.",
+    "function": "diff_snapshots",
+    "starter": "def diff_snapshots(old_rows, new_rows):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "A": {
+              "v": 1
+            },
+            "B": {
+              "v": 2
+            }
+          },
+          {
+            "B": {
+              "v": 9
+            },
+            "C": {
+              "v": 3
+            }
+          }
+        ],
+        "expected": {
+          "inserted": [
+            "C"
+          ],
+          "updated": [
+            "B"
+          ],
+          "deleted": [
+            "A"
+          ]
+        }
+      },
+      {
+        "args": [
+          {},
+          {}
+        ],
+        "expected": {
+          "inserted": [],
+          "updated": [],
+          "deleted": []
+        }
+      },
+      {
+        "args": [
+          {
+            "A": {
+              "v": 1
+            }
+          },
+          {
+            "A": {
+              "v": 1
+            }
+          }
+        ],
+        "expected": {
+          "inserted": [],
+          "updated": [],
+          "deleted": []
+        }
+      }
+    ],
+    "hints": [
+      "Compare key sets for inserted (`new - old`) and deleted (`old - new`).",
+      "Compare dict equality on shared keys for updated."
+    ]
+  },
+  {
+    "id": "py-de-057",
+    "title": "Compute column completeness percentage",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Metrics"
+    ],
+    "task": "Given rows (list of dicts) and column name, return percentage (0–100, rounded to 2 decimals) of rows with a non-missing (not None, not blank string) value. Empty rows -> 0.0.",
+    "function": "completeness_pct",
+    "starter": "def completeness_pct(rows, column):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "c": 1
+            },
+            {
+              "c": null
+            },
+            {
+              "c": " "
+            },
+            {
+              "c": 0
+            }
+          ],
+          "c"
+        ],
+        "expected": 50.0
+      },
+      {
+        "args": [
+          [],
+          "c"
+        ],
+        "expected": 0.0
+      },
+      {
+        "args": [
+          [
+            {
+              "c": "ok"
+            }
+          ],
+          "c"
+        ],
+        "expected": 100.0
+      }
+    ],
+    "hints": [
+      "Guard empty rows -> 0.0.",
+      "Treat 0 and False as present!"
+    ]
+  },
+  {
+    "id": "py-de-058",
+    "title": "Find orphan foreign keys",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Referential integrity"
+    ],
+    "task": "Given child_rows (list of dicts with fk_col) and parent_ids (list/set of valid IDs), return a sorted list of distinct non-None foreign key values not found in parent_ids.",
+    "function": "orphan_foreign_keys",
+    "starter": "def orphan_foreign_keys(child_rows, fk_col, parent_ids):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "cid": "C1"
+            },
+            {
+              "cid": "C9"
+            },
+            {
+              "cid": "C9"
+            },
+            {
+              "cid": null
+            }
+          ],
+          "cid",
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "expected": [
+          "C9"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "cid": "C1"
+            }
+          ],
+          "cid",
+          [
+            "C1"
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          "cid",
+          [
+            "C1"
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Convert parent_ids to a set for O(1) lookup.",
+      "Exclude None foreign keys and deduplicate before sorting."
+    ]
+  },
+  {
+    "id": "py-de-059",
+    "title": "Count out-of-range numeric values",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Validation"
+    ],
+    "task": "Given values (list of numbers/None) and bounds [low, high] inclusive, return count of non-None numeric values strictly outside [low, high].",
+    "function": "out_of_range_count",
+    "starter": "def out_of_range_count(values, low, high):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            10,
+            20,
+            30,
+            5,
+            35,
+            null
+          ],
+          10,
+          30
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            0,
+            100
+          ],
+          0,
+          100
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [],
+          0,
+          10
+        ],
+        "expected": 0
+      }
+    ],
+    "hints": [
+      "Ignore None values.",
+      "Bounds low and high are inclusive — only `< low` or `> high` violate the check."
+    ]
+  },
+  {
+    "id": "py-de-060",
+    "title": "Compute duplicate row percentage",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Deduplication"
+    ],
+    "task": "Given a list of hashable values (e.g. transaction IDs), return percentage (0–100, rounded to 2 decimals) of rows that are extra duplicates: `(total - unique) / total * 100`. Empty -> 0.0.",
+    "function": "duplicate_pct",
+    "starter": "def duplicate_pct(values):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "T1",
+            "T1",
+            "T2",
+            "T3"
+          ]
+        ],
+        "expected": 25.0
+      },
+      {
+        "args": [
+          [
+            "T1",
+            "T2"
+          ]
+        ],
+        "expected": 0.0
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0.0
+      }
+    ],
+    "hints": [
+      "Extra duplicates = len(values) - len(set(values)).",
+      "Guard empty list -> 0.0."
+    ]
+  },
+  {
+    "id": "py-de-061",
+    "title": "Check exact schema contract on rows",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Schema validation"
+    ],
+    "task": "Given rows (list of dicts) and expected_cols (list of names), return a list of 0-based row indices whose key set does NOT exactly equal set(expected_cols).",
+    "function": "schema_violation_indices",
+    "starter": "def schema_violation_indices(rows, expected_cols):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "a": 1,
+              "b": 2
+            },
+            {
+              "a": 1
+            },
+            {
+              "a": 1,
+              "b": 2,
+              "c": 3
+            }
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "b": 2,
+              "a": 1
+            }
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          [
+            "a"
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Compare `set(r.keys()) != set(expected_cols)` so both missing AND unexpected extra keys are flagged.",
+      "Key order does not matter in a schema set check."
+    ]
+  },
+  {
+    "id": "py-de-062",
+    "title": "Check monotonic non-decreasing timestamps",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Time series"
+    ],
+    "task": "Given a list of ISO timestamp strings, return True if every timestamp is >= the previous timestamp (empty or 1-element list returns True).",
+    "function": "is_monotonic_ts",
+    "starter": "def is_monotonic_ts(timestamps):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "2026-01-01T00:00:00",
+            "2026-01-01T00:00:00",
+            "2026-01-01T01:00:00"
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            "2026-01-02",
+            "2026-01-01"
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": true
+      }
+    ],
+    "hints": [
+      "Allow equal adjacent timestamps (`>=`).",
+      "Handle 0 and 1 elements as True."
+    ]
+  },
+  {
+    "id": "py-de-063",
+    "title": "Compute overall quality pass rate",
+    "track": "Data engineering",
+    "topic": "Data quality validation",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply data quality validation patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Data quality",
+      "Reporting"
+    ],
+    "task": "Given a dict of rule_name -> bool (True = passed), return {\"passed\": int, \"failed\": sorted_failed_rule_names, \"score_pct\": float}. Empty dict -> score_pct 100.0.",
+    "function": "dq_scorecard",
+    "starter": "def dq_scorecard(checks):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          {
+            "not_null": true,
+            "unique": false,
+            "range": true
+          }
+        ],
+        "expected": {
+          "passed": 2,
+          "failed": [
+            "unique"
+          ],
+          "score_pct": 66.67
+        }
+      },
+      {
+        "args": [
+          {}
+        ],
+        "expected": {
+          "passed": 0,
+          "failed": [],
+          "score_pct": 100.0
+        }
+      },
+      {
+        "args": [
+          {
+            "a": false,
+            "b": false
+          }
+        ],
+        "expected": {
+          "passed": 0,
+          "failed": [
+            "a",
+            "b"
+          ],
+          "score_pct": 0.0
+        }
+      }
+    ],
+    "hints": [
+      "Sort failed rule names for deterministic reporting.",
+      "Empty checks dictionary scores 100.0."
+    ]
+  },
+  {
+    "id": "py-de-064",
+    "title": "Count log lines by severity",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Log processing",
+      "Strings"
+    ],
+    "task": "Given log lines formatted like \"2026-12-01 09:00:01 INFO Started\", return a dict counting INFO, WARN, and ERROR occurrences.",
+    "function": "count_log_levels",
+    "starter": "def count_log_levels(lines):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "2026-12-01 09:00:01 INFO ok",
+            "2026-12-01 09:01:00 ERROR boom",
+            "2026-12-01 09:02:00 ERROR boom"
+          ]
+        ],
+        "expected": {
+          "INFO": 1,
+          "WARN": 0,
+          "ERROR": 2
+        }
+      },
+      {
+        "args": [
+          [
+            "malformed line"
+          ]
+        ],
+        "expected": {
+          "INFO": 0,
+          "WARN": 0,
+          "ERROR": 0
+        }
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {
+          "INFO": 0,
+          "WARN": 0,
+          "ERROR": 0
+        }
+      }
+    ],
+    "hints": [
+      "Split each line on whitespace and check parts[2].",
+      "Always include INFO, WARN, and ERROR keys initialized to 0."
+    ]
+  },
+  {
+    "id": "py-de-065",
+    "title": "Average response time from logs",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Log processing",
+      "Observability"
+    ],
+    "task": "Given request log dicts {path, latency_ms, status}, return the rounded (2 decimals) average latency_ms across rows with status < 500, or None if none match.",
+    "function": "avg_non_5xx_latency",
+    "starter": "def avg_non_5xx_latency(logs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "path": "/a",
+              "latency_ms": 100,
+              "status": 200
+            },
+            {
+              "path": "/b",
+              "latency_ms": 900,
+              "status": 503
+            },
+            {
+              "path": "/c",
+              "latency_ms": 200,
+              "status": 404
+            }
+          ]
+        ],
+        "expected": 150.0
+      },
+      {
+        "args": [
+          [
+            {
+              "path": "/x",
+              "latency_ms": 500,
+              "status": 500
+            }
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": null
+      }
+    ],
+    "hints": [
+      "Filter strictly on `status < 500`.",
+      "Return None when the filtered list is empty."
+    ]
+  },
+  {
+    "id": "py-de-066",
+    "title": "Group log events by hour",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Log processing",
+      "Aggregation"
+    ],
+    "task": "Given log lines like \"2026-12-01 09:05:12 WARN Slow query\", return a dict sorted by hour key \"YYYY-MM-DD HH\" -> count of events.",
+    "function": "events_by_hour",
+    "starter": "def events_by_hour(lines):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "2026-12-01 09:05:00 INFO a",
+            "2026-12-01 09:59:59 ERROR b",
+            "2026-12-01 08:10:00 INFO c"
+          ]
+        ],
+        "expected": {
+          "2026-12-01 08": 1,
+          "2026-12-01 09": 2
+        }
+      },
+      {
+        "args": [
+          [
+            "bad"
+          ]
+        ],
+        "expected": {}
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": {}
+      }
+    ],
+    "hints": [
+      "Slice the first 13 chars \"YYYY-MM-DD HH\" from valid lines.",
+      "Sort the resulting dictionary by hour key."
+    ]
+  },
+  {
+    "id": "py-de-067",
+    "title": "Find repeated failure messages",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Log processing",
+      "Counters"
+    ],
+    "task": "Given log lines \"YYYY-MM-DD HH:MM:SS LEVEL message...\", return a sorted list of distinct ERROR messages (trimmed) that appear at least min_count times.",
+    "function": "repeated_errors",
+    "starter": "def repeated_errors(lines, min_count):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            "2026-12-01 09:00:01 ERROR DB timeout",
+            "2026-12-01 09:00:02 ERROR DB timeout",
+            "2026-12-01 09:00:03 INFO DB timeout"
+          ],
+          2
+        ],
+        "expected": [
+          "DB timeout"
+        ]
+      },
+      {
+        "args": [
+          [
+            "2026-12-01 09:00:01 ERROR once"
+          ],
+          2
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Use `.split(None, 3)` so the message stays intact even when it contains spaces.",
+      "Count only lines where parts[2] == \"ERROR\"."
+    ]
+  },
+  {
+    "id": "py-de-068",
+    "title": "Extract failed request IDs",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 1,
+    "difficulty": "Easy",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Log processing",
+      "Filtering"
+    ],
+    "task": "Given request log dicts {request_id, status}, return a list of request_ids where status >= 400 preserving original order (skipping blank/None IDs).",
+    "function": "failed_request_ids",
+    "starter": "def failed_request_ids(logs):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "request_id": "R1",
+              "status": 200
+            },
+            {
+              "request_id": "R2",
+              "status": 404
+            },
+            {
+              "request_id": "R3",
+              "status": 500
+            }
+          ]
+        ],
+        "expected": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "args": [
+          [
+            {
+              "request_id": null,
+              "status": 500
+            }
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Include both 4xx and 5xx (`status >= 400`).",
+      "Skip missing or blank request_id values."
+    ]
+  },
+  {
+    "id": "py-de-069",
+    "title": "Compute batch processing checkpoint",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": false,
+    "relatedConcepts": [
+      "Log processing",
+      "Batch pipelines",
+      "Checkpointing"
+    ],
+    "task": "Given records (list of dicts with int \"seq\") and already_processed_seq (int), return {\"to_process\": sorted_by_seq_records, \"new_checkpoint\": int} where only records with seq > already_processed_seq are included.",
+    "function": "next_batch_checkpoint",
+    "starter": "def next_batch_checkpoint(records, already_processed_seq):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          [
+            {
+              "seq": 5
+            },
+            {
+              "seq": 2
+            },
+            {
+              "seq": 4
+            }
+          ],
+          3
+        ],
+        "expected": {
+          "to_process": [
+            {
+              "seq": 4
+            },
+            {
+              "seq": 5
+            }
+          ],
+          "new_checkpoint": 5
+        }
+      },
+      {
+        "args": [
+          [
+            {
+              "seq": 1
+            },
+            {
+              "seq": 2
+            }
+          ],
+          5
+        ],
+        "expected": {
+          "to_process": [],
+          "new_checkpoint": 5
+        }
+      },
+      {
+        "args": [
+          [],
+          10
+        ],
+        "expected": {
+          "to_process": [],
+          "new_checkpoint": 10
+        }
+      }
+    ],
+    "hints": [
+      "Keep strictly `seq > already_processed_seq`.",
+      "If no new records remain, retain already_processed_seq unchanged as new_checkpoint."
+    ]
+  },
+  {
+    "id": "py-de-070",
+    "title": "Summarize batch sizes and tail",
+    "track": "Data engineering",
+    "topic": "Log processing and batch pipelines",
+    "level": 2,
+    "difficulty": "Medium",
+    "format": "code",
+    "learningObjective": "Apply log processing and batch pipelines patterns in realistic Python ETL pipelines.",
+    "contract": "Return value (do not mutate inputs)",
+    "inputContract": "See parameters",
+    "outputContract": "Return value (do not mutate inputs)",
+    "constraints": "Stdlib Python only; handle empty inputs cleanly.",
+    "comparePolicy": "numeric",
+    "usesVirtualFs": false,
+    "vizSupported": true,
+    "relatedConcepts": [
+      "Batch pipelines",
+      "Arithmetic"
+    ],
+    "task": "Given total_records and batch_size (positive int), return a list of batch lengths covering all records (e.g. (10, 4) -> [4, 4, 2]). Return [] if total_records <= 0.",
+    "function": "batch_sizes",
+    "starter": "def batch_sizes(total_records, batch_size):\n    pass\n",
+    "examples": [
+      {
+        "args": [
+          10,
+          4
+        ],
+        "expected": [
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "args": [
+          8,
+          4
+        ],
+        "expected": [
+          4,
+          4
+        ]
+      },
+      {
+        "args": [
+          0,
+          5
+        ],
+        "expected": []
+      }
+    ],
+    "hints": [
+      "Use divmod(total_records, batch_size).",
+      "Append the remainder only when it is non-zero."
+    ]
   }
 ]
