@@ -35,6 +35,7 @@ export default function SqlTerminalFocusPage() {
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(false);
   const [layout, setLayout] = useState(DEFAULT_LAYOUT);
   const [resultsExpanded, setResultsExpanded] = useState(false);
+  const [visTempEditorPct, setVisTempEditorPct] = useState<number | null>(null);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [visualizeOpen, setVisualizeOpen] = useState(false);
@@ -545,6 +546,7 @@ export default function SqlTerminalFocusPage() {
     const onMove = (ev: PointerEvent) => {
       const pct = ((ev.clientY - rect.top) / rect.height) * 100;
       setResultsExpanded(false);
+      setVisTempEditorPct(null);
       setLayout((prev) => ({
         ...prev,
         editorPct: Math.min(78, Math.max(28, Math.round(pct * 10) / 10)),
@@ -573,6 +575,7 @@ export default function SqlTerminalFocusPage() {
 
   const handleCloseVisualize = useCallback(() => {
     setVisualizeOpen(false);
+    setVisTempEditorPct(null); // Restore exact previous editor/results layout without mutating saved prefs!
     requestAnimationFrame(() => {
       if (window.innerWidth < 768) visualizeBtnMobRef.current?.focus();
       else visualizeBtnDeskRef.current?.focus();
@@ -582,7 +585,17 @@ export default function SqlTerminalFocusPage() {
   const handleOpenVisualizeDesktop = useCallback(() => {
     setVisualizeOpen(true);
     setResultsExpanded(false);
-  }, []);
+    // Temporarily give the inline visualizer enough vertical room (show header + >= 3 rows)
+    // without overwriting the user's saved layout preference!
+    const rightH = rightPaneRef.current?.getBoundingClientRect().height ?? 760;
+    const minVisPx = 410;
+    const maxEditorPct = Math.max(24, Math.min(layout.editorPct, Math.round(((rightH - minVisPx) / rightH) * 100)));
+    if (rightH > 560 && maxEditorPct < layout.editorPct) {
+      setVisTempEditorPct(maxEditorPct);
+    } else {
+      setVisTempEditorPct(null);
+    }
+  }, [layout.editorPct]);
 
   const handleNextQuestion = () => {
     if (!isLastOfList) setQuestionIndex((i) => i + 1);
@@ -833,7 +846,9 @@ export default function SqlTerminalFocusPage() {
           <div ref={rightPaneRef} className="flex min-w-0 flex-1 flex-col min-h-0">
             <div
               style={{
-                height: resultsExpanded ? '24%' : `${layout.editorPct}%`,
+                height: resultsExpanded
+                  ? '24%'
+                  : `${visTempEditorPct ?? layout.editorPct}%`,
               }}
               className="min-h-[140px] shrink-0 transition-[height] duration-150"
             >

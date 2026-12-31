@@ -216,7 +216,7 @@ function splitTopLevelCommas(expr: string): string[] {
 }
 
 // =====================================================================
-// TEMPLATE 1: ROW_NUMBER() Top-N per group (single table or JOIN inside CTE)
+// TEMPLATE 1: ROW_NUMBER() Top-N per group (rn = N OR rn <= N)
 // =====================================================================
 function tryRowNumberTopN(
   db: SqliteLikeDb,
@@ -225,16 +225,17 @@ function tryRowNumberTopN(
   lines: string[]
 ): VisualizePlanResult | null {
   const re =
-    /^WITH\s+(\w+)\s+AS\s*\(\s*SELECT\s+(.+?),\s*ROW_NUMBER\s*\(\s*\)\s+OVER\s*\(\s*PARTITION\s+BY\s+(.+?)\s+ORDER\s+BY\s+(.+?)\s*\)\s+AS\s+(\w+)\s+FROM\s+(.+?)\s*\)\s*SELECT\s+(.+?)\s+FROM\s+(\w+)\s+WHERE\s+(\w+)\s*=\s*(\d+)(?:\s+ORDER\s+BY\s+(.+))?$/i;
+    /^WITH\s+(\w+)\s+AS\s*\(\s*SELECT\s+(.+?),\s*ROW_NUMBER\s*\(\s*\)\s+OVER\s*\(\s*PARTITION\s+BY\s+(.+?)\s+ORDER\s+BY\s+(.+?)\s*\)\s+AS\s+(\w+)\s+FROM\s+(.+?)\s*\)\s*SELECT\s+(.+?)\s+FROM\s+(\w+)\s+WHERE\s+(\w+)\s*(<=|=)\s*(\d+)(?:\s+ORDER\s+BY\s+(.+))?$/i;
   const m = norm.match(re);
   if (!m) return null;
 
-  const [, cteName, baseSelect, partExpr, winOrder, rnAlias, fromClause, outerSelect, outerFrom, whereCol, limitVal, finalOrder] = m;
+  const [, cteName, baseSelect, partExpr, winOrder, rnAlias, fromClause, outerSelect, outerFrom, whereCol, whereOp, limitVal, finalOrder] = m;
   if (cteName.toLowerCase() !== outerFrom.toLowerCase()) return null;
   if (rnAlias.toLowerCase() !== whereCol.toLowerCase()) return null;
   const k = Number(limitVal);
   if (!Number.isInteger(k) || k < 1 || k > 50) return null;
   if (/\b(WHERE|GROUP\s+BY|HAVING|UNION|INTERSECT|EXCEPT)\b/i.test(fromClause)) return null;
+  const isRangeOp = whereOp === '<=';
 
   const actual = runExec(db, rawSql);
   const srcRes = runExec(db, `SELECT ${baseSelect} FROM ${fromClause}`);
@@ -358,13 +359,19 @@ function tryRowNumberTopN(
     {
       id: 'filter',
       label: 'Filter',
-      heading: `Keep rows where ${rnAlias} = ${k}`,
-      why: `The outer query filters the ranked CTE to keep ${rnAlias} = ${k}, projects ${outerSelect}${finalOrder ? `, and applies final ORDER BY ${finalOrder}` : ''}.`,
+      heading: isRangeOp
+        ? `Keep up to ${k} rows per partition (${rnAlias} <= ${k})`
+        : k === 1
+          ? `Keep the 1st-ranked row per partition (${rnAlias} = 1)`
+          : `Keep the #${k}-ranked row per partition (${rnAlias} = ${k})`,
+      why: isRangeOp
+        ? `${rnAlias} <= ${k} selects up to ${k} rows from each partition (partitions with fewer than ${k} rows return all they have), projecting ${outerSelect}${finalOrder ? ` ordered by ${finalOrder}` : ''}.`
+        : `${rnAlias} = ${k} selects only the ${k === 1 ? '1st' : k === 2 ? '2nd' : k === 3 ? '3rd' : `${k}th`}-ranked row per partition (partitions with fewer than ${k} rows return none), projecting ${outerSelect}${finalOrder ? ` ordered by ${finalOrder}` : ''}.`,
       activeLine: lineFilter,
       columns: actual.columns,
       hotCol: -1,
       ...capRows(finalRows),
-      note: `${srcRes.values.length} rows → ${actual.values.length} qualifying row${actual.values.length === 1 ? '' : 's'}`,
+      note: `${srcRes.values.length} rows → ${actual.values.length} qualifying row${actual.values.length === 1 ? '' : 's'} (${rnAlias} ${whereOp} ${k})`,
     },
   ];
 
@@ -642,7 +649,7 @@ function tryGroupByHaving(
 }
 
 // =====================================================================
-// TEMPLATE 4: Running SUM() OVER (ORDER BY ...)
+// TEMPLATE 4: Running SUM() OVER (ORDER BY ...) — distinguishes ROWS vs RANGE
 // =====================================================================
 function tryRunningSum(
   db: SqliteLikeDb,
@@ -651,16 +658,22 @@ function tryRunningSum(
   lines: string[]
 ): VisualizePlanResult | null {
   const re =
-    /^SELECT\s+(.+?),\s*SUM\s*\(\s*(\w+)\s*\)\s+OVER\s*\(\s*ORDER\s+BY\s+([\w,\s]+?)(?:\s+ROWS\s+(?:BETWEEN\s+UNBOUNDED\s+PRECEDING\s+AND\s+CURRENT\s+ROW|UNBOUNDED\s+PRECEDING))?\s*\)(?:\s+AS\s+(\w+))?\s+FROM\s+(\w+)(?:\s+ORDER\s+BY\s+(.+))?$/i;
+    /^SELECT\s+(.+?),\s*SUM\s*\(\s*(\w+)\s*\)\s+OVER\s*\(\s*ORDER\s+BY\s+([\w,\s]+?)(?:\s+(ROWS|RANGE)\s+(?:BETWEEN\s+UNBOUNDED\s+PRECEDING\s+AND\s+CURRENT\s+ROW|UNBOUNDED\s+PRECEDING))?\s*\)(?:\s+AS\s+(\w+))?\s+FROM\s+(\w+)(?:\s+ORDER\s+BY\s+(.+))?$/i;
   const m = norm.match(re);
   if (!m) return null;
 
-  const [, baseSelect, sumCol, winOrder, aliasRaw, tbl] = m;
+  const [, baseSelect, sumCol, winOrder, frameKeywordRaw, aliasRaw, tbl] = m;
   if (/\bPARTITION\s+BY\b/i.test(norm)) return null;
+  const isExplicitRows = frameKeywordRaw?.toUpperCase() === 'ROWS';
 
   const actual = runExec(db, rawSql);
-  const srcRes = runExec(db, `SELECT ${baseSelect}, ${sumCol} AS __vis_val FROM ${tbl} ORDER BY ${winOrder}`);
+  const srcRes = runExec(db, `SELECT ${baseSelect}, ${sumCol} AS __vis_val, ${winOrder.split(',')[0].trim()} AS __vis_ord FROM ${tbl} ORDER BY ${winOrder}`);
   const baseColsLen = actual.columns.length - 1;
+
+  // Detect duplicate ordering keys (peers matter under default RANGE vs explicit ROWS!)
+  const ordKeys = srcRes.values.map((r) => String(r[r.length - 1] ?? 'NULL'));
+  const hasDuplicateOrderKeys = new Set(ordKeys).size < ordKeys.length;
+  const frameModeLabel = isExplicitRows ? 'ROWS frame (row-by-row)' : 'Default RANGE frame (includes peer ties)';
 
   // Build Source + up to 8 progressive accumulation steps (keeps UI crisp on larger tables!)
   const maxFrames = Math.min(actual.values.length, 8);
@@ -672,7 +685,13 @@ function tryRunningSum(
       id: 'source',
       label: 'Source',
       heading: `Order rows by ${winOrder}`,
-      why: `Rows are ordered by ${winOrder} before accumulating SUM(${sumCol}). Future running totals have not been computed yet.`,
+      why: hasDuplicateOrderKeys
+        ? `Rows are ordered by ${winOrder} with duplicate ordering keys. Using ${frameModeLabel}: ${
+            isExplicitRows
+              ? 'each row accumulates only up to itself.'
+              : 'tied peer rows share the exact same cumulative total.'
+          }`
+        : `Rows are ordered by ${winOrder} before accumulating SUM(${sumCol}). Future running totals are pending until their step.`,
       activeLine: lineFrom,
       columns: actual.columns.slice(0, baseColsLen),
       hotCol: Math.max(0, baseColsLen - 1),
@@ -683,7 +702,7 @@ function tryRunningSum(
           tone: 'mint' as RowTone,
         }))
       ),
-      note: `${actual.values.length} ordered row${actual.values.length === 1 ? '' : 's'}`,
+      note: `${actual.values.length} ordered row${actual.values.length === 1 ? '' : 's'} · ${frameModeLabel}`,
     },
   ];
 
@@ -699,16 +718,25 @@ function tryRunningSum(
 
   for (const idx of frameIndices) {
     const labelStr = String(actual.values[idx]?.[0] ?? `Row ${idx + 1}`);
+    const curOrdKey = ordKeys[idx];
+    const isPeerRow = (j: number) => !isExplicitRows && ordKeys[j] === curOrdKey;
+    const includedEnd = isExplicitRows
+      ? idx
+      : Math.max(idx, ordKeys.lastIndexOf(curOrdKey));
+
     const valColTerms = srcRes.values
-      .slice(0, idx + 1)
-      .map((r) => (r[r.length - 1] === null ? '0' : String(r[r.length - 1])));
+      .slice(0, includedEnd + 1)
+      .map((r) => (r[r.length - 2] === null ? '0' : String(r[r.length - 2])));
     const runningVal = actual.values[idx]?.[baseColsLen];
 
     steps.push({
       id: `step-${idx}`,
       label: labelStr.length <= 10 ? labelStr : `#${idx + 1}`,
       heading: `Include ${labelStr} in the running total`,
-      why: `The window spans from the first row through row ${idx + 1}. Upcoming rows show "— pending" until their turn (distinct from SQL NULL).`,
+      why:
+        hasDuplicateOrderKeys && !isExplicitRows && includedEnd > idx
+          ? `Default RANGE frame includes all peer rows with ${winOrder.split(',')[0].trim()} = ${curOrdKey} simultaneously. Add ROWS UNBOUNDED PRECEDING for strict row-by-row totals.`
+          : `The window spans from row 1 through row ${idx + 1} (${isExplicitRows ? 'ROWS' : 'RANGE'}). Future values show "— pending" (distinct from SQL NULL).`,
       activeLine: lineOrder,
       columns: actual.columns,
       hotCol: baseColsLen,
@@ -719,12 +747,12 @@ function tryRunningSum(
             j <= idx
               ? r
               : [...r.slice(0, baseColsLen), { pending: true as const }],
-          tone: j === idx ? 'blue' : j < idx ? 'mint' : 'none',
+          tone: j === idx ? 'blue' : isPeerRow(j) && j <= idx ? 'amber' : j < idx ? 'mint' : 'none',
         }))
       ),
       note:
         valColTerms.length <= 6 && typeof runningVal === 'number'
-          ? `${valColTerms.join(' + ')} = ${fmtNum(runningVal)}`
+          ? `${valColTerms.join(' + ')} = ${fmtNum(runningVal)}${hasDuplicateOrderKeys ? ` · ${isExplicitRows ? 'ROWS' : 'RANGE'}` : ''}`
           : `${aliasRaw || 'total'} through row ${idx + 1}: ${typeof runningVal === 'number' ? fmtNum(runningVal) : String(runningVal ?? 'NULL')}`,
     });
   }
@@ -736,7 +764,7 @@ function tryRunningSum(
   return {
     supported: true,
     templateId: 'running_sum',
-    templateLabel: 'Running SUM window',
+    templateLabel: isExplicitRows ? 'Running SUM (ROWS frame)' : 'Running SUM (RANGE default)',
     sql: rawSql,
     steps,
     finalColumns: actual.columns,
