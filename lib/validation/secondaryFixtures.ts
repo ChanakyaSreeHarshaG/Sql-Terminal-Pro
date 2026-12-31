@@ -75,6 +75,44 @@ export const SECONDARY_VALIDATION_SQL: Record<string, string> = {
     VALUES (1001, 201, 7, 3499.0),
            (1002, 202, 3, 2499.0);
   `,
+  // Batch 8.3: Mandatory counterexample fixtures from SOZO-Curriculum-Audit.xlsx
+  'pat-13-9': `
+    INSERT INTO transactions (txn_id, account_id, txn_date, txn_type, amount)
+    VALUES (9951, 9001, '2023-10-01', 'Deposit', 9000.0);
+  `,
+  'pat-1-7': `
+    INSERT INTO transactions (txn_id, account_id, txn_date, txn_type, amount)
+    VALUES (9952, 9001, '2023-10-05', 'Deposit', 9500.0);
+  `,
+  'pat-14-10': `
+    INSERT INTO transactions (txn_id, account_id, txn_date, txn_type, amount)
+    VALUES (9953, 9001, '2023-10-05', 'Deposit', 9500.0);
+  `,
+  'ent-easy-5': `
+    INSERT INTO employees (emp_id, first_name, last_name, email, dept_id, manager_id, salary, hire_date)
+    VALUES (995, 'External', 'Contractor', 'other@example.org', 1, 101, 90000, '2024-06-01');
+  `,
+  'hosp-med-18': `
+    INSERT INTO patients (patient_id, first_name, last_name, gender, birth_date, city, province_id, allergies, height, weight)
+    VALUES (99911, 'DupName', 'One', 'F', '1992-01-01', 'Toronto', 'ON', NULL, 165, 60),
+           (99912, 'DupName', 'Two', 'M', '1993-02-02', 'Toronto', 'ON', NULL, 178, 75);
+  `,
+};
+
+/**
+ * Isolated secondary validation fixtures for SQL Learn (Batch 8.3 — Phase 31.1).
+ * Executed strictly inside a disposable in-memory SQLite instance during Learn Check;
+ * the visible learner database is NEVER mutated.
+ */
+export const LEARN_SQL_SECONDARY_FIXTURES: Record<string, string> = {
+  'learn-sql-064': `
+    INSERT INTO orders (order_id, employee_id, customer_name, category, amount, order_date, status)
+    VALUES (901, 1, 'Boundary Buyer', 'Other', 25000, '2026-02-01', 'Completed'),
+           (902, 1, 'Low Buyer', 'Supplies', 12000, '2026-02-02', 'Completed');
+  `,
+  'learn-sql-079': `
+    UPDATE employees SET department = 'UnknownDept' WHERE employee_id = 1;
+  `,
 };
 
 export type EphemeralDbModule = {

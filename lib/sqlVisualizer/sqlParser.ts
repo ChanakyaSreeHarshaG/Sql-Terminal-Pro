@@ -394,7 +394,7 @@ export function parseSelectCore(rawSql: string): ParsedSelectCore | null {
   const sliceClause = (hit: { index: number; len: number } | undefined, nextHits: ({ index: number } | undefined)[]) => {
     if (!hit) return null;
     const after = nextHits
-      .filter((h): h is { index: number } => Boolean(h) && h.index > hit.index)
+      .filter((h): h is { index: number } => Boolean(h) && (h?.index ?? -1) > hit.index)
       .sort((a, b) => a.index - b.index)[0];
     return trimmed.slice(hit.index + hit.len, after ? after.index : trimmed.length).trim();
   };

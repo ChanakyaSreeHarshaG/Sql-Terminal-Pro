@@ -1,7 +1,6 @@
 {
   "learn-py-001": {
     "reference": "print(\"Hello, World!\")",
-    "alternative": "print('Hello, World!')",
     "explanation": "You ran your very first Python program using print().",
     "commonMistakes": [
       "Use the print() command."
@@ -17,7 +16,6 @@
   },
   "learn-py-003": {
     "reference": "print(\"Good Morning\")",
-    "alternative": "print('Good Morning')",
     "explanation": "Catching case and missing quote errors is a key beginner skill.",
     "commonMistakes": [
       "Python is case-sensitive: use lowercase print."
@@ -41,7 +39,6 @@
   },
   "learn-py-006": {
     "reference": "city = \"Hyderabad\"\nprint(city)",
-    "alternative": "city = 'Hyderabad'\nprint(city)",
     "explanation": "You stored text in a variable and retrieved it with print().",
     "commonMistakes": [
       "Use = to assign text inside quotes to city."
@@ -65,7 +62,6 @@
   },
   "learn-py-009": {
     "reference": "name = \"Ravi\"\nprint(name)",
-    "alternative": "name = 'Ravi'\nprint(name)",
     "explanation": "Never put quotes around a variable name when you want its value.",
     "commonMistakes": [
       "Quotes turn name into plain text."
@@ -81,7 +77,6 @@
   },
   "learn-py-011": {
     "reference": "origin = \"Hyderabad\"\ndest = origin\nprint(dest)",
-    "alternative": "origin = \"Hyderabad\"\ndest = origin\nprint(dest)",
     "explanation": "Statement order matters because Python runs top to bottom.",
     "commonMistakes": [
       "A variable must be created before it can be copied."
@@ -105,7 +100,6 @@
   },
   "learn-py-014": {
     "reference": "price = 19.5\nprint(type(price))",
-    "alternative": "price = 19.5\nprint(type(price))",
     "explanation": "Numbers with a decimal point have type float.",
     "commonMistakes": [
       "Decimals are floats in Python."
@@ -113,7 +107,6 @@
   },
   "learn-py-015": {
     "reference": "lang = \"Python\"\nprint(type(lang))",
-    "alternative": "lang = 'Python'\nprint(type(lang))",
     "explanation": "Text inside quotes has type str.",
     "commonMistakes": [
       "Text inside quotes is a string."
@@ -121,7 +114,6 @@
   },
   "learn-py-016": {
     "reference": "ready = True\nprint(ready)",
-    "alternative": "ready = True\nprint(ready)",
     "explanation": "Python booleans are strictly True and False.",
     "commonMistakes": [
       "Booleans start with a capital letter."
@@ -329,7 +321,7 @@
   },
   "learn-py-042": {
     "reference": "a = int(input())\nb = int(input())\nprint(a > 0 and b > 0)",
-    "alternative": "a = int(input())\nb = int(input())\nprint((a > 0) and (b > 0))",
+    "alternative": "a = int(input())\nb = int(input())\nprint(not (a <= 0 or b <= 0))",
     "explanation": "and combines two conditions that must both hold.",
     "commonMistakes": [
       "Check a > 0 and b > 0."
@@ -1033,7 +1025,7 @@
   },
   "learn-py-130": {
     "reference": "def triple(n):\n    return n * 3\nprint(triple(4))",
-    "alternative": "def triple(n):\n    return n * 3\nprint(triple(4))",
+    "alternative": "triple = lambda n: n * 3\nprint(triple(4))",
     "explanation": "Define a function before calling it.",
     "commonMistakes": [
       "def line comes first."
@@ -1129,7 +1121,7 @@
   },
   "learn-py-142": {
     "reference": "a = int(input())\nb = int(input())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
-    "alternative": "a = int(input())\nb = int(input())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
+    "alternative": "a = int(input())\nb = int(input())\nif b == 0:\n    print(\"Cannot divide by zero\")\nelse:\n    print(a / b)",
     "explanation": "Catching ZeroDivisionError stops crashes cleanly.",
     "commonMistakes": [
       "Perform print(a / b) inside try:"

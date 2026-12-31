@@ -45,6 +45,7 @@ import type {
 } from '@/lib/learn/types';
 import { PythonSandboxClient } from '@/lib/python/runnerClient';
 import { compareQueryResults } from '@/lib/sqlUtils';
+import { LEARN_SQL_SECONDARY_FIXTURES } from '@/lib/validation/secondaryFixtures';
 import PythonCodeEditor from '@/components/python/PythonCodeEditor';
 import LearnRoadmap from './LearnRoadmap';
 import PythonBeginnerVizModal from './PythonBeginnerVizModal';
@@ -472,13 +473,35 @@ export default function LearnShell({
         setSqlExp(expected);
 
         if (mode === 'check') {
-          const cmp = compareQueryResults(
+          let cmp = compareQueryResults(
             actual.columns,
             actual.values,
             expected.columns,
             expected.values,
-            sqlEx.requiresOrder ? `${sqlEx.referenceSql} ORDER BY 1` : sqlEx.referenceSql.replace(/\bORDER\s+BY\b[\s\S]*$/i, '')
+            sqlEx.referenceSql,
+            { requireOrder: Boolean(sqlEx.requiresOrder) }
           );
+          // Re-verify against isolated secondary validation fixtures when defined (e.g. learn-sql-064, learn-sql-079)
+          const secFix = LEARN_SQL_SECONDARY_FIXTURES[sqlEx.id];
+          if (cmp.state === 'correct' && secFix) {
+            const win = window as unknown as { initSqlJs?: (cfg: { locateFile: (f: string) => string }) => Promise<{ Database: new () => SqlDbInstance }> };
+            if (win.initSqlJs) {
+              const sqlMod = await win.initSqlJs({ locateFile: (f: string) => `/vendor/sqljs/${f}` });
+              const sdb = new sqlMod.Database();
+              try {
+                sdb.run(LEARN_SQL_SCHEMA_SQL);
+                sdb.run(secFix);
+                const sExp = sdb.exec(sqlEx.referenceSql)[0] ?? { columns: [], values: [] };
+                const sAct = sdb.exec(code)[0] ?? { columns: [], values: [] };
+                const sCmp = compareQueryResults(sAct.columns, sAct.values, sExp.columns, sExp.values, sqlEx.referenceSql, { requireOrder: Boolean(sqlEx.requiresOrder) });
+                if (sCmp.state !== 'correct') {
+                  cmp = { ...sCmp, message: `Failed hidden validation dataset check: ${sCmp.message ?? 'Output mismatch.'}` };
+                }
+              } finally {
+                sdb.close?.();
+              }
+            }
+          }
           if (cmp.state === 'correct') {
             updateProgress((p) => markLearnExerciseCompleted(p, sqlEx.id));
             saveLastActivity({
