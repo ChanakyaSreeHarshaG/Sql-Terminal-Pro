@@ -1059,7 +1059,13 @@ export function buildVisualizationPlan(db: SqliteLikeDb, rawSql: string): Visual
     ];
 
     for (const planner of planners) {
-      const plan = planner(db, rawSql, norm, lines);
+      let plan: VisualizePlanResult | null = null;
+      try {
+        plan = planner(db, rawSql, norm, lines);
+      } catch {
+        // Legacy template regex partially matched a more complex query; fall through safely to Engine V2
+        continue;
+      }
       if (plan) {
         if (plan.supported) {
           const elapsed = Math.round(((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) * 10) / 10;

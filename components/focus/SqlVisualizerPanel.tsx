@@ -2,14 +2,9 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
-  ChevronLeft,
-  ChevronRight,
   Code2,
   Maximize2,
   Minimize2,
-  Pause,
-  Play,
-  RotateCcw,
   X,
 } from 'lucide-react';
 import { DEMO_FIXTURE_SQL, GUIDED_EXAMPLES } from '@/lib/sqlVisualizer/demoFixture';
@@ -21,6 +16,9 @@ import {
   type VisualizePlanResult,
 } from '@/lib/sqlVisualizer/planner';
 import { HighlightedSqlTokens } from './SqlCodeView';
+import SharedPlaybackBar from '@/components/visualizer/SharedPlaybackBar';
+import VizFallbackCard from '@/components/visualizer/VizFallbackCard';
+import type { VizPlaybackSpeed } from '@/lib/visualizer/types';
 
 export type VisualizerMode = 'query' | 'examples';
 
@@ -115,7 +113,7 @@ export default function SqlVisualizerPanel({
   // Playback state — ALWAYS starts paused per spec
   const [stepIdx, setStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState<VizPlaybackSpeed>(1);
 
   const timerRef = useRef<number | null>(null);
   const reqSeqRef = useRef(0);
@@ -583,46 +581,22 @@ export default function SqlVisualizerPanel({
         {/* Right / Main Visual Stage */}
         <section className="flex min-h-0 flex-1 flex-col overflow-hidden">
           {!plan.supported ? (
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-8 text-center">
-              <p className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                {plan.reason}
-              </p>
-              {plan.detail && (
-                <p className="max-w-[52ch] text-[13px] leading-[1.6]" style={{ color: 'var(--text-secondary)' }}>
-                  {plan.detail}
-                </p>
-              )}
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-                {mode === 'query' && (
-                  <button
-                    type="button"
-                    onClick={() => setMode('examples')}
-                    className="rounded-[5px] border px-3 py-1.5 text-[12px] font-medium cursor-pointer"
-                    style={{
-                      backgroundColor: 'var(--accent-soft)',
-                      borderColor: 'var(--accent-border)',
-                      color: 'var(--accent)',
-                    }}
-                  >
-                    Try 6 guided examples
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    stopPlayback();
-                    onBackToResults();
-                  }}
-                  className="rounded-[5px] border px-3 py-1.5 text-[12px] font-medium cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'var(--border)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  Back to Results
-                </button>
-              </div>
+            <div className="flex flex-1 items-center justify-center overflow-y-auto px-4">
+              <VizFallbackCard
+                info={{
+                  kind: 'unsupported',
+                  title: plan.reason,
+                  message:
+                    plan.detail ||
+                    'This query shape cannot be decomposed cleanly into intermediate SQLite steps. Your query results are unaffected.',
+                  unsupportedConstructs: plan.unsupportedConstructs,
+                }}
+                onViewResults={() => {
+                  stopPlayback();
+                  onBackToResults();
+                }}
+                onOpenExample={mode === 'query' ? () => setMode('examples') : undefined}
+              />
             </div>
           ) : currentStep ? (
             <>
@@ -826,97 +800,92 @@ export default function SqlVisualizerPanel({
                       : `${currentStep.totalRowCount} row${currentStep.totalRowCount === 1 ? '' : 's'} · ${plan.computeMs} ms`}
                   </span>
                 </div>
+
+                {/* Live side-by-side ROW_NUMBER vs RANK vs DENSE_RANK tie comparison */}
+                {plan.rankComparison && plan.rankComparison.rows.length > 0 && (
+                  <details
+                    open
+                    className="mt-4 overflow-hidden rounded-[6px] border"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-panel)' }}
+                  >
+                    <summary
+                      className="flex cursor-pointer flex-wrap items-center justify-between gap-2 px-3 py-2 text-[12px] font-semibold"
+                      style={{ backgroundColor: 'var(--bg-header)', color: 'var(--text-primary)' }}
+                    >
+                      <span>Ranking tie comparison: ROW_NUMBER vs RANK vs DENSE_RANK</span>
+                      <span className="font-mono text-[10.5px] font-normal" style={{ color: 'var(--text-muted)' }}>
+                        {plan.rankComparison.partitionLabel ? `PARTITION BY ${plan.rankComparison.partitionLabel} · ` : ''}
+                        ORDER BY {plan.rankComparison.orderLabel}
+                      </span>
+                    </summary>
+                    <div className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left font-mono text-[11.5px]">
+                        <thead>
+                          <tr className="border-b" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
+                            {plan.rankComparison.columns.map((col, idx) => (
+                              <th key={`${col}-${idx}`} className="px-3 py-1.5 font-medium whitespace-nowrap">
+                                {col}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {plan.rankComparison.rows.map((rr) => (
+                            <tr
+                              key={rr.key}
+                              className="border-b"
+                              style={{
+                                borderColor: 'var(--border-subtle)',
+                                backgroundColor: rr.tieDiff ? 'var(--warn-soft)' : 'transparent',
+                              }}
+                            >
+                              {rr.values.map((val, ci) => (
+                                <td
+                                  key={ci}
+                                  className="px-3 py-1.5 whitespace-nowrap"
+                                  style={{
+                                    color:
+                                      val === null
+                                        ? 'var(--text-muted)'
+                                        : rr.tieDiff && ci >= rr.values.length - 3
+                                          ? 'var(--warn)'
+                                          : 'var(--text-primary)',
+                                    fontWeight: rr.tieDiff && ci >= rr.values.length - 3 ? 600 : 400,
+                                  }}
+                                >
+                                  {val === null ? 'NULL' : String(val)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="px-3 py-2 text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                      Highlighted rows show where ties cause <code className="font-mono">ROW_NUMBER()</code> (arbitrary tie order),{' '}
+                      <code className="font-mono">RANK()</code> (skips numbers after ties), and{' '}
+                      <code className="font-mono">DENSE_RANK()</code> (no gaps after ties) to diverge.
+                    </p>
+                  </details>
+                )}
               </div>
 
-              {/* Sticky Playback Transport Controls */}
-              <div
-                className="flex shrink-0 flex-wrap items-center gap-2 border-t px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4"
-                style={{
-                  backgroundColor: 'var(--bg-header)',
-                  borderColor: 'var(--border)',
-                }}
-              >
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleStep(0)}
-                    disabled={safeStepIdx === 0}
-                    aria-label="Restart walkthrough"
-                    className="ide-icon-btn grid h-[32px] w-[32px] place-items-center rounded-[5px] border disabled:opacity-35 cursor-pointer"
-                    style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStep(safeStepIdx - 1)}
-                    disabled={safeStepIdx === 0}
-                    aria-label="Previous step"
-                    className="ide-icon-btn grid h-[32px] w-[32px] place-items-center rounded-[5px] border disabled:opacity-35 cursor-pointer"
-                    style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleTogglePlay}
-                    className="inline-flex h-[32px] min-w-[82px] items-center justify-center gap-1.5 rounded-[5px] px-3 text-[12px] font-semibold cursor-pointer"
-                    style={{
-                      backgroundColor: 'var(--accent)',
-                      color: 'var(--on-accent)',
-                    }}
-                  >
-                    {isPlaying ? (
-                      <>
-                        <Pause className="h-3 w-3 fill-current" aria-hidden="true" />
-                        <span>Pause</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                        <span>{safeStepIdx >= totalSteps - 1 ? 'Replay' : 'Play'}</span>
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStep(safeStepIdx + 1)}
-                    disabled={safeStepIdx >= totalSteps - 1}
-                    aria-label="Next step"
-                    className="ide-icon-btn grid h-[32px] w-[32px] place-items-center rounded-[5px] border disabled:opacity-35 cursor-pointer"
-                    style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                  >
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <input
-                  type="range"
-                  min={0}
-                  max={Math.max(0, totalSteps - 1)}
-                  value={safeStepIdx}
-                  onChange={(e) => handleStep(Number(e.target.value))}
-                  aria-label="Seek execution step"
-                  className="min-w-[80px] flex-1 cursor-pointer accent-[var(--accent)]"
-                />
-
-                <select
-                  aria-label="Playback speed"
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                  className="h-[32px] rounded-[5px] border px-2 font-mono text-[12px]"
-                  style={{
-                    backgroundColor: 'var(--bg-app)',
-                    borderColor: 'var(--border)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <option value={0.5}>0.5×</option>
-                  <option value={1}>1×</option>
-                  <option value={1.5}>1.5×</option>
-                  <option value={2}>2×</option>
-                </select>
-              </div>
+              {/* Unified Accessible Playback Transport Controls */}
+              <SharedPlaybackBar
+                stepIndex={safeStepIdx}
+                totalSteps={totalSteps}
+                isPlaying={isPlaying}
+                speed={speed}
+                isFullscreen={expanded}
+                onToggleFullscreen={!isMobileView ? () => setExpanded((v) => !v) : undefined}
+                onRestart={() => handleStep(0)}
+                onPrev={() => handleStep(safeStepIdx - 1)}
+                onNext={() => handleStep(safeStepIdx + 1)}
+                onTogglePlay={handleTogglePlay}
+                onSeek={handleStep}
+                onSpeedChange={setSpeed}
+                stickyMobile={isMobileView}
+              />
             </>
           ) : null}
         </section>
