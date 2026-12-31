@@ -25,9 +25,27 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'SQL Terminal Pro — Focus Edition',
+  metadataBase: new URL('https://sql-terminal-pro.vercel.app'),
+  title: 'SQL Terminal Pro — Practice SQL & Mock Interviews',
   description:
-    'A distraction-free, browser-local SQL practice IDE with 272 challenges, 20 interview patterns, and instant WebAssembly SQLite execution.',
+    'A distraction-free, browser-local SQL practice IDE with 272 challenges, 20 interview patterns, timed mock interviews, replay, visual execution, and SQLite WebAssembly running in a Web Worker.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://sql-terminal-pro.vercel.app/',
+    siteName: 'SQL Terminal Pro',
+    title: 'SQL Terminal Pro — Practice SQL & Mock Interviews',
+    description:
+      'Practise 272 SQL problems, run timed mock interviews with replay, and explore visual execution locally in your browser via SQLite WebAssembly.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SQL Terminal Pro — Practice SQL & Mock Interviews',
+    description:
+      'Distraction-free SQL practice IDE with 272 challenges, timed mock interviews, replay, and local SQLite WebAssembly execution.',
+  },
 };
 
 const themeInitScript =

@@ -1,105 +1,90 @@
-# ⚡ SQL Terminal Pro — In-Browser SQL Practice Platform
+# SQL Terminal Pro
 
-A full-featured, zero-backend, interactive SQL interview and practice terminal running **100% in the browser** powered by **SQLite in WebAssembly (WASM)**.
+A distraction-free, privacy-first SQL practice IDE and timed mock interview environment that runs entirely inside your browser using self-hosted **SQLite WebAssembly**.
 
----
+**Live site:** [https://sql-terminal-pro.vercel.app/](https://sql-terminal-pro.vercel.app/)
 
-## ✨ Features
+## Verified Capabilities
 
-- **🚀 272 Hands-On SQL Challenges**:
-  - **Standard Track (72 Questions)**: Complete curriculum covering Healthcare (Hospital Patient DB) and Enterprise (Northwind DB) relational schemas across Easy, Medium, and Hard tiers.
-  - **20 Master Interview Patterns Track (200 Questions)**: 10 scenario-based questions for every high-frequency pattern (Top N per group, Gaps & Islands, Self-joins, Retention/Cohorts, Moving Averages, Fan-out traps, etc.).
-- **⚡ Client-Side WebAssembly SQLite**:
-  - Zero latency.
-  - All SQL queries execute locally in your browser memory.
-  - No server, API keys, or remote database connection required.
-- **🔍 Dynamic Question-Specific Schema Explorer**:
-  - Automatically identifies and expands only the table(s) relevant to the active question.
-  - Allows previewing table data with 1-click without failing question checks.
-- **💡 "Clue" & "Show Solution" Drawers**:
-  - Targeted algorithmic hints without spoiling the query.
-  - Official formatted solution query with 1-click copy or load into terminal.
-- **🔢 Interactive Question Navigator**:
-  - Grid & List view of all questions with difficulty indicators and checkmarks for solved problems.
-  - Instant jump search bar.
-  - Auto-scrolls to the current question.
-- **💾 Automatic Progress Persistence**:
-  - Solved question states persist in `localStorage`.
+- **272 SQL Challenges** (`72` Standard Practice across Hospital & Northwind + `200` Interview Pattern questions across `20` core patterns).
+- **Zero-Dependency Focus Edition IDE:** Graphite Dark (`#121417`) and Warm Porcelain Light (`#FFFFFF`) themes, synchronized syntax highlighting, indentation guides, matching parentheses, schema-aware autocomplete, mobile-default word wrap, and draggable split panes.
+- **Same-Origin SQLite Web Worker (`sql.js 1.12.0`):** Self-hosted under `public/vendor/sqljs/` with zero CDN dependencies, enforced `Content-Security-Policy` (`worker-src 'self'`), row capping (`1,000` rows), live query cancellation, and hard execution timeout recovery.
+- **Visual SQL Execution (`6` Curated Templates):** Real SQLite-backed intermediate snapshots for `ROW_NUMBER`, `LEFT JOIN`, `GROUP BY + HAVING`, running `SUM` (`RANGE` vs `ROWS`), scalar CTEs, and gaps & islands—with an honest fallback when a query cannot be step-planned.
+- **Deterministic SQL Coach:** `272/272` 3-level progressive hints (`THINK → APPROACH → STRUCTURE`), rule-based A–E diagnostics (`confirmed` / `likely` / `suggestion`), `10` concept primers, and **`19` SQLite-verified alternative solutions across `16` patterns** (no external LLM/API calls).
+- **Smart Revision & Local Analytics:** Spaced-revision queue (`1d → 3d → 7d → 14d → 30d`), 12-week calendar heatmap, daily goals, mistake history, bookmarks, blank retry mode, lifetime totals preserved past 1,000 attempts, and JSON backup Export/Import with Merge or Replace preview.
+- **Timed Mock SQL Interviews & Replay (Lazy-Loaded):**
+  - `5` modes: **Quick Assessment** (`3 Qs / 15m`), **Data Analyst** (`5 Qs / 30m`), **Data Engineer** (`5 Qs / 45m`), **Advanced SQL** (`6 Qs / 60m`), and **Custom Interview**.
+  - Deterministic Mulberry32 question selection with pool validation, duplicate prevention, and concept diversity.
+  - Persisted UTC `deadlineAt` timer (zero background-tab drift, refresh recovery, finalize-once guard, accessible threshold announcements).
+  - Assessment isolation hides Hints, Solutions, Coach, Visualize, Check, Expected Output, and saved practice drafts.
+  - **Interview Replay:** Event timeline persisted in IndexedDB (`sql_terminal_interviews_v1`), playback controls starting paused (`0.5x–2x`, skip idle, jump to attempt), LCS SQL diffs, recorded output snapshots, Coach notes, and explicit isolated `Run again` (never auto-executes stored SQL).
 
----
+## Architecture
 
-## 🚀 Quick Start (Local Development)
+```mermaid
+flowchart TD
+    UI["Next.js App Router (Practice | Interview | Progress)"]
+    Practice["Practice IDE (FocusSqlEditor + FocusResultsPanel)"]
+    Interview["Lazy InterviewShell (Setup / Active / Report / Replay / History)"]
+    Progress["Lazy ProgressDashboard (Heatmap / Revision / Backup)"]
+    Worker["Same-Origin SQLite Worker (/vendor/sqljs/sql-worker.js)"]
+    WASM["Self-Hosted sql.js WASM (/vendor/sqljs/sql-wasm.wasm)"]
+    LS["localStorage (legacy keys + sql_terminal_learning_v1)"]
+    IDB["IndexedDB (sql_terminal_interviews_v1)"]
 
-### 1. Install Dependencies
+    UI --> Practice
+    UI --> Interview
+    UI --> Progress
+    Practice --> Worker
+    Worker --> WASM
+    Practice --> LS
+    Progress --> LS
+    Interview --> IDB
+```
+
+## Privacy & Security Model
+
+- **Zero backend, zero accounts, zero analytics, zero external SQL transmission.** All SQL queries, progress, drafts, and interview recordings remain strictly in browser `localStorage` and `IndexedDB`.
+- **Self-hosted runtime:** No third-party CDNs or `blob:` workers.
+- **Enforced HTTP security headers (`next.config.ts`):** `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy`, and `Content-Security-Policy` (`default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; frame-ancestors 'none'`).
+- **Safe import/replay:** Imported JSON backups are schema-validated, capped at `2 MB`, and never executed. Replay never auto-runs stored SQL on load.
+
+## Local Development
+
 ```bash
 npm install
-```
-
-### 2. Start the Dev Server
-```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 3. Production Build
+Visit `http://localhost:3000`.
+
+### Production Build & Verification
+
 ```bash
+npx tsc --noEmit
+npm run lint
 npm run build
-npm start
+npm run start
 ```
 
----
+## Project Structure
 
-## 🌐 1-Click Deployment (Zero Errors)
+- `app/` — App Router entry (`page.tsx`, `layout.tsx`, `globals.css`, `robots.ts`, `sitemap.ts`).
+- `components/focus/` — Core Practice IDE, syntax editor, results diff, visualizer, settings, question drawer.
+- `components/interview/` — Lazy-loaded Mock Interview setup, active workspace, report, replay, and history.
+- `components/progress/` — Lazy-loaded Progress Dashboard, heatmap, revision queue, and JSON backup manager.
+- `data/sqlPractice/` — All `272` questions, `20` interview patterns, and Hospital/Enterprise SQLite seed schemas.
+- `lib/engine/` — Same-origin Web Worker client with cancellation and timeout recovery.
+- `lib/interview/` — Deterministic selector, transparent `1/0` scorer, and LCS SQL diffing.
+- `lib/sqlCoach/` — Progressive hints, A–E diagnostics, concepts, and verified alternatives.
+- `lib/sqlVisualizer/` — Dynamic SQLite execution planner and curated demo fixtures.
+- `lib/storage/` — Versioned `localStorage` learning store and `IndexedDB` interview store.
+- `public/vendor/sqljs/` — Self-hosted `sql-wasm.js`, `sql-wasm.wasm`, and `sql-worker.js`.
 
-Because this app is completely client-side and has no backend dependencies, it can be deployed for **free** on any static or serverless host:
+## Known Limitations
 
-### Option A: Vercel (Recommended)
-1. Push this folder to a new GitHub repository:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit of SQL Terminal Pro"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-   git push -u origin main
-   ```
-2. Go to [vercel.com](https://vercel.com) and click **"Add New Project"**.
-3. Select your repository and click **Deploy**. Vercel will automatically build and publish your site with a free `.vercel.app` domain.
-
-### Option B: Netlify
-1. Go to [netlify.com](https://netlify.com).
-2. Connect your GitHub repository.
-3. Keep default settings (`npm run build` and `.next`) and click **Deploy**.
-
----
-
-## 📁 Project Structure
-
-```
-├── app/
-│   ├── layout.tsx         # Root layout with meta tags & Dark theme
-│   ├── globals.css        # Tailwind styling & dark theme variables
-│   └── page.tsx           # Standalone SQL Terminal application
-├── components/
-│   └── sql-practice/
-│       ├── SqlEditor.tsx          # Code editor with shortcuts (Ctrl+Enter)
-│       ├── QuestionCard.tsx       # Clue, Solution, and difficulty drawer
-│       ├── QuestionNavigator.tsx  # Interactive numbered questions grid & search
-│       ├── ResultsTable.tsx       # Results data grid & validation message
-│       └── SchemaExplorer.tsx     # Dynamic question-specific schema tree
-├── data/
-│   ├── sqlPracticeData.ts         # Databases & Unified question models
-│   └── sqlPractice/
-│       ├── hospitalQuestions.ts   # 52 Healthcare SQL challenges
-│       ├── northwindQuestions.ts  # 20 Enterprise SQL challenges
-│       ├── patternQuestions.ts    # 200 Core interview pattern challenges
-│       └── patternsData.ts        # DDL seeds & complete schema definitions
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
----
-
-## 📄 License
-MIT — Free to use, modify, and deploy.
+- **Client-side only:** Mock interview mode is designed for honest self-practice rather than tamper-proof proctored testing.
+- **SQLite dialect:** Queries execute against SQLite (`3.x` via `sql.js 1.12.0`); vendor-specific syntax like `TOP`, `ILIKE`, or `QUALIFY` is flagged by the SQL Coach.
+- **Visualizer scope:** Step-by-step visualization supports `6` curated logical patterns and honestly falls back for unsupported queries.
+- **Seed dataset empty outputs:** All `272/272` canonical solutions execute without SQL errors; `10` questions legitimately return `0` rows against the bundled seed data (`hosp-med-19`, `pat-3-6`, `pat-3-7`, `pat-3-10`, `pat-4-9`, `pat-8-6`, `pat-12-3`, `pat-16-5`, `pat-16-8`, `pat-17-10`).
+- **Local storage limits:** Clearing browser site data removes local progress unless backed up via Progress → Export JSON.
