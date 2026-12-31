@@ -156,17 +156,20 @@ WHERE emp_count > 3;`,
   e.first_name || ' ' || e.last_name AS employee_name,
   e.salary AS employee_salary,
   (SELECT m.first_name || ' ' || m.last_name FROM employees m WHERE m.emp_id = e.manager_id) AS manager_name,
-  (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id) AS manager_salary
+  (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id) AS manager_salary,
+  e.salary - (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id) AS salary_above_manager,
+  ROUND(((e.salary - (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id)) * 100.0) / (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id), 2) AS pct_above_manager
 FROM employees e
-WHERE e.salary > (
-  SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id
-);`,
+WHERE (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id) > 0
+  AND e.salary > (
+    SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id
+  );`,
     explanation:
-      'Looks up each employee’s manager name and salary using scalar subqueries without writing an explicit self JOIN.',
+      'Looks up each employee’s manager name and salary using scalar subqueries without writing an explicit self JOIN, then derives the gap and percentage premium.',
     differences:
       'Demonstrates the relational equivalence between self joins and correlated scalar lookups.',
     edgeCases:
-      'Employees with NULL manager_id are automatically excluded because comparison with NULL evaluates to unknown.',
+      'Employees with NULL manager_id or zero manager salary are excluded cleanly.',
   },
   {
     id: 'pat-6-1-correlated-sum',
