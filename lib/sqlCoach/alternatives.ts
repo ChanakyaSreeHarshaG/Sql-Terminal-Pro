@@ -148,6 +148,261 @@ WHERE emp_count > 3;`,
     edgeCases:
       'Uses DISTINCT to collapse repeated department rows back to one row per department.',
   },
+  {
+    id: 'pat-5-1-subquery',
+    questionId: 'pat-5-1',
+    approachName: 'Correlated manager lookup',
+    sql: `SELECT
+  e.first_name || ' ' || e.last_name AS employee_name,
+  e.salary AS employee_salary,
+  (SELECT m.first_name || ' ' || m.last_name FROM employees m WHERE m.emp_id = e.manager_id) AS manager_name,
+  (SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id) AS manager_salary
+FROM employees e
+WHERE e.salary > (
+  SELECT m.salary FROM employees m WHERE m.emp_id = e.manager_id
+);`,
+    explanation:
+      'Looks up each employee’s manager name and salary using scalar subqueries without writing an explicit self JOIN.',
+    differences:
+      'Demonstrates the relational equivalence between self joins and correlated scalar lookups.',
+    edgeCases:
+      'Employees with NULL manager_id are automatically excluded because comparison with NULL evaluates to unknown.',
+  },
+  {
+    id: 'pat-6-1-correlated-sum',
+    questionId: 'pat-6-1',
+    approachName: 'Correlated running total',
+    sql: `SELECT
+  d1.metric_date,
+  d1.revenue,
+  (
+    SELECT SUM(d2.revenue)
+    FROM daily_metrics d2
+    WHERE d2.metric_date <= d1.metric_date
+  ) AS running_revenue
+FROM daily_metrics d1
+ORDER BY d1.metric_date ASC;`,
+    explanation:
+      'Sums all revenue rows dated on or before each row’s metric_date using a correlated subquery.',
+    differences:
+      'Produces the exact same peer semantics as the default RANGE window SUM() OVER (ORDER BY metric_date).',
+    edgeCases:
+      'Duplicate metric_date rows are summed together in both this query and default RANGE mode.',
+  },
+  {
+    id: 'pat-7-1-self-join-rn',
+    questionId: 'pat-7-1',
+    approachName: 'ROW_NUMBER() + LEFT JOIN',
+    sql: `WITH Ordered AS (
+  SELECT
+    metric_date,
+    revenue,
+    ROW_NUMBER() OVER (ORDER BY metric_date) AS rn
+  FROM daily_metrics
+)
+SELECT
+  cur.metric_date,
+  cur.revenue,
+  cur.revenue - prev.revenue AS dod_revenue_change
+FROM Ordered cur
+LEFT JOIN Ordered prev ON cur.rn = prev.rn + 1
+ORDER BY cur.metric_date;`,
+    explanation:
+      'Assigns sequential row numbers ordered by date, then joins each row to row rn - 1 to compute the day-over-day difference.',
+    differences:
+      'Replaces LAG() with an explicit relational self join so you can inspect both current and prior rows side by side.',
+    edgeCases:
+      'LEFT JOIN preserves the first date row with NULL change, matching LAG() behavior.',
+  },
+  {
+    id: 'pat-9-1-filter-clause',
+    questionId: 'pat-9-1',
+    approachName: 'SQLite FILTER (WHERE ...)',
+    sql: `SELECT
+  COUNT(*) FILTER (WHERE status = 'Completed') AS completed_orders,
+  COUNT(*) FILTER (WHERE status = 'Cancelled') AS cancelled_orders
+FROM orders;`,
+    explanation:
+      'Uses the SQL-standard aggregate FILTER clause (supported in SQLite 3.30+) instead of CASE WHEN inside COUNT().',
+    differences:
+      'Reads concisely when computing multiple conditional metrics in one scan.',
+    edgeCases:
+      'Not available in older MySQL or SQL Server versions, where SUM(CASE WHEN ...) is more portable.',
+  },
+  {
+    id: 'pat-10-1-subquery-filter',
+    questionId: 'pat-10-1',
+    approachName: 'CTE + WHERE filter',
+    sql: `WITH DeptCounts AS (
+  SELECT dept_id, COUNT(*) AS employee_count
+  FROM employees
+  GROUP BY dept_id
+)
+SELECT dept_id, employee_count
+FROM DeptCounts
+WHERE employee_count > 3;`,
+    explanation:
+      'Computes the headcount per department in a CTE first, then filters the aliased aggregate column using WHERE.',
+    differences:
+      'Avoids repeating COUNT(*) > 3 in HAVING and works identically across all SQL engines.',
+    edgeCases:
+      'Returns the exact same grouped rows as HAVING COUNT(*) > 3.',
+  },
+  {
+    id: 'pat-11-1-window-total',
+    questionId: 'pat-11-1',
+    approachName: 'Window SUM(SUM()) OVER ()',
+    sql: `SELECT
+  dept_id,
+  SUM(salary) AS dept_payroll,
+  ROUND(100.0 * SUM(salary) / SUM(SUM(salary)) OVER (), 2) AS payroll_pct
+FROM employees
+GROUP BY dept_id
+ORDER BY payroll_pct DESC;`,
+    explanation:
+      'Computes the grand payroll total directly from the already-grouped department sums using an empty OVER () window.',
+    differences:
+      'Eliminates the separate scalar subquery scan over the employees table.',
+    edgeCases:
+      'If a filter is added to WHERE later, the window total automatically reflects the filtered rows—unlike an unfiltered subquery.',
+  },
+  {
+    id: 'pat-13-1-strftime',
+    questionId: 'pat-13-1',
+    approachName: 'strftime() formatting',
+    sql: `SELECT
+  strftime('%Y-%m', order_date) AS order_month,
+  COUNT(*) AS order_count
+FROM orders
+GROUP BY order_month
+ORDER BY order_month;`,
+    explanation:
+      'Extracts the YYYY-MM month key using SQLite’s built-in strftime() date formatter instead of string slicing.',
+    differences:
+      'Clearly expresses date intent and gracefully validates ISO-formatted dates.',
+    edgeCases:
+      'Returns NULL for malformed date strings instead of silently returning arbitrary characters.',
+  },
+  {
+    id: 'pat-14-1-row-number',
+    questionId: 'pat-14-1',
+    approachName: 'ROW_NUMBER() = 1',
+    sql: `WITH FirstLogin AS (
+  SELECT
+    user_id,
+    login_date AS first_login_date,
+    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date ASC) AS rn
+  FROM user_logins
+)
+SELECT user_id, first_login_date
+FROM FirstLogin
+WHERE rn = 1
+ORDER BY user_id;`,
+    explanation:
+      'Ranks each user’s logins chronologically and selects only the earliest row per user.',
+    differences:
+      'Easily extends when you later need extra columns from the first login event (like device or IP).',
+    edgeCases:
+      'When only the date column itself is needed, MIN(login_date) + GROUP BY is shorter.',
+  },
+  {
+    id: 'pat-15-1-sum-case',
+    questionId: 'pat-15-1',
+    approachName: 'SUM(CASE WHEN ... 1 ELSE 0 END)',
+    sql: `SELECT
+  customer_id,
+  SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS completed_orders,
+  SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) AS cancelled_orders
+FROM orders
+GROUP BY customer_id
+ORDER BY customer_id;`,
+    explanation:
+      'Maps matching statuses to 1 and non-matching statuses to 0, then sums them inside each customer group.',
+    differences:
+      'Produces explicit 0 instead of NULL even on older SQL engines and documents the boolean count clearly.',
+    edgeCases:
+      'Be careful never to write COUNT(CASE WHEN ... THEN 1 ELSE 0 END), which would count 0s too!',
+  },
+  {
+    id: 'pat-17-1-inline-subquery',
+    questionId: 'pat-17-1',
+    approachName: 'Derived table + AVG window',
+    sql: `WITH CustSpend AS (
+  SELECT customer_id, SUM(total_amount) AS total_spend
+  FROM orders
+  WHERE status = 'Completed'
+  GROUP BY customer_id
+),
+WithAvg AS (
+  SELECT
+    customer_id,
+    total_spend,
+    AVG(total_spend) OVER () AS avg_spend
+  FROM CustSpend
+)
+SELECT c.customer_name, w.total_spend
+FROM WithAvg w
+JOIN customers c ON w.customer_id = c.customer_id
+WHERE w.total_spend > w.avg_spend;`,
+    explanation:
+      'Attaches the overall average customer spend onto every customer row using AVG() OVER (), then compares directly.',
+    differences:
+      'Replaces the correlated/scalar subquery reference to CustSpend with a reusable window stage.',
+    edgeCases:
+      'Because AVG() runs over CustSpend, customers with zero completed orders are excluded from the average.',
+  },
+  {
+    id: 'pat-19-1-count-window',
+    questionId: 'pat-19-1',
+    approachName: 'Symmetric count difference',
+    sql: `WITH Ordered AS (
+  SELECT
+    salary,
+    ROW_NUMBER() OVER (ORDER BY salary ASC, emp_id ASC) AS rn_asc,
+    ROW_NUMBER() OVER (ORDER BY salary DESC, emp_id DESC) AS rn_desc
+  FROM employees
+)
+SELECT ROUND(AVG(salary), 2) AS median_salary
+FROM Ordered
+WHERE ABS(rn_asc - rn_desc) <= 1;`,
+    explanation:
+      'Numbers salaries forward and backward; the middle row (odd count) or middle pair (even count) always satisfies |rn_asc - rn_desc| <= 1.',
+    differences:
+      'Avoids integer division math for odd/even midpoints completely.',
+    edgeCases:
+      'Include a deterministic tiebreaker (emp_id) so duplicate salaries never swap positions between the two orders.',
+  },
+  {
+    id: 'pat-20-1-pre-aggregate',
+    questionId: 'pat-20-1',
+    approachName: 'Pre-aggregated CTEs',
+    sql: `WITH OrdCount AS (
+  SELECT customer_id, COUNT(*) AS total_orders
+  FROM orders
+  GROUP BY customer_id
+),
+ProdCount AS (
+  SELECT o.customer_id, COUNT(DISTINCT oi.product_id) AS distinct_products_bought
+  FROM orders o
+  JOIN order_items oi ON o.order_id = oi.order_id
+  GROUP BY o.customer_id
+)
+SELECT
+  c.customer_id,
+  c.customer_name,
+  COALESCE(oc.total_orders, 0) AS total_orders,
+  COALESCE(pc.distinct_products_bought, 0) AS distinct_products_bought
+FROM customers c
+LEFT JOIN OrdCount oc ON c.customer_id = oc.customer_id
+LEFT JOIN ProdCount pc ON c.customer_id = pc.customer_id
+ORDER BY total_orders DESC;`,
+    explanation:
+      'Aggregates order counts and distinct products separately at customer_id grain before joining back to customers.',
+    differences:
+      'Eliminates the join fan-out completely—safe even if you later add SUM(total_amount) alongside item metrics.',
+    edgeCases:
+      'COALESCE(..., 0) guarantees customers who have never ordered report 0 rather than NULL.',
+  },
 ];
 
 export function getAlternativesForQuestion(questionId: string): AlternativeSolution[] {

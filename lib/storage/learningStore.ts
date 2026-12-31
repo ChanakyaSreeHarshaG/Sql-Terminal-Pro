@@ -58,6 +58,13 @@ export interface DailyGoalConfig {
   target: number; // 1, 3, 5, 10, or custom
 }
 
+export interface LifetimeTotals {
+  totalAttempts: number;
+  totalPassed: number;
+  firstAttemptCount: number;
+  firstAttemptHits: number;
+}
+
 export interface LearningStoreV1 {
   version: 1;
   lastActiveQuestionId: string | null;
@@ -69,6 +76,8 @@ export interface LearningStoreV1 {
   activeDays: Record<string, number>;
   /** Completed revision sessions count */
   revisionsCompleted: number;
+  /** Lifetime counters preserved even after attempts[] is capped at 1,000 entries */
+  lifetimeTotals?: LifetimeTotals;
 }
 
 export function toLocalDateKey(date: Date = new Date()): string {
@@ -95,6 +104,12 @@ export function createEmptyLearningStore(): LearningStoreV1 {
     revisionQueue: {},
     activeDays: {},
     revisionsCompleted: 0,
+    lifetimeTotals: {
+      totalAttempts: 0,
+      totalPassed: 0,
+      firstAttemptCount: 0,
+      firstAttemptHits: 0,
+    },
   };
 }
 
@@ -108,6 +123,37 @@ export function loadLearningStore(): { store: LearningStoreV1; corrupted: boolea
     if (!parsed || typeof parsed !== 'object' || parsed.version !== LEARNING_SCHEMA_VERSION) {
       return { store: createEmptyLearningStore(), corrupted: true };
     }
+    const attemptsArr = Array.isArray(parsed.attempts) ? parsed.attempts.slice(-MAX_ATTEMPTS) : [];
+    const metaObj =
+      parsed.questionMeta && typeof parsed.questionMeta === 'object'
+        ? parsed.questionMeta
+        : {};
+    // Backwards-compatible migration: derive lifetimeTotals safely if older store lacks it
+    const migratedLifetime: LifetimeTotals =
+      parsed.lifetimeTotals && typeof parsed.lifetimeTotals.totalAttempts === 'number'
+        ? {
+            totalAttempts: Math.max(0, parsed.lifetimeTotals.totalAttempts),
+            totalPassed: Math.max(0, parsed.lifetimeTotals.totalPassed ?? 0),
+            firstAttemptCount: Math.max(0, parsed.lifetimeTotals.firstAttemptCount ?? 0),
+            firstAttemptHits: Math.max(0, parsed.lifetimeTotals.firstAttemptHits ?? 0),
+          }
+        : (() => {
+            const metas = Object.values(metaObj);
+            const firstList = metas.filter((m) => m && m.firstAttemptPassed !== null);
+            return {
+              totalAttempts: Math.max(
+                attemptsArr.length,
+                metas.reduce((acc, m) => acc + (m?.attemptCount ?? 0), 0)
+              ),
+              totalPassed: Math.max(
+                attemptsArr.filter((a) => a.passed).length,
+                metas.reduce((acc, m) => acc + (m?.correctCount ?? 0), 0)
+              ),
+              firstAttemptCount: firstList.length,
+              firstAttemptHits: firstList.filter((m) => m.firstAttemptPassed === true).length,
+            };
+          })();
+
     return {
       store: {
         version: LEARNING_SCHEMA_VERSION,
@@ -121,11 +167,8 @@ export function loadLearningStore(): { store: LearningStoreV1; corrupted: boolea
           parsed.dailyGoal.target <= 50
             ? { enabled: parsed.dailyGoal.enabled, target: Math.round(parsed.dailyGoal.target) }
             : { enabled: false, target: 3 },
-        attempts: Array.isArray(parsed.attempts) ? parsed.attempts.slice(-MAX_ATTEMPTS) : [],
-        questionMeta:
-          parsed.questionMeta && typeof parsed.questionMeta === 'object'
-            ? parsed.questionMeta
-            : {},
+        attempts: attemptsArr,
+        questionMeta: metaObj,
         revisionQueue:
           parsed.revisionQueue && typeof parsed.revisionQueue === 'object'
             ? parsed.revisionQueue
@@ -134,6 +177,7 @@ export function loadLearningStore(): { store: LearningStoreV1; corrupted: boolea
           parsed.activeDays && typeof parsed.activeDays === 'object' ? parsed.activeDays : {},
         revisionsCompleted:
           typeof parsed.revisionsCompleted === 'number' ? Math.max(0, parsed.revisionsCompleted) : 0,
+        lifetimeTotals: migratedLifetime,
       },
       corrupted: false,
     };

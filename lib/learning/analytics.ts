@@ -99,10 +99,13 @@ export function computeLearningOverview(
   const firstAttemptMetas = Object.values(store.questionMeta).filter(
     (m) => m.firstAttemptPassed !== null
   );
-  const firstAttemptHits = firstAttemptMetas.filter((m) => m.firstAttemptPassed === true).length;
+  const metaFirstHits = firstAttemptMetas.filter((m) => m.firstAttemptPassed === true).length;
+  const lt = store.lifetimeTotals;
+  const trackedFirstAttempts = Math.max(firstAttemptMetas.length, lt?.firstAttemptCount ?? 0);
+  const firstAttemptHits = Math.max(metaFirstHits, lt?.firstAttemptHits ?? 0);
   const firstAttemptAccuracy =
-    firstAttemptMetas.length >= 3
-      ? Math.round((firstAttemptHits / firstAttemptMetas.length) * 100)
+    trackedFirstAttempts >= 3
+      ? Math.round((firstAttemptHits / trackedFirstAttempts) * 100)
       : null;
 
   const streaks = computeStreaks(store.activeDays, now);
@@ -124,7 +127,7 @@ export function computeLearningOverview(
     interviewSolved,
     interviewTotal: PATTERN_QUESTIONS.length,
     firstAttemptAccuracy,
-    trackedFirstAttempts: firstAttemptMetas.length,
+    trackedFirstAttempts,
     currentStreak: streaks.current,
     longestStreak: streaks.longest,
     activeDaysCount: streaks.activeCount,

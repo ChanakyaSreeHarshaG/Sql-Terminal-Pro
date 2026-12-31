@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { BarChart3, ChevronDown, Menu, PanelLeftOpen } from 'lucide-react';
+import { BarChart3, ChevronDown, Code2, Menu, PanelLeftOpen, Timer } from 'lucide-react';
 import {
   DATABASES,
   PATTERN_QUESTIONS,
@@ -19,6 +19,7 @@ import FocusQuestionDrawer from '@/components/focus/FocusQuestionDrawer';
 import FocusSettingsMenu from '@/components/focus/FocusSettingsMenu';
 import SqlVisualizerPanel, { type VisualizerMode } from '@/components/focus/SqlVisualizerPanel';
 import type { SqliteLikeDb } from '@/lib/sqlVisualizer/planner';
+import { SqlWorkerClient } from '@/lib/engine/sqlWorkerClient';
 import { diagnoseSqlAttempt, type SqlDiagnosis } from '@/lib/sqlCoach/diagnostics';
 import {
   createEmptyLearningStore,
@@ -35,6 +36,15 @@ const ProgressDashboard = dynamic(() => import('@/components/progress/ProgressDa
   loading: () => (
     <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
       Loading progress dashboard…
+    </div>
+  ),
+});
+
+const InterviewShell = dynamic(() => import('@/components/interview/InterviewShell'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex flex-1 items-center justify-center p-8 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+      Loading interview simulator…
     </div>
   ),
 });
@@ -58,7 +68,16 @@ export default function SqlTerminalFocusPage() {
   const [visTempEditorPct, setVisTempEditorPct] = useState<number | null>(null);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [progressOpen, setProgressOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState<'practice' | 'interview' | 'progress'>('practice');
+  const [interviewLocked, setInterviewLocked] = useState(false);
+  const progressOpen = activeNav === 'progress';
+  const interviewOpen = activeNav === 'interview';
+  const setProgressOpen = useCallback((v: boolean | ((p: boolean) => boolean)) => {
+    setActiveNav((cur) => {
+      const next = typeof v === 'function' ? v(cur === 'progress') : v;
+      return next ? 'progress' : 'practice';
+    });
+  }, []);
   const [blankRetryQId, setBlankRetryQId] = useState<string | null>(null);
   const [visualizeOpen, setVisualizeOpen] = useState(false);
   const [visLaunchConfig, setVisLaunchConfig] = useState<{
@@ -106,6 +125,7 @@ export default function SqlTerminalFocusPage() {
   const [practiceDbState, setPracticeDbState] = useState<SqliteLikeDb | null>(null);
   const sqlModuleRef = useRef<SqlCtorModule | null>(null);
   const dbRef = useRef<(SqliteLikeDb & { run: (sql: string) => void; close?: () => void }) | null>(null);
+  const workerClientRef = useRef<SqlWorkerClient | null>(null);
   const savedCodeRef = useRef<Record<string, string>>({});
   const workspaceRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
@@ -126,6 +146,10 @@ export default function SqlTerminalFocusPage() {
           const parsed = JSON.parse(savedCode);
           setSavedUserCode(parsed);
           savedCodeRef.current = parsed;
+          const initialQ = PATTERN_QUESTIONS[0];
+          if (initialQ && typeof parsed[initialQ.id] === 'string' && parsed[initialQ.id].trim()) {
+            setSqlCode(parsed[initialQ.id]);
+          }
         }
 
         const savedBookmarks = localStorage.getItem('sql_terminal_bookmarks');
@@ -261,6 +285,9 @@ export default function SqlTerminalFocusPage() {
       db.run(dbDef.initSql);
       dbRef.current = db;
       setPracticeDbState(db);
+      if (workerClientRef.current) {
+        void workerClientRef.current.initDatabase(dbDef.id, dbDef.initSql);
+      }
     } catch (err) {
       console.error('Failed to init SQLite schema:', err);
     }
@@ -269,6 +296,9 @@ export default function SqlTerminalFocusPage() {
   // Load SELF-HOSTED SQLite WebAssembly once (zero CDN, zero backend, 100% local!)
   useEffect(() => {
     let mounted = true;
+    const workerClient = SqlWorkerClient.isSupported() ? new SqlWorkerClient() : null;
+    workerClientRef.current = workerClient;
+
     const load = async () => {
       try {
         const win = window as unknown as {
@@ -301,6 +331,8 @@ export default function SqlTerminalFocusPage() {
     load();
     return () => {
       mounted = false;
+      workerClient?.dispose();
+      workerClientRef.current = null;
     };
   }, [initDb]);
 
@@ -313,14 +345,15 @@ export default function SqlTerminalFocusPage() {
   // Restore saved draft for active question
   useEffect(() => {
     if (!currentQuestion) return;
-    const saved = savedCodeRef.current[currentQuestion.id];
-    const isOldHospitalStarter =
-      currentQuestion.database === 'hospital' &&
-      Boolean(currentQuestion.starterSql) &&
-      saved === currentQuestion.starterSql;
+    const qId = currentQuestion.id;
+    const qDb = currentQuestion.database;
+    const qStarter = currentQuestion.starterSql;
 
     queueMicrotask(() => {
-      if (blankRetryQId === currentQuestion.id) {
+      const saved = savedCodeRef.current[qId];
+      const isOldHospitalStarter =
+        qDb === 'hospital' && Boolean(qStarter) && saved === qStarter;
+      if (blankRetryQId === qId) {
         setSqlCode('');
       } else if (saved && saved.trim() !== '' && !isOldHospitalStarter) {
         setSqlCode(saved);
@@ -371,12 +404,12 @@ export default function SqlTerminalFocusPage() {
     };
   }, [trackMenuOpen]);
 
-  // Global keyboard shortcuts (Ctrl+K drawer, Escape exits Focus mode when no drawer open)
+  // Global keyboard shortcuts (Ctrl+K drawer disabled during active mock interviews)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setDrawerOpen((o) => !o);
+        if (!interviewLocked) setDrawerOpen((o) => !o);
         return;
       }
       if (e.key === 'Escape' && isFocusMode && !drawerOpen && !trackMenuOpen && !visualizeOpen) {
@@ -385,7 +418,7 @@ export default function SqlTerminalFocusPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isFocusMode, drawerOpen, trackMenuOpen, visualizeOpen]);
+  }, [isFocusMode, drawerOpen, trackMenuOpen, visualizeOpen, interviewLocked]);
 
   const handleSqlChange = useCallback(
     (code: string) => {
@@ -489,6 +522,14 @@ export default function SqlTerminalFocusPage() {
           conceptId: passed ? undefined : diagnosis?.conceptId,
         };
 
+        const isNewFirstAttempt = !oldMeta || oldMeta.firstAttemptPassed === null;
+        const prevLifetime = prev.lifetimeTotals ?? {
+          totalAttempts: prev.attempts.length,
+          totalPassed: prev.attempts.filter((a) => a.passed).length,
+          firstAttemptCount: Object.values(prev.questionMeta).filter((m) => m.firstAttemptPassed !== null).length,
+          firstAttemptHits: Object.values(prev.questionMeta).filter((m) => m.firstAttemptPassed === true).length,
+        };
+
         return {
           ...prev,
           lastActiveQuestionId: questionId,
@@ -501,6 +542,12 @@ export default function SqlTerminalFocusPage() {
           },
           revisionsCompleted:
             prev.revisionsCompleted + (isRevisionAttempt && passed ? 1 : 0),
+          lifetimeTotals: {
+            totalAttempts: prevLifetime.totalAttempts + 1,
+            totalPassed: prevLifetime.totalPassed + (passed ? 1 : 0),
+            firstAttemptCount: prevLifetime.firstAttemptCount + (isNewFirstAttempt ? 1 : 0),
+            firstAttemptHits: prevLifetime.firstAttemptHits + (isNewFirstAttempt && passed ? 1 : 0),
+          },
         };
       });
     },
@@ -568,11 +615,21 @@ export default function SqlTerminalFocusPage() {
     });
   }, []);
 
-  // Execute query & optionally check against expected output
+  const handleCancelQuery = useCallback(() => {
+    workerClientRef.current?.cancel();
+    setIsRunning(false);
+    setQueryResult({
+      columns: [],
+      values: [],
+      error: 'Query cancelled.',
+    });
+  }, []);
+
+  // Execute user query off main thread in same-origin SQLite Web Worker (with Cancel & timeout)
   const executeQuery = useCallback(
     (shouldVerify: boolean) => {
       const db = dbRef.current;
-      if (!db) return;
+      if (!db && !workerClientRef.current) return;
       if (!sqlCode.trim()) {
         setQueryResult({
           columns: [],
@@ -591,77 +648,94 @@ export default function SqlTerminalFocusPage() {
       setIsResultPreview(false);
       const executed = sqlCode;
 
-      // Keep UI responsive before synchronous WASM execution
-      requestAnimationFrame(() => {
-        const t0 = performance.now();
-        try {
-          const userRes = db.exec(executed);
-          const elapsed = Math.round(performance.now() - t0);
+      const finishWithResult = (
+        uCols: string[],
+        uRows: (string | number | null)[][],
+        elapsed: number
+      ) => {
+        setQueryResult({
+          columns: uCols,
+          values: uRows,
+          executionTimeMs: elapsed,
+        });
+        setLastExecutedSql(executed);
 
-          const uCols = userRes?.[0]?.columns ?? [];
-          const uRows = userRes?.[0]?.values ?? [];
-
-          setQueryResult({
-            columns: uCols,
-            values: uRows,
-            executionTimeMs: elapsed,
-          });
-          setLastExecutedSql(executed);
-
-          if (shouldVerify && currentQuestion) {
-            const expRes = db.exec(currentQuestion.solutionSql);
-            const eCols = expRes?.[0]?.columns ?? [];
-            const eRows = expRes?.[0]?.values ?? [];
-            const diff = compareQueryResults(
-              uCols,
-              uRows,
-              eCols,
-              eRows,
-              currentQuestion.solutionSql
-            );
-            setVerification(diff);
-            if (diff.state === 'correct') {
-              setDiagnoses([]);
-              markSolved(currentQuestion.id);
-              recordLearningAttempt(currentQuestion.id, true);
-            } else if (diff.state === 'mismatch') {
-              const diagList = diagnoseSqlAttempt({
-                userSql: executed,
-                question: currentQuestion,
-                activeDb,
-                verification: diff,
-                actualRows: uRows.length,
-                expectedRows: eRows.length,
-              });
-              setDiagnoses(diagList);
-              recordLearningAttempt(currentQuestion.id, false, diagList[0]);
-            }
-          } else {
-            setVerification({ state: 'idle' });
+        if (shouldVerify && currentQuestion && db) {
+          const expRes = db.exec(currentQuestion.solutionSql);
+          const eCols = expRes?.[0]?.columns ?? [];
+          const eRows = expRes?.[0]?.values ?? [];
+          const diff = compareQueryResults(
+            uCols,
+            uRows,
+            eCols,
+            eRows,
+            currentQuestion.solutionSql
+          );
+          setVerification(diff);
+          if (diff.state === 'correct') {
             setDiagnoses([]);
-          }
-
-          if (window.innerWidth < 768) setMobileTab('results');
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : 'SQL execution failed.';
-          setQueryResult({ columns: [], values: [], error: msg });
-          setLastExecutedSql(executed);
-          setVerification({ state: 'error', message: msg });
-          if (currentQuestion) {
+            markSolved(currentQuestion.id);
+            recordLearningAttempt(currentQuestion.id, true);
+          } else if (diff.state === 'mismatch') {
             const diagList = diagnoseSqlAttempt({
               userSql: executed,
               question: currentQuestion,
               activeDb,
-              sqliteError: msg,
+              verification: diff,
+              actualRows: uRows.length,
+              expectedRows: eRows.length,
             });
             setDiagnoses(diagList);
-            if (shouldVerify) recordLearningAttempt(currentQuestion.id, false, diagList[0]);
+            recordLearningAttempt(currentQuestion.id, false, diagList[0]);
           }
-          if (window.innerWidth < 768) setMobileTab('results');
-        } finally {
-          setIsRunning(false);
+        } else {
+          setVerification({ state: 'idle' });
+          setDiagnoses([]);
         }
-      });
+        if (window.innerWidth < 768) setMobileTab('results');
+      };
+
+      const finishWithError = (msg: string, isCancelledOrTimeout = false) => {
+        setQueryResult({ columns: [], values: [], error: msg });
+        if (!isCancelledOrTimeout) setLastExecutedSql(executed);
+        setVerification({ state: 'error', message: msg });
+        if (!isCancelledOrTimeout && currentQuestion) {
+          const diagList = diagnoseSqlAttempt({
+            userSql: executed,
+            question: currentQuestion,
+            activeDb,
+            sqliteError: msg,
+          });
+          setDiagnoses(diagList);
+          if (shouldVerify) recordLearningAttempt(currentQuestion.id, false, diagList[0]);
+        }
+        if (window.innerWidth < 768) setMobileTab('results');
+      };
+
+      const client = workerClientRef.current;
+      if (client) {
+        void client.exec(activeDb.id, executed, { timeoutMs: 8000, maxRows: 1000 }).then((res) => {
+          setIsRunning(false);
+          if (res.ok) {
+            finishWithResult(res.columns, res.values, res.executionTimeMs);
+          } else {
+            finishWithError(res.error, Boolean(res.cancelled || res.timedOut));
+          }
+        });
+      } else {
+        requestAnimationFrame(() => {
+          const t0 = performance.now();
+          try {
+            const userRes = db!.exec(executed);
+            const elapsed = Math.round(performance.now() - t0);
+            finishWithResult(userRes?.[0]?.columns ?? [], userRes?.[0]?.values ?? [], elapsed);
+          } catch (err) {
+            finishWithError(err instanceof Error ? err.message : 'SQL execution failed.');
+          } finally {
+            setIsRunning(false);
+          }
+        });
+      }
     },
     [sqlCode, currentQuestion, activeDb, handleSqlChange, markSolved, recordLearningAttempt]
   );
@@ -738,7 +812,7 @@ export default function SqlTerminalFocusPage() {
       setProgressOpen(false);
       if (window.innerWidth < 768) setMobileTab('problem');
     },
-    [persistLearning]
+    [persistLearning, setProgressOpen]
   );
 
   const handleApplyImport = useCallback(
@@ -956,7 +1030,8 @@ export default function SqlTerminalFocusPage() {
             style={{ backgroundColor: 'var(--border)' }}
           />
 
-          {/* Track Dropdown */}
+          {/* Track Dropdown (Practice view only so Interviews stay distraction-free) */}
+          {activeNav === 'practice' && (
           <div ref={trackMenuRef} className="relative hidden sm:block">
             <button
               type="button"
@@ -1002,36 +1077,68 @@ export default function SqlTerminalFocusPage() {
               </div>
             )}
           </div>
+          )}
 
-          {/* Questions Drawer Button */}
-          <button
-            ref={questionsBtnRef}
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open questions"
-            className="ide-icon-btn inline-flex h-[36px] md:h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-            style={{ color: 'var(--text-secondary)' }}
-            title="Open question navigator (Ctrl+K)"
-          >
-            <Menu className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Questions</span>
-          </button>
+          {/* Questions Drawer Button (hidden while locked in active interview) */}
+          {!interviewOpen && !progressOpen && (
+            <button
+              ref={questionsBtnRef}
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open questions"
+              className="ide-icon-btn inline-flex h-[36px] md:h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
+              style={{ color: 'var(--text-secondary)' }}
+              title="Open question navigator (Ctrl+K)"
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Questions</span>
+            </button>
+          )}
 
-          {/* Compact Progress Dashboard Entry */}
-          <button
-            type="button"
-            onClick={() => setProgressOpen((o) => !o)}
-            aria-pressed={progressOpen}
-            className="ide-icon-btn hidden sm:inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
-            style={{
-              color: progressOpen ? 'var(--accent)' : 'var(--text-secondary)',
-              backgroundColor: progressOpen ? 'var(--accent-soft)' : 'transparent',
-            }}
-            title="Progress & Smart Revision"
-          >
-            <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Progress</span>
-          </button>
+          {/* Primary Navigation: Practice | Interview | Progress */}
+          <nav aria-label="Primary navigation" className="hidden sm:flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={() => setActiveNav('practice')}
+              aria-current={activeNav === 'practice' ? 'page' : undefined}
+              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
+              style={{
+                color: activeNav === 'practice' ? 'var(--accent)' : 'var(--text-secondary)',
+                backgroundColor: activeNav === 'practice' ? 'var(--accent-soft)' : 'transparent',
+              }}
+            >
+              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Practice</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveNav('interview')}
+              aria-current={activeNav === 'interview' ? 'page' : undefined}
+              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
+              style={{
+                color: activeNav === 'interview' ? 'var(--accent)' : 'var(--text-secondary)',
+                backgroundColor: activeNav === 'interview' ? 'var(--accent-soft)' : 'transparent',
+              }}
+              title="Timed Mock SQL Interviews & Replay"
+            >
+              <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Interview</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveNav('progress')}
+              aria-current={activeNav === 'progress' ? 'page' : undefined}
+              className="ide-icon-btn inline-flex h-[32px] items-center gap-1.5 rounded-[5px] px-2 text-[13px] font-medium cursor-pointer"
+              style={{
+                color: activeNav === 'progress' ? 'var(--accent)' : 'var(--text-secondary)',
+                backgroundColor: activeNav === 'progress' ? 'var(--accent-soft)' : 'transparent',
+              }}
+              title="Progress & Smart Revision"
+            >
+              <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Progress</span>
+            </button>
+          </nav>
 
           {isFocusMode && (
             <button
@@ -1052,6 +1159,7 @@ export default function SqlTerminalFocusPage() {
 
         {/* Right: Single progress counter + thin bar + settings */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {!interviewLocked && (
           <div className="hidden items-center gap-2.5 md:flex">
             <span
               className="font-mono text-[12px] tabular-nums"
@@ -1073,6 +1181,7 @@ export default function SqlTerminalFocusPage() {
               />
             </div>
           </div>
+          )}
 
           <FocusSettingsMenu
             theme={theme}
@@ -1086,15 +1195,17 @@ export default function SqlTerminalFocusPage() {
               setLayout(DEFAULT_LAYOUT);
               setResultsExpanded(false);
               setIsFocusMode(false);
-              setProgressOpen(false);
+              setActiveNav('practice');
             }}
-            onOpenProgress={() => setProgressOpen(true)}
+            onOpenPractice={() => setActiveNav('practice')}
+            onOpenInterview={() => setActiveNav('interview')}
+            onOpenProgress={() => setActiveNav('progress')}
           />
         </div>
       </header>
 
       {/* Mobile Primary Tab Switcher — Single Clean Row (Problem | Editor | Results) */}
-      {!progressOpen && (
+      {activeNav === 'practice' && (
       <nav
         aria-label="Workspace tabs"
         className="grid h-[42px] shrink-0 grid-cols-3 border-b md:hidden"
@@ -1131,7 +1242,7 @@ export default function SqlTerminalFocusPage() {
       )}
 
       {/* Optional blank-retry restore strip */}
-      {!progressOpen && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
+      {activeNav === 'practice' && blankRetryQId && currentQuestion?.id === blankRetryQId && savedUserCode[currentQuestion.id]?.trim() && (
         <div
           className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-1.5 text-[12px]"
           style={{ backgroundColor: 'var(--bg-sidebar)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
@@ -1161,8 +1272,35 @@ export default function SqlTerminalFocusPage() {
         </div>
       )}
 
-      {/* Full-Width Lazy-Loaded Progress Dashboard OR Main IDE Workspace */}
-      {progressOpen ? (
+      {/* Full-Width Lazy-Loaded Interview Simulator, Progress Dashboard, OR Main IDE Workspace */}
+      {interviewOpen ? (
+        <InterviewShell
+          sqlModule={sqlModuleState}
+          engineReady={engineReady}
+          solvedIds={solvedIds}
+          weakQuestionIds={new Set(
+            Object.values(learningStore.questionMeta)
+              .filter((m) => m.correctCount === 0 || m.lastMistakeTitle)
+              .map((m) => m.questionId)
+          )}
+          fontSize={fontSize}
+          wordWrap={wordWrap}
+          onToggleWordWrap={handleToggleWordWrap}
+          onActiveLockChange={setInterviewLocked}
+          onPracticeQuestion={(qid) => {
+            setActiveNav('practice');
+            handleOpenQuestionFromProgress(qid);
+          }}
+          onOpenVisualizeFromReplay={(sql, qid) => {
+            setActiveNav('practice');
+            handleOpenQuestionFromProgress(qid);
+            handleSqlChange(sql);
+            setVisLaunchConfig((c) => ({ mode: 'query', exampleId: undefined, nonce: c.nonce + 1 }));
+            setVisualizeOpen(true);
+            if (window.innerWidth < 768) setMobileTab('results');
+          }}
+        />
+      ) : progressOpen ? (
         <ProgressDashboard
           learningStore={learningStore}
           solvedIds={solvedIds}
@@ -1327,6 +1465,7 @@ export default function SqlTerminalFocusPage() {
                 focusLineRequest={focusLineReq}
                 onChange={handleSqlChange}
                 onToggleWordWrap={handleToggleWordWrap}
+                onCancel={handleCancelQuery}
                 onRun={() => {
                   setVisualizeOpen(false);
                   executeQuery(false);
@@ -1441,6 +1580,7 @@ export default function SqlTerminalFocusPage() {
                 focusLineRequest={focusLineReq}
                 onChange={handleSqlChange}
                 onToggleWordWrap={handleToggleWordWrap}
+                onCancel={handleCancelQuery}
                 onRun={() => {
                   setVisualizeOpen(false);
                   executeQuery(false);
